@@ -1,0 +1,38 @@
+import type { Layer } from '../../data/types';
+
+/** Stroke icons on a 16 px grid, drawn in currentColor. Decorative by default (aria-hidden). */
+const PATHS = {
+  search: <><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5 14 14" /></>,
+  reseed: <path d="M13 8a5 5 0 1 1-1.5-3.5M13 2.5v3h-3" />,
+  recenter: <><circle cx="8" cy="8" r="4.5" /><path d="M8 1v3M8 12v3M1 8h3M12 8h3" /><circle cx="8" cy="8" r=".75" fill="currentColor" /></>,
+  swap: <path d="M3 5h10M10 2l3 3-3 3M13 11H3M6 8l-3 3 3 3" />,
+  pause: <path d="M5.5 3.5v9M10.5 3.5v9" />,
+  rotate: <path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5v3h3" />,
+  'chevron-down': <path d="M4 6l4 4 4-4" />,
+  check: <path d="M3.5 8.5l3 3 6-7" />,
+  'arrows-h': <path d="M2 8h12M5 5 2 8l3 3M11 5l3 3-3 3" />,
+} as const;
+
+export type IconName = keyof typeof PATHS;
+
+export function Icon({ name, size = 'md', label }: { name: IconName; size?: 'sm' | 'md' | 'lg'; label?: string }) {
+  return (
+    <svg className={`ds-icon ds-icon--${size}`} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square"
+      role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} focusable="false">
+      {PATHS[name]}
+    </svg>
+  );
+}
+
+/** A small key for each map layer, drawn the way that layer draws its points on the map. */
+export function LayerMarker({ layer }: { layer: Layer }) {
+  let mark;
+  switch (layer) {
+    case 'ideology': mark = <circle cx="6" cy="6" r="4.5" fill="currentColor" />; break;
+    case 'descriptor': mark = <circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2.2 1.6" />; break;
+    case 'person': mark = <circle cx="6" cy="6" r="2.6" fill="currentColor" />; break;
+    case 'policy': mark = <rect x="3" y="3" width="6" height="6" transform="rotate(45 6 6)" fill="currentColor" />; break;
+    case 'group': mark = <circle cx="6" cy="6" r="4.5" fill="currentColor" fillOpacity=".18" stroke="currentColor" strokeWidth="1.2" />; break;
+  }
+  return <svg className="ds-icon ds-icon--sm ds-layer-marker" viewBox="0 0 12 12" aria-hidden focusable="false">{mark}</svg>;
+}
