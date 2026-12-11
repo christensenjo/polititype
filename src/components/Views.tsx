@@ -120,11 +120,11 @@ export function Electorate({ onShow }: { onShow: (id: string) => void }) {
         {groups.map((g) => {
           const left = (acc / total) * 100; acc += g.share!;
           return (
-            <button type="button" key={g.id} className={`seg ${hov === g.id ? 'on' : ''}`} style={{ left: `${left}%`, width: `${(g.share! / total) * 100}%`, background: FAMILY_COLOR[g.family] }}
+            <Button variant="mark" key={g.id} color={FAMILY_COLOR[g.family]} className={`seg ${hov === g.id ? 'on' : ''}`} style={{ left: `${left}%`, width: `${(g.share! / total) * 100}%` }}
               onMouseEnter={() => setHov(g.id)} onMouseLeave={() => setHov(null)} onFocus={() => setHov(g.id)} onBlur={() => setHov(null)}
-              onClick={() => onShow(g.id)} title={`${g.label}: ${g.share}%`} aria-label={`${g.label}, ${g.share}%. Show on map`}>
+              onClick={() => onShow(g.id)} title={`${g.label}: ${g.share}%`} label={`${g.label}, ${g.share}%. Show on map`}>
               <Num>{g.share}%</Num>
-            </button>
+            </Button>
           );
         })}
       </div>

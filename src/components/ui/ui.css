@@ -47,6 +47,15 @@
 .ds-btn--primary:not(:disabled):active { background: var(--ink); }
 .ds-btn--link:not(:disabled):active { background: none; }
 .ds-btn--row:not(:disabled):active { background: var(--line); }
+/* mark: a data fill (--mark, set from the color prop) with on-colour text, like a stacked-bar segment */
+.ds-btn--mark {
+  height: auto; padding: 0; border: 0; border-right: var(--border-strong) solid var(--bg);
+  background: var(--mark); color: var(--on-color); box-shadow: none; transition: filter var(--motion-micro);
+}
+@media (hover: hover) { .ds-btn--mark:not(:disabled):hover { background: var(--mark); border-color: var(--bg); filter: brightness(1.15); } }
+.ds-btn--mark:not(:disabled):active { background: var(--mark); }
+.ds-btn--mark:focus-visible { outline-color: var(--on-color); outline-offset: calc(-2 * var(--focus-width)); }
+@media (prefers-reduced-motion: reduce) { .ds-btn--mark { transition: none; } }
 .ds-btn:disabled { color: var(--faint); border-color: var(--line); background: var(--raised); box-shadow: none; cursor: not-allowed; }
 .ds-btn--link:disabled { background: none; }
 
