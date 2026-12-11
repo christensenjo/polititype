@@ -1,0 +1,78 @@
+# Ideoscope design system
+
+Ideoscope looks like a sterile lab instrument: light steel, enamel panels, graphite ink, hairline rules and square corners. The brand itself has no hue. Every colour on screen belongs to the data, so no party red or blue is ever used for chrome.
+
+- Tokens: `src/styles/tokens.css` (the only place visual values live)
+- Primitives: `src/components/ui/` (import from `./ui`), styles in `src/components/ui/ui.css`
+- Registry: `src/components/ui/registry.json` (every canonical component, its source, status and what it replaced)
+- Component docs: `docs/system/components/`
+- Check: `npm run check:ds` (`scripts/check-system.mjs`, config in `scripts/check-system.config.json`)
+
+## Colour roles
+
+Tokens come in two layers. Primitives (`--steel-*`, `--gunmetal-*`, `--hue-*`, `--white-*`, `--shade-*`) hold raw values and are read only by semantic tokens. Everything else reads semantic tokens. Dark mode follows `prefers-color-scheme` and swaps which primitive each semantic token points to.
+
+| Token | Light | Dark | Job |
+|---|---|---|---|
+| `--bg` | bench `#eceef1` | `#121417` | App background, map stage |
+| `--panel` | enamel `#fafbfc` | `#1a1d22` | Header, sidebars, cards, popovers |
+| `--raised` | `#f3f4f6` | `#20242a` | Controls at rest, input wells |
+| `--chip` | brushed `#e2e5e9` | `#272c33` | Tracks, row hover, subtle fills |
+| `--line` | hairline `#d3d7dd` | `#30353d` | Resting borders and rules |
+| `--line-strong` | edge `#aab1ba` | `#4a525c` | Control borders |
+| `--ink` | graphite `#171b21` | `#e7eaee` | Text, active states, links, measure and similarity lines, focus ring, selection ring |
+| `--muted` | `#5b636e` | `#99a1ac` | Secondary text, icons |
+| `--faint` | `#bcc2c9` | `#454b54` | Grid dots, disabled, "no stance" |
+| `--on-ink` | `#fafbfc` | `#121417` | Text on an ink fill (primary button, checked box) |
+
+Data colours, unchanged and never used for chrome: `--fam-*` (nine ideological families), `--div-*` (the colour-by-axis diverging scale, read by `MapView` at runtime), `--a` and `--b` (compare entities), `--series-1` (single-series charts). Status: `--warn` (often pejorative) and `--ok` (full defining-tenet match) appear only in badges. `--on-color` is text on a saturated data fill.
+
+Active and selected states use ink: the selected segment is an enamel tab raised on a brushed track, the primary button is an ink fill, a checked box is ink.
+
+## Type
+
+Mona Sans for UI and display (variable, width axis). IBM Plex Mono for every number, ruler, axis tick, count, seed, score and section tag. Both load from Google Fonts in `index.html`. Plex Mono is loaded at 400 and 500 only, so mono text never asks for 600 or bolder.
+
+| Token | Size | Use |
+|---|---|---|
+| `--text-2xs` | 10 | Ruler ticks, chart axes, map axis labels |
+| `--text-xs` | 11 | Section tags, badges |
+| `--text-sm` | 12 | Meta text, small buttons |
+| `--text-md` | 13 | Controls, rows, tooltips |
+| `--text-base` | 14 | Body |
+| `--text-lg` | 16 | Wordmark, card titles, lede |
+| `--text-xl` | 22 | Page and panel titles (display width 112%) |
+| `--text-display` | 40 | The compare score |
+
+Wordmark: Mona Sans, weight 620 (`--weight-wordmark`), `font-stretch: 115%`, letter-spacing -0.025em, lowercase. Line heights: `--leading-tight` 1.2, `snug` 1.45, `normal` 1.5, `relaxed` 1.6, `loose` 1.8. Reading columns have a measure: `--measure-lede` 70ch, `--measure-prose` 76ch.
+
+## Spacing, size and radius
+
+Spacing scale: `--space-0-5` 2, `--space-1` 4, `--space-1-5` 6, `--space-2` 8, `--space-2-5` 10, `--space-3` 12, `--space-4` 16, `--space-5` 20, `--space-6` 24, `--space-8` 32 (px).
+
+Control heights: `--control-h-sm` 26 and `--control-h-md` 32, shared by Button, Select, SearchInput and SegmentedControl so they line up side by side. Layout sizes (`--size-*`) name the few fixed widths the map layout needs.
+
+Radius is 0 on every UI element: buttons, inputs, panels, cards, badges, tooltips, segmented controls, bars and checkboxes. It is one token, `--radius`, so it can change later. Data marks (map dots, legend dots, compare swatches) stay round through `--radius-mark` and the `Dot` primitive.
+
+Depth: hairline borders on resting surfaces, `--shadow-bevel` (one-pixel top light) on controls and the header, `--shadow-raise` on the selected segment, `--shadow-pop` on floating surfaces (tooltip, map legends).
+
+## Focus
+
+Every control shows a 2px ink outline, offset 2px, square, on `:focus-visible` (`--focus`, `--focus-width`, `--focus-offset`). Segments draw it inset so the track does not clip it.
+
+## Iconography
+
+Icons are SVG strokes on a 16px grid in `currentColor` (`Icon`). Each map layer has a `LayerMarker` drawn the way the layer draws on the map: filled circle (ideology), dashed ring (descriptor), small dot (person), diamond (policy), translucent ring (electorate group). The logo mark is in `src/components/Logo.tsx`; `public/favicon.svg` copies it.
+
+## Bans
+
+Each ban is a rule in `scripts/check-system.config.json` and fails `npm run check:ds`.
+
+- `rule/ban-uppercase`: no uppercase labels and no `text-transform` to uppercase. Section labels are sentence-case mono tags ("Layers", "Projection"). Acronyms such as UMAP, MDS, DSA, MAHA, Pew and 2D/3D are fine.
+- `rule/ban-glyph-icon`: no emoji or text glyphs used as icons. Use `Icon` or `LayerMarker`. Typographic quotes and arrows inside prose are fine.
+- `rule/ban-gradient`: no gradients. The one exemption is the data colour scale legend, `.dl-bar`, scoped to that selector's line.
+- `rule/ban-exclamation`: no exclamation marks in UI copy.
+
+## Voice
+
+Plain, exact and calm, like an instrument readout. Sentence case everywhere. Numbers are set in mono and carry their unit ("0.2 map units", "seed 7"). Say what a measure is and is not ("Affinity is not a label or membership claim"). No exclamation marks, no hype, no party framing in chrome.
