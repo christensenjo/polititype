@@ -68,25 +68,25 @@
 .ds-seg-item[data-checked], .ds-seg-item[data-selected] { background: var(--panel); color: var(--ink); box-shadow: var(--shadow-raise); }
 .ds-seg-item:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 
-/* ── Checkbox row ────────────────────────────────────────── */
-.ds-check { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; cursor: pointer; font-size: var(--text-base); line-height: var(--leading-snug); }
+/* ── Checkbox row: UI SDK checkbox (a button with role checkbox) drawn as a square box ── */
+.ds-check { position: relative; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; cursor: pointer; font-size: var(--text-base); line-height: var(--leading-snug); }
 .ds-check--sm { font-size: var(--text-md); }
 .ds-check-label { display: inline-flex; align-items: center; gap: var(--space-1-5); }
 .ds-check > :last-child:not(.ds-check-label) { margin-left: auto; }
 .ds-check-box {
-  appearance: none; margin: 0; flex: none; display: grid; place-content: center;
-  width: var(--icon-md); height: var(--icon-md);
+  appearance: none; margin: 0; padding: 0; flex: none; display: grid; place-content: center;
+  width: var(--icon-md); height: var(--icon-md); color: inherit;
   border: var(--border-hairline) solid var(--line-strong); border-radius: var(--radius); background: var(--panel); cursor: pointer;
 }
 .ds-check-box::before {
   content: ""; width: var(--space-2-5); height: var(--space-2-5); background: var(--on-ink); transform: scale(0);
   clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
 }
-.ds-check-box:checked { background: var(--ink); border-color: var(--ink); }
-.ds-check-box:checked::before { transform: scale(1); }
-.ds-check-box:disabled { border-color: var(--faint); cursor: not-allowed; }
-.ds-check:has(.ds-check-box:disabled) { color: var(--muted); cursor: not-allowed; }
-@media (hover: hover) { .ds-check-box:not(:disabled):not(:checked):hover { border-color: var(--ink); } }
+.ds-check-box[data-checked] { background: var(--ink); border-color: var(--ink); }
+.ds-check-box[data-checked]::before { transform: scale(1); }
+.ds-check-box[data-disabled] { border-color: var(--faint); cursor: not-allowed; }
+.ds-check:has(.ds-check-box[data-disabled]) { color: var(--muted); cursor: not-allowed; }
+@media (hover: hover) { .ds-check-box:not([data-disabled]):not([data-checked]):hover { border-color: var(--ink); } }
 
 /* ── Select & search: steel wells ────────────────────────── */
 .ds-select, .ds-search { position: relative; display: block; width: 100%; }
