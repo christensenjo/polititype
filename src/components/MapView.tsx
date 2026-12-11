@@ -235,7 +235,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       <div className="map-hint">
         {dims === 3 ? 'Drag to rotate · shift/right-drag to pan · scroll to zoom' : 'Drag to pan · scroll to zoom'} · double-click to reset · click a point, then hover another to measure · Tab to the points, arrows to move
       </div>
-      {hovered && hover && !measuring && <Tooltip e={hovered.e} x={hover.x} y={hover.y} />}
+      {hovered && hover && !measuring && <Tooltip e={hovered.e} x={hover.x} y={hover.y} onDismiss={() => setHover(null)} />}
     </div>
   );
 }
@@ -400,10 +400,10 @@ function Glyph({ e, fill, k, sel }: { e: Entity; fill: string; k: number; sel: b
   }
 }
 
-function Tooltip({ e, x, y }: { e: Entity; x: number; y: number }) {
+function Tooltip({ e, x, y, onDismiss }: { e: Entity; x: number; y: number; onDismiss: () => void }) {
   const top = rankAgainst(e, ANCHORS.filter((a) => a.layer === 'ideology')).slice(0, 3);
   return (
-    <TooltipSurface x={x + 14} y={y + 14}>
+    <TooltipSurface x={x} y={y} onDismiss={onDismiss}>
       <div className="tt-title">{e.label}</div>
       {e.role && <div className="tt-sub">{e.role}</div>}
       <div className="tt-sub">Closest: {top.map((t, i) => <span key={t.a.id}>{i > 0 && ' · '}{t.a.label} <Num>{Math.round(t.s * 100)}%</Num></span>)}</div>

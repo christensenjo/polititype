@@ -174,8 +174,9 @@
 .ds-card--accent { border-top: var(--accent-rule) solid var(--card-accent); }
 .ds-card--pop { box-shadow: var(--shadow-pop); }
 .ds-card--selected { outline: var(--border-strong) solid var(--ink); }
+/* Tooltip content is UI SDK's: a popover in the top layer that UI SDK positions. */
 .ds-tooltip {
-  position: fixed; z-index: 10; pointer-events: none; max-width: var(--size-tooltip);
+  margin: 0; pointer-events: none; max-width: var(--size-tooltip); color: var(--ink);
   padding: var(--space-2) var(--space-2-5); background: var(--panel);
   border: var(--border-hairline) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-pop);
   font-size: var(--text-md); line-height: var(--leading-snug);

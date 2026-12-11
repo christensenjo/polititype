@@ -1,4 +1,5 @@
 import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from 'react';
+import { Tooltip, TooltipContent } from '@ui-sdk/react/tooltip';
 
 /**
  * Enamel panel with a hairline edge. `accent` draws a data-colour rule on top (a family colour);
@@ -11,7 +12,22 @@ export function Card({ as: As = 'div', accent, elevation = 'flat', inset = 'md',
   return <As {...rest} className={cls} style={accent ? ({ '--card-accent': accent } as CSSProperties) : undefined}>{children}</As>;
 }
 
-/** Floating readout that follows the pointer. Text only, never interactive (pointer-events none). */
-export function TooltipSurface({ x, y, children }: { x: number; y: number; children?: ReactNode }) {
-  return <div className="ds-tooltip" role="tooltip" style={{ left: x, top: y }}>{children}</div>;
+/**
+ * Floating readout beside a point on screen, like the pointer or a focused map point. Text only, never
+ * interactive (pointer-events none). Built on @ui-sdk/react/tooltip: role tooltip in the top layer, placed
+ * below and right of (x, y) and flipped away from the viewport edges. Escape dismisses it through `onDismiss`.
+ */
+export function TooltipSurface({ x, y, onDismiss, children }: { x: number; y: number; onDismiss?: () => void; children?: ReactNode }) {
+  return (
+    <Tooltip open onOpenChange={(open, details) => {
+      // The caller owns when the readout shows (hover and focus on its points); only Escape closes it from here.
+      if (open) return;
+      if (details.reason === 'escape-key') onDismiss?.();
+      else details.cancel();
+    }}>
+      <TooltipContent className="ds-tooltip" anchor={{ x, y }} side="bottom" align="start" sideOffset={14} alignOffset={14} collisionPadding={8}>
+        {children}
+      </TooltipContent>
+    </Tooltip>
+  );
 }
