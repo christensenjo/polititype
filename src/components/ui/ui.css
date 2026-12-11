@@ -50,9 +50,10 @@
 .ds-btn:disabled { color: var(--faint); border-color: var(--line); background: var(--raised); box-shadow: none; cursor: not-allowed; }
 .ds-btn--link:disabled { background: none; }
 
-/* ── Segmented control / tab bar: enamel segment on a brushed track ── */
+/* ── Segmented control / tab bar: enamel segment on a brushed track ──
+   Behavior and ARIA come from UI SDK (segmented-control, tabs); relative keeps its hidden form radios inside. */
 .ds-seg {
-  display: flex; padding: var(--space-0-5);
+  position: relative; display: flex; padding: var(--space-0-5);
   background: var(--chip); border: var(--border-hairline) solid var(--line); border-radius: var(--radius);
 }
 .ds-seg-item {
@@ -64,7 +65,7 @@
 .ds-seg--sm .ds-seg-item { min-height: calc(var(--control-h-sm) - 2 * var(--space-0-5) - 2 * var(--border-hairline)); font-size: var(--text-sm); padding: 0 var(--space-2); }
 .ds-seg--nav .ds-seg-item { flex: none; }
 @media (hover: hover) { .ds-seg-item:hover { color: var(--ink); } }
-.ds-seg-item[aria-checked="true"], .ds-seg-item[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: var(--shadow-raise); }
+.ds-seg-item[data-checked], .ds-seg-item[data-selected] { background: var(--panel); color: var(--ink); box-shadow: var(--shadow-raise); }
 .ds-seg-item:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 
 /* ── Checkbox row ────────────────────────────────────────── */
