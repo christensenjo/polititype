@@ -4,14 +4,15 @@ import { DIMENSIONS } from '../data/dimensions';
 import { ANCHORS } from '../data';
 import { coreMatch, rankAgainst } from '../lib/vectors';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
+import { Badge, Button, Checkbox, Dot, Meta, Num, SectionLabel } from './ui';
 
 export function Badges({ e }: { e: Entity }) {
   return (
     <div className="badges">
-      <span className="badge" style={{ borderColor: FAMILY_COLOR[e.family], color: FAMILY_COLOR[e.family] }}>{FAMILY_LABEL[e.family]}</span>
-      <span className="badge">{LAYER_LABEL[e.layer]}</span>
-      {e.pejorative && <span className="badge warn" title="Mostly used by opponents, or carries a loaded connotation">Often pejorative</span>}
-      {e.confidence && <span className={`badge conf-${e.confidence}`} title="How confident the placement is">{e.confidence} confidence</span>}
+      <Badge dot={FAMILY_COLOR[e.family]}>{FAMILY_LABEL[e.family]}</Badge>
+      <Badge>{LAYER_LABEL[e.layer]}</Badge>
+      {e.pejorative && <Badge tone="warn" title="Mostly used by opponents, or carries a loaded connotation">Often pejorative</Badge>}
+      {e.confidence && <Badge dashed={e.confidence === 'low'} title="How confident the placement is">{e.confidence[0].toUpperCase() + e.confidence.slice(1)} confidence</Badge>}
     </div>
   );
 }
@@ -27,34 +28,36 @@ export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: 
       <h2>{e.label}</h2>
       {(e.role || e.years) && <div className="role">{[e.role, e.years].filter(Boolean).join(' · ')}</div>}
       <Badges e={e} />
-      {e.share != null && <div className="share"><b>{e.share}%</b> of U.S. adults · {e.extra}</div>}
+      {e.share != null && <div className="share"><b><Num>{e.share}%</Num></b> of U.S. adults · {e.extra}</div>}
       <p className="summary">{e.summary}</p>
-      {e.usage && (<><h4>How the word is used</h4><p className="usage">{e.usage}</p></>)}
+      {e.usage && (<><SectionLabel>How the word is used</SectionLabel><p className="usage">{e.usage}</p></>)}
       {e.aka && <p className="meta"><b>Also:</b> {e.aka.join(', ')}</p>}
       {e.figures && <p className="meta"><b>Associated:</b> {e.figures.join(', ')}</p>}
-      <button className="btn" onClick={() => onCompare(e.id)}>Compare with…</button>
+      <Button onClick={() => onCompare(e.id)}>Compare with…</Button>
 
       <div className="sec-head">
-        <h4>Closest ideologies</h4>
-        <label className="tiny"><input type="checkbox" checked={withDesc} onChange={(ev) => setWithDesc(ev.target.checked)} /> include descriptor terms</label>
+        <SectionLabel>Closest ideologies</SectionLabel>
+        <Checkbox size="sm" checked={withDesc} onChange={setWithDesc}>Include descriptor terms</Checkbox>
       </div>
       <ul className="rank">
         {top.map(({ a, s }) => {
           const cm = coreMatch(e, a);
           return (
-            <li key={a.id} onClick={() => onSelect(a.id)} title={cm.total ? `Misses: ${cm.misses.map((i) => DIMENSIONS[i].label).join(', ') || 'none'}` : ''}>
-              <span className="rk-label"><span className="dot" style={{ background: FAMILY_COLOR[a.family] }} />{a.label}</span>
-              <span className="rk-bar"><span style={{ width: `${s * 100}%`, background: FAMILY_COLOR[a.family] }} /></span>
-              <span className="rk-val">{Math.round(s * 100)}%</span>
-              {cm.total > 0 && <span className={`rk-core ${cm.hit === cm.total ? 'full' : ''}`}>{cm.hit}/{cm.total} core</span>}
+            <li key={a.id}>
+              <button type="button" className="rank-row" onClick={() => onSelect(a.id)} title={cm.total ? `Misses: ${cm.misses.map((i) => DIMENSIONS[i].label).join(', ') || 'none'}` : undefined}>
+                <span className="rk-label"><Dot color={FAMILY_COLOR[a.family]} />{a.label}</span>
+                <span className="rk-bar"><span style={{ width: `${s * 100}%`, background: FAMILY_COLOR[a.family] }} /></span>
+                <Num className="rk-val">{Math.round(s * 100)}%</Num>
+                {cm.total > 0 ? <Badge tone={cm.hit === cm.total ? 'ok' : 'default'}><Num>{cm.hit}/{cm.total}</Num> core</Badge> : <span />}
+              </button>
             </li>
           );
         })}
       </ul>
-      <p className="tiny muted">Furthest: {bottom.map((b) => `${b.a.label} (${Math.round(b.s * 100)}%)`).join(', ')}</p>
-      <p className="tiny muted">Affinity measures how much two stance profiles overlap. It is not a label or membership claim. “Core” counts how many of that ideology’s defining tenets this entry shares. Hover a row to see which ones it misses.</p>
+      <Meta>Furthest: {bottom.map((b) => `${b.a.label} (${Math.round(b.s * 100)}%)`).join(', ')}</Meta>
+      <Meta>Affinity measures how much two stance profiles overlap. It is not a label or membership claim. “Core” counts how many of that ideology’s defining tenets this entry shares. Hover a row to see which ones it misses.</Meta>
 
-      <h4>Stance profile</h4>
+      <SectionLabel>Stance profile</SectionLabel>
       <ProfileChart a={e} />
     </div>
   );
@@ -88,7 +91,7 @@ export function ProfileChart({ a, b }: { a: Entity; b?: Entity }) {
         );
       })}
       <div className="pc-foot"><span>← (−2) pole</span><span>neutral</span><span>(+2) pole →</span></div>
-      <p className="tiny muted">Larger ringed dots are defining tenets. Hover a row to see what each pole means. The poles are not “left” and “right” in the partisan sense.</p>
+      <Meta>Larger ringed dots are defining tenets. Hover a row to see what each pole means. The poles are not “left” and “right” in the partisan sense.</Meta>
     </div>
   );
 }

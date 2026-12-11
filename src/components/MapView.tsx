@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import * as d3 from 'd3';
 import type { Entity } from '../data/types';
 import { FAMILY_COLOR } from '../lib/colors';
@@ -6,6 +6,7 @@ import { DIMENSIONS } from '../data/dimensions';
 import { affinity, distance, rankAgainst } from '../lib/vectors';
 import { ANCHORS } from '../data';
 import type { AxisInfo } from '../lib/axes';
+import { Button, Card, Dot, Icon, Num, TooltipSurface } from './ui';
 
 export interface Placed { e: Entity; p: number[] }
 
@@ -28,8 +29,8 @@ let dimScale: (v: number) => string;
 function getDimScale() {
   if (!dimScale) {
     const css = typeof window !== 'undefined' ? getComputedStyle(document.documentElement) : null;
-    const tok = (n: string, fb: string) => css?.getPropertyValue(n).trim() || fb;
-    const stops = [tok('--div-neg-2', '#40004b'), tok('--div-neg-1', '#9970ab'), tok('--div-0', '#f7f7f7'), tok('--div-pos-1', '#5aae61'), tok('--div-pos-2', '#00441b')];
+    const tok = (n: string) => css?.getPropertyValue(n).trim() ?? '';
+    const stops = ['--div-neg-2', '--div-neg-1', '--div-0', '--div-pos-1', '--div-pos-2'].map(tok);
     dimScale = d3.scaleLinear<string>().domain([-1, -0.5, 0, 0.5, 1]).range(stops).interpolate(d3.interpolateLab);
   }
   return dimScale;
@@ -40,7 +41,7 @@ const fmt = (v: number) => (Math.abs(v) < 1e-9 ? '0' : +v.toFixed(3) + '');
 export function colorFor(e: Entity, colorBy: 'family' | number) {
   if (colorBy === 'family') return FAMILY_COLOR[e.family];
   const v = e.vals[colorBy];
-  return v === null ? 'var(--muted-2)' : getDimScale()(v);
+  return v === null ? 'var(--faint)' : getDimScale()(v);
 }
 
 export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, onSelect }: Props) {
@@ -51,6 +52,8 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const [rot, setRot] = useState({ yaw: 0.6, pitch: -0.35 });
   const [spin, setSpin] = useState(true);
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [focusId, setFocusId] = useState<string | null>(null);
+  const pointRefs = useRef(new Map<string, SVGGElement>());
 
   useEffect(() => {
     const ro = new ResizeObserver(([en]) => setSize({ w: en.contentRect.width, h: en.contentRect.height }));
@@ -153,11 +156,37 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const matches = (e: Entity) => !q || e.label.toLowerCase().includes(q) || (e.aka ?? []).some((a) => a.toLowerCase().includes(q));
   const depthScale = (d: number) => (dims === 3 ? 0.75 + 0.35 * ((d + 1) / 2) : 1);
   const hovered = hover ? byId.get(hover.id) : undefined;
+
+  // Keyboard: the points are a listbox with one tab stop. Arrows walk left-to-right across the map,
+  // Enter or Space selects, Escape clears the selection.
+  const order = useMemo(() => projected.slice().sort((a, b) => a.x - b.x || a.y - b.y).map((q) => q.e.id), [projected]);
+  const tabStop = focusId && byId.has(focusId) ? focusId : selectedId && byId.has(selectedId) ? selectedId : order[0];
+  const showReadout = (id: string) => {
+    const pt = byId.get(id), box = svgRef.current?.getBoundingClientRect();
+    if (pt && box) setHover({ id, x: box.left + pt.x, y: box.top + pt.y });
+  };
+  const onPointKey = (ev: KeyboardEvent<SVGGElement>, id: string) => {
+    const i = order.indexOf(id);
+    let j: number | null = null;
+    if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') j = Math.min(order.length - 1, i + 1);
+    else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') j = Math.max(0, i - 1);
+    else if (ev.key === 'Home') j = 0;
+    else if (ev.key === 'End') j = order.length - 1;
+    else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onSelect(id); return; }
+    else if (ev.key === 'Escape') { onSelect(null); return; }
+    if (j === null) return;
+    ev.preventDefault();
+    const next = order[j];
+    setFocusId(next);
+    pointRefs.current.get(next)?.focus();
+  };
   const measuring = sel && hovered && hovered.e.id !== sel.e.id ? hovered : undefined;
 
   return (
     <div className="map-wrap" ref={wrap}>
-      <svg ref={svgRef} width={size.w} height={size.h} className={dims === 3 ? 'grab' : ''} onClick={(ev) => { if (ev.target === svgRef.current) onSelect(null); }}>
+      {/* Clicking empty space clears the selection; the keyboard path is Escape on a focused point. */}
+      <svg ref={svgRef} width={size.w} height={size.h} className={dims === 3 ? 'grab' : ''} role="group" aria-label="Political vocabulary map"
+        onClick={(ev) => { if (ev.target === svgRef.current) onSelect(null); }}>
         {dims === 2
           ? <Grid2D w={size.w} h={size.h} zt={zt} cx={cx} cy={cy} R={R} unit={unit} axes={axes} />
           : <Grid3D project={project} axes={axes} />}
@@ -167,6 +196,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
             <text x={(sel!.x + l.to!.x) / 2} y={(sel!.y + l.to!.y) / 2 - 4}>{Math.round(l.s * 100)}%</text>
           </g>
         ))}
+        <g role="listbox" aria-label="Points on the map">
         {projected.map(({ e, x, y, depth }) => {
           const k = depthScale(depth);
           const dim = q && !matches(e) ? 0.12 : dims === 3 ? 0.45 + 0.55 * ((depth + 1) / 2) : 1;
@@ -175,6 +205,11 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
           const showLabel = e.layer === 'ideology' || e.layer === 'group' || e.layer === 'descriptor' || labelOverlays || isSel || (q && matches(e));
           return (
             <g key={e.id} transform={`translate(${x},${y})`} opacity={dim} className="pt"
+              role="option" aria-selected={isSel} aria-label={e.label} tabIndex={e.id === tabStop ? 0 : -1}
+              ref={(el) => { if (el) pointRefs.current.set(e.id, el); else pointRefs.current.delete(e.id); }}
+              onFocus={() => { setFocusId(e.id); showReadout(e.id); }}
+              onBlur={() => setHover(null)}
+              onKeyDown={(ev) => onPointKey(ev, e.id)}
               onMouseEnter={(ev) => setHover({ id: e.id, x: ev.clientX, y: ev.clientY })}
               onMouseMove={(ev) => setHover({ id: e.id, x: ev.clientX, y: ev.clientY })}
               onMouseLeave={() => setHover(null)}
@@ -188,16 +223,17 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
             </g>
           );
         })}
+        </g>
         {measuring && <Measure a={sel!} b={measuring} unit={unit} />}
       </svg>
       {colorBy !== 'family' && <DimLegend i={colorBy} />}
       {axes && <AxisKey axes={axes} />}
       <div className="map-btns">
-        <button onClick={resetView} title="Reset pan & zoom (or double-click empty space)">⌖ Recenter</button>
-        {dims === 3 && <button onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</button>}
+        <Button size="sm" icon="recenter" onClick={resetView} title="Reset pan & zoom (or double-click empty space)">Recenter</Button>
+        {dims === 3 && <Button size="sm" icon={spin ? 'pause' : 'rotate'} onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</Button>}
       </div>
       <div className="map-hint">
-        {dims === 3 ? 'Drag to rotate · shift/right-drag to pan · scroll to zoom' : 'Drag to pan · scroll to zoom'} · double-click to reset · click a point, then hover another to measure
+        {dims === 3 ? 'Drag to rotate · shift/right-drag to pan · scroll to zoom' : 'Drag to pan · scroll to zoom'} · double-click to reset · click a point, then hover another to measure · Tab to the points, arrows to move
       </div>
       {hovered && hover && !measuring && <Tooltip e={hovered.e} x={hover.x} y={hover.y} />}
     </div>
@@ -334,7 +370,8 @@ function Measure({ a, b, unit }: { a: { e: Entity; p: number[]; x: number; y: nu
       <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
       <circle cx={b.x} cy={b.y} r={11} className="m-ring" />
       <g transform={`translate(${mx + 10},${my - 34})`}>
-        <rect width={Math.max(...lines.map((l) => l.length)) * 6.2 + 16} height={lines.length * 15 + 10} rx={6} className="m-box" />
+        {/* Readout is set in IBM Plex Mono at 11px, so each character is 0.6em = 6.6px wide. */}
+        <rect width={Math.max(...lines.map((l) => l.length)) * 6.6 + 16} height={lines.length * 15 + 10} className="m-box" />
         {lines.map((l, i) => <text key={i} x={8} y={17 + i * 15} className={i === 0 ? 'm-title' : ''}>{l}</text>)}
       </g>
     </g>
@@ -366,23 +403,23 @@ function Glyph({ e, fill, k, sel }: { e: Entity; fill: string; k: number; sel: b
 function Tooltip({ e, x, y }: { e: Entity; x: number; y: number }) {
   const top = rankAgainst(e, ANCHORS.filter((a) => a.layer === 'ideology')).slice(0, 3);
   return (
-    <div className="tooltip" style={{ left: x + 14, top: y + 14 }}>
+    <TooltipSurface x={x + 14} y={y + 14}>
       <div className="tt-title">{e.label}</div>
       {e.role && <div className="tt-sub">{e.role}</div>}
-      <div className="tt-sub">Closest: {top.map((t) => `${t.a.label} ${Math.round(t.s * 100)}%`).join(' · ')}</div>
-    </div>
+      <div className="tt-sub">Closest: {top.map((t, i) => <span key={t.a.id}>{i > 0 && ' · '}{t.a.label} <Num>{Math.round(t.s * 100)}%</Num></span>)}</div>
+    </TooltipSurface>
   );
 }
 
 /** Key explaining what each MDS axis means, derived from correlations with the stance axes. */
 function AxisKey({ axes }: { axes: AxisInfo[] }) {
   return (
-    <details className="axis-key" open>
+    <Card as="details" elevation="pop" inset="sm" className="axis-key" open>
       <summary>What the MDS axes mean</summary>
       {axes.map((a, k) => (
         <div key={k} className="ak-row">
-          <div className="ak-head"><b>Dim {k + 1}</b> <span className="muted">{k === 0 ? '(horizontal)' : k === 1 ? '(vertical)' : '(depth)'} · explains {Math.round(a.share * 100)}% of stance variation</span></div>
-          <div className="ak-poles"><span>{a.low.join(' · ')}</span><span className="ak-arrow">⟷</span><span>{a.high.join(' · ')}</span></div>
+          <div className="ak-head"><b>Dim {k + 1}</b> <span className="muted">{k === 0 ? '(horizontal)' : k === 1 ? '(vertical)' : '(depth)'} · explains <Num>{Math.round(a.share * 100)}%</Num> of stance variation</span></div>
+          <div className="ak-poles"><span>{a.low.join(' · ')}</span><span className="ak-arrow"><Icon name="arrows-h" size="sm" /></span><span>{a.high.join(' · ')}</span></div>
           <div className="ak-terms muted">e.g. {a.lowTerms.join(', ')} ⟷ {a.highTerms.join(', ')}</div>
           <div className="ak-top muted" title="Correlation between this MDS axis and each stance axis">
             {a.top.map((t) => `${t.label} ${t.r > 0 ? '+' : '−'}${Math.abs(t.r).toFixed(2)}`).join(' · ')}
@@ -390,18 +427,18 @@ function AxisKey({ axes }: { axes: AxisInfo[] }) {
         </div>
       ))}
       <p className="ak-note muted">Labels are computed from the data: the stance axes each dimension correlates with most. Which end is “low” is arbitrary.</p>
-    </details>
+    </Card>
   );
 }
 
 function DimLegend({ i }: { i: number }) {
   const d = DIMENSIONS[i];
   return (
-    <div className="dim-legend">
+    <Card elevation="pop" inset="sm" className="dim-legend">
       <div className="dl-title">{d.label}</div>
       <div className="dl-bar" />
       <div className="dl-ends"><span>{d.neg}</span><span>{d.pos}</span></div>
-      <div className="dl-na"><span className="na-dot" /> no stance</div>
-    </div>
+      <div className="dl-na"><Dot color="var(--faint)" size="sm" /> no stance</div>
+    </Card>
   );
 }
