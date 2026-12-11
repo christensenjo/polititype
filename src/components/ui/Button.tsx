@@ -2,8 +2,11 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { Icon, type IconName } from './Icon';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  /** default: steel control. primary: ink fill. ghost: no fill until hover. link: underlined ink text. */
-  variant?: 'default' | 'primary' | 'ghost' | 'link';
+  /**
+   * default: steel control. primary: ink fill. ghost: no fill until hover. link: underlined ink text.
+   * row: a whole list row as one press target (no chrome, full width, brushed on hover); lay out its children with className.
+   */
+  variant?: 'default' | 'primary' | 'ghost' | 'link' | 'row';
   size?: 'sm' | 'md';
   /** Leading icon. For an icon-only button pass `label` and no children. */
   icon?: IconName;

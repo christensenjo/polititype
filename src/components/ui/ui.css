@@ -32,15 +32,21 @@
   font-weight: var(--weight-regular); font-size: inherit; text-align: left; white-space: normal;
   text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: .2em;
 }
+.ds-btn--row {
+  display: flex; justify-content: flex-start; width: 100%; height: auto; min-height: var(--control-h-sm);
+  padding: var(--space-1); border: 0; background: none; box-shadow: none;
+  font-weight: var(--weight-regular); text-align: left; white-space: normal;
+}
 @media (hover: hover) {
   .ds-btn:not(:disabled):hover { background: var(--panel); border-color: var(--muted); }
   .ds-btn--primary:not(:disabled):hover { background: var(--muted); border-color: var(--muted); }
-  .ds-btn--ghost:not(:disabled):hover { background: var(--chip); border-color: transparent; }
+  .ds-btn--ghost:not(:disabled):hover, .ds-btn--row:not(:disabled):hover { background: var(--chip); border-color: transparent; }
   .ds-btn--link:not(:disabled):hover { background: none; text-decoration-thickness: var(--border-strong); }
 }
 .ds-btn:not(:disabled):active { background: var(--chip); box-shadow: none; }
 .ds-btn--primary:not(:disabled):active { background: var(--ink); }
 .ds-btn--link:not(:disabled):active { background: none; }
+.ds-btn--row:not(:disabled):active { background: var(--line); }
 .ds-btn:disabled { color: var(--faint); border-color: var(--line); background: var(--raised); box-shadow: none; cursor: not-allowed; }
 .ds-btn--link:disabled { background: none; }
 

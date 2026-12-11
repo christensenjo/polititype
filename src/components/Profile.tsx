@@ -44,12 +44,12 @@ export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: 
           const cm = coreMatch(e, a);
           return (
             <li key={a.id}>
-              <button type="button" className="rank-row" onClick={() => onSelect(a.id)} title={cm.total ? `Misses: ${cm.misses.map((i) => DIMENSIONS[i].label).join(', ') || 'none'}` : undefined}>
+              <Button variant="row" className="rank-row" onClick={() => onSelect(a.id)} title={cm.total ? `Misses: ${cm.misses.map((i) => DIMENSIONS[i].label).join(', ') || 'none'}` : undefined}>
                 <span className="rk-label"><Dot color={FAMILY_COLOR[a.family]} />{a.label}</span>
                 <span className="rk-bar"><span style={{ width: `${s * 100}%`, background: FAMILY_COLOR[a.family] }} /></span>
                 <Num className="rk-val">{Math.round(s * 100)}%</Num>
                 {cm.total > 0 ? <Badge tone={cm.hit === cm.total ? 'ok' : 'default'}><Num>{cm.hit}/{cm.total}</Num> core</Badge> : <span />}
-              </button>
+              </Button>
             </li>
           );
         })}
