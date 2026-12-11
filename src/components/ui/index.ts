@@ -5,3 +5,4 @@ export { Tabs, TabBar, TabPanel } from './Tabs';
 export { Checkbox, Select, SearchInput } from './Field';
 export { Text, Meta, Num, SectionLabel, Badge, Dot } from './Text';
 export { Card, TooltipSurface } from './Surface';
+export { Disclosure } from './Disclosure';

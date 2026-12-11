@@ -95,7 +95,6 @@ b { font-weight: var(--weight-semibold); }
 .dl-ends span:last-child { text-align: right; }
 .dl-na { margin-top: var(--space-1); color: var(--muted); display: flex; gap: var(--space-1-5); align-items: center; }
 .axis-key { position: absolute; left: calc(var(--size-ruler) + var(--space-3)); bottom: var(--space-8); max-width: min(var(--size-axis-key), calc(100% - var(--size-card-min))); font-size: var(--text-sm); }
-.axis-key summary { cursor: pointer; font-weight: var(--weight-semibold); }
 .ak-row { margin-top: var(--space-2); }
 .ak-poles { display: flex; gap: var(--space-1-5); align-items: center; flex-wrap: wrap; margin-top: var(--space-0-5); color: var(--ink); font-weight: var(--weight-semibold); }
 .ak-arrow { display: inline-flex; color: var(--muted); }

@@ -161,6 +161,16 @@
       ]
     },
     {
+      "id": "disclosure",
+      "name": "Disclosure",
+      "source": "src/components/ui/Disclosure.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/disclosure.md",
+      "replacesLegacy": [
+        "<details>/<summary> (axis key)"
+      ]
+    },
+    {
       "id": "icon",
       "name": "Icon",
       "source": "src/components/ui/Icon.tsx",
