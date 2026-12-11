@@ -184,7 +184,7 @@
       "id": "logo",
       "name": "Logo",
       "source": "src/components/Logo.tsx",
-      "status": "placeholder mark (1a), wordmark stable",
+      "status": "stable (mark J2)",
       "doc": "docs/system/components/logo.md",
       "replacesLegacy": [
         ".brand",

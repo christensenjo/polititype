@@ -1,16 +1,24 @@
 /**
  * The Ideoscope logo: mark + lowercase wordmark, all in currentColor.
  *
- * The mark is still being chosen. To swap it, replace the children of <LogoMark>
- * below (viewBox 0 0 64 64), then copy the same shapes into public/favicon.svg.
- * Placeholder: mark "1a", a magnifying glass whose handle is a thought bubble's trailing dots.
+ * Mark "J2": a stout column whose base trails off into a two-square thought bubble.
+ * To change it, edit the rects below (viewBox 0 0 64 64) and re-export brand/ + public/favicon.svg.
+ * Source files and usage rules live in brand/.
  */
-export function LogoMark({ size = 22, title }: { size?: number; title?: string }) {
+export function LogoMark({ size = 28, title }: { size?: number; title?: string }) {
   return (
     <svg className="logo-mark" viewBox="0 0 64 64" width={size} height={size} role={title ? 'img' : undefined} aria-hidden={title ? undefined : true} aria-label={title}>
-      <circle cx="26" cy="26" r="17" fill="none" stroke="currentColor" strokeWidth="6" />
-      <circle cx="46.5" cy="46.5" r="5.5" fill="currentColor" />
-      <circle cx="57" cy="57" r="3.5" fill="currentColor" />
+      <g fill="currentColor">
+        <rect x="18.75" y="4" width="44" height="6" />
+        <rect x="21.75" y="10" width="38" height="3" />
+        <rect x="23.75" y="12" width="7" height="22" />
+        <rect x="37.25" y="12" width="7" height="22" />
+        <rect x="50.75" y="12" width="7" height="22" />
+        <rect x="21.75" y="33" width="38" height="3" />
+        <rect x="18.75" y="36" width="44" height="6" />
+        <rect x="8.25" y="45.5" width="8.5" height="8.5" />
+        <rect x="1.25" y="54.5" width="5.5" height="5.5" />
+      </g>
     </svg>
   );
 }

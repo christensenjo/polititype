@@ -163,6 +163,7 @@
   --mark-sm: 8px;         /* legend dot */
   --mark-md: 10px;        /* family dot */
   --mark-lg: 12px;        /* compare swatch */
+  --logo-mark: 28px;      /* header logo mark; the column is about 60% of this box */
   --bar-h: 6px;           /* ranking bar */
   --bar-h-scale: 8px;     /* colour scale legend */
   --accent-rule: 4px;     /* data-colour rule on top of a card */

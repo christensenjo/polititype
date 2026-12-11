@@ -11,7 +11,7 @@ The mark plus the lowercase wordmark "ideoscope", with an optional muted tagline
 
 ## Status
 
-The mark is a placeholder (sketch 1a, a magnifying glass whose handle is a thought bubble's trailing dots) while the final mark is chosen. The wordmark is final: Mona Sans, weight 620, width 115%, letter-spacing -0.025em.
+The mark is "J2": a stout column whose base trails off into a two-square thought bubble, civic institutions examined as ideas. Source files, app icons and usage rules are in `brand/`. The wordmark is final: Mona Sans, weight 620, width 115%, letter-spacing -0.025em.
 
 ## Swapping the mark
 
@@ -19,8 +19,8 @@ Replace the children of `LogoMark` in `src/components/Logo.tsx` (viewBox 0 0 64 
 
 ## Props
 
-Logo: `tagline`. LogoMark: `size` (px, default 22), `title` (when set, the mark is announced as an image).
+Logo: `tagline`. LogoMark: `size` (px, default 28; the header sizes it with `--logo-mark`), `title` (when set, the mark is announced as an image).
 
 ## Tokens
 
-`--font-display`, `--text-lg`, `--weight-wordmark`, `--stretch-wordmark`, `--tracking-wordmark`, `--ink`, `--muted`, `--text-md`.
+`--font-display`, `--text-lg`, `--weight-wordmark`, `--stretch-wordmark`, `--tracking-wordmark`, `--ink`, `--muted`, `--text-md`, `--logo-mark`.

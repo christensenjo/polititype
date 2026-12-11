@@ -25,7 +25,7 @@ b { font-weight: var(--weight-semibold); }
   border-bottom: var(--border-hairline) solid var(--line); box-shadow: var(--shadow-bevel);
 }
 .logo { display: flex; align-items: center; gap: var(--space-2-5); min-width: 0; }
-.logo-mark { flex: none; color: var(--ink); }
+.logo-mark { flex: none; color: var(--ink); width: var(--logo-mark); height: var(--logo-mark); }
 .logo-word {
   font-family: var(--font-display); font-size: var(--text-lg); font-weight: var(--weight-wordmark);
   font-stretch: var(--stretch-wordmark); letter-spacing: var(--tracking-wordmark); line-height: var(--leading-tight);
