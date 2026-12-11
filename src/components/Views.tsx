@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import * as d3 from 'd3';
 import { ALL, ANCHORS, BY_ID } from '../data';
 import type { Entity, Family, Layer } from '../data/types';
@@ -10,22 +10,15 @@ import { Button, Card, Dot, Meta, Num, SearchInput, SectionLabel, Select, Text }
 import { GROUPS, PEW_SOURCE, GALLUP_IDEOLOGY, GALLUP_SOURCE, DSA_MEMBERS, DSA_SOURCE } from '../data/electorate';
 
 // ───────────────────────────────────────── Entity picker
+const PICKER_GROUPS = (['ideology', 'descriptor', 'person', 'policy', 'group'] as Layer[]).map((l) => ({
+  label: LAYER_LABEL[l],
+  options: ALL.filter((e) => e.layer === l).sort((a, b) => a.label.localeCompare(b.label)).map((e) => ({ value: e.id, label: e.label })),
+}));
 export function Picker({ value, onChange, label }: { value: string; onChange: (id: string) => void; label: string }) {
-  const sorted = useMemo(() => {
-    const order: Layer[] = ['ideology', 'descriptor', 'person', 'policy', 'group'];
-    return order.map((l) => ({ l, items: ALL.filter((e) => e.layer === l).sort((a, b) => a.label.localeCompare(b.label)) }));
-  }, []);
   return (
-    <label className="picker">
-      <span>{label}</span>
-      <Select value={value} onChange={(e) => onChange(e.target.value)}>
-        {sorted.map(({ l, items }) => (
-          <optgroup key={l} label={LAYER_LABEL[l]}>
-            {items.map((e) => <option key={e.id} value={e.id}>{e.label}</option>)}
-          </optgroup>
-        ))}
-      </Select>
-    </label>
+    <div className="picker">
+      <Select label={label} showLabel value={value} onChange={onChange} groups={PICKER_GROUPS} />
+    </div>
   );
 }
 
@@ -72,6 +65,10 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
 }
 
 // ───────────────────────────────────────── Glossary
+const KIND_OPTIONS: { value: Layer | 'terms'; label: string }[] = [
+  { value: 'terms', label: 'Ideologies & terms' }, { value: 'person', label: 'People' }, { value: 'policy', label: 'Policies' }, { value: 'group', label: 'Electorate groups' },
+];
+const FAMILY_OPTIONS: { value: Family | 'all'; label: string }[] = [{ value: 'all', label: 'All families' }, ...FAMILY_ORDER.map((f) => ({ value: f, label: FAMILY_LABEL[f] }))];
 export function Glossary({ onShow }: { onShow: (id: string) => void }) {
   const [q, setQ] = useState('');
   const [fam, setFam] = useState<Family | 'all'>('all');
@@ -85,13 +82,8 @@ export function Glossary({ onShow }: { onShow: (id: string) => void }) {
     <div>
       <div className="toolbar">
         <SearchInput className="toolbar-search" label="Search the glossary" placeholder="Search terms, definitions, usage…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <Select className="toolbar-select" aria-label="Kind of entry" value={layer} onChange={(e) => setLayer(e.target.value as Layer | 'terms')}>
-          <option value="terms">Ideologies & terms</option><option value="person">People</option><option value="policy">Policies</option><option value="group">Electorate groups</option>
-        </Select>
-        <Select className="toolbar-select" aria-label="Ideological family" value={fam} onChange={(e) => setFam(e.target.value as Family | 'all')}>
-          <option value="all">All families</option>
-          {FAMILY_ORDER.map((f) => <option key={f} value={f}>{FAMILY_LABEL[f]}</option>)}
-        </Select>
+        <Select<Layer | 'terms'> className="toolbar-select" label="Kind of entry" value={layer} onChange={setLayer} options={KIND_OPTIONS} />
+        <Select<Family | 'all'> className="toolbar-select" label="Ideological family" value={fam} onChange={setFam} options={FAMILY_OPTIONS} />
         <Meta as="span"><Num>{items.length}</Num> entries</Meta>
       </div>
       <div className="gloss-grid">

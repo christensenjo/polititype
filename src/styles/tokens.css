@@ -175,6 +175,7 @@
   --size-axis-key: 460px;
   --size-search: 360px;
   --size-picker: 260px;
+  --size-listbox: 360px;  /* tallest a Select list grows before it scrolls */
   --size-card-min: 300px;
   --size-chart-label: 150px;
   --size-chart-track: 18px;

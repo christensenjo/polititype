@@ -20,6 +20,7 @@ const TABS: { value: Tab; label: string }[] = [
   { value: 'map', label: 'Map' }, { value: 'compare', label: 'Compare' }, { value: 'glossary', label: 'Glossary' },
   { value: 'electorate', label: 'Electorate' }, { value: 'method', label: 'Method' },
 ];
+const COLOR_BY = [{ value: 'family', label: 'Ideological family' }, ...DIMENSIONS.map((d, i) => ({ value: String(i), label: `Axis: ${d.label}` }))];
 const OVERLAYS: { l: Layer; label: string }[] = [
   { l: 'ideology', label: 'Ideologies' },
   { l: 'descriptor', label: 'Descriptor terms' },
@@ -129,10 +130,8 @@ export default function App() {
           </Checkbox>
 
           <SectionLabel as="h2">Color by</SectionLabel>
-          <Select aria-label="Color points by" value={String(colorBy)} onChange={(e) => setColorBy(e.target.value === 'family' ? 'family' : Number(e.target.value))}>
-            <option value="family">Ideological family</option>
-            {DIMENSIONS.map((d, i) => <option key={d.key} value={i}>Axis: {d.label}</option>)}
-          </Select>
+          <Select label="Color points by" value={String(colorBy)} onChange={(v) => setColorBy(v === 'family' ? 'family' : Number(v))}
+            options={COLOR_BY} />
           {colorBy === 'family' && (
             <ul className="fam-legend">
               {FAMILY_ORDER.map((f) => <li key={f}><Dot color={FAMILY_COLOR[f]} />{FAMILY_LABEL[f]}</li>)}

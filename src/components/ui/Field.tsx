@@ -1,5 +1,9 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react';
+import type { InputHTMLAttributes, ReactNode } from 'react';
 import { Checkbox as SdkCheckbox } from '@ui-sdk/react/checkbox';
+import {
+  Select as SdkSelect, SelectContent, SelectGroup, SelectGroupLabel, SelectItem, SelectItemIndicator, SelectLabel,
+  SelectTrigger, SelectValue, type ListData,
+} from '@ui-sdk/react/select';
 import { Icon } from './Icon';
 
 /**
@@ -19,13 +23,51 @@ export function Checkbox({ checked, onChange, children, size = 'md', title, trai
   );
 }
 
-/** Native select in a steel well with a chevron. Every native prop passes through. */
-export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
+export interface SelectOption<T extends string = string> { value: T; label: string }
+export interface SelectOptionGroup<T extends string = string> { label: string; options: SelectOption<T>[] }
+
+/**
+ * One value from a list, in a steel well with a chevron. Built on @ui-sdk/react/select: the trigger is a
+ * combobox, the popup a square listbox. Typing on the closed trigger picks the next match, like a native select;
+ * Enter, Space or ArrowDown opens the list, arrows, Home, End and typing move in it, Escape closes.
+ * Pass flat `options` or named `groups`. `label` names the control; `showLabel` also prints it above.
+ */
+export function Select<T extends string>({ value, onChange, options, groups, label, showLabel, className, disabled }: {
+  value: T; onChange: (v: T) => void; options?: SelectOption<T>[]; groups?: SelectOptionGroup<T>[];
+  label: string; showLabel?: boolean; className?: string; disabled?: boolean;
+}) {
+  const flat = groups ? groups.flatMap((g) => g.options) : options ?? [];
+  const items: ListData<T> = groups ? groups.map((g) => ({ type: 'group' as const, label: g.label, items: g.options })) : flat;
+  const item = (o: SelectOption<T>) => (
+    <SelectItem<T> key={o.value} value={o.value} className="ds-select-item">
+      {o.label}
+      <SelectItemIndicator className="ds-select-check"><Icon name="check" size="sm" /></SelectItemIndicator>
+    </SelectItem>
+  );
   return (
-    <span className={['ds-select', className].filter(Boolean).join(' ')}>
-      <select {...rest}>{children}</select>
-      <Icon name="chevron-down" size="sm" />
-    </span>
+    <SdkSelect<T> items={items} value={value} disabled={disabled} onValueChange={(v) => { if (v !== null) onChange(v as T); }}>
+      {showLabel && <SelectLabel render={<span />}>{label}</SelectLabel>}
+      <span className={['ds-select', className].filter(Boolean).join(' ')}>
+        <SelectTrigger className="ds-select-trigger" aria-label={showLabel ? undefined : label}>
+          {/* Every label sits in one grid cell, hidden, so the well is as wide as its longest option, like a native select. */}
+          <span className="ds-select-value">
+            <SelectValue />
+            {flat.map((o) => <span key={o.value} className="ds-select-sizer" aria-hidden="true">{o.label}</span>)}
+          </span>
+          <Icon name="chevron-down" size="sm" />
+        </SelectTrigger>
+      </span>
+      <SelectContent className="ds-select-content" align="start" sideOffset={4}>
+        {groups
+          ? groups.map((g) => (
+            <SelectGroup key={g.label} className="ds-select-group">
+              <SelectGroupLabel className="ds-select-group-label">{g.label}</SelectGroupLabel>
+              {g.options.map(item)}
+            </SelectGroup>
+          ))
+          : flat.map(item)}
+      </SelectContent>
+    </SdkSelect>
   );
 }
 
