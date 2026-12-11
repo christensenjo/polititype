@@ -1,0 +1,209 @@
+{
+  "$comment": "Canonical Ideoscope components. Read by scripts/check-system.mjs (rule/unregistered-ui, trap/native-control, rule/component-override). Docs: docs/system/components/<id>.md",
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "source": "src/components/ui/Button.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/button.md",
+      "replacesLegacy": [
+        ".btn",
+        ".btn.small",
+        ".btn.ghost",
+        ".link-btn",
+        ".map-btns button",
+        "raw <button>"
+      ]
+    },
+    {
+      "id": "segmented-control",
+      "name": "SegmentedControl",
+      "source": "src/components/ui/SegmentedControl.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/segmented-control.md",
+      "replacesLegacy": [
+        ".seg-ctl",
+        "nav button.on"
+      ]
+    },
+    {
+      "id": "tab-bar",
+      "name": "TabBar",
+      "source": "src/components/ui/SegmentedControl.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/segmented-control.md",
+      "replacesLegacy": [
+        "header nav buttons"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "source": "src/components/ui/Field.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/checkbox.md",
+      "replacesLegacy": [
+        ".chk",
+        "raw <input type=checkbox>"
+      ]
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "source": "src/components/ui/Field.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/select.md",
+      "replacesLegacy": [
+        "raw <select>"
+      ]
+    },
+    {
+      "id": "search-input",
+      "name": "SearchInput",
+      "source": "src/components/ui/Field.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/search-input.md",
+      "replacesLegacy": [
+        ".search",
+        "raw <input>"
+      ]
+    },
+    {
+      "id": "text",
+      "name": "Text",
+      "source": "src/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/text.md",
+      "replacesLegacy": [
+        "ad hoc <p> font sizes"
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "source": "src/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/text.md",
+      "replacesLegacy": [
+        ".tiny.muted",
+        ".muted.tiny"
+      ]
+    },
+    {
+      "id": "num",
+      "name": "Num",
+      "source": "src/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/text.md",
+      "replacesLegacy": [
+        "proportional numbers"
+      ]
+    },
+    {
+      "id": "section-label",
+      "name": "SectionLabel",
+      "source": "src/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/section-label.md",
+      "replacesLegacy": [
+        ".controls h5",
+        "h4 (uppercase)",
+        ".pc-group (uppercase)"
+      ]
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "source": "src/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/badge.md",
+      "replacesLegacy": [
+        ".badge",
+        ".badge.warn",
+        ".badge.conf-low",
+        ".rk-core"
+      ]
+    },
+    {
+      "id": "dot",
+      "name": "Dot",
+      "source": "src/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/badge.md",
+      "replacesLegacy": [
+        ".dot",
+        ".sw",
+        ".na-dot"
+      ]
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "source": "src/components/ui/Surface.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/card.md",
+      "replacesLegacy": [
+        ".card",
+        ".gcard",
+        ".dim-legend panel",
+        ".axis-key panel"
+      ]
+    },
+    {
+      "id": "tooltip-surface",
+      "name": "TooltipSurface",
+      "source": "src/components/ui/Surface.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/tooltip.md",
+      "replacesLegacy": [
+        ".tooltip"
+      ]
+    },
+    {
+      "id": "icon",
+      "name": "Icon",
+      "source": "src/components/ui/Icon.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/icon.md",
+      "replacesLegacy": [
+        "text glyph icons (recenter, re-seed, swap, layer keys)"
+      ]
+    },
+    {
+      "id": "layer-marker",
+      "name": "LayerMarker",
+      "source": "src/components/ui/Icon.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/icon.md",
+      "replacesLegacy": [
+        ".chk .glyph"
+      ]
+    },
+    {
+      "id": "logo",
+      "name": "Logo",
+      "source": "src/components/Logo.tsx",
+      "status": "placeholder mark (1a), wordmark stable",
+      "doc": "docs/system/components/logo.md",
+      "replacesLegacy": [
+        ".brand",
+        ".brand .logo",
+        "emoji data-URL favicon"
+      ]
+    },
+    {
+      "id": "ui-foundation",
+      "name": "ui-foundation",
+      "status": "infrastructure",
+      "files": [
+        "src/components/ui/index.ts",
+        "src/components/ui/ui.css",
+        "src/components/ui/registry.json"
+      ],
+      "replacesLegacy": [
+        "component rules in src/index.css"
+      ]
+    }
+  ]
+}

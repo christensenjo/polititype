@@ -1,0 +1,18 @@
+{
+  "src/components/Views.tsx": {
+    "trap/native-control": {
+      "<button> where the system has Button": {
+        "count": 1,
+        "reason": "Electorate stacked bar: each segment is a data mark filled with its family colour and made a native <button> for keyboard access. Not a control the Button primitive should style."
+      }
+    }
+  },
+  "src/data/ideologies.ts": {
+    "rule/ban-glyph-icon": {
+      "No emoji or text-glyph icons. Use the SVG Icon component; typographic arrows and quotes in prose are fine: usage: 'Mostly an insult from the left, aimed at the Reagan–": {
+        "count": 1,
+        "reason": "Data, verbatim: the usage note for 'neoliberal' names the globe emoji that online self-described neoliberals use. Quoting it is content, not an icon."
+      }
+    }
+  }
+}

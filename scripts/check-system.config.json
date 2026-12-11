@@ -1,0 +1,90 @@
+{
+  "include": [
+    "src"
+  ],
+  "tokenSources": [
+    "src/styles/tokens.css"
+  ],
+  "uiDir": "src/components/ui",
+  "registry": "src/components/ui/registry.json",
+  "driftList": "scripts/ui-drift.tsv",
+  "allowlist": "scripts/check-allowlist.json",
+  "sharedTokens": [
+    "--black-45",
+    "--gunmetal-100",
+    "--gunmetal-300",
+    "--gunmetal-600",
+    "--gunmetal-700",
+    "--gunmetal-750",
+    "--gunmetal-800",
+    "--gunmetal-850",
+    "--gunmetal-900",
+    "--gunmetal-950",
+    "--hue-amber",
+    "--hue-blue",
+    "--hue-blue-light",
+    "--hue-green",
+    "--hue-orange",
+    "--hue-orange-light",
+    "--hue-red",
+    "--hue-white",
+    "--shade-04",
+    "--shade-12",
+    "--steel-100",
+    "--steel-150",
+    "--steel-200",
+    "--steel-300",
+    "--steel-400",
+    "--steel-50",
+    "--steel-500",
+    "--steel-700",
+    "--steel-950",
+    "--white-05",
+    "--white-85",
+    "--warn",
+    "--ok",
+    "--on-color",
+    "--series-1",
+    "--fam-far-left",
+    "--fam-left",
+    "--fam-center-left",
+    "--fam-center",
+    "--fam-center-right",
+    "--fam-right",
+    "--fam-far-right",
+    "--fam-libertarian",
+    "--fam-cross-cutting",
+    "--div-neg-2",
+    "--div-neg-1",
+    "--div-0",
+    "--div-pos-1",
+    "--div-pos-2"
+  ],
+  "banDocs": [
+    "docs/system"
+  ],
+  "bans": [
+    {
+      "id": "rule/ban-uppercase",
+      "pattern": "text-transform\\s*:\\s*uppercase|textTransform\\s*:\\s*['\"]uppercase|>\\s*(?!(?:UMAP|MDS|DSA|MAHA|RINO|NYC|USA?|GOP|ACA|TPP|DACA|NSA|MAGA|2D|3D)\\s*<)[A-Z][A-Z0-9&/-][A-Z0-9&/-]+(?:\\s+[A-Z0-9&/-]+)*\\s*<|['\"`][A-Z][A-Z]+(?:\\s+[A-Z][A-Z]+)+['\"`]",
+      "why": "No uppercase labels. Section labels are sentence-case mono tags; acronyms (UMAP, MDS, DSA, MAHA, Pew, 2D/3D) are fine"
+    },
+    {
+      "id": "rule/ban-glyph-icon",
+      "pattern": "[•⌀-⏿■-◿☀-➿⬀-⯿↻⇄⇆⟲⟳\\u{1F000}-\\u{1FAFF}]",
+      "flags": "u",
+      "why": "No emoji or text-glyph icons. Use the SVG Icon component; typographic arrows and quotes in prose are fine"
+    },
+    {
+      "id": "rule/ban-gradient",
+      "pattern": "^(?!\\s*\\.dl-bar\\s*\\{).*(?:linear|radial|conic)-gradient\\(",
+      "why": "No gradients. The one exemption is the data colour scale legend, .dl-bar, declared on one line"
+    },
+    {
+      "id": "rule/ban-exclamation",
+      "pattern": "[\\p{L}\\p{N})][!]+(?=\\s*(?:<|['\"`]|$))",
+      "flags": "u",
+      "why": "No exclamation marks in UI copy"
+    }
+  ]
+}
