@@ -1,5 +1,6 @@
 import type { InputHTMLAttributes, ReactNode } from 'react';
 import { Checkbox as SdkCheckbox } from '@ui-sdk/react/checkbox';
+import { Input } from '@ui-sdk/react/input';
 import {
   Select as SdkSelect, SelectContent, SelectGroup, SelectGroupLabel, SelectItem, SelectItemIndicator, SelectLabel,
   SelectTrigger, SelectValue, type ListData,
@@ -71,12 +72,17 @@ export function Select<T extends string>({ value, onChange, options, groups, lab
   );
 }
 
-/** Search field with the search icon inside its box. `label` is the accessible name. */
-export function SearchInput({ label, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { label: string }) {
+/**
+ * Search field with the search icon inside its box. `label` is the accessible name. Built on @ui-sdk/react/input:
+ * a native search input, so editing, Escape-to-clear and Enter stay the browser's; every native prop passes through.
+ */
+export function SearchInput({ label, className, ...rest }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'defaultValue'> & {
+  label: string; value?: string; defaultValue?: string;
+}) {
   return (
     <span className={['ds-search', className].filter(Boolean).join(' ')}>
       <Icon name="search" size="sm" />
-      <input type="search" aria-label={label} autoComplete="off" enterKeyHint="search" spellCheck={false} {...rest} />
+      <Input type="search" aria-label={label} autoComplete="off" enterKeyHint="search" spellCheck={false} {...rest} />
     </span>
   );
 }
