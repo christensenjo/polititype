@@ -43,34 +43,3 @@ export function SegmentedControl<T extends string | number>({ options, value, on
     </div>
   );
 }
-
-/**
- * Top-level navigation between panels that share one URL. Same look as SegmentedControl,
- * tab semantics: role tablist, aria-selected, aria-controls pointing at the panel id.
- */
-export function TabBar<T extends string>({ tabs, value, onChange, label, panelId }: {
-  tabs: { value: T; label: string }[]; value: T; onChange: (v: T) => void; label: string; panelId: (v: T) => string;
-}) {
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  return (
-    <div role="tablist" aria-label={label} className="ds-seg ds-seg--md ds-seg--nav">
-      {tabs.map((t, i) => {
-        const on = t.value === value;
-        return (
-          <button key={t.value} ref={(el) => { refs.current[i] = el; }} type="button" role="tab" id={`tab-${t.value}`} aria-selected={on} aria-controls={panelId(t.value)}
-            tabIndex={on ? 0 : -1} className="ds-seg-item"
-            onClick={() => onChange(t.value)}
-            onKeyDown={(ev) => {
-              const j = nextIndex(ev, i, tabs.length);
-              if (j === null) return;
-              ev.preventDefault();
-              onChange(tabs[j].value);
-              refs.current[j]?.focus();
-            }}>
-            {t.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}

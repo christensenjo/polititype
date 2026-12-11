@@ -30,7 +30,7 @@
     {
       "id": "tab-bar",
       "name": "TabBar",
-      "source": "src/components/ui/SegmentedControl.tsx",
+      "source": "src/components/ui/Tabs.tsx",
       "status": "stable",
       "doc": "docs/system/components/segmented-control.md",
       "replacesLegacy": [
