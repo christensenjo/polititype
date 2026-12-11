@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Ideoscope design tokens: the ONLY place visual decisions live.
+   Components and index.css reference these variables and nothing else.
+   Swap these values (or replace this file with your design system's
+   output) to rebrand the whole app.
+   ========================================================================== */
+
+:root {
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);          /* headings, brand wordmark */
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* rulers, numbers */
+  --text-2xs: 10px;  --text-xs: 12px;  --text-sm: 13px;  --text-md: 14px;
+  --text-base: 16px; --text-lg: 18px;  --text-xl: 22px;  --text-display: 44px;
+  --weight-regular: 400; --weight-semibold: 600; --weight-bold: 700; --weight-black: 800;
+  --tracking-tight: -0.01em; --tracking-caps: .08em;
+
+  /* ── Shape & depth ──────────────────────────────────────── */
+  --radius-xs: 4px; --radius-sm: 6px; --radius-md: 8px; --radius-lg: 10px; --radius-pill: 999px;
+  --shadow-pop: 0 6px 24px rgba(0, 0, 0, .12);
+
+  /* ── Surfaces & ink (light) ─────────────────────────────── */
+  --bg: #fbfaf7;         /* app background */
+  --panel: #ffffff;      /* sidebars, cards */
+  --chip: #f1efe9;       /* subtle fills, active nav */
+  --line: #e6e4de;       /* borders, hairlines */
+  --ink: #1d1f24;        /* primary text */
+  --muted: #6b6f78;      /* secondary text */
+  --muted-2: #c3c6cc;    /* grid dots, disabled, "no stance" */
+  --accent: #2b59c3;     /* links, similarity lines */
+  --sel: #111;           /* selection ring */
+  --on-color: #fff;      /* text on saturated fills */
+  --warn: #c47a0e;       /* "often pejorative" */
+  --ok: #1a8f5a;         /* full defining-tenet match */
+
+  /* ── Data colors ────────────────────────────────────────── */
+  --a: #2563eb;          /* compare: entity A */
+  --b: #e0592a;          /* compare: entity B */
+  --series-1: #c0392b;   /* single-series charts (DSA line) */
+
+  /* Ideological families (map dots, chips, bars) */
+  --fam-far-left: #6d3fc9;
+  --fam-left: #2563eb;
+  --fam-center-left: #4fa3e3;
+  --fam-center: #8b8f99;
+  --fam-center-right: #f0965a;
+  --fam-right: #dc3d2f;
+  --fam-far-right: #8f1d1d;
+  --fam-libertarian: #d4a20f;
+  --fam-cross-cutting: #0f9f8a;
+
+  /* "Color by axis" diverging scale, −2 → 0 → +2 (read by MapView at runtime) */
+  --div-neg-2: #40004b; --div-neg-1: #9970ab; --div-0: #f7f7f7; --div-pos-1: #5aae61; --div-pos-2: #00441b;
+
+  color-scheme: light;
+}
+
+/* ── Dark theme ─────────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121317; --panel: #1a1c21; --chip: #24262d; --line: #2b2e35;
+    --ink: #e8e8ea; --muted: #9a9ea8; --muted-2: #4a4e57;
+    --accent: #7aa2ff; --sel: #fff;
+    --a: #6ea0ff; --b: #ff8a5c;
+    color-scheme: dark;
+  }
+}

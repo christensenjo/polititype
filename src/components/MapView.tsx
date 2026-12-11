@@ -1,0 +1,407 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import * as d3 from 'd3';
+import type { Entity } from '../data/types';
+import { FAMILY_COLOR } from '../lib/colors';
+import { DIMENSIONS } from '../data/dimensions';
+import { affinity, distance, rankAgainst } from '../lib/vectors';
+import { ANCHORS } from '../data';
+import type { AxisInfo } from '../lib/axes';
+
+export interface Placed { e: Entity; p: number[] }
+
+interface Props {
+  points: Placed[];
+  dims: 2 | 3;
+  colorBy: 'family' | number;
+  selectedId: string | null;
+  highlight: string;
+  labelOverlays: boolean;
+  /** Stance-distance units per map unit (MDS only); null when the projection isn't to scale. */
+  unit: number | null;
+  /** MDS axis interpretations (null for UMAP/t-SNE, whose axes carry no meaning). */
+  axes: AxisInfo[] | null;
+  onSelect: (id: string | null) => void;
+}
+
+// Diverging "color by axis" scale, built from the --div-* tokens in tokens.css.
+let dimScale: (v: number) => string;
+function getDimScale() {
+  if (!dimScale) {
+    const css = typeof window !== 'undefined' ? getComputedStyle(document.documentElement) : null;
+    const tok = (n: string, fb: string) => css?.getPropertyValue(n).trim() || fb;
+    const stops = [tok('--div-neg-2', '#40004b'), tok('--div-neg-1', '#9970ab'), tok('--div-0', '#f7f7f7'), tok('--div-pos-1', '#5aae61'), tok('--div-pos-2', '#00441b')];
+    dimScale = d3.scaleLinear<string>().domain([-1, -0.5, 0, 0.5, 1]).range(stops).interpolate(d3.interpolateLab);
+  }
+  return dimScale;
+}
+const RULER = 22; // px band for edge rulers (2D)
+const fmt = (v: number) => (Math.abs(v) < 1e-9 ? '0' : +v.toFixed(3) + '');
+
+export function colorFor(e: Entity, colorBy: 'family' | number) {
+  if (colorBy === 'family') return FAMILY_COLOR[e.family];
+  const v = e.vals[colorBy];
+  return v === null ? 'var(--muted-2)' : getDimScale()(v);
+}
+
+export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, onSelect }: Props) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [size, setSize] = useState({ w: 800, h: 600 });
+  const [zt, setZt] = useState(d3.zoomIdentity);
+  const [rot, setRot] = useState({ yaw: 0.6, pitch: -0.35 });
+  const [spin, setSpin] = useState(true);
+  const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const ro = new ResizeObserver(([en]) => setSize({ w: en.contentRect.width, h: en.contentRect.height }));
+    if (wrap.current) ro.observe(wrap.current);
+    return () => ro.disconnect();
+  }, []);
+
+  // Zoom/pan. 2D: drag pans. 3D: drag rotates; shift-drag or right-drag pans. Double-click resets.
+  const zoomRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown> | null>(null);
+  useEffect(() => {
+    const el = svgRef.current!;
+    const svg = d3.select(el);
+    const zoom = d3.zoom<SVGSVGElement, unknown>()
+      .scaleExtent([0.5, 12])
+      .clickDistance(4)
+      .filter((ev) => {
+        if (ev.type === 'wheel') return true;
+        if (ev.type === 'dblclick') return false;
+        if (dims === 2) return ev.button === 0 || ev.button === 2;
+        return ev.button === 2 || (ev.button === 0 && ev.shiftKey);
+      })
+      .on('zoom', (ev) => setZt(ev.transform));
+    zoomRef.current = zoom;
+    svg.call(zoom).on('dblclick.zoom', null);
+    svg.call(zoom.transform, d3.zoomIdentity);
+    svg.on('dblclick.reset', (ev) => { if (ev.target === el) svg.transition().duration(450).call(zoom.transform, d3.zoomIdentity); });
+    svg.on('contextmenu.pan', (ev) => ev.preventDefault());
+    if (dims === 3) {
+      const drag = d3.drag<SVGSVGElement, unknown>()
+        .filter((ev) => ev.button === 0 && !ev.shiftKey)
+        .clickDistance(4)
+        .on('start', () => setSpin(false))
+        .on('drag', (ev) => setRot((r) => ({ yaw: r.yaw + ev.dx * 0.01, pitch: Math.max(-1.5, Math.min(1.5, r.pitch + ev.dy * 0.01)) })));
+      svg.call(drag);
+    }
+    return () => { svg.on('.zoom', null).on('.drag', null).on('dblclick.reset', null).on('contextmenu.pan', null); };
+  }, [dims]);
+
+  const resetView = () => {
+    if (zoomRef.current) d3.select(svgRef.current!).transition().duration(450).call(zoomRef.current.transform, d3.zoomIdentity);
+  };
+
+  useEffect(() => {
+    if (dims !== 3 || !spin) return;
+    let raf = 0;
+    const tick = () => { setRot((r) => ({ ...r, yaw: r.yaw + 0.0025 })); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [dims, spin]);
+
+  const inset = dims === 2 ? RULER : 0;
+  const R = Math.min(size.w - inset, size.h - inset) / 2 - 40;
+  const cx = inset + (size.w - inset) / 2, cy = inset + (size.h - inset) / 2;
+
+  /** Map/embedding coords → screen. Shared by points, grid and axes so they stay in register. */
+  const project = useMemo(() => {
+    const cyw = Math.cos(rot.yaw), syw = Math.sin(rot.yaw), cp = Math.cos(rot.pitch), sp = Math.sin(rot.pitch);
+    return (p: number[]) => {
+      let x = p[0], y = p[1], depth = 0;
+      if (dims === 3) {
+        const z = p[2] ?? 0;
+        const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
+        const y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+        x = x1; y = y1; depth = z2;
+      }
+      return { x: zt.applyX(cx + x * R), y: zt.applyY(cy + y * R), depth };
+    };
+  }, [dims, rot, zt, R, cx, cy]);
+
+  const projected = useMemo(
+    () => points.map(({ e, p }) => ({ e, p, ...project(p) })).sort((a, b) => a.depth - b.depth),
+    [points, project],
+  );
+
+  const byId = useMemo(() => new Map(projected.map((q) => [q.e.id, q])), [projected]);
+  const sel = selectedId ? byId.get(selectedId) : undefined;
+  const links = useMemo(() => {
+    if (!sel) return [];
+    return rankAgainst(sel.e, ANCHORS.filter((a) => a.layer === 'ideology'))
+      .slice(0, 5)
+      .map((r) => ({ to: byId.get(r.a.id), s: r.s }))
+      .filter((l) => l.to);
+  }, [sel, byId]);
+
+  // If a newly selected point is off-screen (e.g. picked from search or the glossary), glide it to center.
+  const lastSel = useRef<string | null>(null);
+  useEffect(() => {
+    if (!selectedId || selectedId === lastSel.current || !zoomRef.current) { lastSel.current = selectedId; return; }
+    lastSel.current = selectedId;
+    const pt = byId.get(selectedId);
+    if (!pt) return;
+    const m = 60, left = inset + m, top = inset + m;
+    if (pt.x > left && pt.x < size.w - m && pt.y > top && pt.y < size.h - m) return;
+    const tx = zt.x + (cx - pt.x), ty = zt.y + (cy - pt.y);
+    d3.select(svgRef.current!).transition().duration(500).call(zoomRef.current.transform, d3.zoomIdentity.translate(tx, ty).scale(zt.k));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedId, byId]);
+
+  const q = highlight.trim().toLowerCase();
+  const matches = (e: Entity) => !q || e.label.toLowerCase().includes(q) || (e.aka ?? []).some((a) => a.toLowerCase().includes(q));
+  const depthScale = (d: number) => (dims === 3 ? 0.75 + 0.35 * ((d + 1) / 2) : 1);
+  const hovered = hover ? byId.get(hover.id) : undefined;
+  const measuring = sel && hovered && hovered.e.id !== sel.e.id ? hovered : undefined;
+
+  return (
+    <div className="map-wrap" ref={wrap}>
+      <svg ref={svgRef} width={size.w} height={size.h} className={dims === 3 ? 'grab' : ''} onClick={(ev) => { if (ev.target === svgRef.current) onSelect(null); }}>
+        {dims === 2
+          ? <Grid2D w={size.w} h={size.h} zt={zt} cx={cx} cy={cy} R={R} unit={unit} axes={axes} />
+          : <Grid3D project={project} axes={axes} />}
+        {links.map((l, i) => (
+          <g key={i} className="link">
+            <line x1={sel!.x} y1={sel!.y} x2={l.to!.x} y2={l.to!.y} strokeWidth={1 + 3 * l.s} />
+            <text x={(sel!.x + l.to!.x) / 2} y={(sel!.y + l.to!.y) / 2 - 4}>{Math.round(l.s * 100)}%</text>
+          </g>
+        ))}
+        {projected.map(({ e, x, y, depth }) => {
+          const k = depthScale(depth);
+          const dim = q && !matches(e) ? 0.12 : dims === 3 ? 0.45 + 0.55 * ((depth + 1) / 2) : 1;
+          const fill = colorFor(e, colorBy);
+          const isSel = e.id === selectedId;
+          const showLabel = e.layer === 'ideology' || e.layer === 'group' || e.layer === 'descriptor' || labelOverlays || isSel || (q && matches(e));
+          return (
+            <g key={e.id} transform={`translate(${x},${y})`} opacity={dim} className="pt"
+              onMouseEnter={(ev) => setHover({ id: e.id, x: ev.clientX, y: ev.clientY })}
+              onMouseMove={(ev) => setHover({ id: e.id, x: ev.clientX, y: ev.clientY })}
+              onMouseLeave={() => setHover(null)}
+              onClick={(ev) => { ev.stopPropagation(); onSelect(e.id); }}>
+              <Glyph e={e} fill={fill} k={k} sel={isSel} />
+              {showLabel && (
+                <text className={`lbl lbl-${e.layer}`} x={e.layer === 'group' ? 0 : 9 * k} y={4} textAnchor={e.layer === 'group' ? 'middle' : 'start'} fontSize={(e.layer === 'ideology' ? 12 : e.layer === 'group' ? 11 : 10.5) * k}>
+                  {e.label}
+                </text>
+              )}
+            </g>
+          );
+        })}
+        {measuring && <Measure a={sel!} b={measuring} unit={unit} />}
+      </svg>
+      {colorBy !== 'family' && <DimLegend i={colorBy} />}
+      {axes && <AxisKey axes={axes} />}
+      <div className="map-btns">
+        <button onClick={resetView} title="Reset pan & zoom (or double-click empty space)">⌖ Recenter</button>
+        {dims === 3 && <button onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</button>}
+      </div>
+      <div className="map-hint">
+        {dims === 3 ? 'Drag to rotate · shift/right-drag to pan · scroll to zoom' : 'Drag to pan · scroll to zoom'} · double-click to reset · click a point, then hover another to measure
+      </div>
+      {hovered && hover && !measuring && <Tooltip e={hovered.e} x={hover.x} y={hover.y} />}
+    </div>
+  );
+}
+
+// ───────────────────────────────────────── Grid & axes
+
+/**
+ * Zoom-aware dot grid with edge rulers and a scale bar. Spacing re-picks "nice"
+ * steps as you zoom so dots stay ~70px apart. Under MDS, labels are in true
+ * stance-distance units; under UMAP/t-SNE they're relative map units.
+ */
+function Grid2D({ w, h, zt, cx, cy, R, unit, axes }: { w: number; h: number; zt: d3.ZoomTransform; cx: number; cy: number; R: number; unit: number | null; axes: AxisInfo[] | null }) {
+  const px = zt.k * R; // screen px per map unit
+  const toU = (sx: number) => ((sx - zt.x) / zt.k - cx) / R;
+  const toV = (sy: number) => ((sy - zt.y) / zt.k - cy) / R;
+  const toX = (u: number) => zt.applyX(cx + u * R);
+  const toY = (v: number) => zt.applyY(cy + v * R);
+  const xt = d3.ticks(toU(RULER), toU(w), Math.max(2, Math.round((w - RULER) / 70)));
+  const yt = d3.ticks(toV(RULER), toV(h), Math.max(2, Math.round((h - RULER) / 70)));
+  const step = xt.length > 1 ? xt[1] - xt[0] : 0.25;
+  const minor = step / 2;
+  const label = (u: number) => fmt(unit ? u * unit : u);
+
+  // Scale bar: one grid step.
+  const barPx = step * px;
+  const barLabel = unit
+    ? `${fmt(step * unit)} stance distance · ≈${Math.round(affinity(step * unit) * 100)}% affinity apart`
+    : `${fmt(step)} map units · relative only`;
+
+  return (
+    <g className="grid2d">
+      {/* minor dots (half-steps) */}
+      {xt.flatMap((x) => [{ v: x, m: true }, { v: x + minor, m: false }]).flatMap((x) =>
+        yt.flatMap((y) => [{ v: y, m: true }, { v: y + minor, m: false }]).map((y) => {
+          const major = x.m && y.m;
+          return <circle key={`${x.v},${y.v}`} cx={toX(x.v)} cy={toY(y.v)} r={major ? 1.6 : 0.9} className={major ? 'gd-major' : 'gd-minor'} />;
+        }),
+      )}
+      {/* origin crosshair */}
+      <line x1={toX(0)} x2={toX(0)} y1={RULER} y2={h} className="g-origin" />
+      <line x1={RULER} x2={w} y1={toY(0)} y2={toY(0)} className="g-origin" />
+
+      {/* MDS axis-end labels (screen y is flipped: the low end of dim 2 is at the top) */}
+      {axes && (() => {
+        const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+        const ay = clamp(toY(0), RULER + 40, h - 60), ax = clamp(toX(0), RULER + 10, w - 260);
+        return (
+          <g className="axis-ends">
+            <text x={RULER + 10} y={ay - 8}>← {axes[0].low.join(' · ')}</text>
+            <text x={w - 10} y={ay - 8} textAnchor="end">{axes[0].high.join(' · ')} →</text>
+            {axes[1] && <text x={ax + 8} y={RULER + 18}>↑ {axes[1].low.join(' · ')}</text>}
+            {axes[1] && <text x={ax + 8} y={h - 52}>↓ {axes[1].high.join(' · ')}</text>}
+          </g>
+        );
+      })()}
+
+      {/* rulers */}
+      <rect x={0} y={0} width={w} height={RULER} className="ruler-bg" />
+      <rect x={0} y={0} width={RULER} height={h} className="ruler-bg" />
+      {xt.map((x) => toX(x) > RULER + 8 && (
+        <g key={`rx${x}`} transform={`translate(${toX(x)},0)`} className="ruler">
+          <line y1={RULER - 6} y2={RULER} /><text y={RULER - 9} textAnchor="middle">{label(x)}</text>
+        </g>
+      ))}
+      {xt.map((x) => <line key={`rxm${x}`} x1={toX(x + minor)} x2={toX(x + minor)} y1={RULER - 3} y2={RULER} className="ruler-minor" />)}
+      {yt.map((y) => toY(y) > RULER + 8 && (
+        <g key={`ry${y}`} transform={`translate(0,${toY(y)})`} className="ruler">
+          <line x1={RULER - 6} x2={RULER} /><text x={RULER - 9} dy="0.32em" textAnchor="middle" transform={`rotate(-90 ${RULER - 9} 0)`}>{label(-y)}</text>
+        </g>
+      ))}
+      {yt.map((y) => <line key={`rym${y}`} y1={toY(y + minor)} y2={toY(y + minor)} x1={RULER - 3} x2={RULER} className="ruler-minor" />)}
+      <line x1={RULER} x2={w} y1={RULER} y2={RULER} className="ruler-edge" />
+      <line x1={RULER} x2={RULER} y1={RULER} y2={h} className="ruler-edge" />
+      <rect x={0} y={0} width={RULER} height={RULER} className="ruler-bg" />
+
+      {/* scale bar */}
+      <g transform={`translate(${w - 16 - barPx},${h - 30})`} className="scalebar">
+        <line x1={0} x2={barPx} y1={0} y2={0} />
+        <line x1={0} x2={0} y1={-4} y2={4} /><line x1={barPx} x2={barPx} y1={-4} y2={4} />
+        <text x={barPx} y={16} textAnchor="end">{barLabel}</text>
+      </g>
+    </g>
+  );
+}
+
+/** 3D: origin triad with ticks, rotated with the cloud. Under MDS both ends of each axis are labeled. */
+function Grid3D({ project, axes }: { project: (p: number[]) => { x: number; y: number; depth: number }; axes: AxisInfo[] | null }) {
+  const L = 1.25;
+  const dirs = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+  const o = project([0, 0, 0]);
+  return (
+    <g className="grid3d">
+      {dirs.map((d, k) => {
+        const lo = project(d.map((v) => -v * L));
+        const hi = project(d.map((v) => v * L));
+        const info = axes?.[k];
+        return (
+          <g key={k}>
+            <line x1={lo.x} y1={lo.y} x2={hi.x} y2={hi.y} className="g-origin" />
+            {d3.range(-1, 1.001, 0.5).map((t) => {
+              const tq = project(d.map((v) => v * t));
+              return <circle key={t} cx={tq.x} cy={tq.y} r={1.8} className="g-tick" />;
+            })}
+            {info ? (
+              <>
+                <text x={lo.x} y={lo.y} dy={-6} textAnchor="middle" className="g-axis-label">{info.low.slice(0, 2).join(' · ')}</text>
+                <text x={hi.x} y={hi.y} dy={-6} textAnchor="middle" className="g-axis-label">{info.high.slice(0, 2).join(' · ')}</text>
+              </>
+            ) : (
+              <text x={hi.x} y={hi.y} dx={4} dy={-4} className="g-axis-label">dim {k + 1}</text>
+            )}
+          </g>
+        );
+      })}
+      <circle cx={o.x} cy={o.y} r={2.5} className="g-tick" />
+    </g>
+  );
+}
+
+/** Selected → hovered: map distance vs. the true high-dimensional stance distance. */
+function Measure({ a, b, unit }: { a: { e: Entity; p: number[]; x: number; y: number }; b: { e: Entity; p: number[]; x: number; y: number }; unit: number | null }) {
+  const mapD = Math.hypot(...a.p.map((v, i) => v - (b.p[i] ?? 0)));
+  const trueD = distance(a.e, b.e);
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+  const lines = [
+    `${a.e.label} ↔ ${b.e.label}`,
+    `True stance affinity ${Math.round(affinity(trueD) * 100)}% (distance ${trueD.toFixed(2)})`,
+    unit ? `On map: ${(mapD * unit).toFixed(2)} (MDS, to scale)` : `On map: ${mapD.toFixed(2)} map units (not to scale)`,
+  ];
+  return (
+    <g className="measure" pointerEvents="none">
+      <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
+      <circle cx={b.x} cy={b.y} r={11} className="m-ring" />
+      <g transform={`translate(${mx + 10},${my - 34})`}>
+        <rect width={Math.max(...lines.map((l) => l.length)) * 6.2 + 16} height={lines.length * 15 + 10} rx={6} className="m-box" />
+        {lines.map((l, i) => <text key={i} x={8} y={17 + i * 15} className={i === 0 ? 'm-title' : ''}>{l}</text>)}
+      </g>
+    </g>
+  );
+}
+
+// ───────────────────────────────────────── Glyphs, tooltip, legend
+
+function Glyph({ e, fill, k, sel }: { e: Entity; fill: string; k: number; sel: boolean }) {
+  const ring = sel ? <circle r={13 * k} className="sel-ring" /> : null;
+  switch (e.layer) {
+    case 'ideology':
+      return <>{ring}<circle r={7 * k} fill={fill} className="g-ideo" /></>;
+    case 'descriptor':
+      return <>{ring}<circle r={6 * k} fill="var(--bg)" stroke={fill} strokeWidth={2.2} strokeDasharray="3 2" /></>;
+    case 'person':
+      return <>{ring}<circle r={4.5 * k} fill={fill} className="g-person" /></>;
+    case 'policy': {
+      const s = 5 * k;
+      return <>{ring}<rect x={-s} y={-s} width={2 * s} height={2 * s} transform="rotate(45)" fill={fill} className="g-policy" /></>;
+    }
+    case 'group': {
+      const r = Math.sqrt(e.share ?? 5) * 7 * k;
+      return <>{sel && <circle r={r + 5} className="sel-ring" />}<circle r={r} fill={fill} fillOpacity={0.18} stroke={fill} strokeWidth={1.5} /></>;
+    }
+  }
+}
+
+function Tooltip({ e, x, y }: { e: Entity; x: number; y: number }) {
+  const top = rankAgainst(e, ANCHORS.filter((a) => a.layer === 'ideology')).slice(0, 3);
+  return (
+    <div className="tooltip" style={{ left: x + 14, top: y + 14 }}>
+      <div className="tt-title">{e.label}</div>
+      {e.role && <div className="tt-sub">{e.role}</div>}
+      <div className="tt-sub">Closest: {top.map((t) => `${t.a.label} ${Math.round(t.s * 100)}%`).join(' · ')}</div>
+    </div>
+  );
+}
+
+/** Key explaining what each MDS axis means, derived from correlations with the stance axes. */
+function AxisKey({ axes }: { axes: AxisInfo[] }) {
+  return (
+    <details className="axis-key" open>
+      <summary>What the MDS axes mean</summary>
+      {axes.map((a, k) => (
+        <div key={k} className="ak-row">
+          <div className="ak-head"><b>Dim {k + 1}</b> <span className="muted">{k === 0 ? '(horizontal)' : k === 1 ? '(vertical)' : '(depth)'} · explains {Math.round(a.share * 100)}% of stance variation</span></div>
+          <div className="ak-poles"><span>{a.low.join(' · ')}</span><span className="ak-arrow">⟷</span><span>{a.high.join(' · ')}</span></div>
+          <div className="ak-terms muted">e.g. {a.lowTerms.join(', ')} ⟷ {a.highTerms.join(', ')}</div>
+          <div className="ak-top muted" title="Correlation between this MDS axis and each stance axis">
+            {a.top.map((t) => `${t.label} ${t.r > 0 ? '+' : '−'}${Math.abs(t.r).toFixed(2)}`).join(' · ')}
+          </div>
+        </div>
+      ))}
+      <p className="ak-note muted">Labels are computed from the data: the stance axes each dimension correlates with most. Which end is “low” is arbitrary.</p>
+    </details>
+  );
+}
+
+function DimLegend({ i }: { i: number }) {
+  const d = DIMENSIONS[i];
+  return (
+    <div className="dim-legend">
+      <div className="dl-title">{d.label}</div>
+      <div className="dl-bar" />
+      <div className="dl-ends"><span>{d.neg}</span><span>{d.pos}</span></div>
+      <div className="dl-na"><span className="na-dot" /> no stance</div>
+    </div>
+  );
+}
