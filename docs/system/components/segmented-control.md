@@ -2,6 +2,8 @@
 
 One choice from a short set, drawn as an enamel segment raised on a brushed track. `TabBar` uses the same look for the header navigation.
 
+Built on: SegmentedControl uses `@ui-sdk/react/segmented-control` (SegmentedControl, SegmentedControlItem), a radio group. TabBar uses `@ui-sdk/react/tabs` (Tabs, TabsList, TabsTab, TabsPanel), the WAI-ARIA tabs pattern.
+
 ## Examples
 
 ```tsx
@@ -9,7 +11,12 @@ One choice from a short set, drawn as an enamel segment raised on a brushed trac
   options={[{ value: 'umap', label: 'UMAP' }, { value: 'tsne', label: 't-SNE' }, { value: 'mds', label: 'MDS' }]} />
 <SegmentedControl<2 | 3> label="Dimensions" value={dims} onChange={setDims}
   options={[{ value: 2, label: '2D', ariaLabel: 'Two dimensions' }, { value: 3, label: '3D', ariaLabel: 'Three dimensions' }]} />
-<TabBar tabs={TABS} value={tab} onChange={selectTab} label="Sections" panelId={(t) => `panel-${t}`} />
+
+<Tabs className="app" value={tab} onChange={selectTab}>
+  <TabBar tabs={TABS} label="Sections" />
+  <TabPanel value="map" render={<main className="map-layout" />}>…</TabPanel>
+  <TabPanel value="compare" render={<main className="page" />}>…</TabPanel>
+</Tabs>
 ```
 
 ## Variants
@@ -18,21 +25,42 @@ Sizes `md` (default) and `sm`. `TabBar` items size to their label instead of fil
 
 ## States
 
-Rest (muted text), hover (ink text), selected (enamel fill, ink text, `--shadow-raise`), focus (inset square ring). Weight does not change on selection, so nothing shifts.
+Rest (muted text), hover (ink text), selected (`data-checked` or `data-selected`: enamel fill, ink text, `--shadow-raise`), focus (inset square ring). Weight does not change on selection, so nothing shifts.
 
 ## Props
 
-SegmentedControl: `options: { value, label, ariaLabel? }[]`, `value`, `onChange(value)`, `label` (group name, required), `size`.
-TabBar: `tabs: { value, label }[]`, `value`, `onChange`, `label`, `panelId(value)` returning the id of the panel each tab controls.
+SegmentedControl: `options: { value, label, ariaLabel? }[]`, `value`, `onChange(value)`, `label` (group name, required), `size`. UI SDK values are strings; number values are matched back to their option.
+
+Tabs: `value`, `onChange(value)`, `className`, `children`. It renders one `div`, so it can be the layout element around the bar and the panels.
+TabBar: `tabs: { value, label }[]`, `label`. Reads the value from the surrounding `Tabs`.
+TabPanel: `value`, `render` (the page's own layout element, such as `<main className="page" />`), `children`. It has no look and mounts only while its tab is selected.
 
 ## Usage
 
 - Two to four options that all fit on one line. More than that is a Select.
 - Short visual labels ("2D") get an `ariaLabel`.
 
+## Keyboard
+
+SegmentedControl:
+
+| Key | What happens |
+|---|---|
+| Tab | Moves into the group, onto the checked item |
+| Arrow keys | Move to the next or previous item and check it, wrapping at the ends |
+| Space | Checks the focused item |
+
+TabBar:
+
+| Key | What happens |
+|---|---|
+| Tab | Moves to the selected tab, then into its panel |
+| Left, Right | Move to the previous or next tab and select it, wrapping at the ends |
+| Home, End | Move to the first or last tab and select it |
+
 ## Accessibility
 
-SegmentedControl is a `radiogroup` of `radio` buttons; TabBar is a `tablist` of `tab` buttons with `aria-selected` and `aria-controls`, and each panel has `role="tabpanel"`. Both have one tab stop on the selected item; arrow keys, Home and End move and select.
+SegmentedControl is a `radiogroup` of `radio` buttons with `aria-checked`, plus hidden native radios for forms. TabBar is a `tablist` of `tab` buttons with `aria-selected` and `aria-controls` pointing at the panel in the page; each panel has `role="tabpanel"` and `aria-labelledby` its tab. Both have one tab stop.
 
 ## Tokens
 

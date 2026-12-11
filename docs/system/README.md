@@ -60,6 +60,27 @@ Depth: hairline borders on resting surfaces, `--shadow-bevel` (one-pixel top lig
 
 Every control shows a 2px ink outline, offset 2px, square, on `:focus-visible` (`--focus`, `--focus-width`, `--focus-offset`). Segments draw it inset so the track does not clip it.
 
+## Behavior layer: UI SDK
+
+Interactive primitives get their behavior and ARIA from [UI SDK](https://ui-sdk.dev) (`@ui-sdk/react` and `@ui-sdk/core`, 0.1.0-beta.25, Apache-2.0): focus, keyboard navigation, selection, popups, dismissal, typeahead and roles. UI SDK parts render unstyled, so every pixel still comes from `ui.css` and the tokens. Parts expose state as `data-*` attributes (`data-checked`, `data-selected`, `data-open`, `data-highlighted`, `data-disabled`) and `ui.css` styles those.
+
+| Primitive | UI SDK |
+|---|---|
+| Button | `button` (press, disabled, pending) |
+| TabBar, Tabs, TabPanel | `tabs` |
+| SegmentedControl | `segmented-control` (radio group) |
+| Checkbox | `checkbox` |
+| Select | `select` (combobox trigger, listbox popup) |
+| SearchInput | `input` |
+| TooltipSurface | `tooltip` (anchored to a point) |
+| Disclosure | `collapsible` |
+
+`@ui-sdk/core/layer.css` is imported first in `src/index.css`. It declares the `ui-sdk` cascade layer, so any unlayered rule here wins over it; it only hides closed content and the hidden native inputs form controls carry. Popups (Select's list, the tooltip) render in the browser's top layer, in place, without a portal, so they set their own font and colour instead of inheriting them.
+
+The map points are the one keyboard pattern not on UI SDK: they are SVG, and UI SDK's roving focus and tabbable checks work on HTML elements and step in DOM order, which on the map is paint order. MapView keeps its own listbox with one tab stop.
+
+Each component doc names what it is built on and has a keyboard table.
+
 ## Iconography
 
 Icons are SVG strokes on a 16px grid in `currentColor` (`Icon`). Each map layer has a `LayerMarker` drawn the way the layer draws on the map: filled circle (ideology), dashed ring (descriptor), small dot (person), diamond (policy), translucent ring (electorate group). The logo mark is in `src/components/Logo.tsx`; `public/favicon.svg` copies it.

@@ -1,11 +1,12 @@
 {
-  "$comment": "Canonical Polititype components. Read by scripts/check-system.mjs (rule/unregistered-ui, trap/native-control, rule/component-override). Docs: docs/system/components/<id>.md",
+  "$comment": "Canonical Polititype components. Read by scripts/check-system.mjs (rule/unregistered-ui, trap/native-control, rule/component-override). Docs: docs/system/components/<id>.md. builtOn names the UI SDK (@ui-sdk/react, Apache-2.0) component a primitive takes its behavior and ARIA from.",
   "components": [
     {
       "id": "button",
       "name": "Button",
       "source": "src/components/ui/Button.tsx",
       "status": "stable",
+      "builtOn": "@ui-sdk/react/button: Button (press, disabled, pending)",
       "doc": "docs/system/components/button.md",
       "replacesLegacy": [
         ".btn",
@@ -13,7 +14,8 @@
         ".btn.ghost",
         ".link-btn",
         ".map-btns button",
-        "raw <button>"
+        "raw <button>",
+        "Electorate stacked-bar native <button> segments (variant mark)"
       ]
     },
     {
@@ -21,10 +23,12 @@
       "name": "SegmentedControl",
       "source": "src/components/ui/SegmentedControl.tsx",
       "status": "stable",
+      "builtOn": "@ui-sdk/react/segmented-control: SegmentedControl, SegmentedControlItem (radio group, roving focus)",
       "doc": "docs/system/components/segmented-control.md",
       "replacesLegacy": [
         ".seg-ctl",
-        "nav button.on"
+        "nav button.on",
+        "hand-rolled radiogroup (roving tabindex, arrow keys)"
       ]
     },
     {
@@ -32,9 +36,17 @@
       "name": "TabBar",
       "source": "src/components/ui/Tabs.tsx",
       "status": "stable",
+      "builtOn": "@ui-sdk/react/tabs: Tabs, TabsList, TabsTab, TabsPanel (tabs pattern, roving focus, aria-selected, aria-controls)",
       "doc": "docs/system/components/segmented-control.md",
       "replacesLegacy": [
-        "header nav buttons"
+        "header nav buttons",
+        "hand-rolled tablist (roving tabindex, arrow keys)",
+        "role=\"tabpanel\" <main> in App"
+      ],
+      "exports": [
+        "Tabs",
+        "TabBar",
+        "TabPanel"
       ]
     },
     {
@@ -42,10 +54,12 @@
       "name": "Checkbox",
       "source": "src/components/ui/Field.tsx",
       "status": "stable",
+      "builtOn": "@ui-sdk/react/checkbox: Checkbox (role checkbox, aria-checked, hidden form input)",
       "doc": "docs/system/components/checkbox.md",
       "replacesLegacy": [
         ".chk",
-        "raw <input type=checkbox>"
+        "raw <input type=checkbox>",
+        "native <input type=checkbox> drawn with appearance: none"
       ]
     },
     {
@@ -53,9 +67,11 @@
       "name": "Select",
       "source": "src/components/ui/Field.tsx",
       "status": "stable",
+      "builtOn": "@ui-sdk/react/select: Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem (select-only combobox, listbox popup, typeahead)",
       "doc": "docs/system/components/select.md",
       "replacesLegacy": [
-        "raw <select>"
+        "raw <select>",
+        "native <select> with <option>/<optgroup> children"
       ]
     },
     {
@@ -63,6 +79,7 @@
       "name": "SearchInput",
       "source": "src/components/ui/Field.tsx",
       "status": "stable",
+      "builtOn": "@ui-sdk/react/input: Input (native search input)",
       "doc": "docs/system/components/search-input.md",
       "replacesLegacy": [
         ".search",
@@ -155,9 +172,11 @@
       "name": "TooltipSurface",
       "source": "src/components/ui/Surface.tsx",
       "status": "stable",
+      "builtOn": "@ui-sdk/react/tooltip: Tooltip, TooltipContent (controlled, anchored to a point, Escape dismisses)",
       "doc": "docs/system/components/tooltip.md",
       "replacesLegacy": [
-        ".tooltip"
+        ".tooltip",
+        "position: fixed readout at pointer + 14px"
       ]
     },
     {
@@ -165,6 +184,7 @@
       "name": "Disclosure",
       "source": "src/components/ui/Disclosure.tsx",
       "status": "stable",
+      "builtOn": "@ui-sdk/react/collapsible: Collapsible, CollapsibleTrigger, CollapsiblePanel (disclosure pattern)",
       "doc": "docs/system/components/disclosure.md",
       "replacesLegacy": [
         "<details>/<summary> (axis key)"

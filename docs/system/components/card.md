@@ -7,7 +7,7 @@ An enamel panel with a hairline edge.
 ```tsx
 <Card as="article" className="gcard" accent={FAMILY_COLOR[e.family]} selected={on}>…</Card>
 <Card elevation="pop" inset="sm" className="dim-legend">…</Card>
-<Card as="details" elevation="pop" inset="sm" className="axis-key" open>…</Card>
+<Card elevation="pop" inset="sm" className="axis-key"><Disclosure summary="What the MDS axes mean" defaultOpen>…</Disclosure></Card>
 ```
 
 ## Variants
@@ -19,7 +19,7 @@ An enamel panel with a hairline edge.
 
 ## Props
 
-`as`, `accent`, `elevation`, `inset`, `selected`, `className` (placement only), plus native attributes such as `open`.
+`as`, `accent`, `elevation`, `inset`, `selected`, `className` (placement only), plus native attributes.
 
 ## Tokens
 
