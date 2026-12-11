@@ -20,7 +20,7 @@ def write(name, txt):
 # Mark: square 64 grid, content nudged to centre (bounds x .5-62, y 8-64)
 dx, dy = (64-61.5)/2-0.5, (64-56)/2-8
 for nm, fill in [('mark.svg', INK), ('mark-dark.svg', STEEL), ('mark-currentcolor.svg', 'currentColor')]:
-    write(nm, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="{fill}"><title>Ideoscope</title>{rects(dx,dy)}</svg>\n')
+    write(nm, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="{fill}"><title>Polititype</title>{rects(dx,dy)}</svg>\n')
 
 write('favicon.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>g{{fill:{INK}}}@media (prefers-color-scheme:dark){{g{{fill:{STEEL}}}}}</style><g>{rects(dx,dy)}</g></svg>\n')
 
@@ -36,7 +36,7 @@ base = 27 + xh*k/2      # x-height centred on the column
 x0 = 62 + 8/24*64       # gap of 8px at header scale
 pen = SVGPathPen(gs)
 cx = 0
-for ch in 'ideoscope':
+for ch in 'polititype':
     g = cmap[ord(ch)]
     tp = TransformPen(pen, (k, 0, 0, -k, x0 + cx*k, base))
     gs[g].draw(tp)
@@ -46,8 +46,8 @@ d = pen.getCommands()
 top, bot = 7.5, 64.5
 vb = f'0 {top} {width+0.5:.2f} {bot-top}'
 for nm, fill in [('lockup.svg', INK), ('lockup-dark.svg', STEEL), ('lockup-currentcolor.svg', 'currentColor')]:
-    write(nm, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" fill="{fill}"><title>Ideoscope</title>{rects()}<path d="{d}"/></svg>\n')
-write('wordmark.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0-0.5:.2f} {base-S*0.78:.2f} {width-x0+1:.2f} {S*1.05:.2f}" fill="{INK}"><title>Ideoscope</title><path d="{d}"/></svg>\n')
+    write(nm, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" fill="{fill}"><title>Polititype</title>{rects()}<path d="{d}"/></svg>\n')
+write('wordmark.svg', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0-0.5:.2f} {base-S*0.78:.2f} {width-x0+1:.2f} {S*1.05:.2f}" fill="{INK}"><title>Polititype</title><path d="{d}"/></svg>\n')
 
 # PNG app icons: steel mark on graphite tile, mark at 64% of tile
 def icon(px, name, bg=INK, fg=STEEL, frac=0.64):

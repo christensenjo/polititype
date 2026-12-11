@@ -51,9 +51,9 @@ export const GROUPS: RawEntity[] = [
     'The youngest group, very progressive across the board. Critical of the economic system and of US military power, 0% favor deportation, and they back Democrats while doubting the party.'),
 ];
 
-// Gallup annual ideology self-ID (U.S. adults)
+// Gallup annual ideology self-ID (U.S. adults). Only years the cited article reports.
+// Jones, J.M. "New High of 45% in U.S. Identify as Political Independents." Gallup, Jan 12, 2026.
 export const GALLUP_IDEOLOGY = [
-  { year: 2024, conservative: 37, moderate: 34, liberal: 25 },
   { year: 2025, conservative: 35, moderate: 33, liberal: 28 },
 ];
 export const GALLUP_SOURCE = 'https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx';

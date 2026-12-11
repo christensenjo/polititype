@@ -1,5 +1,5 @@
 {
-  "$comment": "Canonical Ideoscope components. Read by scripts/check-system.mjs (rule/unregistered-ui, trap/native-control, rule/component-override). Docs: docs/system/components/<id>.md",
+  "$comment": "Canonical Polititype components. Read by scripts/check-system.mjs (rule/unregistered-ui, trap/native-control, rule/component-override). Docs: docs/system/components/<id>.md",
   "components": [
     {
       "id": "button",

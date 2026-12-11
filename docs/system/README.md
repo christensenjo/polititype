@@ -1,6 +1,6 @@
-# Ideoscope design system
+# Polititype design system
 
-Ideoscope looks like a sterile lab instrument: light steel, enamel panels, graphite ink, hairline rules and square corners. The brand itself has no hue. Every colour on screen belongs to the data, so no party red or blue is ever used for chrome.
+Polititype looks like a sterile lab instrument: light steel, enamel panels, graphite ink, hairline rules and square corners. The brand itself has no hue. Every colour on screen belongs to the data, so no party red or blue is ever used for chrome.
 
 - Tokens: `src/styles/tokens.css` (the only place visual values live)
 - Primitives: `src/components/ui/` (import from `./ui`), styles in `src/components/ui/ui.css`

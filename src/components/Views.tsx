@@ -140,14 +140,14 @@ export function Electorate({ onShow }: { onShow: (id: string) => void }) {
       <div className="group-grid">
         {groups.map((g) => <GroupCard key={g.id} g={g} on={hov === g.id} onShow={onShow} />)}
       </div>
-      <Meta>Source: <a href={PEW_SOURCE} target="_blank" rel="noreferrer">Pew Research Center, “Beyond Red vs. Blue: The Political Typology” (2026)</a>. Shares are rounded by Pew and sum to 101%. The placement of each group on the map is our translation of Pew’s reported attitudes onto the 27 axes.</Meta>
+      <Meta>Source: <a href={PEW_SOURCE} target="_blank" rel="noreferrer">“Beyond Red vs. Blue: The Political Typology.” Pew Research Center, Washington, D.C. (June 10, 2026)</a>. Group names and shares are Pew’s; shares are rounded by Pew and sum to 101%. The placement of each group on the map is our own translation of Pew’s reported attitudes onto the 27 axes. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.</Meta>
 
       <div className="two-col">
         <Card>
           <h3>What Americans call themselves</h3>
-          <Meta>Gallup annual averages, U.S. adults</Meta>
+          <Meta>Gallup annual average, U.S. adults, 2025</Meta>
           <GallupBars />
-          <Meta>In 2025 the conservative–liberal gap was the smallest in Gallup’s series, which goes back to 1992. Self-labels are sticky. Many self-described “conservatives” hold left-of-center economic views. <a href={GALLUP_SOURCE} target="_blank" rel="noreferrer">Gallup</a></Meta>
+          <Meta>In 2025 the conservative–liberal gap was the smallest in Gallup’s series, which goes back to 1992. Self-labels are sticky. Many self-described “conservatives” hold left-of-center economic views. Source: <a href={GALLUP_SOURCE} target="_blank" rel="noreferrer">Jeffrey M. Jones, “New High of 45% in U.S. Identify as Political Independents,” Gallup (Jan 12, 2026)</a>.</Meta>
         </Card>
         <Card>
           <h3>DSA membership</h3>
@@ -236,6 +236,8 @@ export function Method() {
         <li>Affinity is <b>not</b> a label. Two profiles can overlap on many policy positions and still differ on the tenet that defines an ideology. That is why rankings show defining-tenet matches next to affinity.</li>
         <li>Edit any score in <code>src/data/*.ts</code>. Every vector is a single readable line.</li>
       </ul>
+      <h3>5. Sources and independence</h3>
+      <p>Polititype is an independent project. It is not affiliated with, sponsored by or endorsed by Pew Research Center, Gallup, Democratic Socialists of America, Voteview or any other organization or person it cites or maps. Pew’s typology groups and shares are cited from “Beyond Red vs. Blue: The Political Typology,” Pew Research Center, Washington, D.C. (June 10, 2026); Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Gallup figures are cited from Gallup’s published article and linked to it. DSA membership counts come from <a href="https://www.cityandstateny.com/politics/2026/01/dsas-membership-nearly-doubled-start-mamdani-campaign/410966/" target="_blank" rel="noreferrer">City & State</a> and InfluenceWatch.</p>
     </div>
   );
 }

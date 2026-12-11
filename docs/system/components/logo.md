@@ -1,12 +1,12 @@
 # Logo
 
-The mark plus the lowercase wordmark "ideoscope", with an optional muted tagline.
+The mark plus the lowercase wordmark "polititype", with an optional muted tagline.
 
 ## Examples
 
 ```tsx
 <Logo tagline="a map of American political vocabulary" />
-<LogoMark size={32} title="Ideoscope" />
+<LogoMark size={32} title="Polititype" />
 ```
 
 ## Status

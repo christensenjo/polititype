@@ -1,4 +1,4 @@
-/* Ideoscope primitives. Reads semantic tokens from src/styles/tokens.css only.
+/* Polititype primitives. Reads semantic tokens from src/styles/tokens.css only.
    State order, strongest first: disabled, focus, pressed, hover, selected, rest. */
 
 /* ── Focus: one square ink ring on every control ─────────── */

@@ -6,6 +6,7 @@ import { distance, distanceMatrix } from './lib/vectors';
 import { embedWithScale, placeOnMap, type Method } from './lib/embed';
 import { interpretAxes, type AxisInfo } from './lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER } from './lib/colors';
+import { SiteFooter } from './components/SiteFooter';
 import { MapView, type Placed } from './components/MapView';
 import { Profile } from './components/Profile';
 import { CompareView, Electorate, Glossary, Method as MethodPage } from './components/Views';
@@ -140,6 +141,7 @@ export default function App() {
               </ul>
             )}
             <Meta className="note">Colors show conventional family labels. <b>Position</b> comes only from stance similarity across {DIMENSIONS.length} axes. When a point sits far from others of its color, that is the interesting part.</Meta>
+            <SiteFooter />
           </aside>
 
           <section className="canvas" aria-label="Map">
@@ -173,6 +175,7 @@ export default function App() {
           {tab === 'glossary' && <Glossary onShow={showOnMap} />}
           {tab === 'electorate' && <Electorate onShow={showOnMap} />}
           {tab === 'method' && <MethodPage />}
+          <SiteFooter />
         </main>
       )}
     </div>

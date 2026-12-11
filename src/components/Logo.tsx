@@ -1,5 +1,5 @@
 /**
- * The Ideoscope logo: mark + lowercase wordmark, all in currentColor.
+ * The Polititype logo: mark + lowercase wordmark, all in currentColor.
  *
  * Mark "J2": a stout column whose base trails off into a two-square thought bubble.
  * To change it, edit the rects below (viewBox 0 0 64 64) and re-export brand/ + public/favicon.svg.
@@ -27,7 +27,7 @@ export function Logo({ tagline }: { tagline?: string }) {
   return (
     <div className="logo">
       <LogoMark />
-      <span className="logo-word">ideoscope</span>
+      <span className="logo-word">polititype</span>
       {tagline && <span className="logo-tagline">{tagline}</span>}
     </div>
   );

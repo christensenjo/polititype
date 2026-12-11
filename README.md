@@ -1,4 +1,4 @@
-# Ideoscope
+# Polititype
 
 An interactive map of American political vocabulary. 64 ideologies and descriptor terms are scored on 27 stance axes and projected to 2D/3D with UMAP, t-SNE, or classical MDS. Politicians, policies, and Pew's 2026 electorate typology can be overlaid on the same space.
 

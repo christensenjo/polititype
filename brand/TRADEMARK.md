@@ -1,30 +1,28 @@
-# Trademark search sheet
+# Name and trademark notes
 
-This is not legal clearance. The mark was drawn from basic shapes and the wordmark is set in an OFL font, but a column is a common civic symbol and "Ideoscope" may already be in use. Before investing in the brand, search these, and ask a trademark attorney if you plan to register it.
+This is not legal clearance. The mark was drawn from basic shapes and the wordmark is set in an OFL font. Polititype is a free, non-commercial project shared publicly, so the bar is "don't confuse anyone or imply endorsement", not a registered mark.
 
-| Where | What to search |
-|---|---|
-| USPTO Trademark Search (tmsearch.uspto.gov) | "IDEOSCOPE", plus "IDEO SCOPE" and "IDEASCOPE"; classes 9, 41, 42 |
-| WIPO Global Brand Database (branddb.wipo.int) | Same terms, plus an image search with `icon-512.png` |
-| EUIPO TMview (tmdb.eu) | Same terms |
-| Domains and handles | ideoscope.com, .org, .app; the GitHub org name; social handles |
-| Similar marks | Column or temple icons in classes 9, 41 and 42 (education and software), especially civic or political apps |
-
-Note: IDEO is a well-known design firm. "Ideoscope" isn't their mark, but a name that starts with IDEO in design or software is worth a specific check.
-
-## First-pass findings, 2026-12-10
-
-These come from web searches, RDAP and the GitHub API. The registers weren't searched directly: USPTO's search needs a browser, and the Justia owner page refused automated access.
+## Polititype, first pass, 2026-12-10
 
 | Check | Result |
 |---|---|
-| "IDEOSCOPE" registered or filed (web-indexed USPTO, WIPO and EUIPO mirrors) | None found. Nearest: IPOSCOPE (insurance and finance, Brussels), IDEASCOPE ASSOCIATES (US, cancelled), ISCOPE, IDEAL-SCOPE |
-| Idéoscope Inc. (ideoscope.ca) | Canadian app, AI and data development firm. Has a Justia owner page with a different mark (WEWEED, filed 2021-09-28). Not checked: whether it holds "IDÉOSCOPE" in Canada (CIPO). **Main risk: same name in software services** |
-| paulbricman/ideoscope | Open-source tool for measuring your own thinking (MPL-2.0). Same name, different field |
-| ZJY-HSBL/Ideoscope | Open-source multi-axis political values test (MIT, v0.27). **Same name, close field** |
-| Korsakov's ideoscope (1830s) | A historical "machine for comparing ideas". Background only |
-| ideoscope.com | Registered 2025-03-05 through Automattic, expires 2027-03-05, serves a site |
-| ideoscope.org / .app / .io / .net / .us | No RDAP record, so probably available. Confirm at a registrar |
-| GitHub org or user "ideoscope" | Not taken |
+| Web search for "polititype" | No product, company or project found. Results were for "polity" and Pew's political typology pages |
+| GitHub user or org "polititype" | Not taken |
+| Domain | polititype.xyz offered at $2 on Vercel (checked by the owner) |
+| Pew Research Center | Pew's terms bar use of its trademarks, including "all other names... identifying the Center and/or its products". "Political Typology" is not on its named list, and "typology" is a generic social-science word. Polititype is a coined name. Keep it clear of Pew's branding: no Pew logo, colours or "the Pew typology app" wording, and keep the not-affiliated notice in the app footer and on the Method tab |
 
-Still to do by hand: USPTO (tmsearch.uspto.gov) for IDEOSCOPE, IDEO SCOPE and IDEASCOPE in classes 9, 41 and 42; CIPO (Canada) for IDÉOSCOPE; a WIPO image search with `icon-512.png`.
+Still worth doing if the project grows: a USPTO search (tmsearch.uspto.gov) for POLITITYPE and POLITYPE in classes 9, 41 and 42.
+
+## Sources the app cites, and what their terms ask for
+
+| Source | Use in the app | Terms | Done |
+|---|---|---|---|
+| Pew Research Center, "Beyond Red vs. Blue: The Political Typology" (June 10, 2026) | 9 group names and shares, a few attitude figures, our own placement of each group | Citing and building on the content is allowed. Use Pew's citation format, don't imply endorsement, don't use Pew marks, and add "Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here." | Citation, disclaimer and not-affiliated notice added. Names, shares and the 82% figure were checked against Pew's page |
+| Gallup, "New High of 45% in U.S. Identify as Political Independents" (Jan 12, 2026) | 2025 self-identified ideology (35/33/28), the "smallest gap since 1992" claim, and 33%/35% in two glossary entries | Strict: reuse officially needs permission and chart reprints need a licence. The app cites figures in its own chart, credits the article and links to it, and uses no Gallup marks | The 2024 row was removed because the cited article doesn't report it. Full credit line added |
+| DSA membership via City & State and InfluenceWatch | 5 membership counts | Facts, cited and linked | No change |
+| Voteview | Mentioned only | Asks for a citation if its data is used | Nothing to do |
+| d3, umap-js, React, Mona Sans, IBM Plex Mono | Code and fonts | ISC, MIT and OFL licences | Nothing to do |
+
+## Earlier name: Ideoscope
+
+Dropped because of Idéoscope Inc. (a Canadian software firm), an open-source political values test called Ideoscope on GitHub, ideoscope.com being taken, and the IDEO prefix.
