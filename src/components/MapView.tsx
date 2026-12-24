@@ -50,6 +50,8 @@ const LABEL_RANK: Record<Entity['layer'], number> = { ideology: 2, group: 3, des
 const widthCache = new Map<string, number>();
 let measureCtx: CanvasRenderingContext2D | null = null;
 function labelWidth(text: string, layer: Entity['layer'], px: number) {
+  // Server rendering has no canvas; keep its estimate out of the browser's measurement cache.
+  if (typeof document === 'undefined') return text.length * px * 0.55;
   const font = `${layer === 'descriptor' ? 'italic ' : ''}${layer === 'ideology' || layer === 'group' ? 600 : 400} ${px}px "Mona Sans", sans-serif`;
   const key = font + text;
   let w = widthCache.get(key);
