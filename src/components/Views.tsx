@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import * as d3 from 'd3';
 import { ALL, ANCHORS, BY_ID } from '../data';
 import type { Entity, Family, Layer } from '../data/types';
@@ -6,7 +6,7 @@ import { DIMENSIONS } from '../data/dimensions';
 import { affinity, dimDiffs, distance, rankAgainst, CORE_WEIGHT, coreMatch } from '../lib/vectors';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER, LAYER_LABEL } from '../lib/colors';
 import { Badges, ProfileChart } from './Profile';
-import { Button, Card, Dot, Meta, Num, SearchInput, SectionLabel, Select, Text } from './ui';
+import { Badge, Button, Card, Dot, Meta, Num, SearchInput, Select, Text } from './ui';
 import { GROUPS, PEW_SOURCE, GALLUP_IDEOLOGY, GALLUP_SOURCE, DSA_MEMBERS, DSA_SOURCE } from '../data/electorate';
 
 // ───────────────────────────────────────── Entity picker
@@ -23,6 +23,31 @@ export function Picker({ value, onChange, label }: { value: string; onChange: (i
 }
 
 // ───────────────────────────────────────── Compare
+/** A pole phrase ("hawkish, use force abroad") as one badge per comma-separated part. */
+function PoleTags({ text }: { text: string }) {
+  return (
+    <span className="pole-tags">
+      {text.split(/,\s*/).map((t) => <Badge key={t}>{t.charAt(0).toUpperCase() + t.slice(1)}</Badge>)}
+    </span>
+  );
+}
+
+/** A small −2…+2 scale with both entities' marks; equal marks are nudged apart so both stay visible. */
+function Gauge({ a, b, label }: { a: number; b: number; label: string }) {
+  const W = 132, P = 6, x = (v: number) => P + ((v + 1) / 2) * (W - 2 * P);
+  const nudge = Math.abs(a - b) < 0.05 ? 3 : 0;
+  return (
+    <svg className="gauge" viewBox={`0 0 ${W} 18`} role="img" aria-label={label}>
+      <line className="gauge-axis" x1={P} x2={W - P} y1={9} y2={9} />
+      {[-1, -0.5, 0, 0.5, 1].map((v) => (
+        <line key={v} className={v === 0 ? 'gauge-mid' : 'gauge-tick'} x1={x(v)} x2={x(v)} y1={v === 0 ? 3 : 5} y2={v === 0 ? 15 : 13} />
+      ))}
+      <circle cx={x(a) - (a <= b ? nudge : -nudge)} cy={9} r={4.5} fill="var(--a)" />
+      <circle cx={x(b) + (a <= b ? nudge : -nudge)} cy={9} r={4.5} fill="var(--b)" />
+    </svg>
+  );
+}
+
 export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string; setA: (s: string) => void; setB: (s: string) => void }) {
   const a = BY_ID.get(aId)!, b = BY_ID.get(bId)!;
   const s = affinity(distance(a, b));
@@ -30,7 +55,7 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
   const agree = diffs.filter((d) => d.diff <= 0.25).slice(0, 8);
   const differ = diffs.filter((d) => d.diff >= 0.75).reverse().slice(0, 8);
   const cmA = coreMatch(b, a), cmB = coreMatch(a, b);
-  const fmt = (v: number) => (v > 0 ? '+' : '') + (v * 2).toFixed(v * 2 % 1 ? 1 : 0);
+  const fmt = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 2).toFixed(v * 2 % 1 ? 1 : 0);
   return (
     <div className="compare">
       <div className="cmp-head">
@@ -49,16 +74,51 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
           <div className="legend-row"><Dot color="var(--a)" size="lg" /> {a.label} <Dot color="var(--b)" size="lg" /> {b.label}</div>
           <ProfileChart a={a} b={b} />
         </Card>
+        <div className="cmp-side">
         <Card>
-          <SectionLabel>Where they agree</SectionLabel>
-          <ul className="dl">{agree.length ? agree.map((d) => <li key={d.i}><b>{DIMENSIONS[d.i].label}</b> <Num className="muted">({fmt(d.a)} vs {fmt(d.b)})</Num></li>) : <li className="muted">Nothing closely shared.</li>}</ul>
-          <SectionLabel>Where they split</SectionLabel>
-          <ul className="dl">{differ.length ? differ.map((d) => (
-            <li key={d.i}><b>{DIMENSIONS[d.i].label}</b>: {a.label} leans <i>{d.a > d.b ? DIMENSIONS[d.i].pos : DIMENSIONS[d.i].neg}</i>, {b.label} leans <i>{d.a > d.b ? DIMENSIONS[d.i].neg : DIMENSIONS[d.i].pos}</i></li>
-          )) : <li className="muted">No sharp splits.</li>}</ul>
-          <SectionLabel>About them</SectionLabel>
-          {[a, b].map((e) => <div key={e.id} className="mini"><b>{e.label}</b><Badges e={e} /><p>{e.summary}</p></div>)}
+          <h3 className="card-title"><span>Where they agree</span><Num className="card-title-num">{agree.length} axes</Num></h3>
+          <ul className="split">{agree.length ? agree.map((d) => {
+            const dim = DIMENSIONS[d.i];
+            const mid = (d.a + d.b) / 2;
+            return (
+              <li key={d.i} className="cmp-row">
+                <div className="cmp-row-text">
+                  <span className="cmp-row-name">{dim.label}</span>
+                  <PoleTags text={Math.abs(mid) < 0.125 ? 'neutral' : mid > 0 ? dim.pos : dim.neg} />
+                </div>
+                <Gauge a={d.a} b={d.b} label={`${a.label} ${fmt(d.a)}, ${b.label} ${fmt(d.b)}`} />
+              </li>
+            );
+          }) : <li className="muted">Nothing closely shared.</li>}</ul>
         </Card>
+        <Card>
+          <h3 className="card-title"><span>Where they split</span><Num className="card-title-num">{differ.length} axes</Num></h3>
+          <ul className="split">{differ.length ? differ.map((d) => {
+            const dim = DIMENSIONS[d.i];
+            // Each side is named by the pole it sits nearer to, relative to the other.
+            const aPos = d.a > d.b;
+            return (
+              <li key={d.i} className="cmp-row">
+                <div className="cmp-row-text">
+                  <span className="cmp-row-name">{dim.label}</span>
+                  <div className="split-side"><Dot color="var(--a)" size="sm" /><span className="split-who">{a.label}</span><PoleTags text={aPos ? dim.pos : dim.neg} /></div>
+                  <div className="split-side"><Dot color="var(--b)" size="sm" /><span className="split-who">{b.label}</span><PoleTags text={aPos ? dim.neg : dim.pos} /></div>
+                </div>
+                <Gauge a={d.a} b={d.b} label={`${a.label} ${fmt(d.a)}, ${b.label} ${fmt(d.b)}`} />
+              </li>
+            );
+          }) : <li className="muted">No sharp splits.</li>}</ul>
+        </Card>
+        <Card>
+          <h3 className="card-title">About them</h3>
+          {[a, b].map((e, i) => (
+            <div key={e.id} className="mini">
+              <div className="mini-name"><Dot color={i === 0 ? 'var(--a)' : 'var(--b)'} size="sm" /><b>{e.label}</b></div>
+              <Badges e={e} /><p>{e.summary}</p>
+            </div>
+          ))}
+        </Card>
+        </div>
       </div>
     </div>
   );
@@ -90,7 +150,7 @@ export function Glossary({ onShow }: { onShow: (id: string) => void }) {
         {items.map((e) => {
           const near = rankAgainst(e, ANCHORS.filter((a) => a.layer === 'ideology')).slice(0, 3);
           return (
-            <Card as="article" key={e.id} className="gcard" accent={FAMILY_COLOR[e.family]}>
+            <Card as="article" key={e.id} className="gcard">
               <h3>{e.label}</h3>
               {e.role && <div className="role">{e.role}</div>}
               <Badges e={e} />
@@ -109,18 +169,19 @@ export function Glossary({ onShow }: { onShow: (id: string) => void }) {
 // ───────────────────────────────────────── Electorate
 export function Electorate({ onShow }: { onShow: (id: string) => void }) {
   const [hov, setHov] = useState<string | null>(null);
-  let acc = 0;
   const total = GROUPS.reduce((s, g) => s + (g.share ?? 0), 0);
   const groups = GROUPS.map((g) => BY_ID.get(g.id)!).slice().reverse(); // left → right
+  // Each group's slice of the bar, as percentages of its width. The stacked bar and every card's locator read these.
+  let acc = 0;
+  const slices = groups.map((g) => { const s = { g, left: (acc / total) * 100, width: (g.share! / total) * 100 }; acc += g.share!; return s; });
   return (
     <div>
       <h2>Who is actually where</h2>
       <p className="lede">Self-labels hide most of the picture. Pew’s cluster analysis of 30 attitude questions (10,357 adults, Nov 2025, published June 2026) finds <b>nine</b> distinct groups. Five of them, a majority of Americans, hold <i>mixed</i> views that don’t fit neatly on either side.</p>
       <div className="stack">
-        {groups.map((g) => {
-          const left = (acc / total) * 100; acc += g.share!;
+        {slices.map(({ g, left, width }) => {
           return (
-            <Button variant="mark" key={g.id} color={FAMILY_COLOR[g.family]} className={`seg ${hov === g.id ? 'on' : ''}`} style={{ left: `${left}%`, width: `${(g.share! / total) * 100}%` }}
+            <Button variant="mark" key={g.id} color={FAMILY_COLOR[g.family]} className={`seg ${hov === g.id ? 'on' : ''}`} style={{ left: `${left}%`, width: `${width}%` }}
               onMouseEnter={() => setHov(g.id)} onMouseLeave={() => setHov(null)} onFocus={() => setHov(g.id)} onBlur={() => setHov(null)}
               onClick={() => onShow(g.id)} title={`${g.label}: ${g.share}%`} label={`${g.label}, ${g.share}%. Show on map`}>
               <Num>{g.share}%</Num>
@@ -130,7 +191,7 @@ export function Electorate({ onShow }: { onShow: (id: string) => void }) {
       </div>
       <div className="stack-ends"><span>← Democratic-leaning</span><span>Republican-leaning →</span></div>
       <div className="group-grid">
-        {groups.map((g) => <GroupCard key={g.id} g={g} on={hov === g.id} onShow={onShow} />)}
+        {groups.map((g) => <GroupCard key={g.id} g={g} slices={slices} on={hov === g.id} onHover={setHov} onShow={onShow} />)}
       </div>
       <Meta>Source: <a href={PEW_SOURCE} target="_blank" rel="noreferrer">“Beyond Red vs. Blue: The Political Typology.” Pew Research Center, Washington, D.C. (June 10, 2026)</a>. Group names and shares are Pew’s; shares are rounded by Pew and sum to 101%. The placement of each group on the map is our own translation of Pew’s reported attitudes onto the 27 axes. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.</Meta>
 
@@ -152,11 +213,29 @@ export function Electorate({ onShow }: { onShow: (id: string) => void }) {
   );
 }
 
-function GroupCard({ g, on, onShow }: { g: Entity; on: boolean; onShow: (id: string) => void }) {
+/**
+ * The stacked bar in miniature, with only this group's slice in colour: it shows the group's share and where it
+ * sits from Democratic- to Republican-leaning, so the colour carries data instead of decorating the card.
+ */
+function Locator({ g, slices }: { g: Entity; slices: { g: Entity; left: number; width: number }[] }) {
+  return (
+    <div className="locator" aria-hidden="true">
+      {slices.map((s) => (
+        <span key={s.g.id} className={s.g.id === g.id ? 'locator-here' : undefined}
+          style={{ left: `${s.left}%`, width: `${s.width}%`, ...(s.g.id === g.id ? { '--mark': FAMILY_COLOR[g.family] } : {}) } as CSSProperties} />
+      ))}
+    </div>
+  );
+}
+
+function GroupCard({ g, slices, on, onHover, onShow }: {
+  g: Entity; slices: { g: Entity; left: number; width: number }[]; on: boolean; onHover: (id: string | null) => void; onShow: (id: string) => void;
+}) {
   const near = rankAgainst(g, ANCHORS.filter((a) => a.layer === 'ideology')).slice(0, 4);
   return (
-    <Card as="article" className="gcard" accent={FAMILY_COLOR[g.family]} selected={on}>
-      <h3>{g.label} <Num className="muted">{g.share}%</Num></h3>
+    <Card as="article" className="gcard" selected={on} onMouseEnter={() => onHover(g.id)} onMouseLeave={() => onHover(null)}>
+      <Locator g={g} slices={slices} />
+      <h3 className="gcard-title"><span>{g.label}</span><Num className="gcard-share">{g.share}%</Num></h3>
       <Text as="div" size="sm"><b>{g.extra}</b></Text>
       <p>{g.summary}</p>
       <Meta>Closest ideologies: {near.map((n) => `${n.a.label} ${Math.round(n.s * 100)}%`).join(' · ')}</Meta>

@@ -44,6 +44,10 @@
   .ds-btn--link:not(:disabled):hover { background: none; text-decoration-thickness: var(--border-strong); }
 }
 .ds-btn:not(:disabled):active { background: var(--chip); box-shadow: none; }
+/* Press feedback on chrome buttons only: links, list rows and data marks keep still. */
+.ds-btn:not(.ds-btn--link, .ds-btn--row, .ds-btn--mark) { transition: transform var(--motion-press); }
+.ds-btn:not(.ds-btn--link, .ds-btn--row, .ds-btn--mark, :disabled):active { transform: scale(var(--press-scale)); }
+@media (prefers-reduced-motion: reduce) { .ds-btn { transition: none; } .ds-btn:active { transform: none; } }
 .ds-btn--primary:not(:disabled):active { background: var(--ink); }
 .ds-btn--link:not(:disabled):active { background: none; }
 .ds-btn--row:not(:disabled):active { background: var(--line); }
@@ -74,7 +78,7 @@
 .ds-seg--sm .ds-seg-item { min-height: calc(var(--control-h-sm) - 2 * var(--space-0-5) - 2 * var(--border-hairline)); font-size: var(--text-sm); padding: 0 var(--space-2); }
 .ds-seg--nav .ds-seg-item { flex: none; }
 @media (hover: hover) { .ds-seg-item:hover { color: var(--ink); } }
-.ds-seg-item[data-checked], .ds-seg-item[data-selected] { background: var(--panel); color: var(--ink); box-shadow: var(--shadow-raise); }
+.ds-seg-item[data-checked], .ds-seg-item[data-selected] { background: var(--thumb); color: var(--ink); box-shadow: var(--shadow-raise); }
 .ds-seg-item:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 
 /* ── Checkbox row: UI SDK checkbox (a button with role checkbox) drawn as a square box ── */
@@ -180,7 +184,6 @@
 /* ── Card & tooltip surfaces ─────────────────────────────── */
 .ds-card { background: var(--panel); border: var(--border-hairline) solid var(--line); border-radius: var(--radius); padding: var(--space-4); }
 .ds-card--inset-sm { padding: var(--space-2) var(--space-3); }
-.ds-card--accent { border-top: var(--accent-rule) solid var(--card-accent); }
 .ds-card--pop { box-shadow: var(--shadow-pop); }
 .ds-card--selected { outline: var(--border-strong) solid var(--ink); }
 /* ── Disclosure: UI SDK collapsible drawn like a <details> summary ── */

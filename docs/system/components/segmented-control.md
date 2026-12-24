@@ -25,7 +25,7 @@ Sizes `md` (default) and `sm`. `TabBar` items size to their label instead of fil
 
 ## States
 
-Rest (muted text), hover (ink text), selected (`data-checked` or `data-selected`: enamel fill, ink text, `--shadow-raise`), focus (inset square ring). Weight does not change on selection, so nothing shifts.
+Rest (muted text), hover (ink text), selected (`data-checked` or `data-selected`: `--thumb` fill, ink text, `--shadow-raise`, an even one-pixel edge on all four sides so the gap around the segment reads the same top and bottom), focus (inset square ring). Weight does not change on selection, so nothing shifts.
 
 ## Props
 
@@ -64,4 +64,4 @@ SegmentedControl is a `radiogroup` of `radio` buttons with `aria-checked`, plus 
 
 ## Tokens
 
-`--chip`, `--line`, `--panel`, `--ink`, `--muted`, `--shadow-raise`, `--control-h-md`, `--control-h-sm`, `--space-0-5`, `--radius`.
+`--chip`, `--line`, `--thumb`, `--line-strong`, `--ink`, `--muted`, `--shadow-raise`, `--control-h-md`, `--control-h-sm`, `--space-0-5`, `--radius`.

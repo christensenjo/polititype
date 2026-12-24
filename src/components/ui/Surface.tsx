@@ -1,15 +1,15 @@
-import type { CSSProperties, ElementType, HTMLAttributes, ReactNode } from 'react';
+import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import { Tooltip, TooltipContent } from '@ui-sdk/react/tooltip';
 
 /**
- * Enamel panel with a hairline edge. `accent` draws a data-colour rule on top (a family colour);
+ * Enamel panel with a hairline edge.
  * `elevation="pop"` floats it over the map; `inset="sm"` is the tight padding for map overlays; `selected` outlines it in ink.
  */
-export function Card({ as: As = 'div', accent, elevation = 'flat', inset = 'md', selected, className, children, ...rest }: HTMLAttributes<HTMLElement> & {
-  as?: ElementType; accent?: string; elevation?: 'flat' | 'pop'; inset?: 'sm' | 'md'; selected?: boolean; open?: boolean; children?: ReactNode;
+export function Card({ as: As = 'div', elevation = 'flat', inset = 'md', selected, className, children, ...rest }: HTMLAttributes<HTMLElement> & {
+  as?: ElementType; elevation?: 'flat' | 'pop'; inset?: 'sm' | 'md'; selected?: boolean; open?: boolean; children?: ReactNode;
 }) {
-  const cls = ['ds-card', inset === 'sm' ? 'ds-card--inset-sm' : '', accent ? 'ds-card--accent' : '', elevation === 'pop' ? 'ds-card--pop' : '', selected ? 'ds-card--selected' : '', className].filter(Boolean).join(' ');
-  return <As {...rest} className={cls} style={accent ? ({ '--card-accent': accent } as CSSProperties) : undefined}>{children}</As>;
+  const cls = ['ds-card', inset === 'sm' ? 'ds-card--inset-sm' : '', elevation === 'pop' ? 'ds-card--pop' : '', selected ? 'ds-card--selected' : '', className].filter(Boolean).join(' ');
+  return <As {...rest} className={cls}>{children}</As>;
 }
 
 /**

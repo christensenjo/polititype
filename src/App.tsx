@@ -153,7 +153,7 @@ export default function App() {
               <h2>Beyond left vs. right</h2>
               <p>Each dot is a political term placed by how similar its <b>stances</b> are across <Num>{DIMENSIONS.length}</Num> policy and value axes, from redistribution and trade to foreign intervention, trust in experts, and civic vs. ethnic nationhood.</p>
               <p><b>Select any point</b> to see its definition, how the word is used (and abused), its closest neighbors, and its full stance profile.</p>
-              <p>Try:</p>
+              <SectionLabel>Start with</SectionLabel>
               <ul className="try">
                 {[['demsoc', 'Democratic socialist vs. social democrat'], ['neoliberal', 'Who is actually “neoliberal”?'], ['woke', 'What “woke” really encodes'], ['maha', 'MAHA: left-meets-right'], ['globalist', '“Globalist” and its baggage']].map(([id, t]) => (
                   <li key={id}><Button variant="link" onClick={() => showOnMap(id)}>{t}</Button></li>

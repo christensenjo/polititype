@@ -64,32 +64,36 @@ export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: 
 }
 
 const W = 300;
+/** Axes gathered under their group heading, in the order each group first appears, so a group is never split in two. */
+const GROUPED = [...new Set(DIMENSIONS.map((d) => d.group))].map((group) => ({
+  group, dims: DIMENSIONS.map((d, i) => ({ d, i })).filter(({ d }) => d.group === group),
+}));
 export function ProfileChart({ a, b }: { a: Entity; b?: Entity }) {
-  let lastGroup = '';
+  const x = (v: number) => ((v + 1) / 2) * W;
   return (
     <div className="pchart">
-      {DIMENSIONS.map((d, i) => {
-        const head = d.group !== lastGroup ? (lastGroup = d.group) : null;
-        const va = a.vals[i], vb = b?.vals[i] ?? null;
-        const x = (v: number) => ((v + 1) / 2) * W;
-        return (
-          <div key={d.key}>
-            {head && <div className="pc-group">{head}</div>}
-            <div className="pc-row" title={`${d.neg}  ←→  ${d.pos}`}>
-              <div className="pc-label">{d.label}</div>
-              <svg width={W} height={18} viewBox={`-6 0 ${W + 12} 18`} className="pc-track">
-                <line x1={0} x2={W} y1={9} y2={9} className="pc-axis" />
-                <line x1={W / 2} x2={W / 2} y1={4} y2={14} className="pc-mid" />
-                {va !== null && vb !== null && <line x1={x(va)} x2={x(vb)} y1={9} y2={9} className="pc-gap" />}
-                {va !== null ? (
-                  <circle cx={x(va)} cy={9} r={a.w[i] > 1 ? 6 : 4.5} className={`pc-a ${a.w[i] > 1 ? 'core' : ''}`} />
-                ) : !b && <text x={W / 2 + 6} y={13} className="pc-na">no stance</text>}
-                {b && vb !== null && <circle cx={x(vb)} cy={9} r={b.w[i] > 1 ? 6 : 4.5} className={`pc-b ${b.w[i] > 1 ? 'core' : ''}`} />}
-              </svg>
-            </div>
-          </div>
-        );
-      })}
+      {GROUPED.map(({ group, dims }) => (
+        <div key={group}>
+          <div className="pc-group">{group}</div>
+          {dims.map(({ d, i }) => {
+            const va = a.vals[i], vb = b?.vals[i] ?? null;
+            return (
+              <div key={d.key} className="pc-row" title={`${d.label}: ${d.neg}  ←→  ${d.pos}`}>
+                <div className="pc-label">{d.label}</div>
+                <svg width={W} height={18} viewBox={`-6 0 ${W + 12} 18`} className="pc-track">
+                  <line x1={0} x2={W} y1={9} y2={9} className="pc-axis" />
+                  <line x1={W / 2} x2={W / 2} y1={4} y2={14} className="pc-mid" />
+                  {va !== null && vb !== null && <line x1={x(va)} x2={x(vb)} y1={9} y2={9} className="pc-gap" />}
+                  {va !== null ? (
+                    <circle cx={x(va)} cy={9} r={a.w[i] > 1 ? 6 : 4.5} className={`pc-a ${a.w[i] > 1 ? 'core' : ''}`} />
+                  ) : !b && <text x={W / 2 + 6} y={13} className="pc-na">no stance</text>}
+                  {b && vb !== null && <circle cx={x(vb)} cy={9} r={b.w[i] > 1 ? 6 : 4.5} className={`pc-b ${b.w[i] > 1 ? 'core' : ''}`} />}
+                </svg>
+              </div>
+            );
+          })}
+        </div>
+      ))}
       <div className="pc-foot"><span>← (−2) pole</span><span>neutral</span><span>(+2) pole →</span></div>
       <Meta>Larger ringed dots are defining tenets. Hover a row to see what each pole means. The poles are not “left” and “right” in the partisan sense.</Meta>
     </div>

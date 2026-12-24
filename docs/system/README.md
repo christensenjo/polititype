@@ -54,7 +54,7 @@ Control heights: `--control-h-sm` 26 and `--control-h-md` 32, shared by Button, 
 
 Radius is 0 on every UI element: buttons, inputs, panels, cards, badges, tooltips, segmented controls, bars and checkboxes. It is one token, `--radius`, so it can change later. Data marks (map dots, legend dots, compare swatches) stay round through `--radius-mark` and the `Dot` primitive.
 
-Depth: hairline borders on resting surfaces, `--shadow-bevel` (one-pixel top light) on controls and the header, `--shadow-raise` on the selected segment, `--shadow-pop` on floating surfaces (tooltip, map legends).
+Depth: hairline borders on resting surfaces, `--shadow-bevel` (one-pixel top light) on controls and the header, `--shadow-raise` (an even inset edge, no drop shadow) on the selected segment, `--shadow-pop` on floating surfaces (tooltip, map legends).
 
 ## Focus
 

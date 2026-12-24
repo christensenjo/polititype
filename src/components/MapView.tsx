@@ -36,7 +36,89 @@ function getDimScale() {
   return dimScale;
 }
 const RULER = 22; // px band for edge rulers (2D)
-const fmt = (v: number) => (Math.abs(v) < 1e-9 ? '0' : +v.toFixed(3) + '');
+/** Ruler and scale numbers, with a true minus sign (−) rather than a hyphen. */
+const fmt = (v: number) => (Math.abs(v) < 1e-9 ? '0' : (+v.toFixed(3) + '').replace('-', '−'));
+
+// ───────────────────────────────────────── Label placement
+// Labels never overlap each other or another point. Each label tries right, left, above, below, then the diagonals,
+// in priority order (selected, search match, ideology, group, descriptor, then people and policies). A label
+// with no free spot is left off; zooming in spreads the points and brings it back. Hover still names every point.
+type Anchor = 'start' | 'middle' | 'end';
+interface LabelSpot { x: number; y: number; anchor: Anchor }
+const LABEL_PX: Record<Entity['layer'], number> = { ideology: 12, group: 11, descriptor: 10.5, person: 10.5, policy: 10.5 };
+const LABEL_RANK: Record<Entity['layer'], number> = { ideology: 2, group: 3, descriptor: 4, person: 5, policy: 6 };
+const widthCache = new Map<string, number>();
+let measureCtx: CanvasRenderingContext2D | null = null;
+function labelWidth(text: string, layer: Entity['layer'], px: number) {
+  const font = `${layer === 'descriptor' ? 'italic ' : ''}${layer === 'ideology' || layer === 'group' ? 600 : 400} ${px}px "Mona Sans", sans-serif`;
+  const key = font + text;
+  let w = widthCache.get(key);
+  if (w === undefined) {
+    measureCtx ??= document.createElement('canvas').getContext('2d');
+    if (measureCtx) measureCtx.font = font;
+    w = measureCtx ? measureCtx.measureText(text).width : text.length * px * 0.55;
+    widthCache.set(key, w);
+  }
+  return w;
+}
+function glyphRadius(e: Entity, k: number) {
+  switch (e.layer) {
+    case 'ideology': return 7 * k;
+    case 'descriptor': return 7 * k;
+    case 'person': return 4.5 * k;
+    case 'policy': return 7 * k;
+    case 'group': return Math.sqrt(e.share ?? 5) * 7 * k;
+  }
+}
+type Box = [number, number, number, number]; // x0, y0, x1, y1
+const hits = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+function placeLabels(
+  pts: { e: Entity; x: number; y: number; k: number; forced: number | null }[], w: number, h: number, inset: number,
+): Map<string, LabelSpot> {
+  const out = new Map<string, LabelSpot>();
+  // Every small mark is an obstacle; group discs are large and translucent, so labels may sit over them.
+  const dots: { id: string; b: Box }[] = pts.filter((p) => p.e.layer !== 'group').map((p) => {
+    const r = glyphRadius(p.e, p.k);
+    return { id: p.e.id, b: [p.x - r, p.y - r, p.x + r, p.y + r] as Box };
+  });
+  const placed: Box[] = [];
+  const order = pts.slice().sort((a, b) => (a.forced ?? LABEL_RANK[a.e.layer]) - (b.forced ?? LABEL_RANK[b.e.layer]));
+  for (const p of order) {
+    if (p.x < -200 || p.x > w + 200 || p.y < -50 || p.y > h + 50) continue;
+    const px = LABEL_PX[p.e.layer] * p.k, tw = labelWidth(p.e.label, p.e.layer, px);
+    const r = glyphRadius(p.e, p.k), gap = 3 * p.k, asc = px * 0.75, desc = px * 0.25;
+    const tries: LabelSpot[] = p.e.layer === 'group'
+      ? [{ x: 0, y: px * 0.35, anchor: 'middle' }, { x: 0, y: r + gap + asc, anchor: 'middle' }]
+      : [
+        { x: r + gap, y: px * 0.35, anchor: 'start' },
+        { x: -(r + gap), y: px * 0.35, anchor: 'end' },
+        { x: 0, y: -(r + gap + desc), anchor: 'middle' },
+        { x: 0, y: r + gap + asc, anchor: 'middle' },
+        { x: r * 0.7 + gap, y: -(r * 0.7 + desc), anchor: 'start' },
+        { x: r * 0.7 + gap, y: r * 0.7 + asc, anchor: 'start' },
+        { x: -(r * 0.7 + gap), y: -(r * 0.7 + desc), anchor: 'end' },
+        { x: -(r * 0.7 + gap), y: r * 0.7 + asc, anchor: 'end' },
+      ];
+    const boxOf = (t: LabelSpot): Box => {
+      const x0 = p.x + t.x - (t.anchor === 'middle' ? tw / 2 : t.anchor === 'end' ? tw : 0);
+      return [x0 - 1, p.y + t.y - asc, x0 + tw + 1, p.y + t.y + desc];
+    };
+    const outside = (b: Box) => b[0] < inset + 2 || b[2] > w - 2 || b[1] < inset + 2 || b[3] > h - 2;
+    const cost = (b: Box) => (outside(b) ? 3 : 0) + placed.filter((o) => hits(b, o)).length * 2 + dots.filter((d) => d.id !== p.e.id && hits(b, d.b)).length;
+    let best: LabelSpot | null = null, bestCost = Infinity;
+    for (const t of tries) {
+      const c = cost(boxOf(t));
+      if (c < bestCost) { best = t; bestCost = c; }
+      if (c === 0) break;
+    }
+    // Ideology names are the map's backbone: one may cover a single neighbouring dot, never another label.
+    if (best && (bestCost === 0 || p.forced !== null || (p.e.layer === 'ideology' && bestCost <= 1))) {
+      out.set(p.e.id, best);
+      placed.push(boxOf(best));
+    }
+  }
+  return out;
+}
 
 export function colorFor(e: Entity, colorBy: 'family' | number) {
   if (colorBy === 'family') return FAMILY_COLOR[e.family];
@@ -53,6 +135,9 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const [spin, setSpin] = useState(true);
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
+  // Label widths are measured in Mona Sans; re-measure once the web font has loaded.
+  const [fontEpoch, setFontEpoch] = useState(0);
+  useEffect(() => { document.fonts?.ready.then(() => { widthCache.clear(); setFontEpoch((n) => n + 1); }); }, []);
   const pointRefs = useRef(new Map<string, SVGGElement>());
 
   useEffect(() => {
@@ -157,6 +242,15 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const depthScale = (d: number) => (dims === 3 ? 0.75 + 0.35 * ((d + 1) / 2) : 1);
   const hovered = hover ? byId.get(hover.id) : undefined;
 
+  const spots = useMemo(() => {
+    const want = projected.filter(({ e }) =>
+      e.layer === 'ideology' || e.layer === 'group' || e.layer === 'descriptor' || labelOverlays || e.id === selectedId || (q && matches(e)));
+    return placeLabels(want.map(({ e, x, y, depth }) => ({
+      e, x, y, k: depthScale(depth), forced: e.id === selectedId ? 0 : q && matches(e) ? 1 : null,
+    })), size.w, size.h, inset);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [projected, labelOverlays, selectedId, q, size.w, size.h, inset, fontEpoch]);
+
   // Keyboard: the points are a listbox with one tab stop. Arrows walk left-to-right across the map,
   // Enter or Space selects, Escape clears the selection.
   const order = useMemo(() => projected.slice().sort((a, b) => a.x - b.x || a.y - b.y).map((q) => q.e.id), [projected]);
@@ -202,7 +296,6 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
           const dim = q && !matches(e) ? 0.12 : dims === 3 ? 0.45 + 0.55 * ((depth + 1) / 2) : 1;
           const fill = colorFor(e, colorBy);
           const isSel = e.id === selectedId;
-          const showLabel = e.layer === 'ideology' || e.layer === 'group' || e.layer === 'descriptor' || labelOverlays || isSel || (q && matches(e));
           return (
             <g key={e.id} transform={`translate(${x},${y})`} opacity={dim} className="pt"
               role="option" aria-selected={isSel} aria-label={e.label} tabIndex={e.id === tabStop ? 0 : -1}
@@ -215,14 +308,23 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
               onMouseLeave={() => setHover(null)}
               onClick={(ev) => { ev.stopPropagation(); onSelect(e.id); }}>
               <Glyph e={e} fill={fill} k={k} sel={isSel} />
-              {showLabel && (
-                <text className={`lbl lbl-${e.layer}`} x={e.layer === 'group' ? 0 : 9 * k} y={4} textAnchor={e.layer === 'group' ? 'middle' : 'start'} fontSize={(e.layer === 'ideology' ? 12 : e.layer === 'group' ? 11 : 10.5) * k}>
-                  {e.label}
-                </text>
-              )}
             </g>
           );
         })}
+        </g>
+        {/* Labels sit in their own layer above every mark, so no later dot paints over a name. The points carry the accessible names. */}
+        <g className="labels" aria-hidden="true">
+          {projected.map(({ e, x, y, depth }) => {
+            const spot = spots.get(e.id);
+            if (!spot) return null;
+            const k = depthScale(depth);
+            const dim = q && !matches(e) ? 0.12 : dims === 3 ? 0.45 + 0.55 * ((depth + 1) / 2) : 1;
+            return (
+              <text key={e.id} className={`lbl lbl-${e.layer}`} x={x + spot.x} y={y + spot.y} textAnchor={spot.anchor} fontSize={LABEL_PX[e.layer] * k} opacity={dim}>
+                {e.label}
+              </text>
+            );
+          })}
         </g>
         {measuring && <Measure a={sel!} b={measuring} unit={unit} />}
       </svg>
@@ -311,8 +413,8 @@ function Grid2D({ w, h, zt, cx, cy, R, unit, axes }: { w: number; h: number; zt:
       <line x1={RULER} x2={RULER} y1={RULER} y2={h} className="ruler-edge" />
       <rect x={0} y={0} width={RULER} height={RULER} className="ruler-bg" />
 
-      {/* scale bar */}
-      <g transform={`translate(${w - 16 - barPx},${h - 30})`} className="scalebar">
+      {/* scale bar, one row above the interaction hint so the two never collide */}
+      <g transform={`translate(${w - 16 - barPx},${h - 52})`} className="scalebar">
         <line x1={0} x2={barPx} y1={0} y2={0} />
         <line x1={0} x2={0} y1={-4} y2={4} /><line x1={barPx} x2={barPx} y1={-4} y2={4} />
         <text x={barPx} y={16} textAnchor="end">{barLabel}</text>

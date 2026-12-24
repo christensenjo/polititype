@@ -12,7 +12,8 @@ body {
 button, select, input { font: inherit; color: inherit; }
 a { color: var(--ink); text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: .2em; }
 @media (hover: hover) { a:hover { text-decoration-thickness: var(--border-strong); } }
-h1, h2, h3 { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); line-height: var(--leading-tight); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); line-height: var(--leading-tight); text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
 h2 { font-size: var(--text-xl); font-stretch: var(--stretch-display); }
 h3 { font-size: var(--text-lg); }
 b { font-weight: var(--weight-semibold); }
@@ -120,13 +121,15 @@ b { font-weight: var(--weight-semibold); }
 .rk-bar span { display: block; height: 100%; }
 .rk-val { text-align: right; font-weight: var(--weight-medium); }
 .empty p { margin: var(--space-3) 0; }
-.try { padding-left: var(--space-5); line-height: var(--leading-loose); }
+.try { list-style: none; padding: 0; margin: 0; line-height: var(--leading-loose); }
 
 /* ── Stance profile chart ─────────────────────────────────── */
 .pchart { font-size: var(--text-sm); }
 .pc-group { margin: var(--space-2-5) 0 var(--space-0-5); font-family: var(--font-mono); font-size: var(--text-2xs); font-weight: var(--weight-medium); color: var(--muted); }
 .pc-row { display: grid; grid-template-columns: var(--size-chart-label) 1fr; align-items: center; }
-.pc-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: var(--space-2); }
+.compare .pc-row { grid-template-columns: var(--size-chart-label-wide) 1fr; }
+.compare .pc-foot { margin-left: var(--size-chart-label-wide); }
 .pc-track { width: 100%; height: var(--size-chart-track); }
 .pc-axis { stroke: var(--line); stroke-width: 2; }
 .pc-mid { stroke: var(--faint); }
@@ -140,16 +143,26 @@ b { font-weight: var(--weight-semibold); }
 /* ── Pages ────────────────────────────────────────────────── */
 .page { flex: 1; overflow-y: auto; padding: var(--space-6) clamp(var(--space-4), 4vw, calc(2 * var(--space-6))); }
 .page > div > h2:first-child { margin-top: 0; }
-.site-footer { margin-top: var(--space-8); padding-top: var(--space-3); border-top: 1px solid var(--line); max-width: var(--measure-lede); }
+.site-footer { margin-top: var(--space-8); padding-top: var(--space-3); border-top: var(--border-hairline) solid var(--line); max-width: var(--measure-lede); }
 .controls .site-footer { margin-top: var(--space-4); }
 .lede { max-width: var(--measure-lede); font-size: var(--text-lg); }
 .toolbar { display: flex; gap: var(--space-2-5); align-items: center; flex-wrap: wrap; margin-bottom: var(--space-4); }
 .toolbar-search { max-width: var(--size-search); }
 .toolbar-select { width: auto; }
 .gloss-grid, .group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--size-card-min), 1fr)); gap: var(--space-3); }
+.gcard { display: flex; flex-direction: column; }
 .gcard h3 { margin: 0 0 var(--space-0-5); }
+.gcard > .ds-btn:last-child { align-self: flex-start; margin-top: auto; }
+.gcard > .ds-meta { margin-bottom: var(--space-3); }
+.gcard-title, .card-title { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.card-title { margin: 0 0 var(--space-1); }
+.gcard-share, .card-title-num { font-size: var(--text-md); font-weight: var(--weight-medium); color: var(--muted); letter-spacing: 0; }
+/* Locator: the electorate bar in miniature, this group's slice in its family colour */
+.locator { position: relative; height: var(--bar-h); margin-bottom: var(--space-3); }
+.locator span { position: absolute; top: 0; bottom: 0; background: var(--chip); border-right: var(--border-strong) solid var(--panel); }
+.locator span:last-child { border-right: 0; }
+.locator .locator-here { background: var(--mark); }
 .gcard p { margin: var(--space-1-5) 0; }
-.gcard .ds-btn { margin-top: var(--space-1); }
 .card h3, .ds-card > h3:first-child { margin: 0 0 var(--space-0-5); }
 .cmp-head { display: flex; gap: var(--space-2-5); align-items: end; flex-wrap: wrap; margin-bottom: var(--space-4); }
 .picker { display: flex; flex-direction: column; gap: var(--space-1); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); min-width: var(--size-picker); }
@@ -158,8 +171,29 @@ b { font-weight: var(--weight-semibold); }
 .cmp-score .big { font-size: var(--text-display); font-weight: var(--weight-medium); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); }
 .legend-row { display: flex; align-items: center; gap: var(--space-1-5); font-size: var(--text-md); margin: var(--space-2-5) 0; }
 .legend-row .ds-dot:not(:first-child) { margin-left: var(--space-2); }
-.dl { padding-left: var(--space-5); }
-.mini { margin-bottom: var(--space-3); }
+.split { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: flex; flex-direction: column; gap: var(--space-4); }
+.cmp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); align-items: center; }
+.cmp-row-text { display: flex; flex-direction: column; gap: var(--space-1-5); min-width: 0; }
+.cmp-row-name { font-size: var(--text-base); }
+.pole-tags { display: flex; flex-wrap: wrap; gap: var(--space-1); min-width: 0; }
+.gauge { display: block; width: var(--size-gauge); height: var(--size-chart-track); overflow: visible; }
+.gauge-axis { stroke: var(--line); stroke-width: 2; }
+.gauge-tick { stroke: var(--faint); stroke-width: 1; }
+.gauge-mid { stroke: var(--line-strong); stroke-width: 1; }
+.cmp-side { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.split-side { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1-5); font-size: var(--text-md); }
+@media (max-width: 700px) {
+  /* Phones: the scale sits beside the axis name; tags and sides take the full width below. */
+  .cmp-row { row-gap: var(--space-1-5); align-items: start; }
+  .cmp-row-text { display: contents; }
+  .cmp-row-name { grid-column: 1; grid-row: 1; }
+  .cmp-row .gauge { grid-column: 2; grid-row: 1; align-self: center; }
+  .cmp-row-text > :not(.cmp-row-name) { grid-column: 1 / -1; }
+}
+.split-who { color: var(--muted); flex: none; }
+.mini + .mini { margin-top: var(--space-5); }
+.card-title + .mini { margin-top: var(--space-3); }
+.mini-name { display: flex; align-items: center; gap: var(--space-1-5); }
 .mini p { margin: 0; line-height: var(--leading-snug); }
 
 /* ── Electorate ───────────────────────────────────────────── */
@@ -195,6 +229,9 @@ table.dims th { font-family: var(--font-mono); font-size: var(--text-xs); font-w
   .cmp-grid, .two-col { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
+  .compare .pc-row { grid-template-columns: var(--size-chart-label) 1fr; }
+  .compare .pc-foot { margin-left: var(--size-chart-label); }
+  .pc-foot span:nth-child(2) { display: none; }
   .app { height: auto; min-height: 100vh; min-height: 100dvh; }
   .app-header { padding: var(--space-2) var(--space-3); }
   .app-header .ds-seg--nav { width: 100%; }
