@@ -1,0 +1,10 @@
+{
+  "src/data/ideologies.ts": {
+    "rule/ban-glyph-icon": {
+      "No emoji or text-glyph icons. Use the SVG Icon component; typographic arrows and quotes in prose are fine: usage: 'Mostly an insult from the left, aimed at the Reagan–": {
+        "count": 1,
+        "reason": "Data, verbatim: the usage note for 'neoliberal' names the globe emoji that online self-described neoliberals use. Quoting it is content, not an icon."
+      }
+    }
+  }
+}

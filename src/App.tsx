@@ -6,23 +6,38 @@ import { distance, distanceMatrix } from './lib/vectors';
 import { embedWithScale, placeOnMap, type Method } from './lib/embed';
 import { interpretAxes, type AxisInfo } from './lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER } from './lib/colors';
+import { SiteFooter } from './components/SiteFooter';
 import { MapView, type Placed } from './components/MapView';
 import { Profile } from './components/Profile';
 import { CompareView, Electorate, Glossary, Method as MethodPage } from './components/Views';
+import { Logo } from './components/Logo';
+import { Button, Checkbox, Dot, LayerMarker, Meta, Num, SearchInput, SectionLabel, SegmentedControl, Select, TabBar, TabPanel, Tabs } from './components/ui';
 
 const ANCHOR_D = distanceMatrix(ANCHORS);
 
 type Tab = 'map' | 'compare' | 'glossary' | 'electorate' | 'method';
-const OVERLAYS: { l: Layer; label: string; glyph: string }[] = [
-  { l: 'ideology', label: 'Ideologies', glyph: '●' },
-  { l: 'descriptor', label: 'Descriptor terms', glyph: '◌' },
-  { l: 'person', label: 'Politicians & pundits', glyph: '•' },
-  { l: 'policy', label: 'Policies', glyph: '◆' },
-  { l: 'group', label: 'Electorate (Pew 2026)', glyph: '◯' },
+const TABS: { value: Tab; label: string }[] = [
+  { value: 'map', label: 'Map' }, { value: 'compare', label: 'Compare' }, { value: 'glossary', label: 'Glossary' },
+  { value: 'electorate', label: 'Electorate' }, { value: 'method', label: 'Method' },
+];
+const COLOR_BY = [{ value: 'family', label: 'Ideological family' }, ...DIMENSIONS.map((d, i) => ({ value: String(i), label: `Axis: ${d.label}` }))];
+const OVERLAYS: { l: Layer; label: string }[] = [
+  { l: 'ideology', label: 'Ideologies' },
+  { l: 'descriptor', label: 'Descriptor terms' },
+  { l: 'person', label: 'Politicians & pundits' },
+  { l: 'policy', label: 'Policies' },
+  { l: 'group', label: 'Electorate (Pew 2026)' },
 ];
 
+/** `?tab=compare` opens that tab, so a tab can be linked to. */
+function initialTab(): Tab {
+  if (typeof window === 'undefined') return 'map';
+  const t = new URLSearchParams(window.location.search).get('tab');
+  return TABS.some((x) => x.value === t) ? (t as Tab) : 'map';
+}
+
 export default function App() {
-  const [tab, setTab] = useState<Tab>('map');
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [method, setMethod] = useState<Method>('umap');
   const [dims, setDims] = useState<2 | 3>(2);
   const [seed, setSeed] = useState(7);
@@ -60,105 +75,100 @@ export default function App() {
   }, [anchorPos, anchorEmb.unit, layers, joint, jointKey, method, dims, seed]);
 
   const sel = selected ? BY_ID.get(selected) : undefined;
+  const selectTab = (t: Tab) => {
+    setTab(t);
+    const url = new URL(window.location.href);
+    if (t === 'map') url.searchParams.delete('tab'); else url.searchParams.set('tab', t);
+    window.history.replaceState(null, '', url);
+  };
   const showOnMap = (id: string) => {
     const e = BY_ID.get(id)!;
     setLayers((l) => ({ ...l, [e.layer]: true }));
     setSelected(id);
-    setTab('map');
+    selectTab('map');
   };
 
   return (
-    <div className="app">
-      <header>
-        <div className="brand"><span className="logo">◎</span> Ideoscope <span className="sub">a map of American political vocabulary</span></div>
-        <nav>
-          {(['map', 'compare', 'glossary', 'electorate', 'method'] as Tab[]).map((t) => (
-            <button key={t} className={tab === t ? 'on' : ''} onClick={() => setTab(t)}>
-              {{ map: 'Map', compare: 'Compare', glossary: 'Glossary', electorate: 'Electorate', method: 'Method' }[t]}
-            </button>
-          ))}
-        </nav>
+    <Tabs className="app" value={tab} onChange={selectTab}>
+      <header className="app-header">
+        <Logo tagline="a map of American political vocabulary" />
+        <TabBar tabs={TABS} label="Sections" />
       </header>
 
-      {tab === 'map' && (
-        <main className="map-layout">
-          <aside className="controls">
-            <input className="search" placeholder="Find a term or person…" value={search} onChange={(e) => setSearch(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key !== 'Enter') return;
-                const q = search.toLowerCase();
-                const hit = ALL.find((x) => x.label.toLowerCase() === q) ?? ALL.find((x) => x.label.toLowerCase().includes(q));
-                if (hit) showOnMap(hit.id);
-              }} />
+      <TabPanel value="map" render={<main className="map-layout" />}>
+        <aside className="controls">
+          <SearchInput label="Find a term or person" placeholder="Find a term or person…" value={search} onChange={(e) => setSearch(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter') return;
+              const q = search.toLowerCase();
+              const hit = ALL.find((x) => x.label.toLowerCase() === q) ?? ALL.find((x) => x.label.toLowerCase().includes(q));
+              if (hit) showOnMap(hit.id);
+            }} />
 
-            <h5>Layers</h5>
-            {OVERLAYS.map(({ l, label, glyph }) => (
-              <label key={l} className="chk">
-                <input type="checkbox" checked={layers[l]} onChange={(e) => setLayers({ ...layers, [l]: e.target.checked })} />
-                <span className="glyph">{glyph}</span> {label} <span className="muted tiny">{ALL.filter((e) => e.layer === l).length}</span>
-              </label>
-            ))}
-            <label className="chk tiny"><input type="checkbox" checked={labelOverlays} onChange={(e) => setLabelOverlays(e.target.checked)} /> Label people & policies</label>
+          <SectionLabel as="h2">Layers</SectionLabel>
+          {OVERLAYS.map(({ l, label }) => (
+            <Checkbox key={l} checked={layers[l]} onChange={(on) => setLayers({ ...layers, [l]: on })}
+              trailing={<Meta as="span"><Num>{ALL.filter((e) => e.layer === l).length}</Num></Meta>}>
+              <span className="layer-key"><LayerMarker layer={l} /></span>{label}
+            </Checkbox>
+          ))}
+          <Checkbox size="sm" checked={labelOverlays} onChange={setLabelOverlays}>Label people & policies</Checkbox>
 
-            <h5>Projection</h5>
-            <div className="seg-ctl">
-              {(['umap', 'tsne', 'mds'] as Method[]).map((m) => (
-                <button key={m} className={method === m ? 'on' : ''} onClick={() => setMethod(m)}>{{ umap: 'UMAP', tsne: 't-SNE', mds: 'MDS' }[m]}</button>
-              ))}
-            </div>
-            <div className="seg-ctl">
-              {([2, 3] as const).map((d) => <button key={d} className={dims === d ? 'on' : ''} onClick={() => setDims(d)}>{d}D</button>)}
-            </div>
+          <SectionLabel as="h2">Projection</SectionLabel>
+          <div className="stack-sm">
+            <SegmentedControl<Method> label="Projection method" value={method} onChange={setMethod}
+              options={[{ value: 'umap', label: 'UMAP' }, { value: 'tsne', label: 't-SNE' }, { value: 'mds', label: 'MDS' }]} />
+            <SegmentedControl<2 | 3> label="Dimensions" value={dims} onChange={setDims}
+              options={[{ value: 2, label: '2D', ariaLabel: 'Two dimensions' }, { value: 3, label: '3D', ariaLabel: 'Three dimensions' }]} />
             <div className="row">
-              <button className="btn small" disabled={method === 'mds'} onClick={() => setSeed((s) => s + 1)}>↻ Re-seed</button>
-              <span className="muted tiny">seed {seed}</span>
+              <Button size="sm" icon="reseed" disabled={method === 'mds'} onClick={() => setSeed((s) => s + 1)}>Re-seed</Button>
+              <Meta as="span"><Num>seed {seed}</Num></Meta>
             </div>
-            <label className="chk tiny" title="Anchored: overlays are placed relative to the fixed ideology map. Joint: everything is embedded together.">
-              <input type="checkbox" checked={joint} onChange={(e) => setJoint(e.target.checked)} /> Joint embedding (overlays shape the map)
-            </label>
+          </div>
+          <Checkbox size="sm" checked={joint} onChange={setJoint} title="Anchored: overlays are placed relative to the fixed ideology map. Joint: everything is embedded together.">
+            Joint embedding (overlays shape the map)
+          </Checkbox>
 
-            <h5>Color by</h5>
-            <select value={String(colorBy)} onChange={(e) => setColorBy(e.target.value === 'family' ? 'family' : Number(e.target.value))}>
-              <option value="family">Ideological family</option>
-              {DIMENSIONS.map((d, i) => <option key={d.key} value={i}>Axis: {d.label}</option>)}
-            </select>
-            {colorBy === 'family' && (
-              <ul className="fam-legend">
-                {FAMILY_ORDER.map((f) => <li key={f}><span className="dot" style={{ background: FAMILY_COLOR[f] }} />{FAMILY_LABEL[f]}</li>)}
+          <SectionLabel as="h2">Color by</SectionLabel>
+          <Select label="Color points by" value={String(colorBy)} onChange={(v) => setColorBy(v === 'family' ? 'family' : Number(v))}
+            options={COLOR_BY} />
+          {colorBy === 'family' && (
+            <ul className="fam-legend">
+              {FAMILY_ORDER.map((f) => <li key={f}><Dot color={FAMILY_COLOR[f]} />{FAMILY_LABEL[f]}</li>)}
+            </ul>
+          )}
+          <Meta className="note">Colors show conventional family labels. <b>Position</b> comes only from stance similarity across {DIMENSIONS.length} axes. When a point sits far from others of its color, that is the interesting part.</Meta>
+          <SiteFooter />
+        </aside>
+
+        <section className="canvas" aria-label="Map">
+          <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={search} labelOverlays={labelOverlays} unit={unit} axes={axes} onSelect={setSelected} />
+        </section>
+
+        <aside className="detail">
+          {sel ? (
+            <Profile e={sel} onSelect={setSelected} onCompare={(id) => { setCmpA(id); setCmpB(id === 'neoliberal' ? 'socialist' : 'neoliberal'); selectTab('compare'); }} />
+          ) : (
+            <div className="empty">
+              <h2>Beyond left vs. right</h2>
+              <p>Each dot is a political term placed by how similar its <b>stances</b> are across <Num>{DIMENSIONS.length}</Num> policy and value axes, from redistribution and trade to foreign intervention, trust in experts, and civic vs. ethnic nationhood.</p>
+              <p><b>Select any point</b> to see its definition, how the word is used (and abused), its closest neighbors, and its full stance profile.</p>
+              <SectionLabel>Start with</SectionLabel>
+              <ul className="try">
+                {[['demsoc', 'Democratic socialist vs. social democrat'], ['neoliberal', 'Who is actually “neoliberal”?'], ['woke', 'What “woke” really encodes'], ['maha', 'MAHA: left-meets-right'], ['globalist', '“Globalist” and its baggage']].map(([id, t]) => (
+                  <li key={id}><Button variant="link" onClick={() => showOnMap(id)}>{t}</Button></li>
+                ))}
+                <li><Button variant="link" onClick={() => setLayers({ ...layers, person: true })}>Turn on politicians & pundits</Button></li>
+                <li><Button variant="link" onClick={() => { setCmpA('obama'); setCmpB('neoliberal'); selectTab('compare'); }}>Obama vs. neoliberalism vs. socialism</Button></li>
               </ul>
-            )}
-            <p className="tiny muted note">Colors show conventional family labels. <b>Position</b> comes only from stance similarity across {DIMENSIONS.length} axes. When a point sits far from others of its color, that is the interesting part.</p>
-          </aside>
-
-          <section className="canvas">
-            <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={search} labelOverlays={labelOverlays} unit={unit} axes={axes} onSelect={setSelected} />
-          </section>
-
-          <aside className="detail">
-            {sel ? (
-              <Profile e={sel} onSelect={setSelected} onCompare={(id) => { setCmpA(id); setCmpB(id === 'neoliberal' ? 'socialist' : 'neoliberal'); setTab('compare'); }} />
-            ) : (
-              <div className="empty">
-                <h2>Beyond left vs. right</h2>
-                <p>Each dot is a political term placed by how similar its <b>stances</b> are across {DIMENSIONS.length} policy and value axes, from redistribution and trade to foreign intervention, trust in experts, and civic vs. ethnic nationhood.</p>
-                <p><b>Click any point</b> to see its definition, how the word is used (and abused), its closest neighbors, and its full stance profile.</p>
-                <p>Try:</p>
-                <ul className="try">
-                  {[['demsoc', 'Democratic socialist vs. social democrat'], ['neoliberal', 'Who is actually “neoliberal”?'], ['woke', 'What “woke” really encodes'], ['maha', 'MAHA: left-meets-right'], ['globalist', '“Globalist” and its baggage']].map(([id, t]) => (
-                    <li key={id}><button className="link-btn" onClick={() => showOnMap(id)}>{t}</button></li>
-                  ))}
-                  <li><button className="link-btn" onClick={() => setLayers({ ...layers, person: true })}>Turn on politicians & pundits</button></li>
-                  <li><button className="link-btn" onClick={() => { setCmpA('obama'); setCmpB('neoliberal'); setTab('compare'); }}>Obama vs. neoliberalism vs. socialism</button></li>
-                </ul>
-              </div>
-            )}
-          </aside>
-        </main>
-      )}
-      {tab === 'compare' && <CompareView aId={cmpA} bId={cmpB} setA={setCmpA} setB={setCmpB} />}
-      {tab === 'glossary' && <Glossary onShow={showOnMap} />}
-      {tab === 'electorate' && <Electorate onShow={showOnMap} />}
-      {tab === 'method' && <MethodPage />}
-    </div>
+            </div>
+          )}
+        </aside>
+      </TabPanel>
+      <TabPanel value="compare" render={<main className="page" />}><CompareView aId={cmpA} bId={cmpB} setA={setCmpA} setB={setCmpB} /><SiteFooter /></TabPanel>
+      <TabPanel value="glossary" render={<main className="page" />}><Glossary onShow={showOnMap} /><SiteFooter /></TabPanel>
+      <TabPanel value="electorate" render={<main className="page" />}><Electorate onShow={showOnMap} /><SiteFooter /></TabPanel>
+      <TabPanel value="method" render={<main className="page" />}><MethodPage /><SiteFooter /></TabPanel>
+    </Tabs>
   );
 }
