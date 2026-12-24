@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Prepares a fresh Amp orb. Node.js and npm come from the orb's base image.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+echo "==> Node $(node --version), npm $(npm --version)"
+
+echo "==> Installing npm dependencies"
+time npm ci --prefer-offline --no-audit --no-fund
