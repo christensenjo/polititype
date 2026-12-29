@@ -484,7 +484,7 @@ export const IDEOLOGIES: RawEntity[] = [
   // Movements from outside US party politics, placed on the same American-vocabulary axes.
   {
     id: 'antiimperialist', label: 'Anti-imperialist', layer: 'descriptor', family: 'cross-cutting',
-    v: '. . . . . | . . . . . | . . . -2* -1 | 1 . . 1 . | . 1 . 1 . . | .',
+    v: '. . . . . | . . . . . | . . . -1 -1 | 1 . . 1 . | . 1 . 1 . . | .',
     summary: 'Opposes domination of weaker nations by powerful ones, whether through colonialism, military intervention, or economic control.',
     usage: 'Most common on the left, where it usually targets US and Western power. It also runs through anti-colonial nationalism (Mosaddegh, Nasser) and the old American right; the Anti-Imperialist League of 1898 opposed the annexation of the Philippines. Critics say some who use it oppose only Western empires (see Campism).',
     figures: ['American Anti-Imperialist League', 'Kwame Nkrumah', 'Noam Chomsky'],
@@ -509,7 +509,7 @@ export const IDEOLOGIES: RawEntity[] = [
   },
   {
     id: 'gaddafism', label: 'Third International Theory', layer: 'ideology', family: 'cross-cutting',
-    v: '2 2 2* 2 1 | 1 . . . . | 1 . . . -1 | 1 . 0 2* . | 1 2 -2* 2 . . | .',
+    v: '2 2 2* 2 1 | 1 . . . . | 1 . 2 . -1 | 1 -2 2 2* . | 1 2 -2* 2 -2 . | .',
     summary: 'Muammar Gaddafi’s doctrine from The Green Book. It rejects capitalism, communism, and representative democracy and parties in favor of direct rule through popular congresses (the “Jamahiriya”); in practice, power stayed concentrated in Gaddafi and his security services.',
     usage: 'Presented as a “third way” between capitalism and communism. It has had little following outside Libya.',
     aka: ['Gaddafism', 'Jamahiriya'],
@@ -534,7 +534,7 @@ export const IDEOLOGIES: RawEntity[] = [
   },
   {
     id: 'thirdworld', label: 'Third Worldism', layer: 'descriptor', family: 'cross-cutting',
-    v: '1 . . . . | 1 . . . 1 | . . . -1 -1 | 1 . . 1 . | . 1 . 1 . . | .',
+    v: '1 . . . . | 1 . . . 1 | . . . -1 . | 1 . . 1 . | . 1 . 1 . . | .',
     summary: 'Emphasizes the liberation and solidarity of formerly colonized and poorer nations (the “Third World”) against Western and imperial powers.',
     usage: 'It grew out of the 1955 Bandung Conference and the Non-Aligned Movement, and drew on Frantz Fanon and dependency theory. A Maoist strand holds that the main revolutionary force is in poor countries, not among Western workers.',
     figures: ['Frantz Fanon', 'Gamal Abdel Nasser', 'Non-Aligned Movement'],
@@ -542,7 +542,7 @@ export const IDEOLOGIES: RawEntity[] = [
   },
   {
     id: 'campism', label: 'Campism', layer: 'descriptor', family: 'cross-cutting',
-    v: '. . . . . | . . . . . | . . . -1 -2* | . . . 1 . | . . -1 . . -1 | .',
+    v: '. . . . . | . . . . . | . . . . -2* | . . . 1 . | . . -1 . . -1 | .',
     summary: 'Views world politics mainly as a contest between geopolitical blocs, so states that oppose one’s main adversary get sympathy regardless of their domestic conduct.',
     usage: 'A critical term from the left, originally from Trotskyists who backed a “third camp” against both the US and the USSR. It is now used for leftists who defend Russia, China, or Iran because they oppose the US, and sometimes for right-wingers sympathetic to Russia. Overlaps with “tankie.”',
     pejorative: true, confidence: 'low',
