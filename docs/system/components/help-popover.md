@@ -7,18 +7,18 @@ Built on: `@ui-sdk/react/popover` (Popover, PopoverTrigger, PopoverContent, Popo
 ## Examples
 
 ```tsx
-<HelpPopover label="What the MDS axes mean" title="What the MDS axes mean">
+<HelpPopover label="What the MDS axes mean" title="What the MDS axes mean" beside=".controls">
   <AxisKey axes={axes} />
 </HelpPopover>
 ```
 
 ## States
 
-Closed (the "?" button at rest), open (the panel beside the trigger; the trigger carries `data-open`), focus (square ink ring on the trigger).
+Closed (the "?" button at rest), open (the panel beside the trigger, or beside the `beside` ancestor; the trigger carries `data-open`), focus (square ink ring on the trigger).
 
 ## Props
 
-`label` (the trigger's accessible name), `title` (the panel's heading, which names the dialog), `children` (the panel).
+`label` (the trigger's accessible name), `title` (the panel's heading, which names the dialog), `beside` (optional CSS selector of an ancestor, such as the sidebar; the panel opens against that ancestor's right edge, level with the trigger, so it never covers the ancestor's content, and falls back to opening beside the trigger when there is less than 320px of room), `children` (the panel).
 
 ## Keyboard
 

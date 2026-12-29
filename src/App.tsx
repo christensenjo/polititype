@@ -135,7 +135,7 @@ export default function App() {
           </Checkbox>
           {axes && (
             <div className="row">
-              <HelpPopover label="What the MDS axes mean" title="What the MDS axes mean"><AxisKey axes={axes} /></HelpPopover>
+              <HelpPopover label="What the MDS axes mean" title="What the MDS axes mean" beside=".controls"><AxisKey axes={axes} /></HelpPopover>
               <Meta as="span">What the axes mean</Meta>
             </div>
           )}
