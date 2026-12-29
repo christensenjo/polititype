@@ -1,17 +1,17 @@
 import { useMemo, useState } from 'react';
 import { ALL, ANCHORS, BY_ID } from './data';
-import type { Layer } from './data/types';
+import type { Entity, Layer } from './data/types';
 import { DIMENSIONS } from './data/dimensions';
 import { distance, distanceMatrix } from './lib/vectors';
 import { embedWithScale, placeOnMap, type Method } from './lib/embed';
 import { interpretAxes, type AxisInfo } from './lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER } from './lib/colors';
 import { SiteFooter } from './components/SiteFooter';
-import { MapView, type Placed } from './components/MapView';
+import { AxisKey, MapView, type Placed } from './components/MapView';
 import { Profile } from './components/Profile';
 import { CompareView, Electorate, Glossary, Method as MethodPage } from './components/Views';
 import { Logo } from './components/Logo';
-import { Button, Checkbox, Dot, LayerMarker, Meta, Num, SearchInput, SectionLabel, SegmentedControl, Select, TabBar, TabPanel, Tabs } from './components/ui';
+import { Button, Checkbox, Dot, HelpPopover, LayerMarker, Meta, Num, SearchInput, SectionLabel, SegmentedControl, Select, TabBar, TabPanel, Tabs } from './components/ui';
 
 const ANCHOR_D = distanceMatrix(ANCHORS);
 
@@ -21,13 +21,18 @@ const TABS: { value: Tab; label: string }[] = [
   { value: 'electorate', label: 'Electorate' }, { value: 'method', label: 'Method' },
 ];
 const COLOR_BY = [{ value: 'family', label: 'Ideological family' }, ...DIMENSIONS.map((d, i) => ({ value: String(i), label: `Axis: ${d.label}` }))];
-const OVERLAYS: { l: Layer; label: string }[] = [
-  { l: 'ideology', label: 'Ideologies' },
-  { l: 'descriptor', label: 'Descriptor terms' },
-  { l: 'person', label: 'Politicians & pundits' },
-  { l: 'policy', label: 'Policies' },
-  { l: 'group', label: 'Electorate (Pew 2026)' },
+/** A layer toggle. People split into two toggles: US figures ('person') and international figures ('intl'). */
+type Overlay = Layer | 'intl';
+const overlayOf = (e: Entity): Overlay => (e.layer === 'person' && e.international ? 'intl' : e.layer);
+const OVERLAYS: { key: Overlay; layer: Layer; label: string }[] = [
+  { key: 'ideology', layer: 'ideology', label: 'Ideologies' },
+  { key: 'descriptor', layer: 'descriptor', label: 'Descriptor terms' },
+  { key: 'person', layer: 'person', label: 'US politicians & pundits' },
+  { key: 'intl', layer: 'person', label: 'International figures' },
+  { key: 'policy', layer: 'policy', label: 'Policies' },
+  { key: 'group', layer: 'group', label: 'Electorate (Pew 2026)' },
 ];
+const OVERLAY_COUNT = Object.fromEntries(OVERLAYS.map(({ key }) => [key, ALL.filter((e) => overlayOf(e) === key).length])) as Record<Overlay, number>;
 
 /** `?tab=compare` opens that tab, so a tab can be linked to. */
 function initialTab(): Tab {
@@ -43,7 +48,7 @@ export default function App() {
   const [seed, setSeed] = useState(7);
   const [joint, setJoint] = useState(false);
   const [colorBy, setColorBy] = useState<'family' | number>('family');
-  const [layers, setLayers] = useState<Record<Layer, boolean>>({ ideology: true, descriptor: true, person: false, policy: false, group: false });
+  const [layers, setLayers] = useState<Record<Overlay, boolean>>({ ideology: true, descriptor: true, person: false, intl: false, policy: false, group: false });
   const [labelOverlays, setLabelOverlays] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [search, setSearch] = useState('');
@@ -54,20 +59,20 @@ export default function App() {
   const anchorEmb = useMemo(() => embedWithScale(ANCHOR_D, { method, dims, seed }), [method, dims, seed]);
   const anchorPos = anchorEmb.Y;
 
-  const jointKey = joint ? (Object.keys(layers) as Layer[]).filter((l) => layers[l] && l !== 'ideology' && l !== 'descriptor').join(',') : '';
+  const jointKey = joint ? (Object.keys(layers) as Overlay[]).filter((l) => layers[l] && l !== 'ideology' && l !== 'descriptor').join(',') : '';
   const { points, unit, axes } = useMemo((): { points: Placed[]; unit: number | null; axes: AxisInfo[] | null } => {
-    const visible = (l: Layer) => layers[l];
+    const visible = (e: Entity) => layers[overlayOf(e)];
     if (joint) {
-      const extra = ALL.filter((e) => e.layer !== 'ideology' && e.layer !== 'descriptor' && jointKey.split(',').includes(e.layer));
+      const extra = ALL.filter((e) => e.layer !== 'ideology' && e.layer !== 'descriptor' && jointKey.split(',').includes(overlayOf(e)));
       const set = [...ANCHORS, ...extra];
       const Dset = distanceMatrix(set);
       const { Y: pos, unit } = embedWithScale(Dset, { method, dims, seed });
       const axes = unit ? interpretAxes(set, pos, unit, Dset) : null;
-      return { points: set.map((e, i) => ({ e, p: pos[i] })).filter(({ e }) => visible(e.layer)), unit, axes };
+      return { points: set.map((e, i) => ({ e, p: pos[i] })).filter(({ e }) => visible(e)), unit, axes };
     }
-    const out: Placed[] = ANCHORS.map((e, i) => ({ e, p: anchorPos[i] })).filter(({ e }) => visible(e.layer));
+    const out: Placed[] = ANCHORS.map((e, i) => ({ e, p: anchorPos[i] })).filter(({ e }) => visible(e));
     for (const e of ALL) {
-      if (e.layer === 'ideology' || e.layer === 'descriptor' || !visible(e.layer)) continue;
+      if (e.layer === 'ideology' || e.layer === 'descriptor' || !visible(e)) continue;
       out.push({ e, p: placeOnMap(ANCHORS.map((a) => distance(e, a)), anchorPos) });
     }
     const axes = anchorEmb.unit ? interpretAxes(ANCHORS, anchorPos, anchorEmb.unit, ANCHOR_D) : null;
@@ -83,7 +88,7 @@ export default function App() {
   };
   const showOnMap = (id: string) => {
     const e = BY_ID.get(id)!;
-    setLayers((l) => ({ ...l, [e.layer]: true }));
+    setLayers((l) => ({ ...l, [overlayOf(e)]: true }));
     setSelected(id);
     selectTab('map');
   };
@@ -106,10 +111,10 @@ export default function App() {
             }} />
 
           <SectionLabel as="h2">Layers</SectionLabel>
-          {OVERLAYS.map(({ l, label }) => (
-            <Checkbox key={l} checked={layers[l]} onChange={(on) => setLayers({ ...layers, [l]: on })}
-              trailing={<Meta as="span"><Num>{ALL.filter((e) => e.layer === l).length}</Num></Meta>}>
-              <span className="layer-key"><LayerMarker layer={l} /></span>{label}
+          {OVERLAYS.map(({ key, layer, label }) => (
+            <Checkbox key={key} checked={layers[key]} onChange={(on) => setLayers({ ...layers, [key]: on })}
+              trailing={<Meta as="span"><Num>{OVERLAY_COUNT[key]}</Num></Meta>}>
+              <span className="layer-key"><LayerMarker layer={layer} /></span>{label}
             </Checkbox>
           ))}
           <Checkbox size="sm" checked={labelOverlays} onChange={setLabelOverlays}>Label people & policies</Checkbox>
@@ -128,6 +133,12 @@ export default function App() {
           <Checkbox size="sm" checked={joint} onChange={setJoint} title="Anchored: overlays are placed relative to the fixed ideology map. Joint: everything is embedded together.">
             Joint embedding (overlays shape the map)
           </Checkbox>
+          {axes && (
+            <div className="row">
+              <HelpPopover label="What the MDS axes mean" title="What the MDS axes mean"><AxisKey axes={axes} /></HelpPopover>
+              <Meta as="span">What the axes mean</Meta>
+            </div>
+          )}
 
           <SectionLabel as="h2">Color by</SectionLabel>
           <Select label="Color points by" value={String(colorBy)} onChange={(v) => setColorBy(v === 'family' ? 'family' : Number(v))}
@@ -158,7 +169,8 @@ export default function App() {
                 {[['demsoc', 'Democratic socialist vs. social democrat'], ['neoliberal', 'Who is actually “neoliberal”?'], ['woke', 'What “woke” really encodes'], ['maha', 'MAHA: left-meets-right'], ['globalist', '“Globalist” and its baggage']].map(([id, t]) => (
                   <li key={id}><Button variant="link" onClick={() => showOnMap(id)}>{t}</Button></li>
                 ))}
-                <li><Button variant="link" onClick={() => setLayers({ ...layers, person: true })}>Turn on politicians & pundits</Button></li>
+                <li><Button variant="link" onClick={() => setLayers({ ...layers, person: true })}>Turn on US politicians & pundits</Button></li>
+                <li><Button variant="link" onClick={() => setLayers({ ...layers, intl: true })}>Turn on international figures</Button></li>
                 <li><Button variant="link" onClick={() => { setCmpA('obama'); setCmpB('neoliberal'); selectTab('compare'); }}>Obama vs. neoliberalism vs. socialism</Button></li>
               </ul>
             </div>

@@ -547,4 +547,12 @@ export const IDEOLOGIES: RawEntity[] = [
     usage: 'A critical term from the left, originally from Trotskyists who backed a “third camp” against both the US and the USSR. It is now used for leftists who defend Russia, China, or Iran because they oppose the US, and sometimes for right-wingers sympathetic to Russia. Overlaps with “tankie.”',
     pejorative: true, confidence: 'low',
   },
+  {
+    id: 'christdem', label: 'Christian democrat', layer: 'ideology', family: 'center-right',
+    v: '0 1 -1 1 1 | . . -1 -1 . | 2* . 1 . 2 | -1 . -1 -1 . | 2* -1 2 0 . 1 | -1',
+    summary: 'A center-right tradition rooted in Catholic and Protestant social teaching: a social market economy, a welfare state built around the family and “subsidiarity” (decisions at the lowest workable level), cooperation between employers and unions, and European integration.',
+    usage: 'It dominated postwar Western Europe through parties such as Germany’s CDU and Italy’s Christian Democracy, and remains a major force in the EU. The US has no Christian democratic party; its mix of religious social conservatism with support for unions and the welfare state does not match either American party.',
+    figures: ['Konrad Adenauer', 'Alcide De Gasperi', 'Angela Merkel'],
+    confidence: 'low',
+  },
 ];

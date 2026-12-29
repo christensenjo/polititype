@@ -74,6 +74,7 @@ Interactive primitives get their behavior and ARIA from [UI SDK](https://ui-sdk.
 | SearchInput | `input` |
 | TooltipSurface | `tooltip` (anchored to a point) |
 | Disclosure | `collapsible` |
+| HelpPopover | `popover` (dialog popup, Escape and outside-press dismissal, focus return) |
 
 `@ui-sdk/core/layer.css` is imported first in `src/index.css`. It declares the `ui-sdk` cascade layer, so any unlayered rule here wins over it; it only hides closed content and the hidden native inputs form controls carry. Popups (Select's list, the tooltip) render in the browser's top layer, in place, without a portal, so they set their own font and colour instead of inheriting them.
 

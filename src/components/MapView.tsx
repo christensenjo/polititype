@@ -6,7 +6,7 @@ import { DIMENSIONS } from '../data/dimensions';
 import { affinity, distance, rankAgainst } from '../lib/vectors';
 import { ANCHORS } from '../data';
 import type { AxisInfo } from '../lib/axes';
-import { Button, Card, Disclosure, Dot, Icon, Num, TooltipSurface } from './ui';
+import { Button, Card, Dot, Icon, Num, TooltipSurface } from './ui';
 
 export interface Placed { e: Entity; p: number[] }
 
@@ -331,7 +331,6 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
         {measuring && <Measure a={sel!} b={measuring} unit={unit} />}
       </svg>
       {colorBy !== 'family' && <DimLegend i={colorBy} />}
-      {axes && <AxisKey axes={axes} />}
       <div className="map-btns">
         <Button size="sm" icon="recenter" onClick={resetView} title="Reset pan & zoom (or double-click empty space)">Recenter</Button>
         {dims === 3 && <Button size="sm" icon={spin ? 'pause' : 'rotate'} onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</Button>}
@@ -515,24 +514,22 @@ function Tooltip({ e, x, y, onDismiss }: { e: Entity; x: number; y: number; onDi
   );
 }
 
-/** Key explaining what each MDS axis means, derived from correlations with the stance axes. */
-function AxisKey({ axes }: { axes: AxisInfo[] }) {
+/** Explains what each MDS axis means, derived from correlations with the stance axes. Shown in the Projection explainer. */
+export function AxisKey({ axes }: { axes: AxisInfo[] }) {
   return (
-    <Card elevation="pop" inset="sm" className="axis-key">
-      <Disclosure summary="What the MDS axes mean" defaultOpen>
-        {axes.map((a, k) => (
-          <div key={k} className="ak-row">
-            <div className="ak-head"><b>Dim {k + 1}</b> <span className="muted">{k === 0 ? '(horizontal)' : k === 1 ? '(vertical)' : '(depth)'} · explains <Num>{Math.round(a.share * 100)}%</Num> of stance variation</span></div>
-            <div className="ak-poles"><span>{a.low.join(' · ')}</span><span className="ak-arrow"><Icon name="arrows-h" size="sm" /></span><span>{a.high.join(' · ')}</span></div>
-            <div className="ak-terms muted">e.g. {a.lowTerms.join(', ')} ⟷ {a.highTerms.join(', ')}</div>
-            <div className="ak-top muted" title="Correlation between this MDS axis and each stance axis">
-              {a.top.map((t) => `${t.label} ${t.r > 0 ? '+' : '−'}${Math.abs(t.r).toFixed(2)}`).join(' · ')}
-            </div>
+    <>
+      {axes.map((a, k) => (
+        <div key={k} className="ak-row">
+          <div className="ak-head"><b>Dim {k + 1}</b> <span className="muted">{k === 0 ? '(horizontal)' : k === 1 ? '(vertical)' : '(depth)'} · explains <Num>{Math.round(a.share * 100)}%</Num> of stance variation</span></div>
+          <div className="ak-poles"><span>{a.low.join(' · ')}</span><span className="ak-arrow"><Icon name="arrows-h" size="sm" /></span><span>{a.high.join(' · ')}</span></div>
+          <div className="ak-terms muted">e.g. {a.lowTerms.join(', ')} ⟷ {a.highTerms.join(', ')}</div>
+          <div className="ak-top muted" title="Correlation between this MDS axis and each stance axis">
+            {a.top.map((t) => `${t.label} ${t.r > 0 ? '+' : '−'}${Math.abs(t.r).toFixed(2)}`).join(' · ')}
           </div>
-        ))}
-        <p className="ak-note muted">Labels are computed from the data: the stance axes each dimension correlates with most. Which end is “low” is arbitrary.</p>
-      </Disclosure>
-    </Card>
+        </div>
+      ))}
+      <p className="ak-note muted">Labels are computed from the data: the stance axes each dimension correlates with most. Which end is “low” is arbitrary.</p>
+    </>
   );
 }
 

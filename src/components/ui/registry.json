@@ -191,6 +191,17 @@
       ]
     },
     {
+      "id": "help-popover",
+      "name": "HelpPopover",
+      "source": "src/components/ui/Popover.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/popover: Popover, PopoverTrigger, PopoverContent, PopoverTitle (dialog popover, Escape and outside-press dismissal, focus return)",
+      "doc": "docs/system/components/help-popover.md",
+      "replacesLegacy": [
+        "default-open MDS axis key card over the map"
+      ]
+    },
+    {
       "id": "icon",
       "name": "Icon",
       "source": "src/components/ui/Icon.tsx",

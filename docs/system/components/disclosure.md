@@ -1,17 +1,15 @@
 # Disclosure
 
-A summary line that shows and hides the content under it, drawn like a `<details>` summary: a small triangle marker and semibold text. Used for the MDS axis key on the map.
+A summary line that shows and hides the content under it, drawn like a `<details>` summary: a small triangle marker and semibold text. Not used on a screen at the moment; the MDS axis key moved to a HelpPopover.
 
 Built on: `@ui-sdk/react/collapsible` (Collapsible, CollapsibleTrigger, CollapsiblePanel), the WAI-ARIA disclosure pattern.
 
 ## Examples
 
 ```tsx
-<Card elevation="pop" inset="sm" className="axis-key">
-  <Disclosure summary="What the MDS axes mean" defaultOpen>
-    {rows}
-  </Disclosure>
-</Card>
+<Disclosure summary="Show details">
+  {rows}
+</Disclosure>
 ```
 
 ## States

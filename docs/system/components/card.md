@@ -7,7 +7,6 @@ An enamel panel with a hairline edge.
 ```tsx
 <Card as="article" className="gcard" selected={on}>…</Card>
 <Card elevation="pop" inset="sm" className="dim-legend">…</Card>
-<Card elevation="pop" inset="sm" className="axis-key"><Disclosure summary="What the MDS axes mean" defaultOpen>…</Disclosure></Card>
 ```
 
 ## Variants

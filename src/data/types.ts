@@ -29,6 +29,8 @@ export interface RawEntity {
   confidence?: 'high' | 'medium' | 'low';
   role?: string; // people: role; policies: status
   years?: string;
+  /** people: a non-US figure. Absent means a US figure. */
+  international?: boolean;
   share?: number; // electorate groups: % of US adults
   extra?: string; // group: party lean / stats
 }
