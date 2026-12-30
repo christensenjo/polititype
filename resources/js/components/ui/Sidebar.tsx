@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible';
 import { Dialog, DialogBackdrop, DialogContent } from '@ui-sdk/react/dialog';
 import { Button } from './Button';
@@ -85,16 +85,6 @@ export function SidebarTrigger({ controls, state }: { controls: string; state: S
   );
 }
 
-/** A titled group in the sidebar, such as the page links. Its title is a section tag. */
-export function SidebarGroup({ title, children }: { title: string; children?: ReactNode }) {
-  return (
-    <section className="ds-sidebar-group">
-      <h2 className="ds-sidebar-group-title">{title}</h2>
-      {children}
-    </section>
-  );
-}
-
 /**
  * A sidebar group whose title shows and hides its contents. Built on @ui-sdk/react/collapsible: the title is a
  * button with aria-expanded inside a heading, and a closed panel leaves the page and the tab order.
@@ -112,34 +102,5 @@ export function SidebarSection({ title, open, onOpenChange, children }: {
       </h2>
       <CollapsiblePanel className="ds-sidebar-section-panel">{children}</CollapsiblePanel>
     </Collapsible>
-  );
-}
-
-export interface SidebarNavItem<T extends string> { value: T; label: string; href: string }
-
-/**
- * Links between pages. Each is a real link, so it opens in a new tab or window as usual; a plain click calls
- * `onNavigate` instead of loading the page. The current page carries aria-current="page".
- */
-export function SidebarNav<T extends string>({ label, items, current, onNavigate }: {
-  label: string; items: SidebarNavItem<T>[]; current: T; onNavigate: (value: T) => void;
-}) {
-  const click = (ev: MouseEvent<HTMLAnchorElement>, value: T) => {
-    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    ev.preventDefault();
-    onNavigate(value);
-  };
-  return (
-    <nav aria-label={label}>
-      <ul className="ds-sidebar-nav">
-        {items.map((it) => (
-          <li key={it.value}>
-            <a href={it.href} className="ds-sidebar-link" aria-current={it.value === current ? 'page' : undefined} onClick={(ev) => click(ev, it.value)}>
-              {it.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
   );
 }

@@ -15,7 +15,7 @@ import { useExplore } from './useExplore';
 import { onPagePop, pageAt, PAGES, pushPage, type Page } from '../lib/pages';
 import {
   Button, Checkbox, Dot, HEADINGS, HelpDialog, LayerMarker, Meta, Num, SearchInput, SegmentedControl, Select,
-  Sidebar, SidebarGroup, SidebarNav, SidebarSection, SidebarTrigger, useSidebar,
+  PageNav, Sidebar, SidebarSection, SidebarTrigger, useSidebar,
 } from './ui';
 
 /** A layer toggle. People split into two toggles: US figures ('person') and international figures ('intl'). */
@@ -174,7 +174,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
       frame={extra?.frame} actions={extra?.actions} />
   );
 
-  const search = page === 'map' && (
+  const search = (
     <SearchInput label="Find a term or person" placeholder="Find a term or person…" value={query} onChange={(e) => setQuery(e.target.value)}
       onKeyDown={(e) => {
         if (e.key !== 'Enter') return;
@@ -185,14 +185,9 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   );
 
   return (
-    <div className="app" ref={appRef} data-page={page} data-headings={HEADINGS} data-sidebar={sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
-      <Sidebar id="sidebar" label="Sidebar" state={sidebar}
-        header={<><Logo />{search}</>}>
-        <SidebarGroup title="Pages">
-          <SidebarNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
-        </SidebarGroup>
-        {page === 'map' && (
-          <>
+    <div className="app" ref={appRef} data-page={page} data-headings={HEADINGS} data-sidebar={page !== 'map' ? 'none' : sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
+      {page === 'map' && (
+        <Sidebar id="sidebar" label="Sidebar" state={sidebar} header={<><Logo />{search}</>}>
             <SidebarSection title="Layers" {...section('layers')}>
               {OVERLAYS.map(({ key, layer, label }) => (
                 <Checkbox key={key} checked={layers[key]} onChange={(on) => setLayers({ ...layers, [key]: on })}
@@ -241,15 +236,15 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
               ) : <AxisColorLegend i={colorBy} />}
               <Meta className="note">Colors show conventional family labels. <b>Position</b> comes only from stance similarity across {DIMENSIONS.length} axes. When a point sits far from others of its color, that is the interesting part.</Meta>
             </SidebarSection>
-          </>
-        )}
-      </Sidebar>
+        </Sidebar>
+      )}
 
       <div className="app-main">
         <header className="page-header" ref={headerRef}>
-          <SidebarTrigger controls="sidebar" state={sidebar} />
+          {page === 'map' ? <SidebarTrigger controls="sidebar" state={sidebar} /> : <Logo />}
           <span className="page-header-sep" aria-hidden />
-          <h1 className="page-title">{title}</h1>
+          <PageNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
+          <h1 className="visually-hidden">{title}</h1>
         </header>
         {page === 'map' && (
           <main className="map-layout">

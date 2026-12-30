@@ -19,24 +19,23 @@ h3 { font-size: var(--text-lg); }
 b { font-weight: var(--weight-semibold); }
 .muted { color: var(--muted); }
 
-/* ── Shell: the page fills the viewport; the sidebar floats over it as an inset panel ── */
+/* ── Shell: the page fills the viewport. Only the map has a sidebar, floating over it as an inset panel ── */
 .app { position: relative; height: 100vh; height: 100dvh; overflow: hidden; }
 .app-main { position: absolute; inset: 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-/* Beside an expanded sidebar, pages start after it; the map alone runs underneath. */
-.page, .explore-page { transition: margin-left var(--motion-panel); }
-.app[data-sidebar="expanded"] :is(.page, .explore-page) { margin-left: calc(var(--size-sidebar) + var(--panel-gap)); }
-/* The page header: the sidebar trigger, a rule, the page title. A slim inset bar sized to its content, above the page,
+/* The page header: the sidebar trigger (the logo on pages without a sidebar), a rule, the page links. A slim inset bar sized to its content, above the page,
    and floating over the map's top edge on the map, where the map's frame starts below it. */
 .page-header {
   flex: none; align-self: flex-start; z-index: 2; display: flex; align-items: center; gap: var(--space-2);
-  margin: var(--panel-gap); padding: var(--space-0-5) var(--space-3) var(--space-0-5) var(--space-0-5);
+  min-height: calc(var(--control-h-md) + 2 * var(--space-0-5) + 2 * var(--border-hairline));
+  margin: var(--panel-gap); padding: var(--space-0-5);
   background: var(--panel); border: var(--border-hairline) solid var(--line); border-radius: var(--radius-panel); box-shadow: var(--shadow-pop);
   transition: margin-left var(--motion-panel);
 }
 .app[data-sidebar="expanded"] .page-header { margin-left: calc(var(--size-sidebar) + 2 * var(--panel-gap)); }
 .app[data-page="map"] .page-header { position: absolute; top: 0; left: 0; }
 .page-header-sep { width: var(--border-hairline); height: var(--icon-md); background: var(--line); }
-.page-title { margin: 0; font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--weight-medium); letter-spacing: normal; font-stretch: normal; }
+.page-header .logo { padding-left: var(--space-2); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .error-page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 .error-page > header { padding: var(--space-3) var(--space-4); background: var(--panel); border-bottom: var(--border-hairline) solid var(--line); }
 .logo { display: flex; align-items: center; gap: var(--space-2-5); min-width: 0; }
@@ -364,4 +363,4 @@ table.dims th { font-family: var(--font-mono); font-size: var(--text-xs); font-w
 .explore-finished h3 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-semibold); }
 .explore-finished p { margin: 0; line-height: var(--leading-relaxed); }
 .explore-finished .row { flex-wrap: wrap; }
-@media (prefers-reduced-motion: reduce) { .page, .explore-page, .page-header, .detail { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .page-header, .detail { transition: none; } }

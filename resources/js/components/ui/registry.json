@@ -46,10 +46,22 @@
       "exports": [
         "Sidebar",
         "SidebarTrigger",
-        "SidebarGroup",
         "SidebarSection",
-        "SidebarNav",
         "useSidebar"
+      ]
+    },
+    {
+      "id": "page-nav",
+      "name": "PageNav",
+      "source": "resources/js/components/ui/PageNav.tsx",
+      "status": "stable",
+      "builtOn": "Native links with aria-current for the tabs; @ui-sdk/react/select through Select for the phone menu",
+      "doc": "docs/system/components/page-nav.md",
+      "replacesLegacy": [
+        "SidebarNav page links in a Pages sidebar group"
+      ],
+      "exports": [
+        "PageNav"
       ]
     },
     {

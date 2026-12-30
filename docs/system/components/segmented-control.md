@@ -1,6 +1,6 @@
 # SegmentedControl
 
-One choice from a short set, drawn as an enamel segment raised on a brushed track. Pages are links in the [Sidebar](sidebar.md), not segments.
+One choice from a short set, drawn as an enamel segment raised on a brushed track. Page links look like segments but are links: see [PageNav](page-nav.md).
 
 Built on: `@ui-sdk/react/segmented-control` (SegmentedControl, SegmentedControlItem), a radio group.
 

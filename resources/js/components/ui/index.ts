@@ -1,7 +1,8 @@
 export { Button, type ButtonProps } from './Button';
 export { Icon, LayerMarker, type IconName } from './Icon';
 export { SegmentedControl, type SegmentOption } from './SegmentedControl';
-export { Sidebar, SidebarGroup, SidebarNav, SidebarSection, SidebarTrigger, useSidebar, type SidebarNavItem, type SidebarState } from './Sidebar';
+export { Sidebar, SidebarSection, SidebarTrigger, useSidebar, type SidebarState } from './Sidebar';
+export { PageNav, type PageNavItem } from './PageNav';
 export { Checkbox, KeyInput, Select, SearchInput, TextArea } from './Field';
 export { ScoreSlider } from './Slider';
 export { Text, Meta, Num, SectionLabel, Badge, Dot, HEADINGS, type HeadingStyle } from './Text';
