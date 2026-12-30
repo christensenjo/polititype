@@ -1,0 +1,240 @@
+{
+  "$comment": "Canonical Polititype components. Read by scripts/check-system.mjs (rule/unregistered-ui, trap/native-control, rule/component-override). Docs: docs/system/components/<id>.md. builtOn names the UI SDK (@ui-sdk/react, Apache-2.0) component a primitive takes its behavior and ARIA from.",
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "source": "resources/js/components/ui/Button.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/button: Button (press, disabled, pending)",
+      "doc": "docs/system/components/button.md",
+      "replacesLegacy": [
+        ".btn",
+        ".btn.small",
+        ".btn.ghost",
+        ".link-btn",
+        ".map-btns button",
+        "raw <button>",
+        "Electorate stacked-bar native <button> segments (variant mark)"
+      ]
+    },
+    {
+      "id": "segmented-control",
+      "name": "SegmentedControl",
+      "source": "resources/js/components/ui/SegmentedControl.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/segmented-control: SegmentedControl, SegmentedControlItem (radio group, roving focus)",
+      "doc": "docs/system/components/segmented-control.md",
+      "replacesLegacy": [
+        ".seg-ctl",
+        "nav button.on",
+        "hand-rolled radiogroup (roving tabindex, arrow keys)"
+      ]
+    },
+    {
+      "id": "tab-bar",
+      "name": "TabBar",
+      "source": "resources/js/components/ui/Tabs.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/tabs: Tabs, TabsList, TabsTab, TabsPanel (tabs pattern, roving focus, aria-selected, aria-controls)",
+      "doc": "docs/system/components/segmented-control.md",
+      "replacesLegacy": [
+        "header nav buttons",
+        "hand-rolled tablist (roving tabindex, arrow keys)",
+        "role=\"tabpanel\" <main> in App"
+      ],
+      "exports": [
+        "Tabs",
+        "TabBar",
+        "TabPanel"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "source": "resources/js/components/ui/Field.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/checkbox: Checkbox (role checkbox, aria-checked, hidden form input)",
+      "doc": "docs/system/components/checkbox.md",
+      "replacesLegacy": [
+        ".chk",
+        "raw <input type=checkbox>",
+        "native <input type=checkbox> drawn with appearance: none"
+      ]
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "source": "resources/js/components/ui/Field.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/select: Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem (select-only combobox, listbox popup, typeahead)",
+      "doc": "docs/system/components/select.md",
+      "replacesLegacy": [
+        "raw <select>",
+        "native <select> with <option>/<optgroup> children"
+      ]
+    },
+    {
+      "id": "search-input",
+      "name": "SearchInput",
+      "source": "resources/js/components/ui/Field.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/input: Input (native search input)",
+      "doc": "docs/system/components/search-input.md",
+      "replacesLegacy": [
+        ".search",
+        "raw <input>"
+      ]
+    },
+    {
+      "id": "text",
+      "name": "Text",
+      "source": "resources/js/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/text.md",
+      "replacesLegacy": [
+        "ad hoc <p> font sizes"
+      ]
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "source": "resources/js/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/text.md",
+      "replacesLegacy": [
+        ".tiny.muted",
+        ".muted.tiny"
+      ]
+    },
+    {
+      "id": "num",
+      "name": "Num",
+      "source": "resources/js/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/text.md",
+      "replacesLegacy": [
+        "proportional numbers"
+      ]
+    },
+    {
+      "id": "section-label",
+      "name": "SectionLabel",
+      "source": "resources/js/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/section-label.md",
+      "replacesLegacy": [
+        ".controls h5",
+        "h4 (uppercase)",
+        ".pc-group (uppercase)"
+      ]
+    },
+    {
+      "id": "badge",
+      "name": "Badge",
+      "source": "resources/js/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/badge.md",
+      "replacesLegacy": [
+        ".badge",
+        ".badge.warn",
+        ".badge.conf-low",
+        ".rk-core"
+      ]
+    },
+    {
+      "id": "dot",
+      "name": "Dot",
+      "source": "resources/js/components/ui/Text.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/badge.md",
+      "replacesLegacy": [
+        ".dot",
+        ".sw",
+        ".na-dot"
+      ]
+    },
+    {
+      "id": "card",
+      "name": "Card",
+      "source": "resources/js/components/ui/Surface.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/card.md",
+      "replacesLegacy": [
+        ".card",
+        ".gcard",
+        ".dim-legend panel",
+        ".axis-key panel"
+      ]
+    },
+    {
+      "id": "tooltip-surface",
+      "name": "TooltipSurface",
+      "source": "resources/js/components/ui/Surface.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/tooltip: Tooltip, TooltipContent (controlled, anchored to a point, Escape dismisses)",
+      "doc": "docs/system/components/tooltip.md",
+      "replacesLegacy": [
+        ".tooltip",
+        "position: fixed readout at pointer + 14px"
+      ]
+    },
+    {
+      "id": "help-dialog",
+      "name": "HelpDialog",
+      "source": "resources/js/components/ui/Dialog.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/dialog: Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle, DialogDescription, DialogClose (modal dialog, focus trap, Escape and backdrop dismissal, focus return)",
+      "doc": "docs/system/components/help-dialog.md",
+      "replacesLegacy": [
+        "default-open MDS axis key card over the map",
+        "Disclosure (collapsible axis key)"
+      ]
+    },
+    {
+      "id": "icon",
+      "name": "Icon",
+      "source": "resources/js/components/ui/Icon.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/icon.md",
+      "replacesLegacy": [
+        "text glyph icons (recenter, re-seed, swap, layer keys)"
+      ]
+    },
+    {
+      "id": "layer-marker",
+      "name": "LayerMarker",
+      "source": "resources/js/components/ui/Icon.tsx",
+      "status": "stable",
+      "doc": "docs/system/components/icon.md",
+      "replacesLegacy": [
+        ".chk .glyph"
+      ]
+    },
+    {
+      "id": "logo",
+      "name": "Logo",
+      "source": "resources/js/components/Logo.tsx",
+      "status": "stable (mark J2)",
+      "doc": "docs/system/components/logo.md",
+      "replacesLegacy": [
+        ".brand",
+        ".brand .logo",
+        "emoji data-URL favicon"
+      ]
+    },
+    {
+      "id": "ui-foundation",
+      "name": "ui-foundation",
+      "status": "infrastructure",
+      "files": [
+        "resources/js/components/ui/index.ts",
+        "resources/js/components/ui/ui.css",
+        "resources/js/components/ui/registry.json"
+      ],
+      "replacesLegacy": [
+        "component rules in src/index.css"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+[
+  {
+    "key": "redist",
+    "label": "Redistribution",
+    "group": "Economy",
+    "neg": "Low taxes, minimal transfers",
+    "pos": "Tax the rich, redistribute",
+    "short": [
+      "low taxes",
+      "redistribution"
+    ]
+  },
+  {
+    "key": "reg",
+    "label": "Market regulation",
+    "group": "Economy",
+    "neg": "Deregulate, let markets work",
+    "pos": "Regulate business heavily",
+    "short": [
+      "deregulation",
+      "regulation"
+    ]
+  },
+  {
+    "key": "owner",
+    "label": "Public ownership",
+    "group": "Economy",
+    "neg": "Private property & enterprise",
+    "pos": "Social/collective ownership of industry",
+    "short": [
+      "private enterprise",
+      "public ownership"
+    ]
+  },
+  {
+    "key": "welfare",
+    "label": "Safety net",
+    "group": "Economy",
+    "neg": "Shrink entitlements",
+    "pos": "Universal, expansive programs",
+    "short": [
+      "lean safety net",
+      "big safety net"
+    ]
+  },
+  {
+    "key": "labor",
+    "label": "Organized labor",
+    "group": "Economy",
+    "neg": "Right-to-work, weaker unions",
+    "pos": "Pro-union, worker power",
+    "short": [
+      "anti-union",
+      "pro-union"
+    ]
+  },
+  {
+    "key": "protect",
+    "label": "Trade protectionism",
+    "group": "Economy",
+    "neg": "Free trade",
+    "pos": "Tariffs, protect domestic industry",
+    "short": [
+      "free trade",
+      "protectionism"
+    ]
+  },
+  {
+    "key": "immig",
+    "label": "Immigration restriction",
+    "group": "Society",
+    "neg": "Open, expansive immigration",
+    "pos": "Restrict, deport, secure borders",
+    "short": [
+      "open immigration",
+      "restrict immigration"
+    ]
+  },
+  {
+    "key": "lgbt",
+    "label": "LGBTQ & gender progressivism",
+    "group": "Society",
+    "neg": "Traditional sex/gender norms",
+    "pos": "Expansive LGBTQ & trans rights",
+    "short": [
+      "traditional gender norms",
+      "LGBTQ rights"
+    ]
+  },
+  {
+    "key": "abort",
+    "label": "Abortion rights",
+    "group": "Society",
+    "neg": "Pro-life, restrict abortion",
+    "pos": "Pro-choice, protect access",
+    "short": [
+      "pro-life",
+      "pro-choice"
+    ]
+  },
+  {
+    "key": "race",
+    "label": "Race-conscious politics",
+    "group": "Society",
+    "neg": "Colorblind; reject systemic-racism frame",
+    "pos": "Systemic racism frame, race-conscious remedies",
+    "short": [
+      "colorblind",
+      "race-conscious"
+    ]
+  },
+  {
+    "key": "relig",
+    "label": "Religion in public life",
+    "group": "Society",
+    "neg": "Strict secularism",
+    "pos": "Faith shapes law & culture",
+    "short": [
+      "secular",
+      "religious"
+    ]
+  },
+  {
+    "key": "guns",
+    "label": "Gun rights",
+    "group": "Society",
+    "neg": "Strict gun control",
+    "pos": "Expansive 2nd Amendment rights",
+    "short": [
+      "gun control",
+      "gun rights"
+    ]
+  },
+  {
+    "key": "police",
+    "label": "Law & order",
+    "group": "Security & world",
+    "neg": "Decarcerate, shrink policing",
+    "pos": "Tough on crime, more policing",
+    "short": [
+      "decarceration",
+      "law & order"
+    ]
+  },
+  {
+    "key": "hawk",
+    "label": "Military interventionism",
+    "group": "Security & world",
+    "neg": "Anti-war, restraint",
+    "pos": "Hawkish, use force abroad",
+    "short": [
+      "military restraint",
+      "hawkish"
+    ]
+  },
+  {
+    "key": "multi",
+    "label": "Alliances & int’l institutions",
+    "group": "Security & world",
+    "neg": "Go it alone, quit NATO/UN",
+    "pos": "NATO, UN, multilateral order",
+    "short": [
+      "go-it-alone",
+      "multilateral"
+    ]
+  },
+  {
+    "key": "nation",
+    "label": "Nation-first identity",
+    "group": "Power & identity",
+    "neg": "Cosmopolitan, universalist",
+    "pos": "Nationalist, nation above all",
+    "short": [
+      "cosmopolitan",
+      "nationalist"
+    ]
+  },
+  {
+    "key": "civlib",
+    "label": "Civil liberties",
+    "group": "Power & identity",
+    "neg": "Security state, surveillance OK",
+    "pos": "Limit state power over individuals",
+    "short": [
+      "security state",
+      "civil liberties"
+    ]
+  },
+  {
+    "key": "central",
+    "label": "Federal centralization",
+    "group": "Power & identity",
+    "neg": "States’ rights, localism",
+    "pos": "Strong central/federal government",
+    "short": [
+      "localism",
+      "centralized power"
+    ]
+  },
+  {
+    "key": "popul",
+    "label": "Anti-establishment",
+    "group": "Power & identity",
+    "neg": "Trusts existing elites & parties",
+    "pos": "People vs. corrupt elites",
+    "short": [
+      "pro-establishment",
+      "anti-establishment"
+    ]
+  },
+  {
+    "key": "climate",
+    "label": "Climate action",
+    "group": "Power & identity",
+    "neg": "Skeptical, pro-fossil fuels",
+    "pos": "Aggressive decarbonization",
+    "short": [
+      "pro-fossil fuel",
+      "climate action"
+    ]
+  },
+  {
+    "key": "trad",
+    "label": "Cultural traditionalism",
+    "group": "Temperament",
+    "neg": "Change norms, question tradition",
+    "pos": "Preserve tradition, family, faith",
+    "short": [
+      "cultural change",
+      "traditionalist"
+    ]
+  },
+  {
+    "key": "radical",
+    "label": "Radical change",
+    "group": "Temperament",
+    "neg": "Incremental, status quo",
+    "pos": "Revolutionary / tear it down",
+    "short": [
+      "incremental",
+      "radical change"
+    ]
+  },
+  {
+    "key": "demo",
+    "label": "Liberal-democratic pluralism",
+    "group": "Temperament",
+    "neg": "Authoritarian, illiberal",
+    "pos": "Elections, checks & balances, pluralism",
+    "short": [
+      "illiberal",
+      "pluralist"
+    ]
+  },
+  {
+    "key": "corp",
+    "label": "Corporate skepticism",
+    "group": "Temperament",
+    "neg": "Pro-business",
+    "pos": "Hostile to big corporations",
+    "short": [
+      "pro-business",
+      "anti-corporate"
+    ]
+  },
+  {
+    "key": "speech",
+    "label": "Free-speech maximalism",
+    "group": "Temperament",
+    "neg": "Speech norms, moderation OK",
+    "pos": "Anti-“cancel culture,” minimal limits",
+    "short": [
+      "speech norms",
+      "free-speech absolutist"
+    ]
+  },
+  {
+    "key": "expert",
+    "label": "Trust in experts",
+    "group": "Temperament",
+    "neg": "Distrust experts, media, science bodies",
+    "pos": "Technocratic, trusts institutions",
+    "short": [
+      "distrust experts",
+      "trust experts"
+    ]
+  },
+  {
+    "key": "ethno",
+    "label": "Ethnic nationhood",
+    "group": "Power & identity",
+    "neg": "Civic/creedal: anyone can be American",
+    "pos": "Nation defined by race, ethnicity or religion",
+    "short": [
+      "civic nationhood",
+      "ethnic nationhood"
+    ]
+  }
+]

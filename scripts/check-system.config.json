@@ -1,12 +1,13 @@
 {
   "include": [
-    "src"
+    "resources/js",
+    "resources/css"
   ],
   "tokenSources": [
-    "src/styles/tokens.css"
+    "resources/css/tokens.css"
   ],
-  "uiDir": "src/components/ui",
-  "registry": "src/components/ui/registry.json",
+  "uiDir": "resources/js/components/ui",
+  "registry": "resources/js/components/ui/registry.json",
   "driftList": "scripts/ui-drift.tsv",
   "allowlist": "scripts/check-allowlist.json",
   "sharedTokens": [

@@ -1,9 +1,49 @@
 #!/usr/bin/env bash
-# Prepares a fresh Amp orb. Node.js and npm come from the orb's base image.
+# Prepares a fresh Amp orb for this Laravel for Rust + Inertia React app. Safe to re-run.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-echo "==> Node $(node --version), npm $(npm --version)"
+SUDO=""
+if [ "$(id -u)" -ne 0 ] && command -v sudo >/dev/null 2>&1; then SUDO="sudo"; fi
 
-echo "==> Installing npm dependencies"
-time npm ci --prefer-offline --no-audit --no-fund
+echo "==> System packages (C toolchain, pkg-config)"
+if ! command -v cc >/dev/null 2>&1 || ! command -v pkg-config >/dev/null 2>&1 || ! command -v curl >/dev/null 2>&1; then
+  $SUDO apt-get update -y
+  $SUDO apt-get install -y --no-install-recommends build-essential pkg-config ca-certificates curl
+fi
+
+echo "==> Rust (stable, 1.99+, with rustfmt and clippy)"
+if ! command -v rustup >/dev/null 2>&1 && [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+fi
+# shellcheck source=/dev/null
+source "$HOME/.cargo/env"
+rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+rustup default stable
+rustc --version
+cargo --version
+
+echo "==> Node.js 24+"
+node_major() { node --version 2>/dev/null | sed -E 's/^v([0-9]+).*/\1/' || echo 0; }
+if [ "$(node_major)" -lt 24 ] 2>/dev/null || ! command -v node >/dev/null 2>&1; then
+  curl -fsSL https://deb.nodesource.com/setup_24.x | $SUDO -E bash -
+  $SUDO apt-get install -y nodejs
+fi
+echo "    Node $(node --version), npm $(npm --version)"
+
+echo "==> npm dependencies"
+npm ci --prefer-offline --no-audit --no-fund
+
+echo "==> .env"
+[ -f .env ] || cp .env.example .env
+
+echo "==> Compiling the application and its tests"
+cargo build --all-targets
+
+echo "==> Application key"
+if ! grep -Eq '^APP_KEY=.+' .env; then
+  cargo run --quiet -- key:generate
+fi
+
+echo "==> Frontend assets"
+npm run build

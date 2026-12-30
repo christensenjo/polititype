@@ -1,0 +1,442 @@
+[
+  {
+    "id": "m4a",
+    "label": "Medicare for All",
+    "layer": "policy",
+    "family": "far-left",
+    "role": "Proposed (Sanders/Jayapal bills)",
+    "v": "1 1 2* 2* 1 | . . . . . | . . . . . | . . 2 . . | . 1 . 2 . . | .",
+    "summary": "Single-payer national health insurance that replaces private insurance.",
+    "confidence": "medium"
+  },
+  {
+    "id": "publicoption",
+    "label": "Public option",
+    "layer": "policy",
+    "family": "center-left",
+    "role": "Proposed; dropped from ACA in 2009",
+    "v": "1 1 1 1* . | . . . . . | . . . . . | . . 1 . . | . -1 . 1 . 1 | .",
+    "summary": "A government insurance plan that competes alongside private plans.",
+    "confidence": "medium"
+  },
+  {
+    "id": "aca",
+    "label": "Affordable Care Act",
+    "layer": "policy",
+    "family": "center-left",
+    "role": "Law since 2010; enhanced subsidies expired end of 2025",
+    "v": "1 1 0 1* . | . . . . . | . . . . . | . . 1 . . | . -1 . . . 1 | .",
+    "summary": "Regulated private insurance marketplaces, subsidies, Medicaid expansion, and protections for pre-existing conditions.",
+    "confidence": "medium"
+  },
+  {
+    "id": "drugneg",
+    "label": "Medicare drug-price negotiation",
+    "layer": "policy",
+    "family": "center-left",
+    "role": "Law (IRA 2022)",
+    "v": ". 2* . 1 . | . . . . . | . . . . . | . . 1 1 . | . . . 2 . . | .",
+    "summary": "Lets Medicare negotiate prices with drugmakers.",
+    "confidence": "medium"
+  },
+  {
+    "id": "minwage",
+    "label": "$15+ federal minimum wage",
+    "layer": "policy",
+    "family": "left",
+    "role": "Proposed (federal minimum still $7.25)",
+    "v": "1 2* . 1 2 | . . . . . | . . . . . | . . 1 1 . | . . . 1 . . | .",
+    "summary": "Raises the federal wage floor from $7.25.",
+    "confidence": "medium"
+  },
+  {
+    "id": "wealthtax",
+    "label": "Wealth tax",
+    "layer": "policy",
+    "family": "left",
+    "role": "Proposed (Warren, Sanders)",
+    "v": "2* 1 . 1 . | . . . . . | . . . . . | . . 1 2 . | . 1 . 2 . . | .",
+    "summary": "An annual tax on fortunes above $50M.",
+    "confidence": "medium"
+  },
+  {
+    "id": "ssexpand",
+    "label": "Expand Social Security",
+    "layer": "policy",
+    "family": "left",
+    "role": "Proposed",
+    "v": "1 . . 2* . | . . . . . | . . . . . | . . . 1 . | . . . . . . | .",
+    "summary": "Raise benefits, funded by lifting the payroll tax cap.",
+    "confidence": "medium"
+  },
+  {
+    "id": "ctc",
+    "label": "Expanded Child Tax Credit",
+    "layer": "policy",
+    "family": "center-left",
+    "role": "Expanded in 2021, then lapsed",
+    "v": "1 . . 2* . | . . . . . | . . . . . | . . 1 . . | 1 . . . . . | .",
+    "summary": "A near-universal child allowance. Some national conservatives support it too.",
+    "confidence": "medium"
+  },
+  {
+    "id": "studentdebt",
+    "label": "Student-debt cancellation",
+    "layer": "policy",
+    "family": "left",
+    "role": "Biden plan struck down by SCOTUS in 2023",
+    "v": "2 . . 2* . | . . . . . | . . . . . | . . 1 1 . | . 1 . 1 . . | .",
+    "summary": "Forgive federal student loans.",
+    "confidence": "medium"
+  },
+  {
+    "id": "ubi",
+    "label": "Universal Basic Income",
+    "layer": "policy",
+    "family": "cross-cutting",
+    "role": "Proposed (Yang 2020)",
+    "v": "1 -1 . 2* -1 | . . . . . | . . . . . | . . 1 1 . | . 1 . . . . | .",
+    "summary": "Unconditional cash for everyone. Supporters come from the left, from libertarians (via Milton Friedman’s negative income tax), and from tech.",
+    "confidence": "medium"
+  },
+  {
+    "id": "proact",
+    "label": "PRO Act (labor law)",
+    "layer": "policy",
+    "family": "left",
+    "role": "Passed House 2021, stalled",
+    "v": ". 1 . . 2* | . . . . . | . . . . . | . . 1 . . | . . . 1 . . | .",
+    "summary": "Makes union organizing easier and overrides state right-to-work laws.",
+    "confidence": "medium"
+  },
+  {
+    "id": "obbba",
+    "label": "2025 “One Big Beautiful Bill”",
+    "layer": "policy",
+    "family": "right",
+    "role": "Law (July 2025)",
+    "v": "-2* -1 . -2 . | . 1 . . . | . . 1 . . | . . . . -2 | . . . . . . | .",
+    "summary": "Extended the 2017 tax cuts, cut Medicaid and SNAP, repealed clean-energy credits, and funded deportations.",
+    "confidence": "medium"
+  },
+  {
+    "id": "doge",
+    "label": "DOGE federal workforce cuts",
+    "layer": "policy",
+    "family": "right",
+    "role": "Executed 2025",
+    "v": "-1 -2 -2 -2 -2 | . . . . . | . . . . . | . . -2 2 . | . 2 -1 . . -2* | .",
+    "summary": "Musk-led mass layoffs and agency shutdowns (USAID, CFPB) to shrink the “administrative state.”",
+    "confidence": "medium"
+  },
+  {
+    "id": "vouchers",
+    "label": "School choice / vouchers",
+    "layer": "policy",
+    "family": "right",
+    "role": "Federal tax-credit scholarship in 2025 law; many states",
+    "v": ". -1 -2 -1 -2 | . . -1 . . | 1 . . . . | . . -2* . . | 1 . . . . -1 | .",
+    "summary": "Public money follows students to private and religious schools.",
+    "confidence": "medium"
+  },
+  {
+    "id": "yimby",
+    "label": "Permitting reform / YIMBY zoning",
+    "layer": "policy",
+    "family": "center-left",
+    "role": "State laws (CA, MT…); federal bills",
+    "v": ". -2* . . -1 | . . . . . | . . . . . | . . 1 . 1 | . . . -1 . 1 | .",
+    "summary": "Legalize more housing and speed up energy and transit permits. The core “abundance” policy.",
+    "confidence": "medium"
+  },
+  {
+    "id": "nuclear",
+    "label": "Nuclear power expansion",
+    "layer": "policy",
+    "family": "center",
+    "role": "Bipartisan (ADVANCE Act 2024)",
+    "v": ". -1 . . . | . . . . . | . . . . . | . . . . 1 | . . . -1 . 2* | .",
+    "summary": "Clean firm power. Splits greens and unites abundance liberals with the right.",
+    "confidence": "medium"
+  },
+  {
+    "id": "gnd",
+    "label": "Green New Deal",
+    "layer": "policy",
+    "family": "left",
+    "role": "Resolution (2019)",
+    "v": "1 2 1 2 2 | . . . . 1 | . . . . . | . . 2 1 2* | . 1 . 1 . . | .",
+    "summary": "Rapid decarbonization through a federal jobs guarantee and green industrial policy.",
+    "confidence": "medium"
+  },
+  {
+    "id": "carbontax",
+    "label": "Carbon tax (fee & dividend)",
+    "layer": "policy",
+    "family": "center",
+    "role": "Proposed (economists’ consensus)",
+    "v": "0 1 . . . | . . . . . | . . . . . | . . . . 2* | . -1 . . . 2 | .",
+    "summary": "A market-based carbon price favored by economists, the classic technocratic climate policy.",
+    "confidence": "medium"
+  },
+  {
+    "id": "tariffs",
+    "label": "Universal tariffs",
+    "layer": "policy",
+    "family": "right",
+    "role": "Imposed 2025 (IEEPA; SCOTUS reviewing)",
+    "v": ". . . . 1 | 2* 1 . . . | . . . . -2 | 2 . 1 1 . | . 1 . . . -1 | .",
+    "summary": "A 10%+ baseline tariff on all imports, plus “reciprocal” rates.",
+    "confidence": "medium"
+  },
+  {
+    "id": "freetrade",
+    "label": "Free-trade agreements (NAFTA/TPP)",
+    "layer": "policy",
+    "family": "center",
+    "role": "NAFTA 1994; US quit TPP 2017",
+    "v": ". -1 . . -1 | -2* . . . . | . . . . 2 | -1 . . -2 . | . -1 . -1 . 2 | .",
+    "summary": "Cut tariffs and integrate supply chains. The core of the “neoliberal” consensus.",
+    "confidence": "medium"
+  },
+  {
+    "id": "wall",
+    "label": "Border wall",
+    "layer": "policy",
+    "family": "right",
+    "role": "Partially built",
+    "v": ". . . . . | . 2* . . . | . . 1 . . | 2 . . 1 . | . . . . . . | .",
+    "summary": "A physical barrier on the southern border.",
+    "confidence": "medium"
+  },
+  {
+    "id": "deport",
+    "label": "Mass deportation",
+    "layer": "policy",
+    "family": "right",
+    "role": "Underway 2025– (ICE expansion)",
+    "v": ". . . . . | . 2* . . -1 | . . 2 . . | 2 -1 1 1 . | . 1 -1 . . . | 1",
+    "summary": "Nationwide removal campaign against undocumented immigrants.",
+    "confidence": "medium"
+  },
+  {
+    "id": "abolishice",
+    "label": "Abolish ICE",
+    "layer": "policy",
+    "family": "far-left",
+    "role": "Slogan (2018–)",
+    "v": ". . . . . | . -2* . . 1 | . . -1 . . | -1 . . . . | . 2 . . . . | -2",
+    "summary": "Dismantle Immigration and Customs Enforcement.",
+    "confidence": "medium"
+  },
+  {
+    "id": "sanctuary",
+    "label": "Sanctuary cities",
+    "layer": "policy",
+    "family": "left",
+    "role": "Local policy",
+    "v": ". . . . . | . -2* . . . | . . -1 . . | . 1 -1 . . | . . . . . . | -1",
+    "summary": "Limit local cooperation with federal immigration enforcement.",
+    "confidence": "medium"
+  },
+  {
+    "id": "h1b",
+    "label": "Expand H-1B visas",
+    "layer": "policy",
+    "family": "center",
+    "role": "Contested (2025 $100k fee imposed)",
+    "v": ". . . . -1 | -1 -1* . . . | . . . . . | -1 . . -1 . | . . . -1 . 1 | -1",
+    "summary": "More high-skill visas. Splits the tech right from MAGA nationalists.",
+    "confidence": "medium"
+  },
+  {
+    "id": "codifyroe",
+    "label": "Codify Roe v. Wade",
+    "layer": "policy",
+    "family": "center-left",
+    "role": "Proposed",
+    "v": ". . . . . | . . 1 2* . | -1 . . . . | . 1 1 . . | -1 . . . . . | .",
+    "summary": "A federal right to abortion.",
+    "confidence": "medium"
+  },
+  {
+    "id": "abortionban",
+    "label": "National abortion ban",
+    "layer": "policy",
+    "family": "right",
+    "role": "Proposed (15-week bills)",
+    "v": ". . . . . | . . -1 -2* . | 2 . . . . | 1 -1 2 . . | 2 1 . . . . | .",
+    "summary": "Federal limits on abortion after Dobbs.",
+    "confidence": "medium"
+  },
+  {
+    "id": "ssm",
+    "label": "Same-sex marriage",
+    "layer": "policy",
+    "family": "center-left",
+    "role": "Obergefell 2015; Respect for Marriage Act 2022",
+    "v": ". . . . . | . . 2* . . | -1 . . . . | . 1 . . . | -1 . . . . . | .",
+    "summary": "Marriage equality, now supported by about 70% of Americans.",
+    "confidence": "medium"
+  },
+  {
+    "id": "gacban",
+    "label": "Ban gender-affirming care for minors",
+    "layer": "policy",
+    "family": "right",
+    "role": "Law in ~27 states; upheld (Skrmetti 2025)",
+    "v": ". . . . . | . . -2* . . | 1 . . . . | . -1 . . . | 2 . . . . -1 | .",
+    "summary": "Bans puberty blockers, hormones, and surgery for under-18s.",
+    "confidence": "medium"
+  },
+  {
+    "id": "affaction",
+    "label": "Affirmative action",
+    "layer": "policy",
+    "family": "left",
+    "role": "Struck down in college admissions (SFFA 2023)",
+    "v": ". . . . . | . . 1 . 2* | . . . . . | . . 1 . . | -1 . . . . 1 | .",
+    "summary": "Race-conscious admissions and hiring.",
+    "confidence": "medium"
+  },
+  {
+    "id": "enddei",
+    "label": "End DEI programs",
+    "layer": "policy",
+    "family": "right",
+    "role": "Federal orders 2025",
+    "v": ". . . . . | . . -1 . -2* | . . . . . | 1 . 1 1 . | 1 . . . 1 -1 | .",
+    "summary": "Abolish diversity, equity and inclusion offices and mandates.",
+    "confidence": "medium"
+  },
+  {
+    "id": "tencomm",
+    "label": "Ten Commandments in classrooms",
+    "layer": "policy",
+    "family": "right",
+    "role": "LA & TX laws, litigated",
+    "v": ". . . . . | . . -1 . . | 2* . . . . | 1 -1 -1 . . | 2 . . . . . | .",
+    "summary": "Required displays in public school classrooms.",
+    "confidence": "medium"
+  },
+  {
+    "id": "marijuana",
+    "label": "Legalize marijuana",
+    "layer": "policy",
+    "family": "cross-cutting",
+    "role": "Legal in 24 states",
+    "v": ". . . . . | . . . . 1 | -1 . -1 . . | . 2* -1 . . | -2* . . . . . | .",
+    "summary": "End cannabis prohibition. Popular with progressives and libertarians.",
+    "confidence": "medium"
+  },
+  {
+    "id": "awban",
+    "label": "Assault weapons ban",
+    "layer": "policy",
+    "family": "center-left",
+    "role": "Expired 2004; state laws",
+    "v": ". 1 . . . | . . . . . | . -2* . . . | . -1 1 . . | . . . . . 1 | .",
+    "summary": "Ban on semi-automatic rifles such as the AR-15.",
+    "confidence": "medium"
+  },
+  {
+    "id": "concarry",
+    "label": "Constitutional (permitless) carry",
+    "layer": "policy",
+    "family": "right",
+    "role": "Law in 29 states",
+    "v": ". . . . . | . . . . . | . 2* . . . | . 1 -1 . . | 1 . . . . . | .",
+    "summary": "Carry a handgun without a permit.",
+    "confidence": "medium"
+  },
+  {
+    "id": "defund",
+    "label": "Defund the police",
+    "layer": "policy",
+    "family": "far-left",
+    "role": "Slogan (2020)",
+    "v": ". . 1 1 . | . . . . 2 | . . -2* . . | -1 1 . 1 . | -1 2 . . . -1 | .",
+    "summary": "Shift police budgets to social services. Abolitionists want to eliminate police entirely.",
+    "confidence": "medium"
+  },
+  {
+    "id": "surveil",
+    "label": "Mass surveillance (Patriot Act / FISA 702)",
+    "layer": "policy",
+    "family": "center-right",
+    "role": "Reauthorized 2024",
+    "v": ". . . . . | . . . . . | . . 1 1 . | 1 -2* 2 . . | . . -1 . . . | .",
+    "summary": "Bulk and warrantless intelligence collection.",
+    "confidence": "medium"
+  },
+  {
+    "id": "ukraineaid",
+    "label": "Military aid to Ukraine",
+    "layer": "policy",
+    "family": "center",
+    "role": "About $175B (2022–24); curtailed 2025",
+    "v": ". . . . . | . . . . . | . . . 2* 2 | -1 . . -1 . | . . 1 . . 1 | .",
+    "summary": "Weapons and funding against Russia’s invasion.",
+    "confidence": "medium"
+  },
+  {
+    "id": "iraq",
+    "label": "Iraq War (2003)",
+    "layer": "policy",
+    "family": "center-right",
+    "role": "Historical",
+    "v": ". . . . . | . . . . . | . . . 2* 0 | 1 -1 1 -1 . | . . 1 . . . | .",
+    "summary": "Preemptive invasion to topple Saddam Hussein. The defining neocon project.",
+    "confidence": "medium"
+  },
+  {
+    "id": "nato",
+    "label": "Strengthen NATO",
+    "layer": "policy",
+    "family": "center",
+    "role": "Allies agreed to 5% GDP target (2025)",
+    "v": ". . . . . | . . . . . | . . . 1 2* | -1 . . -1 . | . . 1 . . 1 | .",
+    "summary": "Collective defense alliance.",
+    "confidence": "medium"
+  },
+  {
+    "id": "israelaid",
+    "label": "Unconditional military aid to Israel",
+    "layer": "policy",
+    "family": "center-right",
+    "role": "Ongoing; a growing split in both parties",
+    "v": ". . . . . | . . . . . | 1 . . 2* 0 | . . . -1 . | . . . . . . | .",
+    "summary": "Weapons support without conditions. Divides the Democratic left from leadership and the “America First” right from hawks.",
+    "confidence": "medium"
+  },
+  {
+    "id": "citizensunited",
+    "label": "Overturn Citizens United",
+    "layer": "policy",
+    "family": "left",
+    "role": "Proposed amendment",
+    "v": ". 2 . . 1 | . . . . . | . . . . . | . . . 1 . | . . 1 2* . . | .",
+    "summary": "Limit corporate and dark-money election spending.",
+    "confidence": "medium"
+  },
+  {
+    "id": "voterid",
+    "label": "Strict voter ID",
+    "layer": "policy",
+    "family": "right",
+    "role": "Law in 36 states",
+    "v": ". . . . . | . 1 . . -1 | . . . . . | 1 . -1 1 . | 1 . . . . . | .",
+    "summary": "Photo ID required to vote.",
+    "confidence": "medium"
+  },
+  {
+    "id": "section230",
+    "label": "Repeal Section 230",
+    "layer": "policy",
+    "family": "cross-cutting",
+    "role": "Proposed by both parties",
+    "v": ". 1 . . . | . . . . . | . . . . . | . . 1 1 . | . . . 2* . . | .",
+    "summary": "End platforms’ liability shield, from the left (harms) and the right (censorship).",
+    "confidence": "medium"
+  }
+]

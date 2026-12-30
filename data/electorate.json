@@ -1,0 +1,145 @@
+{
+  "source": "https://www.pewresearch.org/politics/2026/06/10/beyond-red-vs-blue-the-political-typology/",
+  "groups": [
+    {
+      "id": "pew-nar",
+      "label": "No Apologies Right",
+      "layer": "group",
+      "family": "right",
+      "share": 9,
+      "extra": "83% favor GOP, 1% Dem. 90% approve of Trump; 63% call him best president of last 40 yrs.",
+      "v": "-2 -1 -1 -2 -1 | 2 2 -2 -2 -2 | 1 2 2 0 -1 | 2 0 -1 2 -2 | 2 1 -1 0 2 -2 | 1",
+      "summary": "Hard-line, unwaveringly pro-Trump conservatives. 81% back a national deportation effort, 73% say abortion should be illegal in all or most cases, and 70% are comfortable with open carry. Largely male, White, and Christian, and skews older.",
+      "confidence": "medium"
+    },
+    {
+      "id": "pew-ffc",
+      "label": "Faith First Conservatives",
+      "layer": "group",
+      "family": "right",
+      "share": 12,
+      "extra": "82% favor GOP, 3% Dem. 81% approve of Trump.",
+      "v": "-1 -1 -1 -1 -1 | 1 2 -2 -2 -2 | 2 2 2 0 -1 | 2 0 -1 1 -2 | 2 0 0 0 1 -1 | 0.5",
+      "summary": "Defined by religion and moral traditionalism. 82% say a Christian-based culture is extremely or very important, 83% say abortion should be illegal in all or most cases, and 98% say secure borders are very important. Majority Christian.",
+      "confidence": "medium"
+    },
+    {
+      "id": "pew-ur",
+      "label": "Unconventional Right",
+      "layer": "group",
+      "family": "center-right",
+      "share": 12,
+      "extra": "65% favor GOP, 18% Dem. 53% approve of Trump (slipping).",
+      "v": "0 0 0 0 0 | 1 1 -1 0 -1 | 0 1 1 0 -1 | 1 0 0 1 -1 | 0 1 0 0 1 -1 | 0",
+      "summary": "Younger, less engaged Republicans who are more moderate on abortion (43% illegal in most cases) and on the safety net. Most voted Trump in 2024, but he has lost ground with them.",
+      "confidence": "medium"
+    },
+    {
+      "id": "pew-ppr",
+      "label": "Pragmatic and Polite Right",
+      "layer": "group",
+      "family": "center-right",
+      "share": 11,
+      "extra": "56% Rep/lean, 37% Dem/lean. Only 36% approve of Trump; voted Trump 54–40 in 2024.",
+      "v": "-1 -1 -1 -1 -1 | 0 0 0 0 0 | 0 1 1 1 1 | 0 0 -1 -1 0 | 0 -1 2 0 0 1 | -1",
+      "summary": "The oldest group. Economically conservative, moderate on race and immigration (27% back mass deportation), and values civility. The pre-Trump GOP’s remaining base.",
+      "confidence": "medium"
+    },
+    {
+      "id": "pew-tom",
+      "label": "Tuned-Out Middle",
+      "layer": "group",
+      "family": "center",
+      "share": 9,
+      "extra": "43% favor GOP, 49% Dem. Only 31% say which party wins Congress really matters.",
+      "v": "0 0 0 0 0 | 0 0 0 0 0 | 0 0 0 0 0 | 0 0 0 1 0 | 0 0 0 0 0 -1 | 0",
+      "summary": "Politically divided, with exceptionally low interest in politics. Mixed or no views on most issues.",
+      "confidence": "medium"
+    },
+    {
+      "id": "pew-ool",
+      "label": "Order and Opportunity Left",
+      "layer": "group",
+      "family": "center-left",
+      "share": 18,
+      "extra": "65% Dem/lean, 25% Rep/lean. The largest group.",
+      "v": "1 1 0 1 1 | 0 0 0 1 1 | 1 -1 1 0 1 | 0 0 1 0 1 | 0 0 1 1 0 0 | -1",
+      "summary": "Economically liberal but worried about crime (53% call violent crime a very big problem) and supportive of border security (74%). One of the most racially diverse groups, with Hispanic and Black adults concentrated here. Socially more moderate.",
+      "confidence": "medium"
+    },
+    {
+      "id": "pew-lol",
+      "label": "Left-Out Left",
+      "layer": "group",
+      "family": "left",
+      "share": 12,
+      "extra": "52% favor Dem, 10% GOP. 22% like democratic socialists.",
+      "v": "2 1 0 2 1 | 0 -1 1 1 2 | 0 -1 0 -1 0 | 0 0 1 2 1 | 0 1 0 2 0 -2 | -1",
+      "summary": "Financially stressed, young and diverse, and feels ignored by politics. Deeply skeptical of institutions and the nation’s future. Democratic-leaning but not attached to the party.",
+      "confidence": "medium"
+    },
+    {
+      "id": "pew-ll",
+      "label": "Loyal Liberals",
+      "layer": "group",
+      "family": "center-left",
+      "share": 11,
+      "extra": "77% favorable to Dem Party; 1% say Trump best president.",
+      "v": "1 1 -1 1 1 | -1 -1 2 2 2 | -1 -2 -1 0 2 | -1 1 1 -2 2 | -1 -1 2 1 -1 2 | -2",
+      "summary": "Highly educated, largely White, very engaged. High trust in institutions and invested in US diplomatic leadership. Less far left on economics than Leftward Progressives. The Democratic establishment’s base.",
+      "confidence": "medium"
+    },
+    {
+      "id": "pew-lp",
+      "label": "Leftward Progressives",
+      "layer": "group",
+      "family": "far-left",
+      "share": 7,
+      "extra": "61% favorable to Dem Party (skeptical); 66% like democratic socialists.",
+      "v": "2 2 1 2 2 | 0 -2 2 2 2 | -2 -2 -2 -2 0 | -2 1 1 1 2 | -2 2 2 2 -1 0 | -2",
+      "summary": "The youngest group, very progressive across the board. Critical of the economic system and of US military power, 0% favor deportation, and they back Democrats while doubting the party.",
+      "confidence": "medium"
+    }
+  ],
+  "gallup": {
+    "source": "https://news.gallup.com/poll/700499/new-high-identify-political-independents.aspx",
+    "ideology": [
+      {
+        "year": 2025,
+        "conservative": 35,
+        "moderate": 33,
+        "liberal": 28
+      }
+    ]
+  },
+  "dsa": {
+    "source": "https://www.cityandstateny.com/politics/2026/01/dsas-membership-nearly-doubled-start-mamdani-campaign/410966/",
+    "members": [
+      {
+        "label": "2017",
+        "date": 2017.9,
+        "members": 32000
+      },
+      {
+        "label": "2018",
+        "date": 2018.9,
+        "members": 55000
+      },
+      {
+        "label": "2021 peak",
+        "date": 2021.5,
+        "members": 95000
+      },
+      {
+        "label": "Oct 2024",
+        "date": 2024.8,
+        "members": 50713
+      },
+      {
+        "label": "Dec 2025",
+        "date": 2025.95,
+        "members": 92912
+      }
+    ]
+  }
+}

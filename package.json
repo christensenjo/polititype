@@ -1,35 +1,50 @@
 {
   "name": "polititype",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "concurrently --kill-others --names server,vite --prefix-colors blue,magenta \"npm run dev:server\" \"npm run dev:vite\"",
+    "dev:server": "nodemon --watch src --watch data --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,json,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
+    "dev:vite": "vp dev",
+    "build": "vp build",
+    "types:check": "tsc --noEmit",
     "lint": "eslint .",
-    "check:ds": "node scripts/check-system.mjs",
-    "preview": "vite preview"
+    "check:ds": "node scripts/check-system.mjs"
   },
   "dependencies": {
+    "@inertiajs/react": "^3.11.0",
+    "@inertiajs/vite": "^3.11.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "@ui-sdk/core": "0.1.0-beta.25",
     "@ui-sdk/react": "0.1.0-beta.25",
+    "@vitejs/plugin-react": "^6.1.1",
     "d3": "^7.9.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "umap-js": "^1.4.0"
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "typescript": "^5.9.3",
+    "umap-js": "^1.4.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
   },
   "devDependencies": {
     "@eslint/js": "^9.25.0",
     "@types/d3": "^7.4.3",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "@vitejs/plugin-react": "^4.4.1",
+    "@types/node": "^22.13.5",
+    "concurrently": "^10.0.6",
+    "esbuild": "^0.28.2",
     "eslint": "^9.25.0",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^16.0.0",
-    "typescript": "~5.8.3",
+    "laravel-vite-plugin": "^3.2.0",
+    "nodemon": "3.1.11",
     "typescript-eslint": "^8.30.1",
-    "vite": "^6.3.5"
+    "vite-plus": "1.8.0"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+  },
+  "engines": {
+    "node": "^22.18.0 || ^24.11.0 || >=26.0.0"
   }
 }
