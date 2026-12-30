@@ -17,7 +17,7 @@ export interface RawEntity {
   layer: Layer;
   family: Family;
   /**
-   * 27 space-separated scores in DIMENSIONS order, -2..2 (decimals OK).
+   * 28 space-separated scores in DIMENSIONS order, -2..2 (decimals OK).
    * "." = no stance. Suffix "*" = core tenet (double weight). "|" ignored.
    */
   v: string;

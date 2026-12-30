@@ -1,4 +1,4 @@
-// The 27 axes of the ideology space. Every entity is scored on these, -2..+2,
+// The 28 axes of the ideology space. Every entity is scored on these, -2..+2,
 // in this exact order. "+" always means the `pos` pole, "-" the `neg` pole.
 // Scores are hand-assigned (see Method tab); "." = no defined stance.
 export interface Dimension {
@@ -43,6 +43,9 @@ export const DIMENSIONS: Dimension[] = [
   { key: 'expert', label: 'Trust in experts', group: 'Temperament', neg: 'Distrust experts, media, science bodies', pos: 'Technocratic, trusts institutions' },
   // ── Nationhood (26)
   { key: 'ethno', label: 'Ethnic nationhood', group: 'Power & identity', neg: 'Civic/creedal: anyone can be American', pos: 'Nation defined by race, ethnicity or religion' },
+  // ── Global power (27). Support for US/Western primacy in world affairs, not willingness to use force (hawk)
+  // or support for alliances and institutions (multi): an isolationist can still want American primacy.
+  { key: 'west', label: 'US/Western global power', group: 'Security & world', neg: 'Oppose US/Western dominance of world affairs', pos: 'Support US/Western global primacy' },
 ];
 
 export const D = DIMENSIONS.length;
@@ -76,4 +79,5 @@ export const SHORT_POLES: Record<string, [string, string]> = {
   speech: ['speech norms', 'free-speech absolutist'],
   expert: ['distrust experts', 'trust experts'],
   ethno: ['civic nationhood', 'ethnic nationhood'],
+  west: ['against Western power', 'Western primacy'],
 };

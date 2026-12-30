@@ -193,7 +193,7 @@ export function Electorate({ onShow }: { onShow: (id: string) => void }) {
       <div className="group-grid">
         {groups.map((g) => <GroupCard key={g.id} g={g} slices={slices} on={hov === g.id} onHover={setHov} onShow={onShow} />)}
       </div>
-      <Meta>Source: <a href={PEW_SOURCE} target="_blank" rel="noreferrer">“Beyond Red vs. Blue: The Political Typology.” Pew Research Center, Washington, D.C. (June 10, 2026)</a>. Group names and shares are Pew’s; shares are rounded by Pew and sum to 101%. The placement of each group on the map is our own translation of Pew’s reported attitudes onto the 27 axes. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.</Meta>
+      <Meta>Source: <a href={PEW_SOURCE} target="_blank" rel="noreferrer">“Beyond Red vs. Blue: The Political Typology.” Pew Research Center, Washington, D.C. (June 10, 2026)</a>. Group names and shares are Pew’s; shares are rounded by Pew and sum to 101%. The placement of each group on the map is our own translation of Pew’s reported attitudes onto the {DIMENSIONS.length} axes. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.</Meta>
 
       <div className="two-col">
         <Card>
