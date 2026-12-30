@@ -191,12 +191,12 @@
       ]
     },
     {
-      "id": "help-popover",
-      "name": "HelpPopover",
-      "source": "src/components/ui/Popover.tsx",
+      "id": "help-panel",
+      "name": "HelpPanel",
+      "source": "src/components/ui/HelpPanel.tsx",
       "status": "stable",
-      "builtOn": "@ui-sdk/react/popover: Popover, PopoverTrigger, PopoverContent, PopoverTitle (dialog popover, Escape and outside-press dismissal, focus return)",
-      "doc": "docs/system/components/help-popover.md",
+      "builtOn": "@ui-sdk/react/collapsible: Collapsible, CollapsibleTrigger, CollapsiblePanel (disclosure pattern), plus Escape to close",
+      "doc": "docs/system/components/help-panel.md",
       "replacesLegacy": [
         "default-open MDS axis key card over the map"
       ]

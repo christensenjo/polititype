@@ -198,15 +198,15 @@
 .ds-disclosure-trigger[data-open]::before { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .ds-disclosure-trigger::before { transition: none; } }
 
-/* ── HelpPopover: a "?" button and the explainer it opens (UI SDK popover, top layer, positioned by UI SDK) ── */
+/* ── HelpPanel: a "?" button and the explainer it shows inline, under it (UI SDK collapsible) ── */
+.ds-help-row { display: flex; align-items: center; gap: var(--space-2); }
 .ds-help-trigger { font-family: var(--font-mono); font-weight: var(--weight-medium); }
-.ds-popover {
-  margin: 0; max-width: min(var(--size-axis-key), calc(100vw - var(--space-4))); color: var(--ink);
-  padding: var(--space-2) var(--space-3); background: var(--panel);
-  border: var(--border-hairline) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-pop);
-  font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--leading-snug);
+.ds-help-caption { color: var(--muted); font-size: var(--text-sm); }
+.ds-help-panel {
+  margin-top: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--raised);
+  border: var(--border-hairline) solid var(--line); border-radius: var(--radius);
+  font-size: var(--text-sm); line-height: var(--leading-snug);
 }
-.ds-popover-title { margin: 0; font-size: var(--text-md); font-weight: var(--weight-semibold); }
 
 /* Tooltip content is UI SDK's: a popover in the top layer that UI SDK positions. */
 .ds-tooltip {
