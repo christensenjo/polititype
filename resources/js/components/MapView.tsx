@@ -24,7 +24,7 @@ interface Props {
   axes: AxisInfo[] | null;
   you?: YouOverlay | null;
   onSelect: (id: string | null) => void;
-  /** Pixels along each edge that floating panels cover. The map centres in the rest and draws its rulers there. */
+  /** Pixels along each edge that floating panels cover. The map centres in the rest and places its labels and buttons there. */
   frame?: Frame;
   /** Buttons shown beside Recenter, such as one that reopens a hidden panel. */
   actions?: ReactNode;
@@ -43,8 +43,7 @@ function getDimScale() {
   }
   return dimScale;
 }
-const RULER = 22; // px band for edge rulers (2D)
-/** Ruler and scale numbers, with a true minus sign (−) rather than a hyphen. */
+/** Scale numbers, with a true minus sign (−) rather than a hyphen. */
 const fmt = (v: number) => (Math.abs(v) < 1e-9 ? '0' : (+v.toFixed(3) + '').replace('-', '−'));
 
 // ───────────────────────────────────────── Label placement
@@ -200,11 +199,10 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     return () => cancelAnimationFrame(raf);
   }, [dims, spin]);
 
-  // The visible plot: the svg less what floating panels cover. 2D rulers run along its top and left edges.
-  const inset = dims === 2 ? RULER : 0;
+  // The visible plot: the svg less what floating panels cover. The points centre in it; the dot grid fills the whole svg.
   const x0 = Math.min(frame.left, size.w / 2), y0 = frame.top, x1 = Math.max(x0 + 1, size.w - frame.right), y1 = size.h - frame.bottom;
-  const R = Math.max(10, Math.min(x1 - x0 - inset, y1 - y0 - inset) / 2 - 40);
-  const cx = x0 + inset + (x1 - x0 - inset) / 2, cy = y0 + inset + (y1 - y0 - inset) / 2;
+  const R = Math.max(10, Math.min(x1 - x0, y1 - y0) / 2 - 40);
+  const cx = x0 + (x1 - x0) / 2, cy = y0 + (y1 - y0) / 2;
 
   /** Map/embedding coords → screen. Shared by points, grid and axes so they stay in register. */
   const project = useMemo(() => {
@@ -245,7 +243,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     lastSel.current = selectedId;
     const pt = byId.get(selectedId);
     if (!pt) return;
-    const m = 60, left = x0 + inset + m, top = y0 + inset + m;
+    const m = 60, left = x0 + m, top = y0 + m;
     if (pt.x > left && pt.x < x1 - m && pt.y > top && pt.y < y1 - m) return;
     const tx = zt.x + (cx - pt.x), ty = zt.y + (cy - pt.y);
     d3.select(svgRef.current!).transition().duration(500).call(zoomRef.current.transform, d3.zoomIdentity.translate(tx, ty).scale(zt.k));
@@ -262,9 +260,9 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       e.layer === 'ideology' || e.layer === 'group' || e.layer === 'descriptor' || labelOverlays || e.id === selectedId || (q && matches(e)));
     return placeLabels(want.map(({ e, x, y, depth }) => ({
       e, x, y, k: depthScale(depth), forced: e.id === selectedId ? 0 : q && matches(e) ? 1 : null,
-    })), [x0 + inset, y0 + inset, x1, y1]);
+    })), [x0, y0, x1, y1]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projected, labelOverlays, selectedId, q, x0, y0, x1, y1, inset, fontEpoch]);
+  }, [projected, labelOverlays, selectedId, q, x0, y0, x1, y1, fontEpoch]);
 
   // Keyboard: the points are a listbox with one tab stop. Arrows walk left-to-right across the map,
   // Enter or Space selects, Escape clears the selection.
@@ -298,7 +296,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       <svg ref={svgRef} width={size.w} height={size.h} className={dims === 3 ? 'grab' : ''} role="group" aria-label="Political vocabulary map"
         onClick={(ev) => { if (ev.target === svgRef.current) onSelect(null); }}>
         {dims === 2
-          ? <Grid2D box={[x0, y0, x1, y1]} zt={zt} cx={cx} cy={cy} R={R} unit={unit} axes={axes} />
+          ? <Grid2D box={[x0, y0, x1, y1]} size={size} zt={zt} cx={cx} cy={cy} R={R} unit={unit} axes={axes} />
           : <Grid3D project={project} axes={axes} />}
         {youAt && you && (
           <g className="you-under" aria-hidden="true">
@@ -376,23 +374,22 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
 // ───────────────────────────────────────── Grid & axes
 
 /**
- * Zoom-aware dot grid with edge rulers and a scale bar. Spacing re-picks "nice"
+ * Zoom-aware dot grid across the whole svg, under the floating panels too, and a scale bar. Spacing re-picks "nice"
  * steps as you zoom so dots stay ~70px apart. Under MDS, labels are in true
  * stance-distance units; under UMAP/t-SNE they're relative map units.
  */
-function Grid2D({ box: [x0, y0, w, h], zt, cx, cy, R, unit, axes }: { box: Box; zt: d3.ZoomTransform; cx: number; cy: number; R: number; unit: number | null; axes: AxisInfo[] | null }) {
-  // The rulers sit along the visible plot's top and left edges; `w` and `h` are its right and bottom.
-  const rx = x0 + RULER, ry = y0 + RULER;
+function Grid2D({ box: [x0, y0, w, h], size, zt, cx, cy, R, unit, axes }: { box: Box; size: { w: number; h: number }; zt: d3.ZoomTransform; cx: number; cy: number; R: number; unit: number | null; axes: AxisInfo[] | null }) {
+  // `x0`, `y0`, `w` and `h` bound the visible plot, which holds the labels and scale bar; the dots run edge to edge.
   const px = zt.k * R; // screen px per map unit
   const toU = (sx: number) => ((sx - zt.x) / zt.k - cx) / R;
   const toV = (sy: number) => ((sy - zt.y) / zt.k - cy) / R;
   const toX = (u: number) => zt.applyX(cx + u * R);
   const toY = (v: number) => zt.applyY(cy + v * R);
-  const xt = d3.ticks(toU(rx), toU(w), Math.max(2, Math.round((w - rx) / 70)));
-  const yt = d3.ticks(toV(ry), toV(h), Math.max(2, Math.round((h - ry) / 70)));
-  const step = xt.length > 1 ? xt[1] - xt[0] : 0.25;
+  // Steps follow the visible plot's width, so zooming spaces the dots the same whatever the panels cover.
+  const step = d3.tickStep(toU(x0), toU(w), Math.max(2, Math.round((w - x0) / 70)));
+  const span = (a: number, b: number) => d3.range(Math.floor(a / step) * step, b + step, step);
+  const xt = span(toU(0), toU(size.w)), yt = span(toV(0), toV(size.h));
   const minor = step / 2;
-  const label = (u: number) => fmt(unit ? u * unit : u);
 
   // Scale bar: one grid step.
   const barPx = step * px;
@@ -410,41 +407,23 @@ function Grid2D({ box: [x0, y0, w, h], zt, cx, cy, R, unit, axes }: { box: Box; 
         }),
       )}
       {/* origin crosshair */}
-      <line x1={toX(0)} x2={toX(0)} y1={ry} y2={h} className="g-origin" />
-      <line x1={rx} x2={w} y1={toY(0)} y2={toY(0)} className="g-origin" />
+      <line x1={toX(0)} x2={toX(0)} y1={0} y2={size.h} className="g-origin" />
+      <line x1={0} x2={size.w} y1={toY(0)} y2={toY(0)} className="g-origin" />
 
       {/* MDS axis-end labels (screen y is flipped: the low end of dim 2 is at the top) */}
       {axes && (() => {
         const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-        const ay = clamp(toY(0), ry + 40, h - 60), ax = clamp(toX(0), rx + 10, w - 260);
+        const ay = clamp(toY(0), y0 + 80, h - 60), ax = clamp(toX(0), x0 + 10, w - 260);
         return (
           <g className="axis-ends">
-            <text x={rx + 10} y={ay - 8}>← {axes[0].low.join(' · ')}</text>
+            <text x={x0 + 10} y={ay - 8}>← {axes[0].low.join(' · ')}</text>
             <text x={w - 10} y={ay - 8} textAnchor="end">{axes[0].high.join(' · ')} →</text>
-            {axes[1] && <text x={ax + 8} y={ry + 18}>↑ {axes[1].low.join(' · ')}</text>}
+            {/* Below the map buttons, which sit at the top right. */}
+            {axes[1] && <text x={ax + 8} y={y0 + 60}>↑ {axes[1].low.join(' · ')}</text>}
             {axes[1] && <text x={ax + 8} y={h - 52}>↓ {axes[1].high.join(' · ')}</text>}
           </g>
         );
       })()}
-
-      {/* rulers */}
-      <rect x={x0} y={y0} width={w - x0} height={RULER} className="ruler-bg" />
-      <rect x={x0} y={y0} width={RULER} height={h - y0} className="ruler-bg" />
-      {xt.map((x) => toX(x) > rx + 8 && toX(x) < w - 8 && (
-        <g key={`rx${x}`} transform={`translate(${toX(x)},${y0})`} className="ruler">
-          <line y1={RULER - 6} y2={RULER} /><text y={RULER - 9} textAnchor="middle">{label(x)}</text>
-        </g>
-      ))}
-      {xt.map((x) => toX(x + minor) > rx && toX(x + minor) < w && <line key={`rxm${x}`} x1={toX(x + minor)} x2={toX(x + minor)} y1={ry - 3} y2={ry} className="ruler-minor" />)}
-      {yt.map((y) => toY(y) > ry + 8 && toY(y) < h - 8 && (
-        <g key={`ry${y}`} transform={`translate(${x0},${toY(y)})`} className="ruler">
-          <line x1={RULER - 6} x2={RULER} /><text x={RULER - 9} dy="0.32em" textAnchor="middle" transform={`rotate(-90 ${RULER - 9} 0)`}>{label(-y)}</text>
-        </g>
-      ))}
-      {yt.map((y) => toY(y + minor) > ry && toY(y + minor) < h && <line key={`rym${y}`} y1={toY(y + minor)} y2={toY(y + minor)} x1={rx - 3} x2={rx} className="ruler-minor" />)}
-      <line x1={rx} x2={w} y1={ry} y2={ry} className="ruler-edge" />
-      <line x1={rx} x2={rx} y1={ry} y2={h} className="ruler-edge" />
-      <rect x={x0} y={y0} width={RULER} height={RULER} className="ruler-bg" />
 
       {/* scale bar, one row above the interaction hint so the two never collide */}
       <g transform={`translate(${w - 16 - barPx},${h - 52})`} className="scalebar">

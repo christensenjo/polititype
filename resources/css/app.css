@@ -77,10 +77,6 @@ b { font-weight: var(--weight-semibold); }
 .g-origin { stroke: var(--faint); stroke-dasharray: 3 4; }
 .g-tick { fill: var(--muted); }
 .g-axis-label { fill: var(--muted); font-family: var(--font-mono); font-size: var(--text-2xs); }
-.ruler-bg { fill: var(--panel); }
-.ruler-edge { stroke: var(--line); }
-.ruler line, .ruler-minor { stroke: var(--muted); }
-.ruler text { fill: var(--muted); font-family: var(--font-mono); font-size: var(--text-2xs); font-variant-numeric: tabular-nums; }
 .scalebar line { stroke: var(--ink); stroke-width: 1.5; }
 .scalebar text { fill: var(--muted); font-family: var(--font-mono); font-size: var(--text-2xs); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
 .measure line { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
@@ -105,9 +101,9 @@ b { font-weight: var(--weight-semibold); }
 .grid3d .g-axis-label { fill: var(--ink); font-family: var(--font-sans); font-weight: var(--weight-semibold); font-size: var(--text-xs); paint-order: stroke; stroke: var(--bg); stroke-width: 3.5px; }
 
 /* ── Map overlays ─────────────────────────────────────────── */
-.map-hint { position: absolute; bottom: calc(var(--map-frame-bottom, 0px) + var(--space-2-5)); left: calc(var(--map-frame-left, 0px) + var(--size-ruler) + var(--space-3)); font-size: var(--text-sm); color: var(--muted); pointer-events: none; }
+.map-hint { position: absolute; bottom: calc(var(--map-frame-bottom, 0px) + var(--space-2-5)); left: calc(var(--map-frame-left, 0px) + var(--space-3)); font-size: var(--text-sm); color: var(--muted); pointer-events: none; }
 
-.map-btns { position: absolute; top: calc(var(--map-frame-top, 0px) + var(--size-ruler) + var(--space-2-5)); right: calc(var(--map-frame-right, 0px) + var(--space-3)); display: flex; gap: var(--space-1-5); }
+.map-btns { position: absolute; top: calc(var(--map-frame-top, 0px) + var(--space-2-5)); right: calc(var(--map-frame-right, 0px) + var(--space-3)); display: flex; gap: var(--space-1-5); }
 .tt-title { font-weight: var(--weight-semibold); }
 .tt-sub { font-size: var(--text-sm); color: var(--muted); margin-top: var(--space-0-5); }
 .dim-legend { margin: var(--space-2) 0; font-size: var(--text-xs); }

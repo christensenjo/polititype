@@ -98,7 +98,7 @@
   /* ── Typography ─────────────────────────────────────────── */
   --font-sans: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-sans);
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* every number, ruler, tag */
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* every number, scale label, tag */
   --stretch-normal: 100%;
   --stretch-display: 112%;
   --stretch-wordmark: 115%;
@@ -191,7 +191,6 @@
   --size-explore-chat: 460px;    /* the Explore conversation column */
   --size-explore-profile: 380px; /* the Explore profile panel beside the map */
   --size-page: 1280px;           /* widest a Compare, Glossary or Electorate page grows */
-  --size-ruler: 22px;     /* matches RULER in MapView.tsx */
 
   /* ── Motion ─────────────────────────────────────────────── */
   --motion-micro: 150ms ease-out; /* hover tint on data bars */

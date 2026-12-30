@@ -37,7 +37,7 @@ const subscribeDetail = (cb: () => void) => {
   mq.addEventListener('change', cb);
   return () => mq.removeEventListener('change', cb);
 };
-/** Space between a floating panel and the map's rulers. */
+/** Space between a floating panel and the map's visible plot. */
 const FRAME_GAP = 8;
 const sameFrame = (a: Frame, b: Frame) => a.left === b.left && a.right === b.right && a.top === b.top && a.bottom === b.bottom;
 
@@ -136,7 +136,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   );
 
   // The left sidebar and the detail panel float over the map. Measure what they cover, so the map centres in
-  // the rest and draws its rulers there. Layout boxes ignore the panels' slide transforms; open state decides.
+  // the rest and places its labels and buttons there. Layout boxes ignore the panels' slide transforms; open state decides.
   const appRef = useRef<HTMLDivElement>(null);
   const detailRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -149,7 +149,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
       const next = {
         left: sidebar.open && floats(side) ? side.offsetLeft + side.offsetWidth + FRAME_GAP : 0,
         right: detailShown && floats(detail) ? app.clientWidth - detail.offsetLeft + FRAME_GAP : 0,
-        // The page header floats over the map's top edge, so the top ruler starts below it.
+        // The page header floats over the map's top edge, so the visible plot starts below it.
         top: floats(header) ? header.offsetTop + header.offsetHeight : 0,
         bottom: 0,
       };
