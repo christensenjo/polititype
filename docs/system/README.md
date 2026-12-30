@@ -31,7 +31,7 @@ Active and selected states use ink: the selected segment is an enamel tab raised
 
 ## Type
 
-Mona Sans for UI and display (variable, width axis). IBM Plex Mono for every number, ruler, axis tick, count, seed, score and section tag. Both load from Google Fonts in `index.html`. Plex Mono is loaded at 400 and 500 only, so mono text never asks for 600 or bolder.
+Mona Sans for UI and display (variable, width axis). IBM Plex Mono for every number, ruler, axis tick, count, seed, score and section tag. Both load from Google Fonts in `resources/views/app.html`. Plex Mono is loaded at 400 and 500 only, so mono text never asks for 600 or bolder.
 
 | Token | Size | Use |
 |---|---|---|
@@ -72,6 +72,8 @@ Interactive primitives get their behavior and ARIA from [UI SDK](https://ui-sdk.
 | Checkbox | `checkbox` |
 | Select | `select` (combobox trigger, listbox popup) |
 | SearchInput | `input` |
+| TextArea | `textarea` (native textarea, auto-resize, Enter-to-submit) |
+| ScoreSlider | `slider` (native range input in the thumb) |
 | TooltipSurface | `tooltip` (anchored to a point) |
 | HelpDialog | `dialog` (modal, backdrop, focus trap, Escape and backdrop dismissal, focus return) |
 

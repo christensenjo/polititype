@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes, ReactNode } from 'react';
 import { Checkbox as SdkCheckbox } from '@ui-sdk/react/checkbox';
 import { Input } from '@ui-sdk/react/input';
+import { Textarea as SdkTextarea } from '@ui-sdk/react/textarea';
 import {
   Select as SdkSelect, SelectContent, SelectGroup, SelectGroupLabel, SelectItem, SelectItemIndicator, SelectLabel,
   SelectTrigger, SelectValue, type ListData,
@@ -84,5 +85,21 @@ export function SearchInput({ label, className, ...rest }: Omit<InputHTMLAttribu
       <Icon name="search" size="sm" />
       <Input type="search" aria-label={label} autoComplete="off" enterKeyHint="search" spellCheck={false} {...rest} />
     </span>
+  );
+}
+
+/**
+ * Multi-line text in a steel well that grows with its text. Built on @ui-sdk/react/textarea: a native textarea,
+ * so editing and IME input stay the browser's. With `onSubmit`, Enter submits and Shift+Enter starts a new line.
+ * `label` is the accessible name.
+ */
+export function TextArea({ label, value, onChange, onSubmit, placeholder, rows = 3, maxLength, disabled, className }: {
+  label: string; value: string; onChange: (value: string) => void; onSubmit?: (value: string) => void;
+  placeholder?: string; rows?: number; maxLength?: number; disabled?: boolean; className?: string;
+}) {
+  return (
+    <SdkTextarea className={['ds-textarea', className].filter(Boolean).join(' ')} aria-label={label} value={value}
+      onValueChange={(v) => onChange(v)} autoResize rows={rows} placeholder={placeholder} maxLength={maxLength} disabled={disabled}
+      {...(onSubmit ? { onSubmit: (v: string) => onSubmit(v), submitShortcut: 'enter' as const } : {})} />
   );
 }

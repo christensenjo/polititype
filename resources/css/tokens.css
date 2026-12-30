@@ -189,6 +189,8 @@
   --size-rank-bar: 56px;
   --size-rank-val: 34px;
   --size-rank-core: 64px;
+  --size-explore-profile: 420px; /* the Explore profile panel beside the conversation */
+  --size-explore-mini: 240px;    /* the map preview in that panel */
   --size-ruler: 22px;     /* matches RULER in MapView.tsx */
 
   /* ── Motion ─────────────────────────────────────────────── */

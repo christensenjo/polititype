@@ -1,0 +1,290 @@
+import { useMemo, useState } from 'react';
+import { useDataset } from '../data';
+import { FAMILY_COLOR } from '../lib/colors';
+import { formatScore, MAX_MESSAGE_CHARS, MAX_MESSAGES, type Match, type Placement } from '../lib/explore';
+import { DEMOS, type ExploreSession } from './useExplore';
+import { Badge, Button, Card, Checkbox, Dot, Meta, Num, ScoreSlider, SectionLabel, SegmentedControl, TextArea } from './ui';
+
+/** Tradeoffs and map questions to start from. Each is phrased as a question, so the reply stays an explanation. */
+const STARTERS = [
+  'What separates a social democrat from a democratic socialist?',
+  'Should trade policy protect domestic jobs even if prices rise?',
+  'How do people weigh immigration levels against labor shortages?',
+  'When should the US intervene militarily abroad, if ever?',
+  'How much should platforms be required to moderate speech?',
+  'Is it better to build more housing or to protect existing neighborhoods?',
+];
+
+export function ExploreView({ session, anchorPos, youPos, onShowOnMap, onShow }: {
+  session: ExploreSession;
+  /** Current map positions of the anchors, for the preview. */
+  anchorPos: number[][];
+  youPos: number[] | null;
+  onShowOnMap: () => void;
+  onShow: (id: string) => void;
+}) {
+  const s = session;
+  return (
+    <div className="explore-grid">
+      <section className="explore-chat" aria-label="Conversation">
+        <h2>Find yourself on the map</h2>
+        <p className="lede">Talk through the questions you care about, and see roughly where your views land among the ideologies, figures and voter groups on the map.</p>
+        <Card className="explore-banner">
+          <b>Approximate and exploratory.</b> A few answers cannot pin down a worldview, so the map shows a rough area, not a point.
+          This session lives only in this browser tab: <b>nothing is saved or logged</b>, and reloading clears it.
+        </Card>
+
+        {s.aiAvailable ? (
+          <SegmentedControl label="Explore mode" value={s.mode} onChange={s.setMode}
+            options={[{ value: 'live', label: 'Live conversation' }, { value: 'demo', label: 'Demo mode' }]} />
+        ) : (
+          <Card className="explore-banner">
+            <Badge tone="warn">Live AI chat unavailable</Badge>
+            <p>Live conversation needs an Anthropic API key. Set <code>ANTHROPIC_API_KEY</code> in the server’s <code>.env</code> and restart it. Until then, step through a sample conversation below, or score the axes yourself in the profile panel.</p>
+          </Card>
+        )}
+
+        {s.mode === 'demo' ? <DemoControls session={s} /> : <LiveIntro session={s} />}
+        <Thread session={s} />
+        {s.mode === 'live' && <Composer session={s} />}
+      </section>
+      <ProfilePanel session={s} anchorPos={anchorPos} youPos={youPos} onShowOnMap={onShowOnMap} onShow={onShow} />
+    </div>
+  );
+}
+
+function LiveIntro({ session: s }: { session: ExploreSession }) {
+  if (s.messages.length) return null;
+  return (
+    <>
+      <SectionLabel>Start with a question or a tradeoff</SectionLabel>
+      <ul className="explore-starters">
+        {STARTERS.map((t) => (
+          <li key={t}><Button variant="link" disabled={s.pending} onClick={() => s.send(t)}>{t}</Button></li>
+        ))}
+      </ul>
+      <Meta>Or ask anything below. The guide answers neutrally, lays out the tradeoffs, and asks follow-up questions. It scores an axis only when you state a view on it, and quotes your words as evidence.</Meta>
+    </>
+  );
+}
+
+function DemoControls({ session: s }: { session: ExploreSession }) {
+  const d = s.demo;
+  return (
+    <>
+      <Badge dashed>Demo mode — sample conversations, no live AI calls</Badge>
+      {!d ? (
+        <>
+          <Meta>Each sample is a scripted conversation. Step through it to watch the scores, quotes, rough area and matches tighten turn by turn. You can still edit any score.</Meta>
+          <ul className="explore-demos">
+            {DEMOS.map((x) => (
+              <li key={x.id}>
+                <Button variant="row" className="explore-demo" onClick={() => s.startDemo(x.id)}>
+                  <b>{x.title}</b>
+                  <Meta as="span">{x.summary}</Meta>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <div className="explore-step">
+          <div>
+            <b>{d.title}</b>
+            <Meta>Turn <Num>{s.demoStep}</Num> of <Num>{d.turns.length}</Num></Meta>
+          </div>
+          <div className="row">
+            <Button variant="primary" disabled={s.demoStep >= d.turns.length} onClick={s.nextDemoTurn}>
+              {s.demoStep === 0 ? 'Play first turn' : s.demoStep >= d.turns.length ? 'Conversation finished' : 'Next turn'}
+            </Button>
+            <Button onClick={s.reset}>Choose another</Button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Thread({ session: s }: { session: ExploreSession }) {
+  if (!s.messages.length && !s.pending && !s.error) return null;
+  return (
+    <div className="explore-thread">
+      <ol className="explore-msgs" aria-live="polite">
+        {s.messages.map((m, i) => (
+          <li key={i} className={`explore-msg explore-msg--${m.role}`}>
+            <Meta as="span">{m.role === 'user' ? (s.mode === 'demo' ? 'Sample visitor' : 'You') : 'Guide'}</Meta>
+            <p>{m.content}</p>
+          </li>
+        ))}
+        {s.pending && <li className="explore-msg explore-msg--assistant"><Meta as="span">Guide</Meta><Meta>Thinking…</Meta></li>}
+      </ol>
+      {s.error && <p className="explore-error" role="alert">{s.error}</p>}
+      {s.suggested.length > 0 && !s.pending && (s.mode === 'live' ? (
+        <div className="explore-suggested">
+          <Meta as="span">Try next</Meta>
+          {s.suggested.map((p) => <Button key={p} size="sm" onClick={() => s.send(p)}>{p}</Button>)}
+        </div>
+      ) : (
+        <Meta>Suggested next questions: {s.suggested.map((p) => `“${p}”`).join(' · ')}</Meta>
+      ))}
+    </div>
+  );
+}
+
+function Composer({ session: s }: { session: ExploreSession }) {
+  const [text, setText] = useState('');
+  const full = s.messages.length >= MAX_MESSAGES - 1;
+  const submit = async (v: string) => {
+    if (!v.trim()) return;
+    setText('');
+    if (!(await s.send(v))) setText(v);
+  };
+  return (
+    <div className="explore-composer">
+      <TextArea label="Your message" value={text} onChange={setText} onSubmit={submit} maxLength={MAX_MESSAGE_CHARS}
+        disabled={s.pending || full} placeholder="Ask a question, or say what you think and why…" rows={2} />
+      <div className="row explore-composer-foot">
+        <Meta as="span"><Num>{text.length}/{MAX_MESSAGE_CHARS}</Num></Meta>
+        {full && <Meta as="span">This conversation reached its length limit. Start over to keep going.</Meta>}
+        <span className="explore-spacer" />
+        {s.messages.length > 0 && <Button size="sm" variant="ghost" onClick={s.reset}>Start over</Button>}
+        <Button variant="primary" size="sm" disabled={s.pending || full || !text.trim()} onClick={() => submit(text)}>Send</Button>
+      </div>
+    </div>
+  );
+}
+
+function ProfilePanel({ session: s, anchorPos, youPos, onShowOnMap, onShow }: {
+  session: ExploreSession; anchorPos: number[][]; youPos: number[] | null; onShowOnMap: () => void; onShow: (id: string) => void;
+}) {
+  const { dimensions } = useDataset();
+  const p = s.placement;
+  const scored = dimensions.filter((d) => s.stances[d.key]);
+  const uncovered = dimensions.filter((d) => !s.stances[d.key]);
+  return (
+    <aside className="explore-profile" aria-label="Your profile">
+      <SectionLabel as="h3">Your rough placement</SectionLabel>
+      {p ? (
+        <>
+          <Meta>Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes · rough area radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units</Meta>
+          <MiniMap anchorPos={anchorPos} youPos={youPos} placement={p} />
+          <Button icon="recenter" onClick={onShowOnMap}>View on Map</Button>
+        </>
+      ) : (
+        <Meta>No axes scored yet. Your rough area appears here, and on the map, once you share a view or score an axis yourself.</Meta>
+      )}
+
+      <SectionLabel as="h3">Write-up</SectionLabel>
+      <TextArea label="Write-up of your agreements and differences" value={s.writeup} onChange={s.setWriteup} rows={3}
+        placeholder="A short summary of where you agree and differ with your closest matches appears here. Edit it freely." />
+      <Meta>Approximate. Edit it to say it your way; live turns refine from your version.</Meta>
+
+      {p && (
+        <>
+          <MatchList title="Closest ideologies" items={p.closest_ideologies} onShow={onShow} />
+          <MatchList title="Closest figures" items={p.closest_figures} onShow={onShow} />
+          <MatchList title="Closest electorate groups" items={p.closest_groups} onShow={onShow} />
+        </>
+      )}
+
+      <SectionLabel as="h3">Scored axes</SectionLabel>
+      {scored.length === 0 && <Meta>None yet.</Meta>}
+      <ul className="explore-axes">
+        {scored.map((d) => {
+          const st = s.stances[d.key];
+          return (
+            <li key={d.key} className="explore-axis">
+              <div className="explore-axis-head">
+                <b>{d.label}</b>
+                <Num>{formatScore(st.score)}</Num>
+                {st.edited && <Badge>Edited by you</Badge>}
+              </div>
+              <ScoreSlider label={`${d.label} score`} value={st.score} onChange={(v) => s.editStance(d.key, { score: v })} />
+              <div className="explore-poles"><Meta as="span">{d.neg}</Meta><Meta as="span">{d.pos}</Meta></div>
+              {st.quote && <blockquote className="explore-quote">“{st.quote}”</blockquote>}
+              {st.rationale && <Meta>{st.rationale}</Meta>}
+              <div className="row">
+                <Checkbox size="sm" checked={st.core} onChange={(on) => s.editStance(d.key, { core: on })}>Core priority</Checkbox>
+                <Button size="sm" variant="ghost" icon="close" onClick={() => s.clearStance(d.key)}>Clear</Button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      {uncovered.length > 0 && (
+        <>
+          <SectionLabel as="h3">Not yet covered</SectionLabel>
+          <Meta>Add one to score it yourself. It starts at neutral; move the slider to your view.</Meta>
+          <ul className="explore-uncovered">
+            {uncovered.map((d) => (
+              <li key={d.key}><Button size="sm" variant="ghost" onClick={() => s.editStance(d.key, { score: 0 })}>{d.label}</Button></li>
+            ))}
+          </ul>
+        </>
+      )}
+    </aside>
+  );
+}
+
+function MatchList({ title, items, onShow }: { title: string; items: Match[]; onShow: (id: string) => void }) {
+  if (!items.length) return null;
+  return (
+    <>
+      <SectionLabel as="h3">{title}</SectionLabel>
+      <ul className="rank explore-matches">
+        {items.map((m) => (
+          <li key={m.id}>
+            <Button variant="row" className="rank-row" onClick={() => onShow(m.id)} title="Show on the map">
+              <span className="rk-label"><Dot color={FAMILY_COLOR[m.family]} />{m.label}</span>
+              <span className="rk-bar"><span style={{ width: `${m.affinity * 100}%`, background: FAMILY_COLOR[m.family] }} /></span>
+              <Num className="rk-val">{Math.round(m.affinity * 100)}%</Num>
+              {m.core_match && m.core_match.total > 0
+                ? <Badge tone={m.core_match.hit === m.core_match.total ? 'ok' : 'default'}><Num>{m.core_match.hit}/{m.core_match.total}</Num> core</Badge>
+                : <span />}
+            </Button>
+            {(m.agreements.length > 0 || m.differences.length > 0) && (
+              <Meta className="explore-notes">
+                {m.agreements.length > 0 && <>Agree on {m.agreements.map((a) => a.label).join(', ')}. </>}
+                {m.differences.length > 0 && <>Differ on {m.differences.map((a) => `${a.label} (you ${formatScore(a.you)}, them ${formatScore(a.them)})`).join(', ')}.</>}
+              </Meta>
+            )}
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+/** The anchor map in miniature, with the rough area and links to the closest ideologies. Not interactive: "View on Map" is. */
+function MiniMap({ anchorPos, youPos, placement }: { anchorPos: number[][]; youPos: number[] | null; placement: Placement }) {
+  const { anchors } = useDataset();
+  const S = 120;
+  const box = useMemo(() => {
+    const xs = anchorPos.map((p) => p[0]), ys = anchorPos.map((p) => p[1]);
+    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  }, [anchorPos]);
+  const span = Math.max(box.x1 - box.x0, box.y1 - box.y0) || 1;
+  const sx = (v: number) => ((v - (box.x0 + box.x1) / 2) / span) * 2 * (S - 10);
+  const sy = (v: number) => ((v - (box.y0 + box.y1) / 2) / span) * 2 * (S - 10);
+  const close = new Set(placement.closest_ideologies.map((m) => m.id));
+  const at = new Map(anchors.map((a, i) => [a.id, anchorPos[i]]));
+  return (
+    <svg className="explore-mini" viewBox={`${-S} ${-S} ${2 * S} ${2 * S}`} role="img" aria-label="Preview of your rough area on the ideology map">
+      {youPos && [...close].map((id) => {
+        const q = at.get(id);
+        return q ? <line key={id} x1={sx(youPos[0])} y1={sy(youPos[1])} x2={sx(q[0])} y2={sy(q[1])} className="you-link" /> : null;
+      })}
+      {anchors.map((a, i) => (
+        <circle key={a.id} cx={sx(anchorPos[i][0])} cy={sy(anchorPos[i][1])} r={close.has(a.id) ? 3.5 : 2.2}
+          fill={FAMILY_COLOR[a.family]} className={close.has(a.id) ? 'you-near' : 'explore-mini-pt'} />
+      ))}
+      {youPos && (
+        <>
+          <circle cx={sx(youPos[0])} cy={sy(youPos[1])} r={(placement.uncertainty_radius / span) * 2 * (S - 10)} className="you-halo" />
+          <circle cx={sx(youPos[0])} cy={sy(youPos[1])} r={4} className="you-dot" />
+        </>
+      )}
+    </svg>
+  );
+}

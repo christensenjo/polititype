@@ -6,15 +6,17 @@ import { embedWithScale, placeOnMap, type Method } from '../lib/embed';
 import { interpretAxes, type AxisInfo } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER } from '../lib/colors';
 import { SiteFooter } from './SiteFooter';
-import { AxisKey, MapView, type Placed } from './MapView';
+import { AxisKey, MapView, YouMarker, type Placed } from './MapView';
 import { Profile } from './Profile';
 import { CompareView, Electorate, Glossary, Method as MethodPage } from './Views';
 import { Logo } from './Logo';
+import { ExploreView } from './Explore';
+import { useExplore } from './useExplore';
 import { Button, Checkbox, Dot, HelpDialog, LayerMarker, Meta, Num, SearchInput, SectionLabel, SegmentedControl, Select, TabBar, TabPanel, Tabs } from './ui';
 
-type Tab = 'map' | 'compare' | 'glossary' | 'electorate' | 'method';
+type Tab = 'map' | 'explore' | 'compare' | 'glossary' | 'electorate' | 'method';
 const TABS: { value: Tab; label: string }[] = [
-  { value: 'map', label: 'Map' }, { value: 'compare', label: 'Compare' }, { value: 'glossary', label: 'Glossary' },
+  { value: 'map', label: 'Map' }, { value: 'explore', label: 'Explore' }, { value: 'compare', label: 'Compare' }, { value: 'glossary', label: 'Glossary' },
   { value: 'electorate', label: 'Electorate' }, { value: 'method', label: 'Method' },
 ];
 /** A layer toggle. People split into two toggles: US figures ('person') and international figures ('intl'). */
@@ -36,7 +38,7 @@ function initialTab(): Tab {
   return TABS.some((x) => x.value === t) ? (t as Tab) : 'map';
 }
 
-export default function App() {
+export default function App({ aiAvailable }: { aiAvailable: boolean }) {
   const { all: ALL, anchors: ANCHORS, byId: BY_ID, dimensions: DIMENSIONS, anchorDistances: ANCHOR_D } = useDataset();
   const COLOR_BY = useMemo(() => [{ value: 'family', label: 'Ideological family' }, ...DIMENSIONS.map((d, i) => ({ value: String(i), label: `Axis: ${d.label}` }))], [DIMENSIONS]);
   const OVERLAY_COUNT = useMemo(() => Object.fromEntries(OVERLAYS.map(({ key }) => [key, ALL.filter((e) => overlayOf(e) === key).length])) as Record<Overlay, number>, [ALL]);
@@ -52,13 +54,15 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [cmpA, setCmpA] = useState('obama');
   const [cmpB, setCmpB] = useState('neoliberal');
+  const explore = useExplore(aiAvailable);
+  const [showYou, setShowYou] = useState(true);
 
   // Ideology map (anchors only) — recomputed only when projection settings change.
   const anchorEmb = useMemo(() => embedWithScale(ANCHOR_D, { method, dims, seed }), [ANCHOR_D, method, dims, seed]);
   const anchorPos = anchorEmb.Y;
 
   const jointKey = joint ? (Object.keys(layers) as Overlay[]).filter((l) => layers[l] && l !== 'ideology' && l !== 'descriptor').join(',') : '';
-  const { points, unit, axes } = useMemo((): { points: Placed[]; unit: number | null; axes: AxisInfo[] | null } => {
+  const { points, unit, axes, anchorP } = useMemo((): { points: Placed[]; unit: number | null; axes: AxisInfo[] | null; anchorP: number[][] } => {
     const visible = (e: Entity) => layers[overlayOf(e)];
     if (joint) {
       const extra = ALL.filter((e) => e.layer !== 'ideology' && e.layer !== 'descriptor' && jointKey.split(',').includes(overlayOf(e)));
@@ -66,7 +70,7 @@ export default function App() {
       const Dset = distanceMatrix(set);
       const { Y: pos, unit } = embedWithScale(Dset, { method, dims, seed });
       const axes = unit ? interpretAxes(set, pos, unit, Dset, DIMENSIONS) : null;
-      return { points: set.map((e, i) => ({ e, p: pos[i] })).filter(({ e }) => visible(e)), unit, axes };
+      return { points: set.map((e, i) => ({ e, p: pos[i] })).filter(({ e }) => visible(e)), unit, axes, anchorP: pos.slice(0, ANCHORS.length) };
     }
     const out: Placed[] = ANCHORS.map((e, i) => ({ e, p: anchorPos[i] })).filter(({ e }) => visible(e));
     for (const e of ALL) {
@@ -74,8 +78,16 @@ export default function App() {
       out.push({ e, p: placeOnMap(ANCHORS.map((a) => distance(e, a)), anchorPos) });
     }
     const axes = anchorEmb.unit ? interpretAxes(ANCHORS, anchorPos, anchorEmb.unit, ANCHOR_D, DIMENSIONS) : null;
-    return { points: out, unit: anchorEmb.unit, axes };
+    return { points: out, unit: anchorEmb.unit, axes, anchorP: anchorPos };
   }, [ALL, ANCHORS, ANCHOR_D, DIMENSIONS, anchorPos, anchorEmb.unit, layers, joint, jointKey, method, dims, seed]);
+
+  // The visitor is placed like any overlay: from stance distances to the anchors, so the anchors never move.
+  const placement = explore.placement;
+  const youPos = useMemo(() => (placement ? placeOnMap(placement.anchor_distances, anchorP) : null), [placement, anchorP]);
+  const youNear = useMemo(() => (placement ? [...placement.closest_ideologies.slice(0, 3), ...placement.closest_figures.slice(0, 3)] : []), [placement]);
+  const you = useMemo(() => (showYou && youPos && placement
+    ? { p: youPos, radius: placement.uncertainty_radius, near: youNear.map((m) => m.id) }
+    : null), [showYou, youPos, placement, youNear]);
 
   const sel = selected ? BY_ID.get(selected) : undefined;
   const selectTab = (t: Tab) => {
@@ -89,6 +101,13 @@ export default function App() {
     const e = BY_ID.get(id)!;
     setLayers((l) => ({ ...l, [overlayOf(e)]: true }));
     setSelected(id);
+    selectTab('map');
+  };
+  /** Shows the rough area, with the layers of its closest figures turned on so their highlights are visible. */
+  const showYouOnMap = () => {
+    setShowYou(true);
+    setLayers((l) => ({ ...l, ...Object.fromEntries(youNear.map((m) => [overlayOf(BY_ID.get(m.id)!), true])) }));
+    setSelected(null);
     selectTab('map');
   };
 
@@ -117,6 +136,15 @@ export default function App() {
             </Checkbox>
           ))}
           <Checkbox size="sm" checked={labelOverlays} onChange={setLabelOverlays}>Label people & policies</Checkbox>
+          {placement && (
+            <div className="you-toggle">
+              <Checkbox checked={showYou} onChange={setShowYou}
+                trailing={<Meta as="span"><Num>{placement.scored_axes}/{placement.total_axes}</Num></Meta>}>
+                <span className="layer-key"><YouMarker /></span>Your placement (approximate)
+              </Checkbox>
+              <Button variant="link" size="sm" onClick={() => selectTab('explore')}>Refine in Explore</Button>
+            </div>
+          )}
 
           <SectionLabel as="h2">Projection</SectionLabel>
           <div className="stack-sm">
@@ -152,7 +180,7 @@ export default function App() {
         </aside>
 
         <section className="canvas" aria-label="Map">
-          <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={search} labelOverlays={labelOverlays} unit={unit} axes={axes} onSelect={setSelected} />
+          <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={search} labelOverlays={labelOverlays} unit={unit} axes={axes} you={you} onSelect={setSelected} />
         </section>
 
         <aside className="detail">
@@ -175,6 +203,10 @@ export default function App() {
             </div>
           )}
         </aside>
+      </TabPanel>
+      <TabPanel value="explore" render={<main className="page" />}>
+        <ExploreView session={explore} anchorPos={anchorP} youPos={youPos} onShowOnMap={showYouOnMap} onShow={showOnMap} />
+        <SiteFooter />
       </TabPanel>
       <TabPanel value="compare" render={<main className="page" />}><CompareView aId={cmpA} bId={cmpB} setA={setCmpA} setB={setCmpB} /><SiteFooter /></TabPanel>
       <TabPanel value="glossary" render={<main className="page" />}><Glossary onShow={showOnMap} /><SiteFooter /></TabPanel>
