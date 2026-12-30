@@ -87,6 +87,28 @@
       ]
     },
     {
+      "id": "textarea",
+      "name": "TextArea",
+      "source": "resources/js/components/ui/Field.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/textarea: Textarea (native textarea, auto-resize, Enter-to-submit)",
+      "doc": "docs/system/components/textarea.md",
+      "replacesLegacy": [
+        "raw <textarea>"
+      ]
+    },
+    {
+      "id": "score-slider",
+      "name": "ScoreSlider",
+      "source": "resources/js/components/ui/Slider.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/slider: Slider, SliderControl, SliderTrack, SliderThumb (native range input in the thumb)",
+      "doc": "docs/system/components/slider.md",
+      "replacesLegacy": [
+        "raw <input type=\"range\">"
+      ]
+    },
+    {
       "id": "text",
       "name": "Text",
       "source": "resources/js/components/ui/Text.tsx",

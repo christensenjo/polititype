@@ -1,0 +1,340 @@
+//! The personal-ideology explorer: a visitor's stances, where they sit among the dataset's
+//! entities, and how AI-proposed scores are checked before they join the profile.
+//!
+//! Everything here is deterministic and stateless. A profile lives only in the visitor's browser
+//! and arrives with each request.
+
+use std::collections::{BTreeMap, HashSet};
+
+use laravel::ai::Schema;
+use serde::{Deserialize, Serialize};
+
+use super::dataset::{Dataset, Family, Layer, RawEntity};
+use super::vectors::{Entity, affinity, core_match, dim_diffs, distance, parse_entity, rank_against};
+
+/// Longest message a visitor may send, in characters.
+pub const MAX_MESSAGE_CHARS: usize = 2000;
+/// Most messages (both sides) a conversation may carry.
+pub const MAX_MESSAGES: usize = 24;
+/// Longest quote or rationale kept on a stance, in characters.
+pub const MAX_NOTE_CHARS: usize = 400;
+/// Largest request body the explorer routes accept.
+pub const MAX_BODY_BYTES: usize = 128 * 1024;
+
+/// Uncertainty radius, in map units, with no axes scored and with every axis scored.
+const RADIUS_WIDEST: f64 = 0.40;
+const RADIUS_TIGHTEST: f64 = 0.07;
+
+/// A visitor's stance on one axis, on the dataset's -2..2 scale.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Stance {
+    pub score: f64,
+    #[serde(default)]
+    pub core: bool,
+    /// The visitor's own words behind an AI-extracted score.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub quote: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rationale: Option<String>,
+    /// The visitor set or changed this score themselves, so AI updates leave it alone.
+    #[serde(default)]
+    pub edited: bool,
+}
+
+/// Stances keyed by axis key (`Dimension::key`).
+pub type Stances = BTreeMap<String, Stance>;
+
+/// A score the AI proposes from what the visitor said. Never trusted as is: see [`apply_updates`].
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Schema)]
+pub struct AxisScoreUpdate {
+    /// The axis key exactly as listed in the instructions, like "redist".
+    pub axis_id: String,
+    /// -2 (the axis's negative pole) to 2 (its positive pole). Decimals are fine.
+    pub score: f64,
+    /// True only when the user said this issue is one of their top priorities.
+    pub core: bool,
+    /// The user's own words that support the score, copied verbatim from their messages.
+    pub quote: String,
+    /// One neutral sentence on why the quote supports this score.
+    pub rationale: String,
+}
+
+/// Why a proposed score was not applied.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct RejectedUpdate {
+    pub axis_id: String,
+    pub reason: &'static str,
+}
+
+/// Check stances a visitor sent: every key is an axis and every score is a finite number in range.
+pub fn check_stances(ds: &Dataset, stances: &Stances) -> Result<(), (String, String)> {
+    for (key, stance) in stances {
+        if !ds.dimensions.iter().any(|d| &d.key == key) {
+            return Err((format!("stances.{key}"), format!("\"{key}\" is not an axis.")));
+        }
+        if !stance.score.is_finite() || !(-2.0..=2.0).contains(&stance.score) {
+            return Err((format!("stances.{key}.score"), "Scores run from -2 to 2.".to_owned()));
+        }
+    }
+    Ok(())
+}
+
+/// Merge AI-proposed scores into the visitor's stances, keeping only those that hold up:
+///
+/// - the axis exists in the dataset and the score is a finite number (clamped to -2..2)
+/// - the quote is non-empty and appears, near verbatim, in what the visitor wrote
+/// - the visitor has not edited that axis themselves
+pub fn apply_updates(
+    ds: &Dataset,
+    stances: &mut Stances,
+    updates: Vec<AxisScoreUpdate>,
+    user_text: &str,
+) -> Vec<RejectedUpdate> {
+    let said = normalize(user_text);
+    let said_words: HashSet<&str> = said.split(' ').collect();
+    let mut rejected = Vec::new();
+    for update in updates {
+        let reject = |reason| RejectedUpdate {
+            axis_id: update.axis_id.clone(),
+            reason,
+        };
+        if !ds.dimensions.iter().any(|d| d.key == update.axis_id) {
+            rejected.push(reject("unknown axis"));
+            continue;
+        }
+        if !update.score.is_finite() {
+            rejected.push(reject("score is not a number"));
+            continue;
+        }
+        let quote = update.quote.trim();
+        if quote.is_empty() {
+            rejected.push(reject("missing quote"));
+            continue;
+        }
+        if !quoted_from(quote, &said, &said_words) {
+            rejected.push(reject("quote not found in the user's messages"));
+            continue;
+        }
+        if stances.get(&update.axis_id).is_some_and(|s| s.edited) {
+            rejected.push(reject("the user set this axis themselves"));
+            continue;
+        }
+        stances.insert(
+            update.axis_id.clone(),
+            Stance {
+                score: update.score.clamp(-2.0, 2.0),
+                core: update.core,
+                quote: Some(truncate(quote, MAX_NOTE_CHARS)),
+                rationale: Some(truncate(update.rationale.trim(), MAX_NOTE_CHARS)).filter(|r| !r.is_empty()),
+                edited: false,
+            },
+        );
+    }
+    rejected
+}
+
+/// Lowercase words separated by single spaces, so quotes match through punctuation and spacing.
+fn normalize(text: &str) -> String {
+    let mapped: String = text
+        .chars()
+        .map(|c| if c.is_alphanumeric() { c } else { ' ' })
+        .collect();
+    mapped.to_lowercase().split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// A quote counts when it appears in the user's words, or when at least 80% of its words do
+/// (models drop filler words and fix typos when they quote).
+fn quoted_from(quote: &str, said: &str, said_words: &HashSet<&str>) -> bool {
+    let quote = normalize(quote);
+    if quote.is_empty() {
+        return false;
+    }
+    if format!(" {said} ").contains(&format!(" {quote} ")) {
+        return true;
+    }
+    let words: Vec<&str> = quote.split(' ').collect();
+    let found = words.iter().filter(|w| said_words.contains(*w)).count();
+    words.len() >= 3 && found * 5 >= words.len() * 4
+}
+
+fn truncate(text: &str, max: usize) -> String {
+    text.chars().take(max).collect()
+}
+
+/// One axis where the visitor and a match agree or differ, on the -2..2 scale.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct AxisNote {
+    pub axis: String,
+    pub label: String,
+    pub you: f64,
+    pub them: f64,
+}
+
+/// How many of an ideology's defining tenets the visitor shares, with the axes they miss.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct CoreSummary {
+    pub total: usize,
+    pub hit: usize,
+    pub misses: Vec<String>,
+}
+
+/// A nearby entity, with where the visitor agrees with it and where they differ.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct Match {
+    pub id: String,
+    pub label: String,
+    pub layer: Layer,
+    pub family: Family,
+    pub international: bool,
+    pub distance: f64,
+    pub affinity: f64,
+    pub agreements: Vec<AxisNote>,
+    pub differences: Vec<AxisNote>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub core_match: Option<CoreSummary>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct UncoveredAxis {
+    pub key: String,
+    pub label: String,
+    pub group: String,
+}
+
+/// Where a profile sits. The map itself never moves: the browser places the visitor from
+/// `anchor_distances`, as it places politicians and policies.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct Placement {
+    pub scored_axes: usize,
+    pub total_axes: usize,
+    pub coverage: f64,
+    /// Radius of the "rough area" around the visitor's point, in map units.
+    pub uncertainty_radius: f64,
+    /// Stance distance to every anchor (ideologies and descriptor terms), in dataset order.
+    pub anchor_distances: Vec<f64>,
+    pub closest_ideologies: Vec<Match>,
+    pub closest_figures: Vec<Match>,
+    pub closest_groups: Vec<Match>,
+    pub uncovered_axes: Vec<UncoveredAxis>,
+}
+
+/// The visitor as an entity, scored with the same parser as the dataset.
+pub fn profile_entity(ds: &Dataset, stances: &Stances) -> Entity {
+    let v: Vec<String> = ds
+        .dimensions
+        .iter()
+        .map(|d| match stances.get(&d.key) {
+            Some(s) => format!("{}{}", s.score, if s.core { "*" } else { "" }),
+            None => ".".to_owned(),
+        })
+        .collect();
+    let raw = RawEntity {
+        id: "you".to_owned(),
+        label: "You (approximate)".to_owned(),
+        layer: Layer::Person,
+        family: Family::CrossCutting,
+        v: v.join(" "),
+        summary: String::new(),
+        usage: None,
+        aka: None,
+        figures: None,
+        pejorative: None,
+        confidence: None,
+        role: None,
+        years: None,
+        international: None,
+        share: None,
+        extra: None,
+    };
+    parse_entity(raw, ds.dimensions.len()).expect("stances are checked before placement")
+}
+
+/// The rough area's radius: wide when few axes are scored, tightening smoothly to
+/// [`RADIUS_TIGHTEST`] as coverage reaches every axis.
+pub fn uncertainty_radius(coverage: f64) -> f64 {
+    let open = (1.0 - coverage.clamp(0.0, 1.0)).powi(2);
+    RADIUS_TIGHTEST + (RADIUS_WIDEST - RADIUS_TIGHTEST) * open
+}
+
+/// Place a profile among the dataset's entities.
+pub fn place(ds: &Dataset, stances: &Stances) -> Placement {
+    let you = profile_entity(ds, stances);
+    let total_axes = ds.dimensions.len();
+    let scored_axes = you.w.iter().filter(|&&w| w > 0.0).count();
+    let coverage = scored_axes as f64 / total_axes as f64;
+
+    let matches = |layers: &[Layer], n: usize| -> Vec<Match> {
+        let pool = ds.entities.iter().filter(|e| layers.contains(&e.raw.layer));
+        rank_against(&you, pool)
+            .into_iter()
+            .take(n)
+            .map(|r| describe_match(ds, &you, r.entity, r.d))
+            .collect()
+    };
+
+    Placement {
+        scored_axes,
+        total_axes,
+        coverage,
+        uncertainty_radius: uncertainty_radius(coverage),
+        anchor_distances: ds.anchors().map(|a| distance(&you, a)).collect(),
+        closest_ideologies: matches(&[Layer::Ideology], 5),
+        closest_figures: matches(&[Layer::Person], 5),
+        closest_groups: matches(&[Layer::Group], 3),
+        uncovered_axes: ds
+            .dimensions
+            .iter()
+            .filter(|d| !stances.contains_key(&d.key))
+            .map(|d| UncoveredAxis {
+                key: d.key.clone(),
+                label: d.label.clone(),
+                group: d.group.clone(),
+            })
+            .collect(),
+    }
+}
+
+fn describe_match(ds: &Dataset, you: &Entity, them: &Entity, d: f64) -> Match {
+    let note = |i: usize, a: f64, b: f64| AxisNote {
+        axis: ds.dimensions[i].key.clone(),
+        label: ds.dimensions[i].label.clone(),
+        you: a * 2.0,
+        them: b * 2.0,
+    };
+    // The same thresholds as the Compare view: within a quarter of the scale agrees, three quarters apart differs.
+    let mut diffs = dim_diffs(you, them);
+    diffs.sort_by(|x, y| x.diff.total_cmp(&y.diff));
+    let agreements = diffs
+        .iter()
+        .filter(|d| d.diff <= 0.25)
+        .take(3)
+        .map(|d| note(d.i, d.a, d.b))
+        .collect();
+    let differences = diffs
+        .iter()
+        .rev()
+        .filter(|d| d.diff >= 0.75)
+        .take(3)
+        .map(|d| note(d.i, d.a, d.b))
+        .collect();
+    let core = (them.raw.layer == Layer::Ideology)
+        .then(|| core_match(you, them))
+        .filter(|cm| cm.total > 0)
+        .map(|cm| CoreSummary {
+            total: cm.total,
+            hit: cm.hit,
+            misses: cm.misses.iter().map(|&i| ds.dimensions[i].key.clone()).collect(),
+        });
+    Match {
+        id: them.raw.id.clone(),
+        label: them.raw.label.clone(),
+        layer: them.raw.layer,
+        family: them.raw.family,
+        international: them.raw.international == Some(true),
+        distance: d,
+        affinity: affinity(d),
+        agreements,
+        differences,
+        core_match: core,
+    }
+}

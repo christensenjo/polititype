@@ -8,6 +8,8 @@ import type { AxisInfo } from '../lib/axes';
 import { Button, Card, Dot, Icon, Num, TooltipSurface } from './ui';
 
 export interface Placed { e: Entity; p: number[] }
+/** The visitor's approximate placement: a position, the radius of its rough area in map units, and the ids it is closest to. */
+export interface YouOverlay { p: number[]; radius: number; near: string[] }
 
 interface Props {
   points: Placed[];
@@ -20,6 +22,7 @@ interface Props {
   unit: number | null;
   /** MDS axis interpretations (null for UMAP/t-SNE, whose axes carry no meaning). */
   axes: AxisInfo[] | null;
+  you?: YouOverlay | null;
   onSelect: (id: string | null) => void;
 }
 
@@ -127,7 +130,7 @@ export function colorFor(e: Entity, colorBy: 'family' | number) {
   return v === null ? 'var(--faint)' : getDimScale()(v);
 }
 
-export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, onSelect }: Props) {
+export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, you, onSelect }: Props) {
   const { ideologies } = useDataset();
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -216,6 +219,8 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   );
 
   const byId = useMemo(() => new Map(projected.map((q) => [q.e.id, q])), [projected]);
+  const youAt = you ? project(you.p) : null;
+  const youNear = you ? you.near.map((id) => byId.get(id)).filter((q) => q !== undefined) : [];
   const sel = selectedId ? byId.get(selectedId) : undefined;
   const links = useMemo(() => {
     if (!sel) return [];
@@ -286,6 +291,13 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
         {dims === 2
           ? <Grid2D w={size.w} h={size.h} zt={zt} cx={cx} cy={cy} R={R} unit={unit} axes={axes} />
           : <Grid3D project={project} axes={axes} />}
+        {youAt && you && (
+          <g className="you-under" aria-hidden="true">
+            <circle cx={youAt.x} cy={youAt.y} r={Math.max(10, you.radius * R * zt.k)} className="you-halo" />
+            {youNear.map((q) => <line key={q.e.id} x1={youAt.x} y1={youAt.y} x2={q.x} y2={q.y} className="you-link" />)}
+            {youNear.map((q) => <circle key={q.e.id} cx={q.x} cy={q.y} r={11 * depthScale(q.depth)} className="you-ring" />)}
+          </g>
+        )}
         {links.map((l, i) => (
           <g key={i} className="link">
             <line x1={sel!.x} y1={sel!.y} x2={l.to!.x} y2={l.to!.y} strokeWidth={1 + 3 * l.s} />
@@ -328,6 +340,12 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
             );
           })}
         </g>
+        {youAt && (
+          <g className="you-mark" transform={`translate(${youAt.x},${youAt.y})`} role="img" aria-label="You (approximate)">
+            <circle r={5.5} className="you-dot" />
+            <text x={10} y={4} className="you-label">You (approximate)</text>
+          </g>
+        )}
         {measuring && <Measure a={sel!} b={measuring} unit={unit} />}
       </svg>
       {colorBy !== 'family' && <DimLegend i={colorBy} />}
@@ -501,6 +519,15 @@ function Glyph({ e, fill, k, sel }: { e: Entity; fill: string; k: number; sel: b
       return <>{sel && <circle r={r + 5} className="sel-ring" />}<circle r={r} fill={fill} fillOpacity={0.18} stroke={fill} strokeWidth={1.5} /></>;
     }
   }
+}
+
+/** The "You (approximate)" mark as a legend key: a ringed ink dot inside its shaded area. */
+export function YouMarker() {
+  return (
+    <svg className="ds-icon ds-icon--sm ds-layer-marker" viewBox="0 0 12 12" aria-hidden focusable="false">
+      <circle cx="6" cy="6" r="5.5" className="you-halo" /><circle cx="6" cy="6" r="2.6" className="you-dot" />
+    </svg>
+  );
 }
 
 function Tooltip({ e, x, y, onDismiss }: { e: Entity; x: number; y: number; onDismiss: () => void }) {

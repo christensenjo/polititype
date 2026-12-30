@@ -1,6 +1,9 @@
 use laravel::foundation::ApplicationBuilder;
 use laravel::head::{Head, Icon, ImageType, Media};
+use laravel::prelude::*;
+use laravel::rate_limit::TooManyAttempts;
 use laravel::{Application, inertia};
+use serde_json::json;
 
 use crate::http::middleware::HandleInertiaRequests;
 use crate::routes;
@@ -13,6 +16,16 @@ pub fn configure() -> ApplicationBuilder {
         .with_middleware(|middleware, _| {
             middleware.web(|web| {
                 web.append(inertia::middleware(HandleInertiaRequests));
+            });
+        })
+        .with_errors(|errors, _| {
+            errors.render(|error: &TooManyAttempts, _, status| {
+                let minutes = error.retry_after().as_secs().div_ceil(60).max(1);
+                let message = format!(
+                    "You've sent a lot of messages in a short time. Please wait about {minutes} minute{} and try again.",
+                    if minutes == 1 { "" } else { "s" }
+                );
+                Some((status, Json(json!({ "message": message, "retry_after": error.retry_after().as_secs() }))).into_response())
             });
         })
         .with_head(|head, _| {
