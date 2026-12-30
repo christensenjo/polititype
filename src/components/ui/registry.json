@@ -180,17 +180,6 @@
       ]
     },
     {
-      "id": "disclosure",
-      "name": "Disclosure",
-      "source": "src/components/ui/Disclosure.tsx",
-      "status": "stable",
-      "builtOn": "@ui-sdk/react/collapsible: Collapsible, CollapsibleTrigger, CollapsiblePanel (disclosure pattern)",
-      "doc": "docs/system/components/disclosure.md",
-      "replacesLegacy": [
-        "<details>/<summary> (axis key)"
-      ]
-    },
-    {
       "id": "help-dialog",
       "name": "HelpDialog",
       "source": "src/components/ui/Dialog.tsx",
@@ -198,7 +187,8 @@
       "builtOn": "@ui-sdk/react/dialog: Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle, DialogDescription, DialogClose (modal dialog, focus trap, Escape and backdrop dismissal, focus return)",
       "doc": "docs/system/components/help-dialog.md",
       "replacesLegacy": [
-        "default-open MDS axis key card over the map"
+        "default-open MDS axis key card over the map",
+        "Disclosure (collapsible axis key)"
       ]
     },
     {

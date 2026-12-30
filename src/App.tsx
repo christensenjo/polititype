@@ -134,13 +134,10 @@ export default function App() {
             Joint embedding (overlays shape the map)
           </Checkbox>
           {axes && (
-            <div className="row">
-              <HelpDialog label="What the MDS axes mean" title="What the MDS axes mean"
-                description="MDS keeps distances to scale, so its axes carry meaning. Each dimension is labeled by the stance axes it correlates with most.">
-                <AxisKey axes={axes} />
-              </HelpDialog>
-              <Meta as="span">What the axes mean</Meta>
-            </div>
+            <HelpDialog trigger="What do the axes represent?" title="What the MDS axes mean"
+              description="MDS keeps distances to scale, so its axes carry meaning. Each dimension is labeled by the stance axes it correlates with most.">
+              <AxisKey axes={axes} />
+            </HelpDialog>
           )}
 
           <SectionLabel as="h2">Color by</SectionLabel>
