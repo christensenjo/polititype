@@ -20,10 +20,19 @@ export interface Placement {
   uncovered_axes: { key: string; label: string; group: string }[];
 }
 
-export interface ChatMessage { role: 'user' | 'assistant'; content: string }
+/** `wrapUp` marks the site's wrap-up, shown as its own guide message. */
+export interface ChatMessage { role: 'user' | 'assistant'; content: string; wrapUp?: boolean }
+/** The results at the last wrap-up, so a new one is offered only after a meaningful change. */
+export interface WrapUpSnapshot { matches: string[]; scores: Record<string, number> }
 export interface AxisScoreUpdate { axis_id: string; score: number; core: boolean; quote: string; rationale: string }
 export interface ChatResult {
   reply: string; stances: Stances; writeup: string; suggested_prompts: string[]; placement: Placement;
+  /** Every axis has a score. */
+  complete: boolean;
+  /** The conversation just ended with a wrap-up; the input closes until the visitor chooses to keep going. */
+  finished: boolean;
+  wrap_up: string | null;
+  wrapped: WrapUpSnapshot | null;
 }
 
 export interface DemoTurn { user: string; reply: string; updates: AxisScoreUpdate[]; writeup: string; suggested_prompts: string[] }
@@ -56,9 +65,16 @@ function failureMessage(status: number, json: { code?: string; message?: string 
  * dropped and long ones shortened so the server's limits always hold. The server applies the same window.
  */
 export function recentMessages(messages: ChatMessage[]): ChatMessage[] {
-  const sendable = messages
-    .map((m) => ({ ...m, content: m.content.trim().slice(0, MAX_MESSAGE_CHARS) }))
-    .filter((m) => m.content.length > 0);
+  // A wrap-up follows the guide's reply; send the two as one guide message.
+  const merged: ChatMessage[] = [];
+  for (const m of messages) {
+    const content = m.content.trim();
+    if (!content) continue;
+    const prev = merged[merged.length - 1];
+    if (prev && prev.role === 'assistant' && m.role === 'assistant') prev.content += `\n\n${content}`;
+    else merged.push({ role: m.role, content });
+  }
+  const sendable = merged.map((m) => ({ ...m, content: m.content.slice(0, MAX_MESSAGE_CHARS) }));
   let start = Math.max(0, sendable.length - RECENT_MESSAGES);
   while (start < sendable.length - 1 && sendable[start].role !== 'user') start++;
   return sendable.slice(start);
@@ -92,12 +108,16 @@ async function post<T>(url: string, body: unknown, key?: string | null): Promise
 export const placeStances = (stances: Stances) => post<Placement>('/api/explore/place', { stances });
 
 /** One live turn. `messages` is the whole conversation; only its recent window is sent. */
-export const chatTurn = (messages: ChatMessage[], stances: Stances, writeup: string, key: string | null) =>
+export const chatTurn = (
+  messages: ChatMessage[], stances: Stances, writeup: string, key: string | null,
+  refining: boolean, wrapped: WrapUpSnapshot | null,
+) =>
   post<ChatResult>('/api/explore/chat', {
     messages: recentMessages(messages),
     visitor_messages: messages.filter((m) => m.role === 'user').length,
     stances,
     writeup: writeup.slice(0, MAX_MESSAGE_CHARS) || null,
+    ...(refining ? { refining: true, wrapped } : {}),
   }, key);
 
 /** Asks Anthropic, through this site, whether the key works. Costs nothing. */

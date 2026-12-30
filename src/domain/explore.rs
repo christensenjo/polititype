@@ -360,3 +360,86 @@ fn describe_match(ds: &Dataset, you: &Entity, them: &Entity, d: f64) -> Match {
         core_match: core,
     }
 }
+
+/// A score has to move this far since the last wrap-up before a new one is offered while refining.
+pub const WRAP_UP_SCORE_SHIFT: f64 = 1.0;
+/// How many closest ideologies a wrap-up names, and the ones a later change is measured against.
+pub const WRAP_UP_MATCHES: usize = 3;
+
+/// Whether every axis in the dataset has a score.
+pub fn all_axes_scored(ds: &Dataset, stances: &Stances) -> bool {
+    ds.dimensions.iter().all(|d| stances.contains_key(&d.key))
+}
+
+/// The closest ideologies a wrap-up names, by id.
+pub fn wrap_up_matches(placement: &Placement) -> Vec<String> {
+    placement
+        .closest_ideologies
+        .iter()
+        .take(WRAP_UP_MATCHES)
+        .map(|m| m.id.clone())
+        .collect()
+}
+
+/// What the visitor's results were at the last wrap-up, which the browser keeps and sends back while refining.
+#[derive(Debug, Clone, Default, PartialEq, Deserialize, Serialize)]
+pub struct WrapUpSnapshot {
+    pub matches: Vec<String>,
+    pub scores: BTreeMap<String, f64>,
+}
+
+impl WrapUpSnapshot {
+    pub fn of(stances: &Stances, placement: &Placement) -> Self {
+        Self {
+            matches: wrap_up_matches(placement),
+            scores: stances.iter().map(|(k, s)| (k.clone(), s.score)).collect(),
+        }
+    }
+
+    /// Whether the results changed enough since this snapshot to offer a new wrap-up: the closest ideologies
+    /// changed, or a score moved by at least [`WRAP_UP_SCORE_SHIFT`].
+    pub fn changed_meaningfully(&self, stances: &Stances, placement: &Placement) -> bool {
+        let mut then = self.matches.clone();
+        let mut now = wrap_up_matches(placement);
+        then.sort();
+        now.sort();
+        then != now
+            || stances.iter().any(|(k, s)| {
+                self.scores
+                    .get(k)
+                    .is_none_or(|was| (s.score - was).abs() >= WRAP_UP_SCORE_SHIFT - 1e-9)
+            })
+    }
+}
+
+/// A short, neutral wrap-up from the placement alone: the closest ideologies, where the visitor differs from
+/// the closest one, and where to look next. `refining` words it as an update rather than an ending.
+pub fn wrap_up_text(placement: &Placement, refining: bool) -> String {
+    let matches = &placement.closest_ideologies[..placement.closest_ideologies.len().min(WRAP_UP_MATCHES)];
+    let names: Vec<String> = matches
+        .iter()
+        .map(|m| format!("{} ({:.0}%)", m.label, m.affinity * 100.0))
+        .collect();
+    let names = match names.as_slice() {
+        [] => "none yet".to_owned(),
+        [one] => one.clone(),
+        [rest @ .., last] => format!("{} and {last}", rest.join(", ")),
+    };
+    let opening = if refining {
+        format!("Your results have shifted. Your closest ideologies are now {names}.")
+    } else {
+        format!("That covers every axis on the map, so here is a rough wrap-up. Your closest ideologies are {names}.")
+    };
+    let differ = matches
+        .first()
+        .filter(|m| !m.differences.is_empty())
+        .map(|m| {
+            let axes: Vec<&str> = m.differences.iter().take(2).map(|d| d.label.as_str()).collect();
+            format!(" You differ most from {} on {}.", m.label, axes.join(" and "))
+        })
+        .unwrap_or_default();
+    format!(
+        "{opening}{differ} This is approximate and based only on what you said. Review your scores in the profile, \
+         change any that feel off, or see your rough area on the map."
+    )
+}

@@ -4,8 +4,8 @@
 use app::ai::agents::{ExplorerAgent, ExplorerTurn};
 use app::domain::dataset::dataset;
 use app::domain::explore::{
-    AxisScoreUpdate, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, RECENT_MESSAGES, Stance, Stances, apply_updates, place,
-    recent_window,
+    AxisScoreUpdate, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, RECENT_MESSAGES, Stance, Stances, WRAP_UP_MATCHES,
+    all_axes_scored, apply_updates, place, recent_window,
 };
 use laravel::ai::{Agent, Role};
 use laravel::testing::prelude::*;
@@ -298,7 +298,7 @@ fn the_guide_sees_quotes_edits_and_the_uncovered_axes_and_steers_later_on() {
     .into();
     let placement = place(ds, &stances);
 
-    let early = ExplorerAgent::new(ds, &stances, &placement, None, 2).instructions();
+    let early = ExplorerAgent::new(ds, &stances, &placement, None, 2, false).instructions();
     assert!(early.contains("The user said: \"taxes on the very rich should go up\""));
     assert!(early.contains("set by the user (do not re-score)"));
     assert!(early.contains(&format!("Scored 2 of {total} axes")));
@@ -306,7 +306,7 @@ fn the_guide_sees_quotes_edits_and_the_uncovered_axes_and_steers_later_on() {
     assert!(early.contains(&format!("- {} ({})", uncovered.key, uncovered.label)));
     assert!(!early.contains("steer toward the"), "no steering this early");
 
-    let later = ExplorerAgent::new(ds, &stances, &placement, None, 12).instructions();
+    let later = ExplorerAgent::new(ds, &stances, &placement, None, 12, false).instructions();
     assert!(later.contains(&format!("steer toward the {} uncovered axes", total - 2)));
     assert!(later.contains("Earlier messages are no longer shown to you"));
 
@@ -315,7 +315,141 @@ fn the_guide_sees_quotes_edits_and_the_uncovered_axes_and_steers_later_on() {
             .entry(d.key.clone())
             .or_insert_with(|| stance(0.5, "fine", false));
     }
-    let done = ExplorerAgent::new(ds, &stances, &place(ds, &stances), None, 30).instructions();
+    let done = ExplorerAgent::new(ds, &stances, &place(ds, &stances), None, 30, false).instructions();
     assert!(done.contains(&format!("Every axis is scored ({total} of {total})")));
     assert!(!done.contains("Not yet covered:"));
+}
+
+// ───────────────────────────── Completion and refining
+
+/// Every axis scored, each backed by a quote the visitor said, except `missing`.
+fn full_profile(missing: Option<&str>) -> Value {
+    let stances: serde_json::Map<String, Value> = dataset()
+        .dimensions
+        .iter()
+        .filter(|d| Some(d.key.as_str()) != missing)
+        .map(|d| {
+            (
+                d.key.clone(),
+                json!({ "score": 1, "quote": format!("I lean toward {}", d.label) }),
+            )
+        })
+        .collect();
+    Value::Object(stances)
+}
+
+fn chat(stances: Value, extra: Value) -> Value {
+    let mut body = json!({ "messages": conversation(9), "stances": stances, "visitor_messages": 9 });
+    body.as_object_mut().unwrap().extend(extra.as_object().unwrap().clone());
+    body
+}
+
+#[laravel::test(app = app_with_key)]
+async fn scoring_the_last_axis_ends_the_conversation_with_a_wrap_up(app: Application) {
+    let last = &dataset().dimensions.last().unwrap().key;
+    let _fake = ExplorerAgent::fake()
+        .reply(turn(vec![]))
+        .reply(turn(vec![update(last, "visitor message 8")]));
+
+    // One axis short: the conversation stays open.
+    app.post("/api/explore/chat")
+        .json(chat(full_profile(Some(last)), json!({})))
+        .await
+        .assert_ok()
+        .assert_json_path("complete", false)
+        .assert_json_path("finished", false)
+        .assert_json_path("wrap_up", Value::Null);
+
+    let response = app
+        .post("/api/explore/chat")
+        .json(chat(full_profile(Some(last)), json!({})))
+        .await;
+    response
+        .assert_ok()
+        .assert_json_path("complete", true)
+        .assert_json_path("finished", true)
+        .assert_json_count_at("wrapped.matches", WRAP_UP_MATCHES)
+        .assert_json_count_at("suggested_prompts", 0);
+    let body: Value = serde_json::from_str(&response.text()).unwrap();
+    let wrap_up = body["wrap_up"].as_str().unwrap();
+    let closest = body["placement"]["closest_ideologies"][0]["label"].as_str().unwrap();
+    assert!(
+        wrap_up.contains("covers every axis") && wrap_up.contains(closest),
+        "{wrap_up}"
+    );
+    assert!(wrap_up.contains("profile") && wrap_up.contains("map"), "{wrap_up}");
+}
+
+#[laravel::test(app = app_with_key)]
+async fn after_continuing_a_wrap_up_returns_only_after_a_meaningful_change(app: Application) {
+    let first = &dataset().dimensions[0].key;
+    let _fake = ExplorerAgent::fake().reply(turn(vec![])).reply(turn(vec![]));
+
+    // The finished conversation's wrap-up, as the browser keeps it.
+    let finished = app
+        .post("/api/explore/chat")
+        .json(chat(full_profile(None), json!({})))
+        .await;
+    finished.assert_ok().assert_json_path("finished", true);
+    let wrapped = serde_json::from_str::<Value>(&finished.text()).unwrap()["wrapped"].clone();
+
+    // Continuing with nothing changed: open, no new wrap-up.
+    app.post("/api/explore/chat")
+        .json(chat(
+            full_profile(None),
+            json!({ "refining": true, "wrapped": wrapped }),
+        ))
+        .await
+        .assert_ok()
+        .assert_json_path("complete", true)
+        .assert_json_path("finished", false)
+        .assert_json_path("wrap_up", Value::Null)
+        .assert_json_path("wrapped", Value::Null);
+
+    // A score that moves a full point (from +1 to -2 here): a new wrap-up, worded as an update, input stays open.
+    let mut moved = turn(vec![]);
+    moved.updates = vec![AxisScoreUpdate {
+        score: -2.0,
+        ..update(first, "visitor message 8")
+    }];
+    let _fake = ExplorerAgent::fake().reply(moved);
+    let response = app
+        .post("/api/explore/chat")
+        .json(chat(
+            full_profile(None),
+            json!({ "refining": true, "wrapped": wrapped }),
+        ))
+        .await;
+    response
+        .assert_ok()
+        .assert_json_path("finished", false)
+        .assert_json_path(&format!("wrapped.scores.{first}"), -2.0);
+    let body: Value = serde_json::from_str(&response.text()).unwrap();
+    assert!(
+        body["wrap_up"]
+            .as_str()
+            .unwrap()
+            .starts_with("Your results have shifted")
+    );
+}
+
+#[test]
+fn the_guide_refines_instead_of_covering_and_never_writes_its_own_wrap_up() {
+    let ds = dataset();
+    let stances: Stances = ds
+        .dimensions
+        .iter()
+        .map(|d| (d.key.clone(), stance(1.0, "I lean that way", false)))
+        .collect();
+    assert!(all_axes_scored(ds, &stances));
+    let placement = place(ds, &stances);
+
+    let wrapping = ExplorerAgent::new(ds, &stances, &placement, None, 20, false).instructions();
+    assert!(wrapping.contains("Wrapping up. Every axis is scored"));
+    assert!(wrapping.contains("Never write a wrap-up yourself"));
+
+    let refining = ExplorerAgent::new(ds, &stances, &placement, None, 20, true).instructions();
+    assert!(refining.contains("Refining. The user saw the wrap-up"));
+    assert!(refining.contains("Do not ask coverage questions"));
+    assert!(!refining.contains("steer toward the"));
 }

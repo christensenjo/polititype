@@ -8,7 +8,7 @@ use serde_json::json;
 use crate::ai::agents::ExplorerAgent;
 use crate::ai::keys::{self, ProviderFailure, operator_key_configured};
 use crate::domain::dataset::dataset;
-use crate::domain::explore::{self, Stance, Stances};
+use crate::domain::explore::{self, Stance, Stances, WrapUpSnapshot};
 use crate::http::middleware::ProviderKey;
 
 const KEY_REQUIRED: &str = "Add your Anthropic API key to start a live conversation.";
@@ -73,6 +73,18 @@ pub struct ChatRequest {
     pub stances: BTreeMap<String, StanceInput>,
     #[validate(max_length(2000))]
     pub writeup: Option<String>,
+    /// True after the visitor chose to keep talking past the wrap-up, to refine their results.
+    pub refining: Option<bool>,
+    /// The results at the last wrap-up, kept in the browser, so a new one is offered only after a real change.
+    pub wrapped: Option<WrappedInput>,
+}
+
+/// The browser's copy of the results at the last wrap-up.
+#[laravel::input]
+pub struct WrappedInput {
+    #[validate(max_items(10))]
+    pub matches: Vec<String>,
+    pub scores: BTreeMap<String, f64>,
 }
 
 impl ChatRequest {
@@ -166,7 +178,15 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
 
     let ds = dataset();
     let before = explore::place(ds, &stances);
-    let agent = ExplorerAgent::new(ds, &stances, &before, input.writeup.as_deref(), visitor_messages);
+    let refining = input.refining.unwrap_or(false);
+    let agent = ExplorerAgent::new(
+        ds,
+        &stances,
+        &before,
+        input.writeup.as_deref(),
+        visitor_messages,
+        refining,
+    );
     let history = history
         .iter()
         .map(|m| {
@@ -217,13 +237,28 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
         .filter(|r| !r.is_empty())
         .unwrap_or_else(|| EMPTY_REPLY.to_owned());
 
+    // Once every axis is scored, the conversation ends with a wrap-up. After the visitor chooses to keep
+    // refining, a new wrap-up comes only when the results changed meaningfully since the last one, and the
+    // conversation stays open.
+    let placement = explore::place(ds, &stances);
+    let complete = explore::all_axes_scored(ds, &stances);
+    let last = input.wrapped.map(|w| WrapUpSnapshot {
+        matches: w.matches,
+        scores: w.scores,
+    });
+    let wrap_up = complete && (!refining || last.is_none_or(|w| w.changed_meaningfully(&stances, &placement)));
+
     Ok(Json(json!({
         "reply": reply,
         "stances": stances,
         "writeup": bounded(&turn.writeup),
-        "suggested_prompts": suggested_prompts,
-        "placement": explore::place(ds, &stances),
+        "suggested_prompts": if wrap_up && !refining { Vec::new() } else { suggested_prompts },
         "rejected_updates": rejected,
+        "complete": complete,
+        "finished": wrap_up && !refining,
+        "wrap_up": wrap_up.then(|| explore::wrap_up_text(&placement, refining)),
+        "wrapped": wrap_up.then(|| WrapUpSnapshot::of(&stances, &placement)),
+        "placement": placement,
     }))
     .into_response())
 }

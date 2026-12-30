@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import demosJson from '../../../data/explore-demos.json';
 import {
   applyDemoUpdates, chatTurn, ExploreError, placeStances,
-  type ChatMessage, type Demo, type Placement, type Stance, type Stances,
+  type ChatMessage, type Demo, type Placement, type Stance, type Stances, type WrapUpSnapshot,
 } from '../lib/explore';
 import { forgetKey, loadKey, saveKey, type StoredKey } from '../lib/providerKey';
 
@@ -35,6 +35,10 @@ export function useExplore(operatorKey: boolean) {
   const [placement, setPlacement] = useState<Placement | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // After every axis is scored the conversation finishes; the visitor may then keep refining. Session only.
+  const [finished, setFinished] = useState(false);
+  const [refining, setRefining] = useState(false);
+  const [wrapped, setWrapped] = useState<WrapUpSnapshot | null>(null);
 
   useEffect(() => {
     if (operatorKey) return;
@@ -84,23 +88,31 @@ export function useExplore(operatorKey: boolean) {
     placedKey.current = '{}';
     setMessages([]); setStances({}); setWriteup(''); setSuggested([]); setPlacement(null); setError(null); setPending(false);
     setDemoId(null); setDemoStep(0);
+    setFinished(false); setRefining(false); setWrapped(null);
   }, []);
+
+  /** Reopens the input after the wrap-up, so the visitor can keep shaping their scores. */
+  const keepRefining = () => { setFinished(false); setRefining(true); };
 
   const setMode = (m: ExploreMode) => { if (m !== mode) { reset(); setModeState(m); } };
 
   const send = async (text: string) => {
     const content = text.trim();
-    if (!content || pending || mode !== 'live' || !liveReady) return false;
+    if (!content || pending || mode !== 'live' || !liveReady || finished) return false;
     const history: ChatMessage[] = [...messages, { role: 'user', content }];
     setMessages(history);
     setPending(true);
     setError(null);
     const id = ++requestId.current;
     try {
-      const r = await chatTurn(history, stances, writeup, visitorKey?.key ?? null);
+      const r = await chatTurn(history, stances, writeup, visitorKey?.key ?? null, refining, wrapped);
       if (id !== requestId.current) return false;
       placedKey.current = JSON.stringify(r.stances);
-      setMessages([...history, { role: 'assistant', content: r.reply }]);
+      const replies: ChatMessage[] = [{ role: 'assistant', content: r.reply }];
+      if (r.wrap_up) replies.push({ role: 'assistant', content: r.wrap_up, wrapUp: true });
+      setMessages([...history, ...replies]);
+      if (r.wrapped) setWrapped(r.wrapped);
+      if (r.finished) setFinished(true);
       setStances(r.stances);
       setWriteup(r.writeup);
       setSuggested(r.suggested_prompts);
@@ -148,7 +160,7 @@ export function useExplore(operatorKey: boolean) {
   });
 
   return {
-    mode, setMode, operatorKey, visitorKey, keyLoaded, keyNotice, liveReady, acceptKey, forget, messages, stances, writeup, setWriteup, suggested, placement, pending, error,
+    finished, refining, keepRefining, mode, setMode, operatorKey, visitorKey, keyLoaded, keyNotice, liveReady, acceptKey, forget, messages, stances, writeup, setWriteup, suggested, placement, pending, error,
     send, reset, demo, demoStep, startDemo, nextDemoTurn, editStance, clearStance,
   };
 }

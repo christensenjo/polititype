@@ -49,6 +49,7 @@ impl ExplorerAgent {
         placement: &Placement,
         writeup: Option<&str>,
         visitor_messages: usize,
+        refining: bool,
     ) -> Self {
         let mut context = String::from("# Stance axes\nScore each axis from -2 (first pole) to +2 (second pole).\n");
         for d in &ds.dimensions {
@@ -89,12 +90,9 @@ impl ExplorerAgent {
             );
         }
         if uncovered.is_empty() {
-            let _ = writeln!(
-                context,
-                "\nEvery axis is scored ({total} of {total}). Tell the user once, and offer to wrap up."
-            );
+            let _ = writeln!(context, "\nEvery axis is scored ({total} of {total}).");
         } else {
-            if visitor_messages >= STEER_AFTER {
+            if visitor_messages >= STEER_AFTER && !refining {
                 let _ = write!(
                     context,
                     "\nThe conversation has gone on a while: steer toward the {} uncovered axes.",
@@ -106,6 +104,19 @@ impl ExplorerAgent {
                 let _ = writeln!(context, "- {} ({}): -2 = {}; +2 = {}", d.key, d.label, d.neg, d.pos);
             }
         }
+        context.push_str("\n# Phase\n");
+        context.push_str(match (refining, uncovered.is_empty()) {
+            (true, _) => {
+                "Refining. The user saw the wrap-up and chose to keep talking to refine their results. Help them \
+                 sharpen existing scores and resolve tensions between stances. Do not ask coverage questions and \
+                 do not write a wrap-up; the site adds one when the results change meaningfully.\n"
+            }
+            (false, true) => {
+                "Wrapping up. Every axis is scored. Answer the user's message briefly, without a follow-up \
+                 question; the site follows your reply with a wrap-up.\n"
+            }
+            (false, false) => "Exploring.\n",
+        });
         if !stances.is_empty() {
             context.push_str("\n# Closest ideologies by the current profile (approximate)\n");
             for m in &placement.closest_ideologies {
@@ -174,8 +185,11 @@ two balanced statements to choose between. Pick the uncovered axis that best fit
 talking about.
 - Never re-ask about an axis that is already scored unless the user brings it up, and never re-score an axis \
 set by the user.
-- When every axis is scored, say so plainly in one sentence, and offer to wrap up or to revisit any axis the \
-user wants to refine. Do not end the conversation yourself; keep answering if the user keeps going.
+- If your updates this turn score every axis still uncovered, answer briefly without a follow-up question: \
+the site follows your reply with a wrap-up of the closest matches. Never write a wrap-up yourself.
+- Follow the Phase section. While refining, help the user sharpen scores they already have: ask whether a \
+score still fits, point out two stances that pull in different directions and ask how they weigh them, and \
+re-score only when they clarify in their own words.
 
 # Write-up
 - Two to four plain sentences on where the user's stated views agree and differ with their closest matches. \

@@ -50,7 +50,7 @@ export function ExploreView({ session, anchorPos, youPos, onShowOnMap, onShow }:
           </>
         ) : s.keyLoaded && <KeySetup session={s} />}
         <Thread session={s} />
-        {s.mode === 'live' && s.liveReady && <Composer session={s} />}
+        {s.mode === 'live' && s.liveReady && (s.finished ? <Finished session={s} onShowOnMap={onShowOnMap} /> : <Composer session={s} />)}
       </section>
       <ProfilePanel session={s} anchorPos={anchorPos} youPos={youPos} onShowOnMap={onShowOnMap} onShow={onShow} />
     </div>
@@ -196,8 +196,8 @@ function Thread({ session: s }: { session: ExploreSession }) {
     <div className="explore-thread">
       <ol className="explore-msgs" aria-live="polite">
         {s.messages.map((m, i) => (
-          <li key={i} className={`explore-msg explore-msg--${m.role}`}>
-            <Meta as="span">{m.role === 'user' ? (s.mode === 'demo' ? 'Sample visitor' : 'You') : 'Guide'}</Meta>
+          <li key={i} className={`explore-msg explore-msg--${m.role}${m.wrapUp ? ' explore-msg--wrapup' : ''}`}>
+            <Meta as="span">{m.role === 'user' ? (s.mode === 'demo' ? 'Sample visitor' : 'You') : m.wrapUp ? 'Wrap-up' : 'Guide'}</Meta>
             <p>{m.content}</p>
           </li>
         ))}
@@ -216,6 +216,21 @@ function Thread({ session: s }: { session: ExploreSession }) {
   );
 }
 
+/** Shown in place of the message box once every axis is scored and the guide has wrapped up. */
+function Finished({ session: s, onShowOnMap }: { session: ExploreSession; onShowOnMap: () => void }) {
+  return (
+    <Card className="explore-finished" role="status">
+      <h3>Every axis has a score</h3>
+      <p>This conversation is complete. Review your scores in the profile, change any that feel off, or see your rough area on the map.</p>
+      <div className="row">
+        <Button variant="primary" onClick={s.keepRefining}>Keep talking to refine my results</Button>
+        <Button icon="recenter" onClick={onShowOnMap}>View on Map</Button>
+        <Button variant="ghost" onClick={s.reset}>Start over</Button>
+      </div>
+    </Card>
+  );
+}
+
 function Composer({ session: s }: { session: ExploreSession }) {
   const [text, setText] = useState('');
   const full = s.messages.filter((m) => m.role === 'user').length >= MAX_VISITOR_MESSAGES;
@@ -226,6 +241,7 @@ function Composer({ session: s }: { session: ExploreSession }) {
   };
   return (
     <div className="explore-composer">
+      {s.refining && <Meta>Refining your results: the guide will help you sharpen the scores you have, and sums up again when your results change.</Meta>}
       {full && <Card className="explore-limit" role="status">{CONVERSATION_LIMIT_MESSAGE}</Card>}
       <TextArea label="Your message" value={text} onChange={setText} onSubmit={submit} maxLength={MAX_MESSAGE_CHARS}
         disabled={s.pending || full} placeholder="Ask a question, or say what you think and why…" rows={2} />
