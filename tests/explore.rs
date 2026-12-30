@@ -4,7 +4,7 @@
 use app::ai::agents::{ExplorerAgent, ExplorerTurn};
 use app::domain::dataset::dataset;
 use app::domain::explore::{
-    AxisScoreUpdate, MAX_BODY_BYTES, MAX_MESSAGE_CHARS, MAX_MESSAGES, Stance, Stances, apply_updates, place,
+    AxisScoreUpdate, MAX_BODY_BYTES, MAX_MESSAGE_CHARS, MAX_SENT_MESSAGES, Stance, Stances, apply_updates, place,
     uncertainty_radius,
 };
 use app::domain::vectors::distance;
@@ -324,7 +324,7 @@ fn ai_scores_are_checked_before_they_join_the_profile() {
             update("guns", -2.0, "Honestly, I think"),
             update("climate", 1.0, "\u{201c}Build a LOT more housing\u{201d}"),
         ],
-        said,
+        &[said],
     );
 
     assert_eq!(stances["redist"].score, 2.0, "out-of-range scores are clamped");
@@ -396,7 +396,7 @@ async fn chat_input_limits_are_enforced(app: Application) {
         .await
         .assert_invalid(&["messages.0.content"]);
 
-    let too_many: Vec<Value> = (0..=MAX_MESSAGES).map(|i| user(format!("message {i}"))).collect();
+    let too_many: Vec<Value> = (0..=MAX_SENT_MESSAGES).map(|i| user(format!("message {i}"))).collect();
     app.post("/api/explore/chat")
         .json(chat_body(too_many))
         .await
@@ -523,11 +523,10 @@ fn demo_conversations_pass_the_same_checks_as_live_ai_output() {
     assert_eq!(demos.len(), 3);
     for demo in &demos {
         let mut stances = Stances::new();
-        let mut said = String::new();
+        let mut said: Vec<String> = Vec::new();
         for turn in demo["turns"].as_array().unwrap() {
             let user = turn["user"].as_str().unwrap();
-            said.push_str(user);
-            said.push('\n');
+            said.push(user.to_owned());
             let updates: Vec<AxisScoreUpdate> = serde_json::from_value(turn["updates"].clone()).unwrap();
             for u in &updates {
                 assert!(
@@ -543,6 +542,7 @@ fn demo_conversations_pass_the_same_checks_as_live_ai_output() {
                     u.axis_id
                 );
             }
+            let said: Vec<&str> = said.iter().map(String::as_str).collect();
             let rejected = apply_updates(dataset(), &mut stances, updates, &said);
             assert!(rejected.is_empty(), "{}: {rejected:?}", demo["id"]);
             assert!(

@@ -5,7 +5,12 @@ use laravel::time::ToSpan;
 use serde::{Deserialize, Serialize};
 
 use crate::domain::dataset::Dataset;
-use crate::domain::explore::{AxisScoreUpdate, Placement, Stances};
+use crate::domain::explore::{AxisScoreUpdate, Placement, RECENT_MESSAGES, Stances};
+
+/// The visitor messages the recent window holds; past this, the model no longer sees the first ones.
+const RECENT_VISITOR_MESSAGES: usize = RECENT_MESSAGES.div_ceil(2);
+/// After this many visitor messages, the guide steers toward uncovered axes.
+pub const STEER_AFTER: usize = 6;
 
 /// One explorer turn: the reply the visitor reads, plus what it learned about their stances.
 #[derive(Debug, Clone, Serialize, Deserialize, Schema)]
@@ -23,7 +28,8 @@ pub struct ExplorerTurn {
 }
 
 /// The explorer agent. Its instructions carry the axes and the visitor's current profile, which the
-/// browser sends with every request; nothing is stored between turns.
+/// browser sends with every request; nothing is stored between turns. Only the recent messages go with the
+/// prompt, so the profile, with its quotes and coverage, is the record of the earlier conversation.
 pub struct ExplorerAgent {
     context: String,
 }
@@ -36,7 +42,15 @@ impl Agent for ExplorerAgent {
 }
 
 impl ExplorerAgent {
-    pub fn new(ds: &Dataset, stances: &Stances, placement: &Placement, writeup: Option<&str>) -> Self {
+    /// `visitor_messages` counts the visitor's messages in the whole conversation, including the latest.
+    pub fn new(
+        ds: &Dataset,
+        stances: &Stances,
+        placement: &Placement,
+        writeup: Option<&str>,
+        visitor_messages: usize,
+        refining: bool,
+    ) -> Self {
         let mut context = String::from("# Stance axes\nScore each axis from -2 (first pole) to +2 (second pole).\n");
         for d in &ds.dimensions {
             let _ = writeln!(context, "- {} ({}): -2 = {}; +2 = {}", d.key, d.label, d.neg, d.pos);
@@ -53,7 +67,56 @@ impl ExplorerAgent {
             };
             let core = if s.core { ", top priority" } else { "" };
             let _ = writeln!(context, "- {key}: {:+}{core}{who}", s.score);
+            if let Some(quote) = &s.quote {
+                let _ = writeln!(context, "  - The user said: \"{quote}\"");
+            }
+            if let Some(rationale) = &s.rationale {
+                let _ = writeln!(context, "  - Why: {rationale}");
+            }
         }
+
+        let total = ds.dimensions.len();
+        let uncovered: Vec<_> = ds.dimensions.iter().filter(|d| !stances.contains_key(&d.key)).collect();
+        let _ = write!(
+            context,
+            "\n# Coverage\nScored {} of {total} axes. This is the user's message {visitor_messages} of the \
+             conversation. ",
+            total - uncovered.len()
+        );
+        if visitor_messages > RECENT_VISITOR_MESSAGES {
+            context.push_str(
+                "Earlier messages are no longer shown to you; the profile above is the record of what the user \
+                 said in them.",
+            );
+        }
+        if uncovered.is_empty() {
+            let _ = writeln!(context, "\nEvery axis is scored ({total} of {total}).");
+        } else {
+            if visitor_messages >= STEER_AFTER && !refining {
+                let _ = write!(
+                    context,
+                    "\nThe conversation has gone on a while: steer toward the {} uncovered axes.",
+                    uncovered.len()
+                );
+            }
+            context.push_str("\nNot yet covered:\n");
+            for d in &uncovered {
+                let _ = writeln!(context, "- {} ({}): -2 = {}; +2 = {}", d.key, d.label, d.neg, d.pos);
+            }
+        }
+        context.push_str("\n# Phase\n");
+        context.push_str(match (refining, uncovered.is_empty()) {
+            (true, _) => {
+                "Refining. The user saw the wrap-up and chose to keep talking to refine their results. Help them \
+                 sharpen existing scores and resolve tensions between stances. Do not ask coverage questions and \
+                 do not write a wrap-up; the site adds one when the results change meaningfully.\n"
+            }
+            (false, true) => {
+                "Wrapping up. Every axis is scored. Answer the user's message briefly, without a follow-up \
+                 question; the site follows your reply with a wrap-up.\n"
+            }
+            (false, false) => "Exploring.\n",
+        });
         if !stances.is_empty() {
             context.push_str("\n# Closest ideologies by the current profile (approximate)\n");
             for m in &placement.closest_ideologies {
@@ -114,6 +177,19 @@ conditional views.
 - Set core to true only when the user says the issue is one of their top priorities.
 - Do not re-score an axis marked as set by the user. You may re-score other axes when the user clarifies.
 - Questions the user asks about ideologies are not stances.
+
+# Coverage
+- The Coverage section lists the axes not yet covered. Follow the user's lead first. When the Coverage \
+section says to steer, end each reply by steering gently toward one uncovered axis: a neutral question, or \
+two balanced statements to choose between. Pick the uncovered axis that best fits what the user is \
+talking about.
+- Never re-ask about an axis that is already scored unless the user brings it up, and never re-score an axis \
+set by the user.
+- If your updates this turn score every axis still uncovered, answer briefly without a follow-up question: \
+the site follows your reply with a wrap-up of the closest matches. Never write a wrap-up yourself.
+- Follow the Phase section. While refining, help the user sharpen scores they already have: ask whether a \
+score still fits, point out two stances that pull in different directions and ask how they weigh them, and \
+re-score only when they clarify in their own words.
 
 # Write-up
 - Two to four plain sentences on where the user's stated views agree and differ with their closest matches. \

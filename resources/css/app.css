@@ -315,3 +315,9 @@ table.dims th { font-family: var(--font-mono); font-size: var(--text-xs); font-w
 .explore-outlink .ds-icon { margin-left: var(--space-0-5); vertical-align: -0.1em; }
 .explore-privacy { font-size: var(--text-md); }
 .explore-keybar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.explore-limit { line-height: var(--leading-relaxed); }
+.explore-msg--wrapup { border-color: var(--line-strong); }
+.explore-finished { display: flex; flex-direction: column; gap: var(--space-2); }
+.explore-finished h3 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-semibold); }
+.explore-finished p { margin: 0; line-height: var(--leading-relaxed); }
+.explore-finished .row { flex-wrap: wrap; }
