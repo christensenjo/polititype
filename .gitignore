@@ -2,14 +2,19 @@
 logs
 *.log
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+
+# Laravel for Rust
+.env
+.env.backup
+.env.production
+/bootstrap/ssr
+/public/build
+/public/hot
+/storage/framework/sessions/
+/target
 
 node_modules
 dist
-dist-ssr
 *.local
 
 # Editor directories and files

@@ -1,5 +1,5 @@
-import { ALL, ANCHORS, BY_ID } from '../src/data/index';
-import { distance, affinity } from '../src/lib/vectors';
+import { ALL, ANCHORS, BY_ID } from './dataset';
+import { distance, affinity } from '../resources/js/lib/vectors';
 const ids = new Set<string>();
 for (const e of ALL) { if (ids.has(e.id)) throw new Error('dup ' + e.id); ids.add(e.id); }
 console.log('entities', ALL.length, 'anchors', ANCHORS.length);

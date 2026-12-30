@@ -15,7 +15,7 @@ The mark is "J2": a stout column whose base trails off into a two-square thought
 
 ## Swapping the mark
 
-Replace the children of `LogoMark` in `src/components/Logo.tsx` (viewBox 0 0 64 64, `currentColor`). Then copy the same shapes into `public/favicon.svg`, which keeps its own light and dark colours through a `prefers-color-scheme` query.
+Replace the children of `LogoMark` in `resources/js/components/Logo.tsx` (viewBox 0 0 64 64, `currentColor`). Then copy the same shapes into `public/favicon.svg`, which keeps its own light and dark colours through a `prefers-color-scheme` query.
 
 ## Props
 

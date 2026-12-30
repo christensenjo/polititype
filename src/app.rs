@@ -1,0 +1,34 @@
+use laravel::foundation::ApplicationBuilder;
+use laravel::head::{Head, Icon, ImageType, Media};
+use laravel::{Application, inertia};
+
+use crate::http::middleware::HandleInertiaRequests;
+use crate::routes;
+
+pub fn configure() -> ApplicationBuilder {
+    Application::configure()
+        .with_routing(|routing, _| {
+            routing.web(routes::web::routes).api(routes::api::routes).health("/up");
+        })
+        .with_middleware(|middleware, _| {
+            middleware.web(|web| {
+                web.append(inertia::middleware(HandleInertiaRequests));
+            });
+        })
+        .with_head(|head, _| {
+            head.defaults(
+                Head::new()
+                    .title("Polititype")
+                    .description("An interactive map of American political vocabulary.")
+                    .theme_color_for(Media::Light, "#fafbfc")
+                    .theme_color_for(Media::Dark, "#1a1d22")
+                    .icon(Icon::new("/favicon.svg").mime(ImageType::Svg))
+                    .icon(Icon::new("/favicon-32.png").mime(ImageType::Png).sizes("32x32"))
+                    .apple_touch_icon(Icon::new("/apple-touch-icon.png")),
+            );
+        })
+}
+
+pub fn create() -> Application {
+    configure().create()
+}

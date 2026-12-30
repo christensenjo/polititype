@@ -2,9 +2,9 @@
 
 Polititype looks like a sterile lab instrument: light steel, enamel panels, graphite ink, hairline rules and square corners. The brand itself has no hue. Every colour on screen belongs to the data, so no party red or blue is ever used for chrome.
 
-- Tokens: `src/styles/tokens.css` (the only place visual values live)
-- Primitives: `src/components/ui/` (import from `./ui`), styles in `src/components/ui/ui.css`
-- Registry: `src/components/ui/registry.json` (every canonical component, its source, status and what it replaced)
+- Tokens: `resources/css/tokens.css` (the only place visual values live)
+- Primitives: `resources/js/components/ui/` (import from `./ui`), styles in `resources/js/components/ui/ui.css`
+- Registry: `resources/js/components/ui/registry.json` (every canonical component, its source, status and what it replaced)
 - Component docs: `docs/system/components/`
 - Check: `npm run check:ds` (`scripts/check-system.mjs`, config in `scripts/check-system.config.json`)
 
@@ -75,7 +75,7 @@ Interactive primitives get their behavior and ARIA from [UI SDK](https://ui-sdk.
 | TooltipSurface | `tooltip` (anchored to a point) |
 | HelpDialog | `dialog` (modal, backdrop, focus trap, Escape and backdrop dismissal, focus return) |
 
-`@ui-sdk/core/layer.css` is imported first in `src/index.css`. It declares the `ui-sdk` cascade layer, so any unlayered rule here wins over it; it only hides closed content and the hidden native inputs form controls carry. Popups (Select's list, the tooltip) render in the browser's top layer, in place, without a portal, so they set their own font and colour instead of inheriting them.
+`@ui-sdk/core/layer.css` is imported first in `resources/css/app.css`. It declares the `ui-sdk` cascade layer, so any unlayered rule here wins over it; it only hides closed content and the hidden native inputs form controls carry. Popups (Select's list, the tooltip) render in the browser's top layer, in place, without a portal, so they set their own font and colour instead of inheriting them.
 
 The map points are the one keyboard pattern not on UI SDK: they are SVG, and UI SDK's roving focus and tabbable checks work on HTML elements and step in DOM order, which on the map is paint order. MapView keeps its own listbox with one tab stop.
 
@@ -83,7 +83,7 @@ Each component doc names what it is built on and has a keyboard table.
 
 ## Iconography
 
-Icons are SVG strokes on a 16px grid in `currentColor` (`Icon`). Each map layer has a `LayerMarker` drawn the way the layer draws on the map: filled circle (ideology), dashed ring (descriptor), small dot (person), diamond (policy), translucent ring (electorate group). The logo mark is in `src/components/Logo.tsx`; `public/favicon.svg` copies it.
+Icons are SVG strokes on a 16px grid in `currentColor` (`Icon`). Each map layer has a `LayerMarker` drawn the way the layer draws on the map: filled circle (ideology), dashed ring (descriptor), small dot (person), diamond (policy), translucent ring (electorate group). The logo mark is in `resources/js/components/Logo.tsx`; `public/favicon.svg` copies it.
 
 ## Bans
 
