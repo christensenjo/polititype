@@ -1,5 +1,4 @@
 import { useMemo, useState, type CSSProperties } from 'react';
-import * as d3 from 'd3';
 import { useDataset } from '../data';
 import type { Electorate as ElectorateData, Entity, Family, Layer } from '../data/types';
 import { affinity, dimDiffs, distance, rankAgainst, CORE_WEIGHT, coreMatch } from '../lib/vectors';
@@ -199,20 +198,12 @@ export function Electorate({ onShow }: { onShow: (id: string) => void }) {
       </div>
       <Meta>Source: <a href={electorate.source} target="_blank" rel="noreferrer">“Beyond Red vs. Blue: The Political Typology.” Pew Research Center, Washington, D.C. (June 10, 2026)</a>. Group names and shares are Pew’s; shares are rounded by Pew and sum to 101%. The placement of each group on the map is our own translation of Pew’s reported attitudes onto the {dimensions.length} axes. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.</Meta>
 
-      <div className="two-col">
-        <Card>
-          <h3>What Americans call themselves</h3>
-          <Meta>Gallup annual average, U.S. adults, 2025</Meta>
-          <GallupBars gallup={electorate.gallup} />
-          <Meta>In 2025 the conservative–liberal gap was the smallest in Gallup’s series, which goes back to 1992. Self-labels are sticky. Many self-described “conservatives” hold left-of-center economic views. Source: <a href={electorate.gallup.source} target="_blank" rel="noreferrer">Jeffrey M. Jones, “New High of 45% in U.S. Identify as Political Independents,” Gallup (Jan 12, 2026)</a>.</Meta>
-        </Card>
-        <Card>
-          <h3>DSA membership</h3>
-          <Meta>Democratic Socialists of America, national dues-paying members</Meta>
-          <DsaChart members={electorate.dsa.members} />
-          <Meta>Growth followed Sanders 2016 and Trump’s first term, fell after 2021, and then roughly doubled during Zohran Mamdani’s 2024–25 NYC mayoral campaign. <a href={electorate.dsa.source} target="_blank" rel="noreferrer">City & State</a>, InfluenceWatch</Meta>
-        </Card>
-      </div>
+      <Card className="gallup-card">
+        <h3>What Americans call themselves</h3>
+        <Meta>Gallup annual average, U.S. adults, 2025</Meta>
+        <GallupBars gallup={electorate.gallup} />
+        <Meta>In 2025 the conservative–liberal gap was the smallest in Gallup’s series, which goes back to 1992. Self-labels are sticky. Many self-described “conservatives” hold left-of-center economic views. Source: <a href={electorate.gallup.source} target="_blank" rel="noreferrer">Jeffrey M. Jones, “New High of 45% in U.S. Identify as Political Independents,” Gallup (Jan 12, 2026)</a>.</Meta>
+      </Card>
     </div>
   );
 }
@@ -268,21 +259,6 @@ function GallupBars({ gallup }: { gallup: ElectorateData['gallup'] }) {
   );
 }
 
-function DsaChart({ members }: { members: ElectorateData['dsa']['members'] }) {
-  const w = 420, h = 170, m = { l: 44, r: 12, t: 12, b: 26 };
-  const x = d3.scaleLinear().domain([2017.5, 2026.2]).range([m.l, w - m.r]);
-  const y = d3.scaleLinear().domain([0, 100000]).range([h - m.b, m.t]);
-  const line = d3.line<(typeof members)[number]>().x((d) => x(d.date)).y((d) => y(d.members)).curve(d3.curveMonotoneX);
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="dsa">
-      {y.ticks(4).map((t) => <g key={t}><line x1={m.l} x2={w - m.r} y1={y(t)} y2={y(t)} className="grid" /><text x={m.l - 6} y={y(t) + 4} textAnchor="end">{t / 1000}k</text></g>)}
-      {[2018, 2020, 2022, 2024, 2026].map((t) => <text key={t} x={x(t)} y={h - 6} textAnchor="middle">{t}</text>)}
-      <path d={line(members) ?? ''} className="dsa-line" />
-      {members.map((d) => <g key={d.label}><circle cx={x(d.date)} cy={y(d.members)} r={3.5} className="dsa-pt" /><text x={x(d.date)} y={y(d.members) - 8} textAnchor="middle" className="dsa-lbl">{(d.members / 1000).toFixed(0)}k</text></g>)}
-    </svg>
-  );
-}
-
 // ───────────────────────────────────────── Method
 export function Method() {
   const { dimensions } = useDataset();
@@ -313,7 +289,7 @@ export function Method() {
         <li>Edit any score in <code>data/*.json</code>. Every vector is a single readable line.</li>
       </ul>
       <h3>5. Sources and independence</h3>
-      <p>Polititype is an independent project. It is not affiliated with, sponsored by or endorsed by Pew Research Center, Gallup, Democratic Socialists of America, Voteview or any other organization or person it cites or maps. Pew’s typology groups and shares are cited from “Beyond Red vs. Blue: The Political Typology,” Pew Research Center, Washington, D.C. (June 10, 2026); Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Gallup figures are cited from Gallup’s published article and linked to it. DSA membership counts come from <a href="https://www.cityandstateny.com/politics/2026/01/dsas-membership-nearly-doubled-start-mamdani-campaign/410966/" target="_blank" rel="noreferrer">City & State</a> and InfluenceWatch.</p>
+      <p>Polititype is an independent project. It is not affiliated with, sponsored by or endorsed by Pew Research Center, Gallup, Democratic Socialists of America, Voteview or any other organization or person it cites or maps. Pew’s typology groups and shares are cited from “Beyond Red vs. Blue: The Political Typology,” Pew Research Center, Washington, D.C. (June 10, 2026); Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Gallup figures are cited from Gallup’s published article and linked to it.</p>
     </div>
   );
 }

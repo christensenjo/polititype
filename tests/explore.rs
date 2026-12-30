@@ -418,7 +418,7 @@ async fn chat_input_limits_are_enforced(app: Application) {
 
 #[laravel::test]
 async fn without_an_api_key_everything_but_live_chat_works(app: Application) {
-    let home = app.get("/").await;
+    let home = app.get("/explore").await;
     home.assert_ok();
     home.assert_inertia().component("home").equals("operator_key", false);
 
@@ -443,7 +443,7 @@ async fn without_an_api_key_everything_but_live_chat_works(app: Application) {
 
 #[laravel::test(app = app_with_key)]
 async fn the_api_key_is_never_sent_to_the_browser(app: Application) {
-    let home = app.get("/").await;
+    let home = app.get("/explore").await;
     home.assert_ok().assert_dont_see(SECRET);
     home.assert_inertia().equals("operator_key", true);
     app.get("/api/explore/status")

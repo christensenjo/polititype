@@ -347,7 +347,7 @@ async fn verification_is_rate_limited_per_client(app: Application) {
 
 #[laravel::test]
 async fn pages_carry_a_content_security_policy_whose_nonce_is_on_the_script_tags(app: Application) {
-    let page = app.get("/").await;
+    let page = app.get("/map").await;
     page.assert_ok();
     let policy = page.header("content-security-policy").expect("a CSP header").to_owned();
     let nonce = policy
@@ -364,7 +364,7 @@ async fn pages_carry_a_content_security_policy_whose_nonce_is_on_the_script_tags
         .assert_header("referrer-policy", "strict-origin-when-cross-origin")
         .assert_header("x-content-type-options", "nosniff");
 
-    let next = app.get("/").await;
+    let next = app.get("/map").await;
     assert!(
         !next.header("content-security-policy").unwrap().contains(nonce),
         "each page gets a new nonce"

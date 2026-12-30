@@ -32,21 +32,24 @@
       ]
     },
     {
-      "id": "tab-bar",
-      "name": "TabBar",
-      "source": "resources/js/components/ui/Tabs.tsx",
+      "id": "sidebar",
+      "name": "Sidebar",
+      "source": "resources/js/components/ui/Sidebar.tsx",
       "status": "stable",
-      "builtOn": "@ui-sdk/react/tabs: Tabs, TabsList, TabsTab, TabsPanel (tabs pattern, roving focus, aria-selected, aria-controls)",
-      "doc": "docs/system/components/segmented-control.md",
+      "builtOn": "@ui-sdk/react/collapsible: Collapsible, CollapsibleTrigger, CollapsiblePanel (each SidebarSection; trigger with aria-expanded). @ui-sdk/react/dialog: Dialog, DialogBackdrop, DialogContent (the sheet on phones; focus trap, Escape and backdrop dismissal, focus return)",
+      "doc": "docs/system/components/sidebar.md",
       "replacesLegacy": [
-        "header nav buttons",
-        "hand-rolled tablist (roving tabindex, arrow keys)",
-        "role=\"tabpanel\" <main> in App"
+        "TabBar header navigation (Tabs, TabBar, TabPanel)",
+        "app header with the logo and tagline",
+        ".controls sidebar with SectionLabel headings"
       ],
       "exports": [
-        "Tabs",
-        "TabBar",
-        "TabPanel"
+        "Sidebar",
+        "SidebarTrigger",
+        "SidebarGroup",
+        "SidebarSection",
+        "SidebarNav",
+        "useSidebar"
       ]
     },
     {

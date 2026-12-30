@@ -1,11 +1,11 @@
 # Logo
 
-The mark plus the lowercase wordmark "polititype", with an optional muted tagline.
+The mark plus the lowercase wordmark "polititype". It sits at the top of the sidebar.
 
 ## Examples
 
 ```tsx
-<Logo tagline="a map of American political vocabulary" />
+<Logo />
 <LogoMark size={32} title="Polititype" />
 ```
 
@@ -19,8 +19,8 @@ Replace the children of `LogoMark` in `resources/js/components/Logo.tsx` (viewBo
 
 ## Props
 
-Logo: `tagline`. LogoMark: `size` (px, default 28; the header sizes it with `--logo-mark`), `title` (when set, the mark is announced as an image).
+Logo: none. LogoMark: `size` (px, default 28; the sidebar sizes it with `--logo-mark`), `title` (when set, the mark is announced as an image).
 
 ## Tokens
 
-`--font-display`, `--text-lg`, `--weight-wordmark`, `--stretch-wordmark`, `--tracking-wordmark`, `--ink`, `--muted`, `--text-md`, `--logo-mark`.
+`--font-display`, `--text-lg`, `--weight-wordmark`, `--stretch-wordmark`, `--tracking-wordmark`, `--ink`, `--logo-mark`.

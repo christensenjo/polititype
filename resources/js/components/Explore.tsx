@@ -1,8 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useDataset } from '../data';
 import { FAMILY_COLOR } from '../lib/colors';
-import { CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match, type Placement } from '../lib/explore';
+import { CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match } from '../lib/explore';
 import { KEY_PATTERN } from '../lib/providerKey';
+import { YouMarker } from './MapView';
+import { SiteFooter } from './SiteFooter';
 import { DEMOS, type ExploreSession } from './useExplore';
 import { Badge, Button, Card, Checkbox, Dot, Icon, KeyInput, Meta, Num, ScoreSlider, SectionLabel, SegmentedControl, TextArea } from './ui';
 
@@ -21,38 +23,56 @@ const STARTERS = [
   'Is it better to build more housing or to protect existing neighborhoods?',
 ];
 
-export function ExploreView({ session, anchorPos, youPos, onShowOnMap, onShow }: {
+/**
+ * The conversation, the map with the visitor's rough area, and the scores and write-up. Wide screens show them as
+ * three columns, narrower ones put the scores under the map, and phones stack all three.
+ */
+export function ExploreView({ session, map, onShowOnMap, onShow }: {
   session: ExploreSession;
-  /** Current map positions of the anchors, for the preview. */
-  anchorPos: number[][];
-  youPos: number[] | null;
+  /** The map, with the rough area drawn on it; it updates as the conversation scores axes. */
+  map: ReactNode;
   onShowOnMap: () => void;
   onShow: (id: string) => void;
 }) {
   const s = session;
+  const p = s.placement;
   return (
-    <div className="explore-grid">
+    <div className="explore">
       <section className="explore-chat" aria-label="Conversation">
-        <h2>Find yourself on the map</h2>
-        <p className="lede">Talk through the questions you care about, and see roughly where your views land among the ideologies, figures and voter groups on the map.</p>
-        <Card className="explore-banner">
-          <b>Approximate and exploratory.</b> A few answers cannot pin down a worldview, so the map shows a rough area, not a point.
-          This session lives only in this browser tab: <b>nothing is saved or logged</b>, and reloading clears it.
-        </Card>
+        <div className="explore-chat-body">
+          <h2>Find yourself on the map</h2>
+          <p className="lede">Talk through the questions you care about, and see roughly where your views land among the ideologies, figures and voter groups on the map.</p>
+          <Card className="explore-banner">
+            <b>Approximate and exploratory.</b> A few answers cannot pin down a worldview, so the map shows a rough area, not a point.
+            This session lives only in this browser tab: <b>nothing is saved or logged</b>, and reloading clears it.
+          </Card>
 
-        <SegmentedControl label="Explore mode" value={s.mode} onChange={s.setMode}
-          options={[{ value: 'live', label: 'Live conversation' }, { value: 'demo', label: 'Sample conversations' }]} />
+          <SegmentedControl label="Explore mode" value={s.mode} onChange={s.setMode}
+            options={[{ value: 'live', label: 'Live conversation' }, { value: 'demo', label: 'Sample conversations' }]} />
 
-        {s.mode === 'demo' ? <DemoControls session={s} /> : s.liveReady ? (
-          <>
-            {!s.operatorKey && <KeyBar session={s} />}
-            <LiveIntro session={s} />
-          </>
-        ) : s.keyLoaded && <KeySetup session={s} />}
-        <Thread session={s} />
-        {s.mode === 'live' && s.liveReady && (s.finished ? <Finished session={s} onShowOnMap={onShowOnMap} /> : <Composer session={s} />)}
+          {s.mode === 'demo' ? <DemoControls session={s} /> : s.liveReady ? (
+            <>
+              {!s.operatorKey && <KeyBar session={s} />}
+              <LiveIntro session={s} />
+            </>
+          ) : s.keyLoaded && <KeySetup session={s} />}
+          <Thread session={s} />
+          {s.mode === 'live' && s.liveReady && (s.finished ? <Finished session={s} onShowOnMap={onShowOnMap} /> : <Composer session={s} />)}
+          <SiteFooter />
+        </div>
       </section>
-      <ProfilePanel session={s} anchorPos={anchorPos} youPos={youPos} onShowOnMap={onShowOnMap} onShow={onShow} />
+      <section className="explore-map" aria-label="Your rough placement on the map">
+        <div className="explore-map-head" role="status">
+          <span className="layer-key"><YouMarker /></span>
+          {p
+            ? <Meta as="span">You (approximate): scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes · rough area radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units</Meta>
+            : <Meta as="span">Your rough area appears on the map once you share a view or score an axis yourself.</Meta>}
+          <span className="explore-spacer" />
+          {p && <Button size="sm" icon="recenter" onClick={onShowOnMap}>View on Map</Button>}
+        </div>
+        <div className="canvas">{map}</div>
+      </section>
+      <ProfilePanel session={s} onShow={onShow} />
     </div>
   );
 }
@@ -255,9 +275,7 @@ function Composer({ session: s }: { session: ExploreSession }) {
   );
 }
 
-function ProfilePanel({ session: s, anchorPos, youPos, onShowOnMap, onShow }: {
-  session: ExploreSession; anchorPos: number[][]; youPos: number[] | null; onShowOnMap: () => void; onShow: (id: string) => void;
-}) {
+function ProfilePanel({ session: s, onShow }: { session: ExploreSession; onShow: (id: string) => void }) {
   const { dimensions } = useDataset();
   const p = s.placement;
   const scored = dimensions.filter((d) => s.stances[d.key]);
@@ -265,15 +283,9 @@ function ProfilePanel({ session: s, anchorPos, youPos, onShowOnMap, onShow }: {
   return (
     <aside className="explore-profile" aria-label="Your profile">
       <SectionLabel as="h3">Your rough placement</SectionLabel>
-      {p ? (
-        <>
-          <Meta>Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes · rough area radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units</Meta>
-          <MiniMap anchorPos={anchorPos} youPos={youPos} placement={p} />
-          <Button icon="recenter" onClick={onShowOnMap}>View on Map</Button>
-        </>
-      ) : (
-        <Meta>No axes scored yet. Your rough area appears here, and on the map, once you share a view or score an axis yourself.</Meta>
-      )}
+      {p
+        ? <Meta>Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes. The map shows your rough area and its closest matches.</Meta>
+        : <Meta>No axes scored yet. Your rough area appears on the map once you share a view or score an axis yourself.</Meta>}
 
       <SectionLabel as="h3">Write-up</SectionLabel>
       <TextArea label="Write-up of your agreements and differences" value={s.writeup} onChange={s.setWriteup} rows={3}
@@ -354,38 +366,5 @@ function MatchList({ title, items, onShow }: { title: string; items: Match[]; on
         ))}
       </ul>
     </>
-  );
-}
-
-/** The anchor map in miniature, with the rough area and links to the closest ideologies. Not interactive: "View on Map" is. */
-function MiniMap({ anchorPos, youPos, placement }: { anchorPos: number[][]; youPos: number[] | null; placement: Placement }) {
-  const { anchors } = useDataset();
-  const S = 120;
-  const box = useMemo(() => {
-    const xs = anchorPos.map((p) => p[0]), ys = anchorPos.map((p) => p[1]);
-    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
-  }, [anchorPos]);
-  const span = Math.max(box.x1 - box.x0, box.y1 - box.y0) || 1;
-  const sx = (v: number) => ((v - (box.x0 + box.x1) / 2) / span) * 2 * (S - 10);
-  const sy = (v: number) => ((v - (box.y0 + box.y1) / 2) / span) * 2 * (S - 10);
-  const close = new Set(placement.closest_ideologies.map((m) => m.id));
-  const at = new Map(anchors.map((a, i) => [a.id, anchorPos[i]]));
-  return (
-    <svg className="explore-mini" viewBox={`${-S} ${-S} ${2 * S} ${2 * S}`} role="img" aria-label="Preview of your rough area on the ideology map">
-      {youPos && [...close].map((id) => {
-        const q = at.get(id);
-        return q ? <line key={id} x1={sx(youPos[0])} y1={sy(youPos[1])} x2={sx(q[0])} y2={sy(q[1])} className="you-link" /> : null;
-      })}
-      {anchors.map((a, i) => (
-        <circle key={a.id} cx={sx(anchorPos[i][0])} cy={sy(anchorPos[i][1])} r={close.has(a.id) ? 3.5 : 2.2}
-          fill={FAMILY_COLOR[a.family]} className={close.has(a.id) ? 'you-near' : 'explore-mini-pt'} />
-      ))}
-      {youPos && (
-        <>
-          <circle cx={sx(youPos[0])} cy={sy(youPos[1])} r={(placement.uncertainty_radius / span) * 2 * (S - 10)} className="you-halo" />
-          <circle cx={sx(youPos[0])} cy={sy(youPos[1])} r={4} className="you-dot" />
-        </>
-      )}
-    </svg>
   );
 }

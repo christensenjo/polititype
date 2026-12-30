@@ -50,7 +50,6 @@
   --hue-blue-light: #6ea0ff;
   --hue-orange: #e0592a;
   --hue-orange-light: #ff8a5c;
-  --hue-red: #c0392b;
 
   /* ── Semantic: surfaces and ink (light) ─────────────────── */
   --bg: var(--steel-150);          /* bench: app background, map stage */
@@ -75,7 +74,6 @@
   /* ── Semantic: data colours (the only hue on screen) ────── */
   --a: var(--hue-blue);            /* compare: entity A */
   --b: var(--hue-orange);          /* compare: entity B */
-  --series-1: var(--hue-red);      /* single-series charts (DSA line) */
 
   /* Ideological families (map dots, chips, bars) */
   --fam-far-left: #6d3fc9;
@@ -169,8 +167,8 @@
   --logo-mark: 28px;      /* header logo mark; the column is about 60% of this box */
   --bar-h: 6px;           /* ranking bar */
   --bar-h-scale: 8px;     /* colour scale legend */
-  --size-controls: 250px;
-  --size-controls-narrow: 220px;
+  --size-sidebar: 272px;        /* the left sidebar beside the page */
+  --size-sidebar-sheet: 320px;  /* the sidebar as a sheet on phones */
   --size-detail: 380px;
   --size-legend: 280px;
   --size-tooltip: 320px;
@@ -189,12 +187,14 @@
   --size-rank-bar: 56px;
   --size-rank-val: 34px;
   --size-rank-core: 64px;
-  --size-explore-profile: 420px; /* the Explore profile panel beside the conversation */
-  --size-explore-mini: 240px;    /* the map preview in that panel */
+  --size-explore-chat: 460px;    /* the Explore conversation column */
+  --size-explore-profile: 380px; /* the Explore profile panel beside the map */
+  --size-page: 1280px;           /* widest a Compare, Glossary or Electorate page grows */
   --size-ruler: 22px;     /* matches RULER in MapView.tsx */
 
   /* ── Motion ─────────────────────────────────────────────── */
   --motion-micro: 150ms ease-out; /* hover tint on data bars */
+  --motion-panel: 200ms cubic-bezier(0.2, 0, 0, 1); /* the sidebar collapsing and expanding */
   --motion-press: 120ms cubic-bezier(0.2, 0, 0, 1); /* button press scale */
   --press-scale: 0.96;
 

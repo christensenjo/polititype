@@ -25,7 +25,7 @@ Tokens come in two layers. Primitives (`--steel-*`, `--gunmetal-*`, `--hue-*`, `
 | `--faint` | `#bcc2c9` | `#454b54` | Grid dots, disabled, "no stance" |
 | `--on-ink` | `#fafbfc` | `#121417` | Text on an ink fill (primary button, checked box) |
 
-Data colours, unchanged and never used for chrome: `--fam-*` (nine ideological families), `--div-*` (the colour-by-axis diverging scale, read by `MapView` at runtime), `--a` and `--b` (compare entities), `--series-1` (single-series charts). Status: `--warn` (often pejorative) and `--ok` (full defining-tenet match) appear only in badges. `--on-color` is text on a saturated data fill.
+Data colours, unchanged and never used for chrome: `--fam-*` (nine ideological families), `--div-*` (the colour-by-axis diverging scale, read by `MapView` at runtime), `--a` and `--b` (compare entities). Status: `--warn` (often pejorative) and `--ok` (full defining-tenet match) appear only in badges. `--on-color` is text on a saturated data fill.
 
 Active and selected states use ink: the selected segment is an enamel tab raised on a brushed track, the primary button is an ink fill, a checked box is ink.
 
@@ -67,7 +67,7 @@ Interactive primitives get their behavior and ARIA from [UI SDK](https://ui-sdk.
 | Primitive | UI SDK |
 |---|---|
 | Button | `button` (press, disabled, pending) |
-| TabBar, Tabs, TabPanel | `tabs` |
+| Sidebar (sheet on phones), SidebarSection | `dialog`, `collapsible` |
 | SegmentedControl | `segmented-control` (radio group) |
 | Checkbox | `checkbox` |
 | Select | `select` (combobox trigger, listbox popup) |
