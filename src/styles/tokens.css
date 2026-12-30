@@ -40,6 +40,7 @@
   --shade-04: rgba(16, 20, 26, .04);
   --shade-12: rgba(16, 20, 26, .12);
   --black-45: rgba(0, 0, 0, .45);
+  --black-70: rgba(0, 0, 0, .7);
 
   /* ── Primitive: data hues (never chrome) ────────────────── */
   --hue-white: #ffffff;
@@ -93,6 +94,7 @@
   /* ── Semantic: depth ────────────────────────────────────── */
   --shadow-bevel: inset 0 1px 0 var(--white-85);
   --shadow-pop: 0 1px 0 var(--shade-04), 0 10px 28px var(--shade-12);
+  --scrim: var(--black-45); /* the backdrop behind a modal dialog */
   --shadow-raise: inset 0 0 0 var(--border-hairline) var(--line-strong); /* selected segment, active tab: an even edge on all four sides */
 
   /* ── Typography ─────────────────────────────────────────── */
@@ -215,6 +217,7 @@
     --b: var(--hue-orange-light);
     --shadow-bevel: inset 0 1px 0 var(--white-05);
     --shadow-pop: 0 10px 28px var(--black-45);
+    --scrim: var(--black-70); /* a dark page needs a deeper scrim to read as dimmed */
     color-scheme: dark;
   }
 }

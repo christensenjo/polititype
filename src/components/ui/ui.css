@@ -186,17 +186,28 @@
 .ds-card--inset-sm { padding: var(--space-2) var(--space-3); }
 .ds-card--pop { box-shadow: var(--shadow-pop); }
 .ds-card--selected { outline: var(--border-strong) solid var(--ink); }
-/* ── Disclosure: UI SDK collapsible drawn like a <details> summary ── */
-.ds-disclosure-trigger {
-  display: flex; align-items: center; gap: var(--space-1-5); width: 100%; margin: 0; padding: 0;
-  border: 0; border-radius: var(--radius); background: none; color: inherit; font-weight: var(--weight-semibold); text-align: left; cursor: pointer;
+
+/* ── HelpDialog: a plain-text trigger and the modal explainer it opens (UI SDK dialog, top layer) ── */
+.ds-text-trigger {
+  display: inline; margin: 0; padding: 0; border: 0; border-radius: var(--radius); background: none; box-shadow: none;
+  color: var(--muted); font: inherit; font-size: var(--text-sm); text-align: left; cursor: pointer;
+  text-decoration: underline dashed transparent; text-underline-offset: var(--space-0-5);
 }
-.ds-disclosure-trigger::before {
-  content: ""; flex: none; width: var(--space-2); height: var(--space-2); background: currentColor;
-  clip-path: polygon(15% 0, 85% 50%, 15% 100%); transition: transform var(--motion-micro);
+.ds-text-trigger:focus-visible { text-decoration-color: currentColor; }
+@media (hover: hover) { .ds-text-trigger:hover { color: var(--ink); text-decoration-color: currentColor; } }
+.ds-dialog-backdrop { position: fixed; inset: 0; background: var(--scrim); }
+.ds-dialog {
+  position: fixed; inset: 0; margin: auto; height: fit-content;
+  width: min(var(--size-axis-key), calc(100vw - var(--space-8))); max-height: calc(100dvh - var(--space-8)); overflow-y: auto;
+  padding: var(--space-3) var(--space-4) var(--space-4); color: var(--ink); background: var(--panel);
+  border: var(--border-hairline) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-pop);
+  font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--leading-snug);
 }
-.ds-disclosure-trigger[data-open]::before { transform: rotate(90deg); }
-@media (prefers-reduced-motion: reduce) { .ds-disclosure-trigger::before { transition: none; } }
+.ds-dialog::backdrop { background: transparent; }
+.ds-dialog:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: calc(-1 * var(--focus-width)); }
+.ds-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.ds-dialog-title { margin: 0; font-size: var(--text-md); font-weight: var(--weight-semibold); }
+.ds-dialog-desc { margin: var(--space-1) 0 0; color: var(--muted); }
 
 /* Tooltip content is UI SDK's: a popover in the top layer that UI SDK positions. */
 .ds-tooltip {
