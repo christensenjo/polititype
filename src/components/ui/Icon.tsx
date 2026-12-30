@@ -10,6 +10,7 @@ const PATHS = {
   rotate: <path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5v3h3" />,
   'chevron-down': <path d="M4 6l4 4 4-4" />,
   check: <path d="M3.5 8.5l3 3 6-7" />,
+  close: <path d="M4 4l8 8M12 4l-8 8" />,
   'arrows-h': <path d="M2 8h12M5 5 2 8l3 3M11 5l3 3-3 3" />,
 } as const;
 

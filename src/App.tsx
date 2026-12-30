@@ -11,7 +11,7 @@ import { AxisKey, MapView, type Placed } from './components/MapView';
 import { Profile } from './components/Profile';
 import { CompareView, Electorate, Glossary, Method as MethodPage } from './components/Views';
 import { Logo } from './components/Logo';
-import { Button, Checkbox, Dot, HelpPanel, LayerMarker, Meta, Num, SearchInput, SectionLabel, SegmentedControl, Select, TabBar, TabPanel, Tabs } from './components/ui';
+import { Button, Checkbox, Dot, HelpDialog, LayerMarker, Meta, Num, SearchInput, SectionLabel, SegmentedControl, Select, TabBar, TabPanel, Tabs } from './components/ui';
 
 const ANCHOR_D = distanceMatrix(ANCHORS);
 
@@ -133,7 +133,15 @@ export default function App() {
           <Checkbox size="sm" checked={joint} onChange={setJoint} title="Anchored: overlays are placed relative to the fixed ideology map. Joint: everything is embedded together.">
             Joint embedding (overlays shape the map)
           </Checkbox>
-          {axes && <HelpPanel label="What the MDS axes mean" caption="What the axes mean"><AxisKey axes={axes} /></HelpPanel>}
+          {axes && (
+            <div className="row">
+              <HelpDialog label="What the MDS axes mean" title="What the MDS axes mean"
+                description="MDS keeps distances to scale, so its axes carry meaning. Each dimension is labeled by the stance axes it correlates with most.">
+                <AxisKey axes={axes} />
+              </HelpDialog>
+              <Meta as="span">What the axes mean</Meta>
+            </div>
+          )}
 
           <SectionLabel as="h2">Color by</SectionLabel>
           <Select label="Color points by" value={String(colorBy)} onChange={(v) => setColorBy(v === 'family' ? 'family' : Number(v))}

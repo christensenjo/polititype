@@ -11,6 +11,7 @@
   "allowlist": "scripts/check-allowlist.json",
   "sharedTokens": [
     "--black-45",
+    "--black-70",
     "--gunmetal-100",
     "--gunmetal-300",
     "--gunmetal-600",

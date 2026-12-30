@@ -1,6 +1,6 @@
 # Disclosure
 
-A summary line that shows and hides the content under it, drawn like a `<details>` summary: a small triangle marker and semibold text. Not used on a screen at the moment; the MDS axis key moved to a HelpPanel.
+A summary line that shows and hides the content under it, drawn like a `<details>` summary: a small triangle marker and semibold text. Not used on a screen at the moment; the MDS axis key moved to a HelpDialog.
 
 Built on: `@ui-sdk/react/collapsible` (Collapsible, CollapsibleTrigger, CollapsiblePanel), the WAI-ARIA disclosure pattern.
 

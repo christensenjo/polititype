@@ -191,12 +191,12 @@
       ]
     },
     {
-      "id": "help-panel",
-      "name": "HelpPanel",
-      "source": "src/components/ui/HelpPanel.tsx",
+      "id": "help-dialog",
+      "name": "HelpDialog",
+      "source": "src/components/ui/Dialog.tsx",
       "status": "stable",
-      "builtOn": "@ui-sdk/react/collapsible: Collapsible, CollapsibleTrigger, CollapsiblePanel (disclosure pattern), plus Escape to close",
-      "doc": "docs/system/components/help-panel.md",
+      "builtOn": "@ui-sdk/react/dialog: Dialog, DialogTrigger, DialogBackdrop, DialogContent, DialogTitle, DialogDescription, DialogClose (modal dialog, focus trap, Escape and backdrop dismissal, focus return)",
+      "doc": "docs/system/components/help-dialog.md",
       "replacesLegacy": [
         "default-open MDS axis key card over the map"
       ]
