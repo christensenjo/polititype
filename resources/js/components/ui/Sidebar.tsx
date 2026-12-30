@@ -46,14 +46,19 @@ export function useSidebar(storageKey: string): SidebarState {
  * The app's left column: `header` (the brand, a search) above `children` (nav and sections), which scroll.
  * Beside the page it collapses offcanvas: the column takes no width and its contents leave the tab order.
  * As a sheet, it is a modal dialog from @ui-sdk/react/dialog sliding over the page: focus is trapped inside,
- * Escape and a press on the backdrop close it, and focus returns to the trigger.
+ * Escape, a press on the backdrop or its own close button close it, and focus returns to the trigger.
  */
 export function Sidebar({ id, label, state, header, children }: {
   id: string; label: string; state: SidebarState; header?: ReactNode; children?: ReactNode;
 }) {
   const body = (
     <>
-      {header && <div className="ds-sidebar-header">{header}</div>}
+      {(header || state.sheet) && (
+        <div className="ds-sidebar-header">
+          {state.sheet && <span className="ds-sidebar-close"><Button variant="ghost" icon="close" label="Close sidebar" title="Close sidebar" onClick={() => state.setOpen(false)} /></span>}
+          {header}
+        </div>
+      )}
       <div className="ds-sidebar-content">{children}</div>
     </>
   );
@@ -72,7 +77,7 @@ export function Sidebar({ id, label, state, header, children }: {
   );
 }
 
-/** The button that shows and hides the sidebar, for the page header. */
+/** The one button that shows and hides the sidebar, in the page header: it collapses and reopens it, or opens the sheet. */
 export function SidebarTrigger({ controls, state }: { controls: string; state: SidebarState }) {
   return (
     <Button variant="ghost" icon="sidebar" label={state.open ? 'Hide sidebar' : 'Show sidebar'} title={state.open ? 'Hide sidebar' : 'Show sidebar'}

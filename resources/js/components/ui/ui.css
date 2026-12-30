@@ -312,6 +312,7 @@
   border: 0; border-right: var(--border-hairline) solid var(--line); border-radius: 0; box-shadow: var(--shadow-pop);
   font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--leading-normal);
 }
+.ds-sidebar-close { position: absolute; top: var(--space-2); right: var(--space-2); z-index: 1; }
 .ds-sidebar--sheet::backdrop { background: transparent; }
 .ds-sidebar--sheet:focus-visible { outline: none; }
 @media (prefers-reduced-motion: reduce) { .ds-sidebar, .ds-sidebar-section-trigger .ds-icon { transition: none; } }

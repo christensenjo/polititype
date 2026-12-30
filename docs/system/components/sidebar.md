@@ -1,14 +1,14 @@
 # Sidebar
 
-The app's left panel on every page: the logo and its trigger, then the page links, then the page's own controls in sections that open and close. On wider screens it floats over the page as an inset panel (`--panel-gap` from the edges, `--radius-panel` corners, `--shadow-pop`) and slides offcanvas when collapsed. At 768px and below it is a sheet over the page.
+The app's left panel on every page: the logo, then the page links, then the page's own controls in sections that open and close. On wider screens it floats over the page as an inset panel (`--panel-gap` from the edges, `--radius-panel` corners, `--shadow-pop`) and slides offcanvas when collapsed. At 768px and below it is a sheet over the page.
 
 Built on: `@ui-sdk/react/collapsible` for each section and `@ui-sdk/react/dialog` for the sheet.
 
 | Part | What it is |
 |---|---|
 | `useSidebar(storageKey)` | Open state. Beside the page it starts expanded and remembers a collapse in localStorage; as a sheet it starts closed |
-| `Sidebar` | The column (`aside`), or the sheet (`DialogContent`, with `DialogBackdrop`) |
-| `SidebarTrigger` | The ghost icon button that shows and hides it: in the panel's header, and floating at the top left while it is collapsed |
+| `Sidebar` | The column (`aside`), or the sheet (`DialogContent`, with `DialogBackdrop` and its own close button) |
+| `SidebarTrigger` | The ghost icon button that shows and hides it, in the slim page header before the page title. The same button collapses, reopens, and opens the sheet |
 | `SidebarGroup` | A titled group, such as the page links |
 | `SidebarSection` | A group whose title opens and closes it: `Collapsible`, `CollapsibleTrigger` inside the heading, `CollapsiblePanel` |
 | `SidebarNav` | Links between pages; the current one has `aria-current="page"` |
@@ -19,15 +19,18 @@ Built on: `@ui-sdk/react/collapsible` for each section and `@ui-sdk/react/dialog
 const sidebar = useSidebar('polititype:sidebar');
 
 <div className="app" data-sidebar={sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
-  <Sidebar id="sidebar" label="Sidebar" state={sidebar} header={<><Logo /><SidebarTrigger controls="sidebar" state={sidebar} /></>}>
+  <Sidebar id="sidebar" label="Sidebar" state={sidebar} header={<Logo />}>
     <SidebarGroup title="Pages">
       <SidebarNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
     </SidebarGroup>
     <SidebarSection title="Layers" open={open} onOpenChange={setOpen}>…</SidebarSection>
   </Sidebar>
-  {!sidebar.open && <div className="sidebar-reopen"><SidebarTrigger controls="sidebar" state={sidebar} /></div>}
   <div className="app-main">
-    <h1 className="visually-hidden">Map</h1>
+    <header className="page-header">
+      <SidebarTrigger controls="sidebar" state={sidebar} />
+      <span className="page-header-sep" aria-hidden />
+      <h1 className="page-title">Map</h1>
+    </header>
     …
   </div>
 </div>
@@ -57,7 +60,7 @@ SidebarNav: `label`, `items: { value, label, href }[]`, `current`, `onNavigate(v
 | Enter on a page link | Shows that page; Ctrl, Cmd or Shift with a click opens it in a new tab or window |
 | Escape in the sheet | Closes it; focus returns to the trigger |
 
-Tab and Shift+Tab stay inside the open sheet. A press on its backdrop or a page link closes it too.
+Tab and Shift+Tab stay inside the open sheet. Its close button, a press on its backdrop or a page link closes it too.
 
 ## Accessibility
 

@@ -139,22 +139,25 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   // the rest and draws its rulers there. Layout boxes ignore the panels' slide transforms; open state decides.
   const appRef = useRef<HTMLDivElement>(null);
   const detailRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
   const [frame, setFrame] = useState<Frame>({ left: 0, right: 0, top: 0, bottom: 0 });
   useLayoutEffect(() => {
-    const app = appRef.current, side = document.getElementById('sidebar'), detail = detailRef.current;
+    const app = appRef.current, side = document.getElementById('sidebar'), detail = detailRef.current, header = headerRef.current;
     if (page !== 'map' || !app) return;
     const floats = (el: HTMLElement | null): el is HTMLElement => !!el && getComputedStyle(el).position === 'absolute';
     const measure = () => {
       const next = {
         left: sidebar.open && floats(side) ? side.offsetLeft + side.offsetWidth + FRAME_GAP : 0,
         right: detailShown && floats(detail) ? app.clientWidth - detail.offsetLeft + FRAME_GAP : 0,
-        top: 0, bottom: 0,
+        // The page header floats over the map's top edge, so the top ruler starts below it.
+        top: floats(header) ? header.offsetTop + header.offsetHeight : 0,
+        bottom: 0,
       };
       setFrame((f) => (sameFrame(f, next) ? f : next));
     };
     measure();
     const ro = new ResizeObserver(measure);
-    [app, side, detail].forEach((el) => el && ro.observe(el));
+    [app, side, detail, header].forEach((el) => el && ro.observe(el));
     return () => ro.disconnect();
   }, [page, sidebar.open, sidebar.sheet, detailShown]);
   /** Shows the rough area, with the layers of its closest figures turned on so their highlights are visible. */
@@ -182,9 +185,9 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   );
 
   return (
-    <div className="app" ref={appRef} data-headings={HEADINGS} data-sidebar={sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
+    <div className="app" ref={appRef} data-page={page} data-headings={HEADINGS} data-sidebar={sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
       <Sidebar id="sidebar" label="Sidebar" state={sidebar}
-        header={<><div className="sidebar-brand"><Logo /><SidebarTrigger controls="sidebar" state={sidebar} /></div>{search}</>}>
+        header={<><Logo />{search}</>}>
         <SidebarGroup title="Pages">
           <SidebarNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
         </SidebarGroup>
@@ -241,10 +244,13 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
           </>
         )}
       </Sidebar>
-      {!sidebar.open && <div className="sidebar-reopen"><SidebarTrigger controls="sidebar" state={sidebar} /></div>}
 
       <div className="app-main">
-        <h1 className="visually-hidden">{title}</h1>
+        <header className="page-header" ref={headerRef}>
+          <SidebarTrigger controls="sidebar" state={sidebar} />
+          <span className="page-header-sep" aria-hidden />
+          <h1 className="page-title">{title}</h1>
+        </header>
         {page === 'map' && (
           <main className="map-layout">
             <section className="canvas" aria-label="Map">
