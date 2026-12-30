@@ -105,14 +105,14 @@ fn provider_failure(f: ProviderFailure) -> Response {
     failure(f.status(), f.code(), f.message())
 }
 
-/// Check a visitor's key with one call that costs no tokens. The key is used for that call only.
+/// Check a visitor's key with one tiny Messages request. The key is used for that call only.
 pub async fn verify_key(key: ProviderKey) -> Response {
     match key {
         ProviderKey::Missing => failure(422, "key_required", KEY_REQUIRED),
         ProviderKey::Malformed => failure(422, "malformed_key", MALFORMED_KEY),
         ProviderKey::Visitor(key) => match keys::verify(&key).await {
             Ok(()) => Json(json!({ "ok": true })).into_response(),
-            Err(f) => provider_failure(f),
+            Err(f) => failure(f.status(), f.code(), f.verify_message()),
         },
     }
 }
@@ -163,7 +163,9 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
             let f = ProviderFailure::from_ai_error(&error);
             // The operator's account problems are not the visitor's to fix.
             return Ok(match (&visitor, f) {
-                (Some(_), f) | (None, f @ ProviderFailure::RateLimited) => provider_failure(f),
+                (Some(_), f) | (None, f @ (ProviderFailure::RateLimited | ProviderFailure::Overloaded)) => {
+                    provider_failure(f)
+                }
                 (None, _) => failure(502, "provider_unavailable", NO_ANSWER),
             });
         }

@@ -105,7 +105,7 @@ function KeySetup({ session: s }: { session: ExploreSession }) {
         <li>Create an account, or sign in, at the <OutLink href={CONSOLE_URL}>Claude Console</OutLink>.</li>
         <li>On the <OutLink href={BILLING_URL}>Billing page</OutLink>, add a payment method and buy a small amount of credit.</li>
         <li>On the <OutLink href={KEYS_URL}>API keys page</OutLink>, choose <b>Create Key</b>, give it any name, and copy the key right away. Anthropic shows it only once.</li>
-        <li>Paste it here.</li>
+        <li>Paste it here. When you check it, we’ll make one tiny test request (a fraction of a cent) to make sure the key works and your account has credit.</li>
       </ol>
       <div className="explore-setup-field">
         <KeyInput label="Anthropic API key" value={draft} placeholder="sk-ant-…" disabled={checking}

@@ -13,7 +13,6 @@ use serde_json::Value;
 const OPERATOR: &str = "sk-ant-operator-key-0000000000";
 const VISITOR: &str = "sk-ant-api03-visitor-key-AbC123_xyz-9876543210";
 const MESSAGES: &str = "api.anthropic.com/v1/messages*";
-const MODELS: &str = "api.anthropic.com/v1/models*";
 
 fn app_with_operator_key() -> Application {
     app::testing::configure()
@@ -183,67 +182,43 @@ async fn without_any_key_live_chat_asks_for_one_in_plain_words(app: Application)
 
 // ───────────────────────────── Provider errors
 
-/// Each provider failure, from chat and from verification, maps to a message the visitor can act on, with a
-/// status the browser can tell apart, and never repeats the key Anthropic echoed back.
+/// Each provider failure, from chat and from the key check, maps to a message the visitor can act on, with a
+/// status the browser can tell apart, and never repeats the key or the text Anthropic sent back. A busy
+/// Anthropic leaves the key unchecked rather than rejected, and an unrelated 400 is neither a bad key nor a
+/// billing problem.
 #[laravel::test]
 async fn provider_errors_become_friendly_messages_without_the_key(app: Application) {
     logs();
-    let cases: [(&str, client::FakeHandler, u16, &str, &str); 5] = [
-        (
-            "invalid key",
-            anthropic_error(401, "authentication_error", "invalid x-api-key").into(),
-            401,
-            "invalid_key",
-            "didn’t accept this key",
-        ),
-        (
-            "no credits",
-            anthropic_error(
-                400,
-                "invalid_request_error",
-                "Your credit balance is too low to access the Anthropic API.",
-            )
-            .into(),
-            402,
-            "no_credits",
-            "out of credits",
-        ),
-        (
-            "rate limited",
-            anthropic_error(
-                429,
-                "rate_limit_error",
-                "Number of requests has exceeded your rate limit",
-            )
-            .into(),
-            429,
-            "provider_rate_limited",
-            "Wait a minute",
-        ),
-        (
-            "overloaded",
-            anthropic_error(529, "overloaded_error", "Overloaded").into(),
-            502,
-            "provider_unavailable",
-            "try again in a moment",
-        ),
-        (
-            "unreachable",
-            client::failed_connection(),
-            502,
-            "provider_unavailable",
-            "try again in a moment",
-        ),
+    const BUSY: &str = "couldn’t check your key yet. Nothing was saved";
+    let low_credit = "Your credit balance is too low to access the Anthropic API.";
+    #[rustfmt::skip]
+    let cases: [(&str, client::FakeHandler, u16, &str, &str, &str); 8] = [
+        ("401 invalid key", anthropic_error(401, "authentication_error", "invalid x-api-key").into(),
+            401, "invalid_key", "didn’t accept this key", "didn’t accept this key"),
+        ("400 low credit", anthropic_error(400, "invalid_request_error", low_credit).into(),
+            402, "no_credits", "out of credits", "out of credits"),
+        ("402 billing", anthropic_error(402, "billing_error", "This organization has no credit.").into(),
+            402, "no_credits", "out of credits", "out of credits"),
+        ("429 rate limited", anthropic_error(429, "rate_limit_error", "Number of requests has exceeded your rate limit").into(),
+            429, "provider_rate_limited", "Wait a minute", BUSY),
+        ("529 overloaded", anthropic_error(529, "overloaded_error", "Overloaded").into(),
+            503, "provider_overloaded", "very busy", BUSY),
+        ("503 overloaded", anthropic_error(503, "api_error", "Service unavailable").into(),
+            503, "provider_overloaded", "very busy", BUSY),
+        ("other 400", anthropic_error(400, "invalid_request_error", "messages: Input should be a valid list").into(),
+            502, "provider_unavailable", "try again in a moment", "couldn’t check your key"),
+        ("unreachable", client::failed_connection(),
+            502, "provider_unavailable", "try again in a moment", "couldn’t check your key"),
     ];
-    for (name, fake, status, code, words) in cases {
+    for (i, (name, fake, status, code, chat_words, verify_words)) in cases.into_iter().enumerate() {
         let _http = client::fake().with("api.anthropic.com/*", fake);
-        for (path, body) in [
-            ("/api/explore/chat", chat_body()),
-            ("/api/explore/verify-key", json!({})),
+        for (path, body, words) in [
+            ("/api/explore/chat", chat_body(), chat_words),
+            ("/api/explore/verify-key", json!({}), verify_words),
         ] {
             let response = app
                 .post(path)
-                .with_ip([198, 51, 100, status as u8])
+                .with_ip([198, 51, 100, i as u8])
                 .header("X-Provider-Key", VISITOR)
                 .json(body)
                 .await;
@@ -254,7 +229,9 @@ async fn provider_errors_become_friendly_messages_without_the_key(app: Applicati
                 .assert_dont_see(VISITOR)
                 .assert_dont_see("sk-ant-api03")
                 .assert_dont_see("x-api-key")
-                .assert_dont_see("Anthropic API.");
+                .assert_dont_see("Anthropic API.")
+                .assert_dont_see("Input should be")
+                .assert_header_missing("set-cookie");
             assert!(text.contains(words), "{name} at {path}: {text}");
         }
     }
@@ -267,12 +244,10 @@ async fn provider_errors_become_friendly_messages_without_the_key(app: Applicati
 // ───────────────────────────── Verification
 
 #[laravel::test]
-async fn verification_checks_the_format_first_then_asks_anthropic_once(app: Application) {
+async fn verification_checks_the_format_first_then_sends_one_tiny_messages_request(app: Application) {
+    logs();
     let http = client::fake()
-        .with(
-            MODELS,
-            json!({ "data": [{ "id": "claude-sonnet-5-5", "type": "model" }] }),
-        )
+        .with(MESSAGES, anthropic_reply())
         .prevent_stray_requests();
 
     for (raw, code) in [
@@ -304,14 +279,49 @@ async fn verification_checks_the_format_first_then_asks_anthropic_once(app: Appl
         .assert_ok()
         .assert_json_path("ok", true)
         .assert_dont_see(VISITOR);
-    http.assert_sent_count(1).assert_sent(|r| {
-        r.url().starts_with("https://api.anthropic.com/v1/models") && r.header("x-api-key") == Some(VISITOR)
-    });
+    http.assert_sent_count(1);
+    let sent = &http.sent()[0];
+    assert_eq!(sent.method().as_str(), "POST");
+    assert_eq!(sent.url(), "https://api.anthropic.com/v1/messages");
+    assert_eq!(sent.header("x-api-key"), Some(VISITOR));
+    let body: Value = serde_json::from_slice(sent.body()).unwrap();
+    assert_eq!(
+        body,
+        json!({ "model": "claude-haiku-5-5", "max_tokens": 1, "messages": [{ "role": "user", "content": "Hi" }] }),
+        "the cheapest model, one output token, a trivial prompt"
+    );
+    assert!(!logs().contains(VISITOR), "a log line or span holds the visitor's key");
+}
+
+/// A failed check is sent once: a billable request is never retried, even when Anthropic is busy.
+#[laravel::test]
+async fn a_failed_check_is_never_retried(app: Application) {
+    for (fake, status) in [
+        (anthropic_error(529, "overloaded_error", "Overloaded"), 503),
+        (anthropic_error(429, "rate_limit_error", "slow down"), 429),
+        (
+            anthropic_error(
+                400,
+                "invalid_request_error",
+                "Your credit balance is too low to access the Anthropic API.",
+            ),
+            402,
+        ),
+    ] {
+        let http = client::fake().with(MESSAGES, fake).prevent_stray_requests();
+        app.post("/api/explore/verify-key")
+            .with_ip([192, 0, 2, 9])
+            .header("X-Provider-Key", VISITOR)
+            .json(json!({}))
+            .await
+            .assert_status(status);
+        http.assert_sent_count(1);
+    }
 }
 
 #[laravel::test]
 async fn verification_is_rate_limited_per_client(app: Application) {
-    let _http = client::fake().with(MODELS, json!({ "data": [] }));
+    let _http = client::fake().with(MESSAGES, anthropic_reply());
     for _ in 0..10 {
         app.post("/api/explore/verify-key")
             .header("X-Provider-Key", VISITOR)
