@@ -29,9 +29,40 @@ export interface ChatResult {
 export interface DemoTurn { user: string; reply: string; updates: AxisScoreUpdate[]; writeup: string; suggested_prompts: string[] }
 export interface Demo { id: string; title: string; summary: string; turns: DemoTurn[] }
 
-/** Server limits, mirrored for the input's counter (the server enforces them). */
+/** Server limits, mirrored here (the server enforces them). */
 export const MAX_MESSAGE_CHARS = 2000;
-export const MAX_MESSAGES = 24;
+/** Most messages (both sides) sent per turn. Older ones stay on screen; the profile carries what they said. */
+export const RECENT_MESSAGES = 16;
+/** Most messages a visitor may send in one conversation. */
+export const MAX_VISITOR_MESSAGES = 100;
+
+export const CONVERSATION_LIMIT_MESSAGE = `This conversation has reached this site’s limit of ${MAX_VISITOR_MESSAGES} messages from you. That’s a limit of Polititype, not a problem with your Anthropic credits. Score the remaining axes yourself under “Not yet covered” in your profile, or start over to keep talking.`;
+const TOO_LARGE_MESSAGE = 'That was more than this site can take in one go. Try a shorter message or a shorter write-up. This is a limit of Polititype, not a problem with your Anthropic account.';
+const REJECTED_MESSAGE = 'This site couldn’t accept that message. Try rephrasing it, or start over. This is a problem here, not with your Anthropic account.';
+const SITE_ERROR_MESSAGE = 'Something went wrong on this site. Please try again in a moment. This is a problem here, not with your Anthropic account.';
+
+/** Plain words for a failed request: the server's own message when it sent a code, otherwise one by status. */
+function failureMessage(status: number, json: { code?: string; message?: string }): string {
+  if (json.code && json.message) return json.message;
+  if (status === 413) return TOO_LARGE_MESSAGE;
+  if (status === 429 && json.message) return json.message;
+  if (status === 422) return REJECTED_MESSAGE;
+  if (status >= 500) return SITE_ERROR_MESSAGE;
+  return json.message ?? 'Something went wrong. Please try again.';
+}
+
+/**
+ * The messages sent to the server: the recent window, starting with a visitor message, with empty guide replies
+ * dropped and long ones shortened so the server's limits always hold. The server applies the same window.
+ */
+export function recentMessages(messages: ChatMessage[]): ChatMessage[] {
+  const sendable = messages
+    .map((m) => ({ ...m, content: m.content.trim().slice(0, MAX_MESSAGE_CHARS) }))
+    .filter((m) => m.content.length > 0);
+  let start = Math.max(0, sendable.length - RECENT_MESSAGES);
+  while (start < sendable.length - 1 && sendable[start].role !== 'user') start++;
+  return sendable.slice(start);
+}
 
 /** A failed request. `code` names a key problem the page can act on, such as "invalid_key" or "no_credits". */
 export class ExploreError extends Error {
@@ -54,14 +85,20 @@ async function post<T>(url: string, body: unknown, key?: string | null): Promise
     throw new ExploreError('Your browser could not reach Polititype. Check your internet connection and try again.', 0);
   }
   const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ExploreError(json.message ?? 'Something went wrong. Please try again.', res.status, json.code ?? null);
+  if (!res.ok) throw new ExploreError(failureMessage(res.status, json), res.status, json.code ?? null);
   return json as T;
 }
 
 export const placeStances = (stances: Stances) => post<Placement>('/api/explore/place', { stances });
 
+/** One live turn. `messages` is the whole conversation; only its recent window is sent. */
 export const chatTurn = (messages: ChatMessage[], stances: Stances, writeup: string, key: string | null) =>
-  post<ChatResult>('/api/explore/chat', { messages, stances, writeup: writeup || null }, key);
+  post<ChatResult>('/api/explore/chat', {
+    messages: recentMessages(messages),
+    visitor_messages: messages.filter((m) => m.role === 'user').length,
+    stances,
+    writeup: writeup.slice(0, MAX_MESSAGE_CHARS) || null,
+  }, key);
 
 /** Asks Anthropic, through this site, whether the key works. Costs nothing. */
 export const verifyKey = (key: string) => post<{ ok: true }>('/api/explore/verify-key', {}, key);

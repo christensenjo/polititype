@@ -14,8 +14,13 @@ use super::vectors::{Entity, affinity, core_match, dim_diffs, distance, parse_en
 
 /// Longest message a visitor may send, in characters.
 pub const MAX_MESSAGE_CHARS: usize = 2000;
-/// Most messages (both sides) a conversation may carry.
-pub const MAX_MESSAGES: usize = 24;
+/// Most messages (both sides) the model sees per turn: the latest visitor message and the turns just before
+/// it. Older turns stay in the browser; the profile carries what they established.
+pub const RECENT_MESSAGES: usize = 16;
+/// Most messages a visitor may send in one conversation. A safety cap, far beyond what scoring every axis takes.
+pub const MAX_VISITOR_MESSAGES: usize = 100;
+/// Most messages one request may carry. The browser sends only the recent window; anything past it is trimmed.
+pub const MAX_SENT_MESSAGES: usize = 2 * MAX_VISITOR_MESSAGES;
 /// Longest quote or rationale kept on a stance, in characters.
 pub const MAX_NOTE_CHARS: usize = 400;
 /// Largest request body the explorer routes accept.
@@ -66,6 +71,16 @@ pub struct RejectedUpdate {
     pub reason: &'static str,
 }
 
+/// The messages the model sees: at most [`RECENT_MESSAGES`] from the end, starting with a visitor message, as
+/// the Messages API expects. The caller has checked that the last message is the visitor's.
+pub fn recent_window<M>(messages: &[M], is_user: impl Fn(&M) -> bool) -> &[M] {
+    let mut start = messages.len().saturating_sub(RECENT_MESSAGES);
+    while start + 1 < messages.len() && !is_user(&messages[start]) {
+        start += 1;
+    }
+    &messages[start..]
+}
+
 /// Check stances a visitor sent: every key is an axis and every score is a finite number in range.
 pub fn check_stances(ds: &Dataset, stances: &Stances) -> Result<(), (String, String)> {
     for (key, stance) in stances {
@@ -82,16 +97,23 @@ pub fn check_stances(ds: &Dataset, stances: &Stances) -> Result<(), (String, Str
 /// Merge AI-proposed scores into the visitor's stances, keeping only those that hold up:
 ///
 /// - the axis exists in the dataset and the score is a finite number (clamped to -2..2)
-/// - the quote is non-empty and appears, near verbatim, in what the visitor wrote
+/// - the quote is non-empty and appears, near verbatim, within one of the visitor's own messages, or within
+///   one quote already on the profile (stored quotes are the visitor's words from turns that have left the
+///   recent window). The guide's words never count, and a quote cannot span two messages.
 /// - the visitor has not edited that axis themselves
 pub fn apply_updates(
     ds: &Dataset,
     stances: &mut Stances,
     updates: Vec<AxisScoreUpdate>,
-    user_text: &str,
+    user_messages: &[&str],
 ) -> Vec<RejectedUpdate> {
-    let said = normalize(user_text);
-    let said_words: HashSet<&str> = said.split(' ').collect();
+    let sources: Vec<String> = user_messages
+        .iter()
+        .map(|m| normalize(m))
+        .chain(stances.values().filter_map(|s| s.quote.as_deref()).map(normalize))
+        .filter(|s| !s.is_empty())
+        .collect();
+    let sources: Vec<(&str, HashSet<&str>)> = sources.iter().map(|s| (s.as_str(), s.split(' ').collect())).collect();
     let mut rejected = Vec::new();
     for update in updates {
         let reject = |reason| RejectedUpdate {
@@ -111,7 +133,7 @@ pub fn apply_updates(
             rejected.push(reject("missing quote"));
             continue;
         }
-        if !quoted_from(quote, &said, &said_words) {
+        if !sources.iter().any(|(said, words)| quoted_from(quote, said, words)) {
             rejected.push(reject("quote not found in the user's messages"));
             continue;
         }

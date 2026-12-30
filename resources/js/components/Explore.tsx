@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useDataset } from '../data';
 import { FAMILY_COLOR } from '../lib/colors';
-import { formatScore, MAX_MESSAGE_CHARS, MAX_MESSAGES, verifyKey, type Match, type Placement } from '../lib/explore';
+import { CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match, type Placement } from '../lib/explore';
 import { KEY_PATTERN } from '../lib/providerKey';
 import { DEMOS, type ExploreSession } from './useExplore';
 import { Badge, Button, Card, Checkbox, Dot, Icon, KeyInput, Meta, Num, ScoreSlider, SectionLabel, SegmentedControl, TextArea } from './ui';
@@ -218,7 +218,7 @@ function Thread({ session: s }: { session: ExploreSession }) {
 
 function Composer({ session: s }: { session: ExploreSession }) {
   const [text, setText] = useState('');
-  const full = s.messages.length >= MAX_MESSAGES - 1;
+  const full = s.messages.filter((m) => m.role === 'user').length >= MAX_VISITOR_MESSAGES;
   const submit = async (v: string) => {
     if (!v.trim()) return;
     setText('');
@@ -226,11 +226,11 @@ function Composer({ session: s }: { session: ExploreSession }) {
   };
   return (
     <div className="explore-composer">
+      {full && <Card className="explore-limit" role="status">{CONVERSATION_LIMIT_MESSAGE}</Card>}
       <TextArea label="Your message" value={text} onChange={setText} onSubmit={submit} maxLength={MAX_MESSAGE_CHARS}
         disabled={s.pending || full} placeholder="Ask a question, or say what you think and why…" rows={2} />
       <div className="row explore-composer-foot">
         <Meta as="span"><Num>{text.length}/{MAX_MESSAGE_CHARS}</Num></Meta>
-        {full && <Meta as="span">This conversation reached its length limit. Start over to keep going.</Meta>}
         <span className="explore-spacer" />
         {s.messages.length > 0 && <Button size="sm" variant="ghost" onClick={s.reset}>Start over</Button>}
         <Button variant="primary" size="sm" disabled={s.pending || full || !text.trim()} onClick={() => submit(text)}>Send</Button>

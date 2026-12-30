@@ -14,8 +14,21 @@ use crate::http::middleware::ProviderKey;
 const KEY_REQUIRED: &str = "Add your Anthropic API key to start a live conversation.";
 const MALFORMED_KEY: &str = "That doesn’t look like an Anthropic API key. Keys start with “sk-ant-”.";
 const NO_ANSWER: &str = "The AI guide did not answer. Please try again in a moment.";
+/// Said in place of an empty reply, so the next turn's history stays valid.
+const EMPTY_REPLY: &str = "Could you say a bit more about what you think, and why?";
 
-/// A stance as the browser sends it. Limits match `explore::MAX_NOTE_CHARS`, `MAX_MESSAGE_CHARS` and `MAX_MESSAGES`.
+/// Why a conversation cannot go on, in words that do not blame the visitor's Anthropic account.
+pub fn conversation_limit_message() -> String {
+    format!(
+        "This conversation has reached this site’s limit of {} messages from you. That’s a limit of Polititype, \
+         not a problem with your Anthropic credits. Score the remaining axes yourself under “Not yet covered” in \
+         your profile, or start over to keep talking.",
+        explore::MAX_VISITOR_MESSAGES
+    )
+}
+
+/// A stance as the browser sends it. Limits match `explore::MAX_NOTE_CHARS`, `MAX_MESSAGE_CHARS` and
+/// `MAX_SENT_MESSAGES`.
 #[laravel::input]
 pub struct StanceInput {
     #[validate(required, between(-2.0, 2.0))]
@@ -51,8 +64,12 @@ pub struct ChatMessage {
 #[laravel::input]
 #[validate(anyone, rules = Self::rules)]
 pub struct ChatRequest {
-    #[validate(required, max_items(24))]
+    /// The recent messages. The browser sends at most `RECENT_MESSAGES`; the server trims to that window anyway.
+    #[validate(required, max_items(200))]
     pub messages: Vec<ChatMessage>,
+    /// How many messages the visitor has sent in the whole conversation, including the latest, for the safety
+    /// cap. Older messages stay in the browser and are not sent.
+    pub visitor_messages: Option<u32>,
     pub stances: BTreeMap<String, StanceInput>,
     #[validate(max_length(2000))]
     pub writeup: Option<String>,
@@ -130,9 +147,16 @@ pub async fn place(Valid(input): Valid<PlaceRequest>) -> laravel::Result<Json<ex
 /// one, the operator's key is used if there is one.
 pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel::Result<Response> {
     let mut stances = into_stances(input.stances)?;
-    let Some((latest, history)) = input.messages.split_last().filter(|(m, _)| m.role == "user") else {
+    if input.messages.last().is_none_or(|m| m.role != "user") {
         invalid!(messages => "The last message must be from you.");
-    };
+    }
+    let window = explore::recent_window(&input.messages, |m| m.role == "user");
+    let sent_by_visitor = input.messages.iter().filter(|m| m.role == "user").count();
+    let visitor_messages = sent_by_visitor.max(input.visitor_messages.unwrap_or(0) as usize);
+    if visitor_messages > explore::MAX_VISITOR_MESSAGES {
+        return Ok(failure(422, "conversation_limit", &conversation_limit_message()));
+    }
+    let (latest, history) = window.split_last().expect("the window ends with the visitor's message");
     let visitor = match key {
         ProviderKey::Visitor(key) => Some(key),
         ProviderKey::Malformed => return Ok(failure(422, "malformed_key", MALFORMED_KEY)),
@@ -142,7 +166,7 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
 
     let ds = dataset();
     let before = explore::place(ds, &stances);
-    let agent = ExplorerAgent::new(ds, &stances, &before, input.writeup.as_deref());
+    let agent = ExplorerAgent::new(ds, &stances, &before, input.writeup.as_deref(), visitor_messages);
     let history = history
         .iter()
         .map(|m| {
@@ -172,13 +196,13 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
     };
     let turn = response.output;
 
-    let user_text: Vec<&str> = input
-        .messages
+    // Quotes must come from the visitor's messages the model saw, or from quotes already on the profile.
+    let said: Vec<&str> = window
         .iter()
         .filter(|m| m.role == "user")
         .map(|m| m.content.as_str())
         .collect();
-    let rejected = explore::apply_updates(ds, &mut stances, turn.updates, &user_text.join("\n"));
+    let rejected = explore::apply_updates(ds, &mut stances, turn.updates, &said);
     let suggested_prompts: Vec<String> = turn
         .suggested_prompts
         .iter()
@@ -187,10 +211,16 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
         .take(3)
         .collect();
 
+    // The reply and write-up come back in the next request, so they must pass its limits.
+    let bounded = |t: &str| t.trim().chars().take(explore::MAX_MESSAGE_CHARS).collect::<String>();
+    let reply = Some(bounded(&turn.reply))
+        .filter(|r| !r.is_empty())
+        .unwrap_or_else(|| EMPTY_REPLY.to_owned());
+
     Ok(Json(json!({
-        "reply": turn.reply.trim(),
+        "reply": reply,
         "stances": stances,
-        "writeup": turn.writeup.trim(),
+        "writeup": bounded(&turn.writeup),
         "suggested_prompts": suggested_prompts,
         "placement": explore::place(ds, &stances),
         "rejected_updates": rejected,
