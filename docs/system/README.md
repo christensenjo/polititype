@@ -73,6 +73,7 @@ Interactive primitives get their behavior and ARIA from [UI SDK](https://ui-sdk.
 | Select | `select` (combobox trigger, listbox popup) |
 | SearchInput | `input` |
 | TextArea | `textarea` (native textarea, auto-resize, Enter-to-submit) |
+| KeyInput | `password-input` (native input hidden like a password, show toggle with aria-pressed) |
 | ScoreSlider | `slider` (native range input in the thumb) |
 | TooltipSurface | `tooltip` (anchored to a point) |
 | HelpDialog | `dialog` (modal, backdrop, focus trap, Escape and backdrop dismissal, focus return) |

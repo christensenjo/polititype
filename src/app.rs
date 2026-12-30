@@ -5,7 +5,7 @@ use laravel::rate_limit::TooManyAttempts;
 use laravel::{Application, inertia};
 use serde_json::json;
 
-use crate::http::middleware::HandleInertiaRequests;
+use crate::http::middleware::{HandleInertiaRequests, SecurityPolicy};
 use crate::routes;
 
 pub fn configure() -> ApplicationBuilder {
@@ -15,6 +15,7 @@ pub fn configure() -> ApplicationBuilder {
         })
         .with_middleware(|middleware, _| {
             middleware.web(|web| {
+                web.prepend(SecurityPolicy);
                 web.append(inertia::middleware(HandleInertiaRequests));
             });
         })

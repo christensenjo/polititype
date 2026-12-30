@@ -4,12 +4,12 @@ import { buildDataset, DatasetContext } from '../data';
 import type { RawDataset } from '../data/types';
 
 /** The whole app. The server sends the raw dataset; the browser parses it and runs the projections. */
-/** `ai_available` says whether live AI chat is configured; the key itself never reaches the browser. */
-export default function Home({ dimensions, entities, electorate, ai_available }: RawDataset & { ai_available: boolean }) {
+/** `operator_key` says whether the site has its own AI key, so visitors skip key setup; the key never reaches the browser. */
+export default function Home({ dimensions, entities, electorate, operator_key }: RawDataset & { operator_key: boolean }) {
   const dataset = useMemo(() => buildDataset({ dimensions, entities, electorate }), [dimensions, entities, electorate]);
   return (
     <DatasetContext value={dataset}>
-      <App aiAvailable={ai_available} />
+      <App operatorKey={operator_key} />
     </DatasetContext>
   );
 }

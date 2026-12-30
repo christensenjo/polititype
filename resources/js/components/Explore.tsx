@@ -1,9 +1,15 @@
 import { useMemo, useState } from 'react';
 import { useDataset } from '../data';
 import { FAMILY_COLOR } from '../lib/colors';
-import { formatScore, MAX_MESSAGE_CHARS, MAX_MESSAGES, type Match, type Placement } from '../lib/explore';
+import { formatScore, MAX_MESSAGE_CHARS, MAX_MESSAGES, verifyKey, type Match, type Placement } from '../lib/explore';
+import { KEY_PATTERN } from '../lib/providerKey';
 import { DEMOS, type ExploreSession } from './useExplore';
-import { Badge, Button, Card, Checkbox, Dot, Meta, Num, ScoreSlider, SectionLabel, SegmentedControl, TextArea } from './ui';
+import { Badge, Button, Card, Checkbox, Dot, Icon, KeyInput, Meta, Num, ScoreSlider, SectionLabel, SegmentedControl, TextArea } from './ui';
+
+/** Anthropic's Claude Console pages, checked December 30, 2026. The console.anthropic.com paths redirect here. */
+const CONSOLE_URL = 'https://platform.claude.com';
+const BILLING_URL = 'https://platform.claude.com/spending/billing';
+const KEYS_URL = 'https://platform.claude.com/keys/api-keys';
 
 /** Tradeoffs and map questions to start from. Each is phrased as a question, so the reply stays an explanation. */
 const STARTERS = [
@@ -34,21 +40,100 @@ export function ExploreView({ session, anchorPos, youPos, onShowOnMap, onShow }:
           This session lives only in this browser tab: <b>nothing is saved or logged</b>, and reloading clears it.
         </Card>
 
-        {s.aiAvailable ? (
-          <SegmentedControl label="Explore mode" value={s.mode} onChange={s.setMode}
-            options={[{ value: 'live', label: 'Live conversation' }, { value: 'demo', label: 'Demo mode' }]} />
-        ) : (
-          <Card className="explore-banner">
-            <Badge tone="warn">Live AI chat unavailable</Badge>
-            <p>Live conversation needs an Anthropic API key. Set <code>ANTHROPIC_API_KEY</code> in the server’s <code>.env</code> and restart it. Until then, step through a sample conversation below, or score the axes yourself in the profile panel.</p>
-          </Card>
-        )}
+        <SegmentedControl label="Explore mode" value={s.mode} onChange={s.setMode}
+          options={[{ value: 'live', label: 'Live conversation' }, { value: 'demo', label: 'Sample conversations' }]} />
 
-        {s.mode === 'demo' ? <DemoControls session={s} /> : <LiveIntro session={s} />}
+        {s.mode === 'demo' ? <DemoControls session={s} /> : s.liveReady ? (
+          <>
+            {!s.operatorKey && <KeyBar session={s} />}
+            <LiveIntro session={s} />
+          </>
+        ) : s.keyLoaded && <KeySetup session={s} />}
         <Thread session={s} />
-        {s.mode === 'live' && <Composer session={s} />}
+        {s.mode === 'live' && s.liveReady && <Composer session={s} />}
       </section>
       <ProfilePanel session={s} anchorPos={anchorPos} youPos={youPos} onShowOnMap={onShowOnMap} onShow={onShow} />
+    </div>
+  );
+}
+
+/** A link to Anthropic's site, in a new tab that cannot reach back into this page. */
+function OutLink({ href, children }: { href: string; children: string }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="explore-outlink">
+      {children}<Icon name="external" size="sm" label="(opens in a new tab)" />
+    </a>
+  );
+}
+
+/** Setup for a visitor's own Anthropic API key: what it is, how to get one, and a checked paste field. */
+function KeySetup({ session: s }: { session: ExploreSession }) {
+  const [draft, setDraft] = useState('');
+  const [remember, setRemember] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const message = problem ?? s.keyNotice;
+
+  const submit = async () => {
+    const key = draft.trim();
+    if (!key) return setProblem('Paste your key into the box first.');
+    if (!KEY_PATTERN.test(key)) {
+      return setProblem('That doesn’t look like an Anthropic API key. Keys start with “sk-ant-” and have no spaces. Copy it again from the API keys page.');
+    }
+    setChecking(true);
+    setProblem(null);
+    try {
+      await verifyKey(key);
+      setDraft('');
+      s.acceptKey({ key, remember });
+    } catch (e) {
+      setProblem(e instanceof Error ? e.message : String(e));
+    } finally {
+      setChecking(false);
+    }
+  };
+
+  return (
+    <Card className="explore-setup">
+      <h3>Use your own Anthropic API key</h3>
+      <p>
+        Live conversations run on Claude, an AI model made by Anthropic. To use it here, you need an <b>API key</b>: a
+        private code that lets this page use your own Anthropic account. Anthropic bills the usage to your account,
+        typically a few cents per conversation.
+      </p>
+      <ol className="explore-setup-steps">
+        <li>Create an account, or sign in, at the <OutLink href={CONSOLE_URL}>Claude Console</OutLink>.</li>
+        <li>On the <OutLink href={BILLING_URL}>Billing page</OutLink>, add a payment method and buy a small amount of credit.</li>
+        <li>On the <OutLink href={KEYS_URL}>API keys page</OutLink>, choose <b>Create Key</b>, give it any name, and copy the key right away. Anthropic shows it only once.</li>
+        <li>Paste it here.</li>
+      </ol>
+      <div className="explore-setup-field">
+        <KeyInput label="Anthropic API key" value={draft} placeholder="sk-ant-…" disabled={checking}
+          onChange={(v) => { setDraft(v); setProblem(null); }} onSubmit={submit}
+          invalid={!!message} describedBy={message ? 'explore-key-problem' : undefined} />
+        <Checkbox size="sm" checked={remember} onChange={setRemember}>Remember on this device</Checkbox>
+        <Meta>{remember
+          ? 'Anyone who uses this browser could use your key. Leave this off on a shared or public computer.'
+          : 'Your key is kept in this tab only, and closing the tab forgets it.'}</Meta>
+      </div>
+      {message && <p className="explore-error" id="explore-key-problem" role="alert">{message}</p>}
+      <div className="row">
+        <Button variant="primary" onClick={submit} disabled={checking}>Check and save key</Button>
+        <Button variant="ghost" onClick={() => s.setMode('demo')}>Try a sample conversation first</Button>
+      </div>
+      <p className="explore-privacy"><b>Your key stays in this browser. We never save it on our servers.</b></p>
+    </Card>
+  );
+}
+
+/** Shown while the visitor's own key is in use, with the way to remove it. */
+function KeyBar({ session: s }: { session: ExploreSession }) {
+  return (
+    <div className="explore-keybar" role="status">
+      <Badge tone="ok">Using your Anthropic key</Badge>
+      <Meta as="span">{s.visitorKey?.remember ? 'Remembered on this device.' : 'Kept in this tab only.'}</Meta>
+      <span className="explore-spacer" />
+      <Button size="sm" variant="ghost" icon="close" onClick={() => s.forget()}>Forget my key</Button>
     </div>
   );
 }
@@ -72,7 +157,7 @@ function DemoControls({ session: s }: { session: ExploreSession }) {
   const d = s.demo;
   return (
     <>
-      <Badge dashed>Demo mode — sample conversations, no live AI calls</Badge>
+      <Badge dashed>Sample conversations: scripted, with no live AI</Badge>
       {!d ? (
         <>
           <Meta>Each sample is a scripted conversation. Step through it to watch the scores, quotes, rough area and matches tighten turn by turn. You can still edit any score.</Meta>

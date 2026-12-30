@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes, ReactNode } from 'react';
 import { Checkbox as SdkCheckbox } from '@ui-sdk/react/checkbox';
 import { Input } from '@ui-sdk/react/input';
+import { PasswordInput, PasswordInputControl, PasswordInputToggle } from '@ui-sdk/react/password-input';
 import { Textarea as SdkTextarea } from '@ui-sdk/react/textarea';
 import {
   Select as SdkSelect, SelectContent, SelectGroup, SelectGroupLabel, SelectItem, SelectItemIndicator, SelectLabel,
@@ -101,5 +102,27 @@ export function TextArea({ label, value, onChange, onSubmit, placeholder, rows =
     <SdkTextarea className={['ds-textarea', className].filter(Boolean).join(' ')} aria-label={label} value={value}
       onValueChange={(v) => onChange(v)} autoResize rows={rows} placeholder={placeholder} maxLength={maxLength} disabled={disabled}
       {...(onSubmit ? { onSubmit: (v: string) => onSubmit(v), submitShortcut: 'enter' as const } : {})} />
+  );
+}
+
+/**
+ * A secret such as an API key, hidden like a password, with a toggle that shows it. Built on
+ * @ui-sdk/react/password-input: a native input whose type follows the toggle (a button with aria-pressed),
+ * hidden again when the page is hidden. Password managers, autocorrect and spellcheck stay off.
+ * `label` is the accessible name; Enter runs `onSubmit`.
+ */
+export function KeyInput({ label, value, onChange, onSubmit, placeholder, disabled, invalid, describedBy }: {
+  label: string; value: string; onChange: (value: string) => void; onSubmit?: () => void;
+  placeholder?: string; disabled?: boolean; invalid?: boolean; describedBy?: string;
+}) {
+  return (
+    <PasswordInput className="ds-key" value={value} onValueChange={(v) => onChange(v)} autoComplete="off" disabled={disabled}>
+      <PasswordInputControl aria-label={label} placeholder={placeholder} spellCheck={false} autoCapitalize="off" autoCorrect="off"
+        data-1p-ignore data-lpignore="true" aria-invalid={invalid || undefined} aria-describedby={describedBy}
+        onKeyDown={(e) => { if (e.key === 'Enter' && onSubmit) { e.preventDefault(); onSubmit(); } }} />
+      <PasswordInputToggle className="ds-btn ds-btn--ghost ds-btn--sm ds-btn--icon ds-key-toggle" aria-label="Show key">
+        <Icon name="eye" size="sm" />
+      </PasswordInputToggle>
+    </PasswordInput>
   );
 }

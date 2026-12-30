@@ -1,7 +1,6 @@
 use std::fmt::Write;
 
 use laravel::ai::{self, Agent, Schema};
-use laravel::config::ai::{Ai, ProviderConfig};
 use laravel::time::ToSpan;
 use serde::{Deserialize, Serialize};
 
@@ -85,16 +84,6 @@ impl ExplorerAgent {
             );
         }
         Self { context }
-    }
-}
-
-/// Whether live chat can run: an Anthropic API key is configured. Never exposes the key.
-pub fn available() -> bool {
-    match laravel::config().section::<Ai>().providers.get("anthropic") {
-        Some(ProviderConfig::Anthropic(anthropic)) => {
-            anthropic.api_key.as_deref().is_some_and(|k| !k.trim().is_empty())
-        }
-        _ => false,
     }
 }
 

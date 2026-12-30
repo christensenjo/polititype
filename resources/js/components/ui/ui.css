@@ -159,6 +159,22 @@
 .ds-textarea:disabled { color: var(--faint); border-color: var(--line); cursor: not-allowed; }
 @media (max-width: 700px) { .ds-textarea { font-size: var(--text-lg); } }
 
+/* ── KeyInput: a hidden secret in a steel well, with a show toggle inside its box (UI SDK password input) ── */
+.ds-key { position: relative; display: block; width: 100%; }
+.ds-key input {
+  appearance: none; box-sizing: border-box; width: 100%; height: var(--control-h-md); margin: 0;
+  padding: 0 calc(var(--control-h-sm) + var(--space-2)) 0 var(--space-2-5);
+  border: var(--border-hairline) solid var(--line-strong); border-radius: var(--radius);
+  background: var(--raised); color: var(--ink); font-family: var(--font-mono); font-size: var(--text-md);
+}
+.ds-key input::placeholder { color: var(--muted); opacity: 1; }
+.ds-key input[aria-invalid] { border-color: var(--warn); }
+@media (hover: hover) { .ds-key input:not(:disabled):hover { border-color: var(--muted); } }
+.ds-key input:disabled { color: var(--faint); border-color: var(--line); cursor: not-allowed; }
+.ds-key-toggle { position: absolute; top: 50%; right: var(--space-1); transform: translateY(-50%); color: var(--muted); }
+.ds-key-toggle[aria-pressed="true"] { color: var(--ink); background: var(--chip); }
+@media (max-width: 700px) { .ds-key input { font-size: var(--text-lg); } }
+
 /* ── ScoreSlider: a -2..+2 rail with a neutral tick (UI SDK slider; the thumb holds a native range input) ── */
 .ds-slider { width: 100%; }
 .ds-slider-control { display: flex; align-items: center; height: var(--control-h-sm); cursor: pointer; touch-action: none; }

@@ -21,12 +21,22 @@ The Explore tab is a conversation about political questions that places the visi
 
 - `POST /api/explore/place` takes the visitor's axis stances and returns the placement: coverage, the rough area's radius (wide with few axes, tight with many), stance distances to every anchor so the browser can place them without moving the map, the closest matches with agreements and differences, and the axes not yet covered. It needs no API key.
 - `POST /api/explore/chat` sends the conversation, which the browser holds, to a Laravel Rust AI SDK agent (`src/ai/agents/explorer.rs`) with structured output. The server checks every proposed score: the axis must exist, the score must be finite and is clamped to −2..+2, and a quote from the visitor's own words must support it. Axes the visitor edited are never overwritten. It allows 20 requests per IP per 10 minutes, 24 messages of up to 2,000 characters each, and 128 KB per request.
+- `POST /api/explore/verify-key` checks a visitor's own key with Anthropic's models list, which costs no tokens. It allows 10 requests per IP per 10 minutes.
 - Nothing is stored or logged. A reload clears the session.
+
+### Who pays for live chat
+- **Operator key.** When `ANTHROPIC_API_KEY` is set, visitors skip key setup and chat on the operator's account. `GET /api/explore/status` and the page props report only `operator_key: true|false`, never the key.
+- **Bring your own key.** Without an operator key, Explore shows a setup panel: what an API key is, how to get one from the Claude Console (account, billing, API keys page), and a paste field that checks the format (`sk-ant-…`) and then verifies the key with Anthropic. The key stays in the browser: in this tab's `sessionStorage` by default, or `localStorage` when the visitor ticks "Remember on this device". "Forget my key" clears both.
+- The browser sends the key in an `X-Provider-Key` header on each chat and verification request. Route middleware (`TakeProviderKey`) removes the header before anything else on those routes reads the request, and the handler passes the key to this one call with `.provider(Anthropic::with_api_key(..))`, keeping the configured endpoint and models. The key is never written to a database, file, cache, session, cookie or log, and never sent back; its `Debug` output is `[redacted]`.
+- **Precedence:** a visitor's own key, when sent, pays for their turn even if the operator also set a key. The page only offers setup when there is no operator key, so in practice the operator key is used whenever it exists.
+- Provider failures become plain messages with a `code`: `invalid_key` (401), `no_credits` (402), `provider_rate_limited` (429), `provider_unavailable` (502). None repeats the key or Anthropic's wording. An account without credits still passes verification, because the models list is free; its first chat turn reports the billing problem.
+- Only Anthropic is supported. The explorer's instructions and structured output were written and checked against Claude; OpenAI or Gemini would each need their own key format, verification call, billing steps and output testing.
+- Pages carry a Content-Security-Policy (`src/http/middleware/security_policy.rs`): scripts run only from the per-request nonce on the Vite tags (`'strict-dynamic'`), with no inline or injected scripts, plus `object-src 'none'`, `base-uri`, `form-action` and `frame-ancestors 'self'`, `Referrer-Policy`, `Permissions-Policy` and `Cross-Origin-Opener-Policy`. This matters because any script on the page could read a key kept in browser storage.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `AI_PROVIDER` | `anthropic` | The AI SDK provider the explorer uses |
-| `ANTHROPIC_API_KEY` | empty | Turns on live chat. Without it, `/api/explore/chat` returns 503 and Explore offers demo mode |
+| `ANTHROPIC_API_KEY` | empty | Optional operator key. When set, visitors chat without their own key. When empty, visitors bring their own; without one, `/api/explore/chat` returns 401 `key_required` and Explore shows key setup and sample conversations |
 | `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | The model for explorer turns |
 | `ANTHROPIC_BASE_URL` | Anthropic's API | Optional custom endpoint |
 
@@ -41,7 +51,7 @@ Demo mode replays the sample conversations in `data/explore-demos.json` with no 
 - `resources/js/lib/vectors.ts`: the same math in TypeScript. `tests/fixtures/parity.json` (from `scripts/parity-snapshot.ts`) holds its reference numbers, and `cargo test` checks the Rust port against them
 - `resources/js/lib/embed.ts`: UMAP (umap-js), exact t-SNE, classical MDS, and anchored overlay placement
 - `resources/css/tokens.css`: every color, font, size, radius and shadow. Rebrand by changing this one file
-- `resources/js/components/ui/`: the design system primitives (Button, Tabs, SegmentedControl, Checkbox, Select, SearchInput, TextArea, ScoreSlider, HelpDialog, Text, Badge, Card, Icon). Behavior and ARIA come from UI SDK; see `docs/system/README.md`; run `npm run check:ds` to check tokens, components and bans
+- `resources/js/components/ui/`: the design system primitives (Button, Tabs, SegmentedControl, Checkbox, Select, SearchInput, TextArea, KeyInput, ScoreSlider, HelpDialog, Text, Badge, Card, Icon). Behavior and ARIA come from UI SDK; see `docs/system/README.md`; run `npm run check:ds` to check tokens, components and bans
 - `resources/js/components/`: D3/React map, profile panel, compare, glossary, electorate, and method pages
 
 To add a term, append an object to the relevant data file. Loading validates it, so a malformed line fails `cargo test`.

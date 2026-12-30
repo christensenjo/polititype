@@ -5,11 +5,15 @@ use laravel::prelude::*;
 use laravel::validation::{Rule, Rules, invalid};
 use serde_json::json;
 
-use crate::ai::agents::{ExplorerAgent, available};
+use crate::ai::agents::ExplorerAgent;
+use crate::ai::keys::{self, ProviderFailure, operator_key_configured};
 use crate::domain::dataset::dataset;
 use crate::domain::explore::{self, Stance, Stances};
+use crate::http::middleware::ProviderKey;
 
-const UNAVAILABLE: &str = "Live AI chat is unavailable until ANTHROPIC_API_KEY is set in .env.";
+const KEY_REQUIRED: &str = "Add your Anthropic API key to start a live conversation.";
+const MALFORMED_KEY: &str = "That doesn’t look like an Anthropic API key. Keys start with “sk-ant-”.";
+const NO_ANSWER: &str = "The AI guide did not answer. Please try again in a moment.";
 
 /// A stance as the browser sends it. Limits match `explore::MAX_NOTE_CHARS`, `MAX_MESSAGE_CHARS` and `MAX_MESSAGES`.
 #[laravel::input]
@@ -86,12 +90,31 @@ fn into_stances(input: BTreeMap<String, StanceInput>) -> laravel::Result<Stances
     Ok(stances)
 }
 
-/// Whether live chat is configured. Never includes the key.
+/// Whether the site's operator set up a key, so visitors can chat without their own. Never includes a key.
 pub async fn status() -> Json<serde_json::Value> {
-    Json(match available() {
-        true => json!({ "available": true }),
-        false => json!({ "available": false, "reason": UNAVAILABLE }),
-    })
+    Json(json!({ "operator_key": operator_key_configured() }))
+}
+
+/// An error a visitor can act on. Never includes the key or the provider's own wording.
+fn failure(status: u16, code: &str, message: &str) -> Response {
+    let status = StatusCode::from_u16(status).unwrap_or(StatusCode::BAD_GATEWAY);
+    (status, Json(json!({ "code": code, "message": message }))).into_response()
+}
+
+fn provider_failure(f: ProviderFailure) -> Response {
+    failure(f.status(), f.code(), f.message())
+}
+
+/// Check a visitor's key with one call that costs no tokens. The key is used for that call only.
+pub async fn verify_key(key: ProviderKey) -> Response {
+    match key {
+        ProviderKey::Missing => failure(422, "key_required", KEY_REQUIRED),
+        ProviderKey::Malformed => failure(422, "malformed_key", MALFORMED_KEY),
+        ProviderKey::Visitor(key) => match keys::verify(&key).await {
+            Ok(()) => Json(json!({ "ok": true })).into_response(),
+            Err(f) => provider_failure(f),
+        },
+    }
 }
 
 /// Place a profile on the map. Deterministic, and needs no API key.
@@ -102,15 +125,20 @@ pub async fn place(Valid(input): Valid<PlaceRequest>) -> laravel::Result<Json<ex
 
 /// One conversation turn: the agent answers, its proposed scores are checked and merged, and the profile is
 /// placed again. The conversation arrives with the request and is neither stored nor logged.
-pub async fn chat(Valid(input): Valid<ChatRequest>) -> laravel::Result<Response> {
+///
+/// A visitor's own key, when sent, pays for the turn, even when the operator configured a key too. Without
+/// one, the operator's key is used if there is one.
+pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel::Result<Response> {
     let mut stances = into_stances(input.stances)?;
     let Some((latest, history)) = input.messages.split_last().filter(|(m, _)| m.role == "user") else {
         invalid!(messages => "The last message must be from you.");
     };
-    if !available() {
-        let body = json!({ "available": false, "reason": UNAVAILABLE });
-        return Ok((StatusCode::SERVICE_UNAVAILABLE, Json(body)).into_response());
-    }
+    let visitor = match key {
+        ProviderKey::Visitor(key) => Some(key),
+        ProviderKey::Malformed => return Ok(failure(422, "malformed_key", MALFORMED_KEY)),
+        ProviderKey::Missing if operator_key_configured() => None,
+        ProviderKey::Missing => return Ok(failure(401, "key_required", KEY_REQUIRED)),
+    };
 
     let ds = dataset();
     let before = explore::place(ds, &stances);
@@ -125,9 +153,20 @@ pub async fn chat(Valid(input): Valid<ChatRequest>) -> laravel::Result<Response>
             }
         })
         .collect();
-    let Ok(response) = agent.prompt(&latest.content).messages(history).await else {
-        let body = json!({ "message": "The AI service did not answer. Please try again in a moment." });
-        return Ok((StatusCode::BAD_GATEWAY, Json(body)).into_response());
+    let mut prompt = agent.prompt(&latest.content).messages(history);
+    if let Some(key) = &visitor {
+        prompt = prompt.provider(key.anthropic());
+    }
+    let response = match prompt.await {
+        Ok(response) => response,
+        Err(error) => {
+            let f = ProviderFailure::from_ai_error(&error);
+            // The operator's account problems are not the visitor's to fix.
+            return Ok(match (&visitor, f) {
+                (Some(_), f) | (None, f @ ProviderFailure::RateLimited) => provider_failure(f),
+                (None, _) => failure(502, "provider_unavailable", NO_ANSWER),
+            });
+        }
     };
     let turn = response.output;
 

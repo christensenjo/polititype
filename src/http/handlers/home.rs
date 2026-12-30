@@ -1,15 +1,16 @@
 use laravel::inertia::{self, Page};
 use serde::Serialize;
 
-use crate::ai::agents::available;
+use crate::ai::keys::operator_key_configured;
 use crate::domain::dataset::{Payload, dataset};
 
 #[derive(Serialize)]
 struct HomeProps {
     #[serde(flatten)]
     dataset: Payload<'static>,
-    /// Whether live AI chat is configured. The key itself never leaves the server.
-    ai_available: bool,
+    /// Whether the operator configured an AI key, so visitors can chat without their own. The key itself
+    /// never leaves the server.
+    operator_key: bool,
 }
 
 /// The whole app is one page; the browser receives the full dataset and runs the projections itself.
@@ -18,7 +19,7 @@ pub async fn show() -> Page {
         "home",
         HomeProps {
             dataset: dataset().payload(),
-            ai_available: available(),
+            operator_key: operator_key_configured(),
         },
     )
 }

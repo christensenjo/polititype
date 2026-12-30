@@ -420,12 +420,12 @@ async fn chat_input_limits_are_enforced(app: Application) {
 async fn without_an_api_key_everything_but_live_chat_works(app: Application) {
     let home = app.get("/").await;
     home.assert_ok();
-    home.assert_inertia().component("home").equals("ai_available", false);
+    home.assert_inertia().component("home").equals("operator_key", false);
 
     app.get("/api/explore/status")
         .await
         .assert_ok()
-        .assert_json_path("available", false);
+        .assert_json_path("operator_key", false);
     app.post("/api/explore/place")
         .json(json!({ "stances": {} }))
         .await
@@ -433,19 +433,22 @@ async fn without_an_api_key_everything_but_live_chat_works(app: Application) {
     app.post("/api/explore/chat")
         .json(chat_body(vec![user("What is a social democrat?")]))
         .await
-        .assert_status(503)
-        .assert_json_path("available", false)
-        .assert_see("ANTHROPIC_API_KEY");
+        .assert_status(401)
+        .assert_json_path("code", "key_required")
+        .assert_dont_see("ANTHROPIC_API_KEY")
+        .assert_dont_see(".env")
+        .assert_dont_see("restart")
+        .assert_dont_see("server");
 }
 
 #[laravel::test(app = app_with_key)]
 async fn the_api_key_is_never_sent_to_the_browser(app: Application) {
     let home = app.get("/").await;
     home.assert_ok().assert_dont_see(SECRET);
-    home.assert_inertia().equals("ai_available", true);
+    home.assert_inertia().equals("operator_key", true);
     app.get("/api/explore/status")
         .await
-        .assert_json_path("available", true)
+        .assert_json_path("operator_key", true)
         .assert_dont_see(SECRET);
 }
 
