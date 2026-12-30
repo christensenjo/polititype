@@ -10,7 +10,7 @@ interface Props {
 export default function Error({ error }: Props) {
   return (
     <div className="error-page">
-      <header className="page-header">
+      <header>
         <Logo />
       </header>
       <main className="page">

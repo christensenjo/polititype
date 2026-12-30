@@ -1,6 +1,6 @@
 # Sidebar
 
-The app's left column on every page: the logo, then the page links, then the page's own controls in sections that open and close. It sits beside the page on wider screens and collapses offcanvas from the page header. At 768px and below it is a sheet over the page.
+The app's left panel on every page: the logo and its trigger, then the page links, then the page's own controls in sections that open and close. On wider screens it floats over the page as an inset panel (`--panel-gap` from the edges, `--radius-panel` corners, `--shadow-pop`) and slides offcanvas when collapsed. At 768px and below it is a sheet over the page.
 
 Built on: `@ui-sdk/react/collapsible` for each section and `@ui-sdk/react/dialog` for the sheet.
 
@@ -8,7 +8,7 @@ Built on: `@ui-sdk/react/collapsible` for each section and `@ui-sdk/react/dialog
 |---|---|
 | `useSidebar(storageKey)` | Open state. Beside the page it starts expanded and remembers a collapse in localStorage; as a sheet it starts closed |
 | `Sidebar` | The column (`aside`), or the sheet (`DialogContent`, with `DialogBackdrop`) |
-| `SidebarTrigger` | The ghost icon button in the page header that shows and hides it |
+| `SidebarTrigger` | The ghost icon button that shows and hides it: in the panel's header, and floating at the top left while it is collapsed |
 | `SidebarGroup` | A titled group, such as the page links |
 | `SidebarSection` | A group whose title opens and closes it: `Collapsible`, `CollapsibleTrigger` inside the heading, `CollapsiblePanel` |
 | `SidebarNav` | Links between pages; the current one has `aria-current="page"` |
@@ -19,27 +19,25 @@ Built on: `@ui-sdk/react/collapsible` for each section and `@ui-sdk/react/dialog
 const sidebar = useSidebar('polititype:sidebar');
 
 <div className="app" data-sidebar={sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
-  <Sidebar id="sidebar" label="Sidebar" state={sidebar} header={<Logo />}>
+  <Sidebar id="sidebar" label="Sidebar" state={sidebar} header={<><Logo /><SidebarTrigger controls="sidebar" state={sidebar} /></>}>
     <SidebarGroup title="Pages">
       <SidebarNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
     </SidebarGroup>
     <SidebarSection title="Layers" open={open} onOpenChange={setOpen}>…</SidebarSection>
   </Sidebar>
+  {!sidebar.open && <div className="sidebar-reopen"><SidebarTrigger controls="sidebar" state={sidebar} /></div>}
   <div className="app-main">
-    <header className="page-header">
-      <SidebarTrigger controls="sidebar" state={sidebar} />
-      <h1 className="page-title">Map</h1>
-    </header>
+    <h1 className="visually-hidden">Map</h1>
     …
   </div>
 </div>
 ```
 
-The page lays out the column: `.app` is a grid whose first track is `--size-sidebar`, or 0 while collapsed. A map in the page resizes with its own ResizeObserver.
+The page fills the viewport under the panel. Pages leave `--size-sidebar` plus `--panel-gap` of room on the left while it is expanded; a map instead runs underneath it and centers its content in the area the panels leave uncovered (MapView's `frame` prop).
 
 ## States
 
-Expanded, collapsed (no width, `visibility: hidden` and `inert`, so nothing in it takes focus), and the sheet open or closed. A section title is a sentence-case mono tag with a chevron that points down while open and right while closed. A page link rests muted, takes a `--chip` fill on hover, and the current page is an ink label on `--thumb` with `--shadow-raise`, like a selected segment.
+Expanded, collapsed (no width, `visibility: hidden` and `inert`, so nothing in it takes focus), and the sheet open or closed. A section title follows `HEADINGS` (see SectionLabel), with a chevron that points down while open and right while closed. A page link rests muted, takes a `--chip` fill on hover, and the current page is an ink label on `--thumb` with `--shadow-raise`, like a selected segment.
 
 ## Props
 
@@ -67,4 +65,4 @@ Beside the page the sidebar is an `aside` landmark named by `label`; as a sheet 
 
 ## Tokens
 
-`--size-sidebar`, `--size-sidebar-sheet`, `--panel`, `--line`, `--chip`, `--thumb`, `--shadow-raise`, `--shadow-pop`, `--scrim`, `--ink`, `--muted`, `--control-h-sm`, `--control-h-md`, `--font-mono`, `--text-xs`, `--text-md`, `--tracking-tag`, `--motion-micro`, `--motion-panel`, `--space-*`, `--radius`, `--focus-width`.
+`--size-sidebar`, `--size-sidebar-sheet`, `--panel-gap`, `--radius-panel`, `--duration-panel`, `--panel`, `--line`, `--chip`, `--thumb`, `--shadow-raise`, `--shadow-pop`, `--scrim`, `--ink`, `--muted`, `--control-h-sm`, `--control-h-md`, `--font-mono`, `--text-xs`, `--text-md`, `--tracking-tag`, `--motion-micro`, `--motion-panel`, `--space-*`, `--radius`, `--focus-width`.

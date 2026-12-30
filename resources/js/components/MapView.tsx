@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import * as d3 from 'd3';
 import type { Entity } from '../data/types';
 import { FAMILY_COLOR } from '../lib/colors';
 import { affinity, distance, rankAgainst } from '../lib/vectors';
 import { useDataset } from '../data';
 import type { AxisInfo } from '../lib/axes';
-import { Button, Card, Dot, Icon, Num, TooltipSurface } from './ui';
+import { Button, Dot, Icon, Num, TooltipSurface } from './ui';
 
 export interface Placed { e: Entity; p: number[] }
 /** The visitor's approximate placement: a position, the radius of its rough area in map units, and the ids it is closest to. */
@@ -24,7 +24,13 @@ interface Props {
   axes: AxisInfo[] | null;
   you?: YouOverlay | null;
   onSelect: (id: string | null) => void;
+  /** Pixels along each edge that floating panels cover. The map centres in the rest and draws its rulers there. */
+  frame?: Frame;
+  /** Buttons shown beside Recenter, such as one that reopens a hidden panel. */
+  actions?: ReactNode;
 }
+export interface Frame { left: number; right: number; top: number; bottom: number }
+const NO_FRAME: Frame = { left: 0, right: 0, top: 0, bottom: 0 };
 
 // Diverging "color by axis" scale, built from the --div-* tokens in tokens.css.
 let dimScale: (v: number) => string;
@@ -77,7 +83,7 @@ function glyphRadius(e: Entity, k: number) {
 type Box = [number, number, number, number]; // x0, y0, x1, y1
 const hits = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 function placeLabels(
-  pts: { e: Entity; x: number; y: number; k: number; forced: number | null }[], w: number, h: number, inset: number,
+  pts: { e: Entity; x: number; y: number; k: number; forced: number | null }[], [bx0, by0, bx1, by1]: Box,
 ): Map<string, LabelSpot> {
   const out = new Map<string, LabelSpot>();
   // Every small mark is an obstacle; group discs are large and translucent, so labels may sit over them.
@@ -88,7 +94,7 @@ function placeLabels(
   const placed: Box[] = [];
   const order = pts.slice().sort((a, b) => (a.forced ?? LABEL_RANK[a.e.layer]) - (b.forced ?? LABEL_RANK[b.e.layer]));
   for (const p of order) {
-    if (p.x < -200 || p.x > w + 200 || p.y < -50 || p.y > h + 50) continue;
+    if (p.x < bx0 - 200 || p.x > bx1 + 200 || p.y < by0 - 50 || p.y > by1 + 50) continue;
     const px = LABEL_PX[p.e.layer] * p.k, tw = labelWidth(p.e.label, p.e.layer, px);
     const r = glyphRadius(p.e, p.k), gap = 3 * p.k, asc = px * 0.75, desc = px * 0.25;
     const tries: LabelSpot[] = p.e.layer === 'group'
@@ -107,7 +113,7 @@ function placeLabels(
       const x0 = p.x + t.x - (t.anchor === 'middle' ? tw / 2 : t.anchor === 'end' ? tw : 0);
       return [x0 - 1, p.y + t.y - asc, x0 + tw + 1, p.y + t.y + desc];
     };
-    const outside = (b: Box) => b[0] < inset + 2 || b[2] > w - 2 || b[1] < inset + 2 || b[3] > h - 2;
+    const outside = (b: Box) => b[0] < bx0 + 2 || b[2] > bx1 - 2 || b[1] < by0 + 2 || b[3] > by1 - 2;
     const cost = (b: Box) => (outside(b) ? 3 : 0) + placed.filter((o) => hits(b, o)).length * 2 + dots.filter((d) => d.id !== p.e.id && hits(b, d.b)).length;
     let best: LabelSpot | null = null, bestCost = Infinity;
     for (const t of tries) {
@@ -130,7 +136,7 @@ export function colorFor(e: Entity, colorBy: 'family' | number) {
   return v === null ? 'var(--faint)' : getDimScale()(v);
 }
 
-export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, you, onSelect }: Props) {
+export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, you, onSelect, frame = NO_FRAME, actions }: Props) {
   const { ideologies } = useDataset();
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -194,9 +200,11 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     return () => cancelAnimationFrame(raf);
   }, [dims, spin]);
 
+  // The visible plot: the svg less what floating panels cover. 2D rulers run along its top and left edges.
   const inset = dims === 2 ? RULER : 0;
-  const R = Math.min(size.w - inset, size.h - inset) / 2 - 40;
-  const cx = inset + (size.w - inset) / 2, cy = inset + (size.h - inset) / 2;
+  const x0 = Math.min(frame.left, size.w / 2), y0 = frame.top, x1 = Math.max(x0 + 1, size.w - frame.right), y1 = size.h - frame.bottom;
+  const R = Math.max(10, Math.min(x1 - x0 - inset, y1 - y0 - inset) / 2 - 40);
+  const cx = x0 + inset + (x1 - x0 - inset) / 2, cy = y0 + inset + (y1 - y0 - inset) / 2;
 
   /** Map/embedding coords → screen. Shared by points, grid and axes so they stay in register. */
   const project = useMemo(() => {
@@ -237,8 +245,8 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     lastSel.current = selectedId;
     const pt = byId.get(selectedId);
     if (!pt) return;
-    const m = 60, left = inset + m, top = inset + m;
-    if (pt.x > left && pt.x < size.w - m && pt.y > top && pt.y < size.h - m) return;
+    const m = 60, left = x0 + inset + m, top = y0 + inset + m;
+    if (pt.x > left && pt.x < x1 - m && pt.y > top && pt.y < y1 - m) return;
     const tx = zt.x + (cx - pt.x), ty = zt.y + (cy - pt.y);
     d3.select(svgRef.current!).transition().duration(500).call(zoomRef.current.transform, d3.zoomIdentity.translate(tx, ty).scale(zt.k));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -254,9 +262,9 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       e.layer === 'ideology' || e.layer === 'group' || e.layer === 'descriptor' || labelOverlays || e.id === selectedId || (q && matches(e)));
     return placeLabels(want.map(({ e, x, y, depth }) => ({
       e, x, y, k: depthScale(depth), forced: e.id === selectedId ? 0 : q && matches(e) ? 1 : null,
-    })), size.w, size.h, inset);
+    })), [x0 + inset, y0 + inset, x1, y1]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projected, labelOverlays, selectedId, q, size.w, size.h, inset, fontEpoch]);
+  }, [projected, labelOverlays, selectedId, q, x0, y0, x1, y1, inset, fontEpoch]);
 
   // Keyboard: the points are a listbox with one tab stop. Arrows walk left-to-right across the map,
   // Enter or Space selects, Escape clears the selection.
@@ -284,12 +292,13 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const measuring = sel && hovered && hovered.e.id !== sel.e.id ? hovered : undefined;
 
   return (
-    <div className="map-wrap" ref={wrap}>
+    <div className="map-wrap" ref={wrap}
+      style={{ '--map-frame-left': `${x0}px`, '--map-frame-right': `${size.w - x1}px`, '--map-frame-top': `${y0}px`, '--map-frame-bottom': `${size.h - y1}px` } as CSSProperties}>
       {/* Clicking empty space clears the selection; the keyboard path is Escape on a focused point. */}
       <svg ref={svgRef} width={size.w} height={size.h} className={dims === 3 ? 'grab' : ''} role="group" aria-label="Political vocabulary map"
         onClick={(ev) => { if (ev.target === svgRef.current) onSelect(null); }}>
         {dims === 2
-          ? <Grid2D w={size.w} h={size.h} zt={zt} cx={cx} cy={cy} R={R} unit={unit} axes={axes} />
+          ? <Grid2D box={[x0, y0, x1, y1]} zt={zt} cx={cx} cy={cy} R={R} unit={unit} axes={axes} />
           : <Grid3D project={project} axes={axes} />}
         {youAt && you && (
           <g className="you-under" aria-hidden="true">
@@ -348,14 +357,17 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
         )}
         {measuring && <Measure a={sel!} b={measuring} unit={unit} />}
       </svg>
-      {colorBy !== 'family' && <DimLegend i={colorBy} />}
       <div className="map-btns">
+        {actions}
         <Button size="sm" icon="recenter" onClick={resetView} title="Reset pan & zoom (or double-click empty space)">Recenter</Button>
         {dims === 3 && <Button size="sm" icon={spin ? 'pause' : 'rotate'} onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</Button>}
       </div>
-      <div className="map-hint">
-        {dims === 3 ? 'Drag to rotate · shift/right-drag to pan · scroll to zoom' : 'Drag to pan · scroll to zoom'} · double-click to reset · click a point, then hover another to measure · Tab to the points, arrows to move
-      </div>
+      {/* The hint needs one line, or it runs into the scale bar; narrow maps (and touch screens, which cannot scroll to zoom) go without it. */}
+      {x1 - x0 >= 760 && (
+        <div className="map-hint">
+          {dims === 3 ? 'Drag to rotate · shift/right-drag to pan · scroll to zoom' : 'Drag to pan · scroll to zoom'} · double-click to reset · click a point, then hover another to measure · Tab to the points, arrows to move
+        </div>
+      )}
       {hovered && hover && !measuring && <Tooltip e={hovered.e} x={hover.x} y={hover.y} onDismiss={() => setHover(null)} />}
     </div>
   );
@@ -368,14 +380,16 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
  * steps as you zoom so dots stay ~70px apart. Under MDS, labels are in true
  * stance-distance units; under UMAP/t-SNE they're relative map units.
  */
-function Grid2D({ w, h, zt, cx, cy, R, unit, axes }: { w: number; h: number; zt: d3.ZoomTransform; cx: number; cy: number; R: number; unit: number | null; axes: AxisInfo[] | null }) {
+function Grid2D({ box: [x0, y0, w, h], zt, cx, cy, R, unit, axes }: { box: Box; zt: d3.ZoomTransform; cx: number; cy: number; R: number; unit: number | null; axes: AxisInfo[] | null }) {
+  // The rulers sit along the visible plot's top and left edges; `w` and `h` are its right and bottom.
+  const rx = x0 + RULER, ry = y0 + RULER;
   const px = zt.k * R; // screen px per map unit
   const toU = (sx: number) => ((sx - zt.x) / zt.k - cx) / R;
   const toV = (sy: number) => ((sy - zt.y) / zt.k - cy) / R;
   const toX = (u: number) => zt.applyX(cx + u * R);
   const toY = (v: number) => zt.applyY(cy + v * R);
-  const xt = d3.ticks(toU(RULER), toU(w), Math.max(2, Math.round((w - RULER) / 70)));
-  const yt = d3.ticks(toV(RULER), toV(h), Math.max(2, Math.round((h - RULER) / 70)));
+  const xt = d3.ticks(toU(rx), toU(w), Math.max(2, Math.round((w - rx) / 70)));
+  const yt = d3.ticks(toV(ry), toV(h), Math.max(2, Math.round((h - ry) / 70)));
   const step = xt.length > 1 ? xt[1] - xt[0] : 0.25;
   const minor = step / 2;
   const label = (u: number) => fmt(unit ? u * unit : u);
@@ -396,41 +410,41 @@ function Grid2D({ w, h, zt, cx, cy, R, unit, axes }: { w: number; h: number; zt:
         }),
       )}
       {/* origin crosshair */}
-      <line x1={toX(0)} x2={toX(0)} y1={RULER} y2={h} className="g-origin" />
-      <line x1={RULER} x2={w} y1={toY(0)} y2={toY(0)} className="g-origin" />
+      <line x1={toX(0)} x2={toX(0)} y1={ry} y2={h} className="g-origin" />
+      <line x1={rx} x2={w} y1={toY(0)} y2={toY(0)} className="g-origin" />
 
       {/* MDS axis-end labels (screen y is flipped: the low end of dim 2 is at the top) */}
       {axes && (() => {
         const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-        const ay = clamp(toY(0), RULER + 40, h - 60), ax = clamp(toX(0), RULER + 10, w - 260);
+        const ay = clamp(toY(0), ry + 40, h - 60), ax = clamp(toX(0), rx + 10, w - 260);
         return (
           <g className="axis-ends">
-            <text x={RULER + 10} y={ay - 8}>← {axes[0].low.join(' · ')}</text>
+            <text x={rx + 10} y={ay - 8}>← {axes[0].low.join(' · ')}</text>
             <text x={w - 10} y={ay - 8} textAnchor="end">{axes[0].high.join(' · ')} →</text>
-            {axes[1] && <text x={ax + 8} y={RULER + 18}>↑ {axes[1].low.join(' · ')}</text>}
+            {axes[1] && <text x={ax + 8} y={ry + 18}>↑ {axes[1].low.join(' · ')}</text>}
             {axes[1] && <text x={ax + 8} y={h - 52}>↓ {axes[1].high.join(' · ')}</text>}
           </g>
         );
       })()}
 
       {/* rulers */}
-      <rect x={0} y={0} width={w} height={RULER} className="ruler-bg" />
-      <rect x={0} y={0} width={RULER} height={h} className="ruler-bg" />
-      {xt.map((x) => toX(x) > RULER + 8 && (
-        <g key={`rx${x}`} transform={`translate(${toX(x)},0)`} className="ruler">
+      <rect x={x0} y={y0} width={w - x0} height={RULER} className="ruler-bg" />
+      <rect x={x0} y={y0} width={RULER} height={h - y0} className="ruler-bg" />
+      {xt.map((x) => toX(x) > rx + 8 && toX(x) < w - 8 && (
+        <g key={`rx${x}`} transform={`translate(${toX(x)},${y0})`} className="ruler">
           <line y1={RULER - 6} y2={RULER} /><text y={RULER - 9} textAnchor="middle">{label(x)}</text>
         </g>
       ))}
-      {xt.map((x) => <line key={`rxm${x}`} x1={toX(x + minor)} x2={toX(x + minor)} y1={RULER - 3} y2={RULER} className="ruler-minor" />)}
-      {yt.map((y) => toY(y) > RULER + 8 && (
-        <g key={`ry${y}`} transform={`translate(0,${toY(y)})`} className="ruler">
+      {xt.map((x) => toX(x + minor) > rx && toX(x + minor) < w && <line key={`rxm${x}`} x1={toX(x + minor)} x2={toX(x + minor)} y1={ry - 3} y2={ry} className="ruler-minor" />)}
+      {yt.map((y) => toY(y) > ry + 8 && toY(y) < h - 8 && (
+        <g key={`ry${y}`} transform={`translate(${x0},${toY(y)})`} className="ruler">
           <line x1={RULER - 6} x2={RULER} /><text x={RULER - 9} dy="0.32em" textAnchor="middle" transform={`rotate(-90 ${RULER - 9} 0)`}>{label(-y)}</text>
         </g>
       ))}
-      {yt.map((y) => <line key={`rym${y}`} y1={toY(y + minor)} y2={toY(y + minor)} x1={RULER - 3} x2={RULER} className="ruler-minor" />)}
-      <line x1={RULER} x2={w} y1={RULER} y2={RULER} className="ruler-edge" />
-      <line x1={RULER} x2={RULER} y1={RULER} y2={h} className="ruler-edge" />
-      <rect x={0} y={0} width={RULER} height={RULER} className="ruler-bg" />
+      {yt.map((y) => toY(y + minor) > ry && toY(y + minor) < h && <line key={`rym${y}`} y1={toY(y + minor)} y2={toY(y + minor)} x1={rx - 3} x2={rx} className="ruler-minor" />)}
+      <line x1={rx} x2={w} y1={ry} y2={ry} className="ruler-edge" />
+      <line x1={rx} x2={rx} y1={ry} y2={h} className="ruler-edge" />
+      <rect x={x0} y={y0} width={RULER} height={RULER} className="ruler-bg" />
 
       {/* scale bar, one row above the interaction hint so the two never collide */}
       <g transform={`translate(${w - 16 - barPx},${h - 52})`} className="scalebar">
@@ -560,14 +574,15 @@ export function AxisKey({ axes }: { axes: AxisInfo[] }) {
   );
 }
 
-function DimLegend({ i }: { i: number }) {
+/** The colour scale for "Color by" an axis: the axis name, the diverging bar between its poles, and the no-stance swatch. */
+export function AxisColorLegend({ i }: { i: number }) {
   const d = useDataset().dimensions[i];
   return (
-    <Card elevation="pop" inset="sm" className="dim-legend">
+    <div className="dim-legend">
       <div className="dl-title">{d.label}</div>
       <div className="dl-bar" />
       <div className="dl-ends"><span>{d.neg}</span><span>{d.pos}</span></div>
       <div className="dl-na"><Dot color="var(--faint)" size="sm" /> no stance</div>
-    </Card>
+    </div>
   );
 }
