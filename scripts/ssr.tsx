@@ -8,7 +8,7 @@ import { BY_ID, DATASET, RAW } from './dataset';
 const noop = () => {};
 const render = (node: ReactNode) => renderToString(<DatasetContext value={DATASET}>{node}</DatasetContext>).length;
 const out = {
-  app: renderToString(<Home {...RAW} ai_available={false} />).length,
+  app: renderToString(<Home {...RAW} operator_key={false} />).length,
   compare: render(<CompareView aId="obama" bId="neoliberal" setA={noop} setB={noop} />),
   glossary: render(<Glossary onShow={noop} />),
   electorate: render(<Electorate onShow={noop} />),

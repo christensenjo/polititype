@@ -1,20 +1,31 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import demosJson from '../../../data/explore-demos.json';
 import {
-  applyDemoUpdates, chatTurn, placeStances,
+  applyDemoUpdates, chatTurn, ExploreError, placeStances,
   type ChatMessage, type Demo, type Placement, type Stance, type Stances,
 } from '../lib/explore';
+import { forgetKey, loadKey, saveKey, type StoredKey } from '../lib/providerKey';
 
 export const DEMOS = demosJson as Demo[];
 
 export type ExploreMode = 'live' | 'demo';
 
+/** Key problems that send the visitor back to setup: the key stopped working, or the page lost it. */
+const SETUP_CODES = new Set(['invalid_key', 'key_required', 'malformed_key']);
+
 /**
  * The visitor's Explore session. It lives only in this tab's memory: nothing is stored, and a reload clears it.
  * Every change to the stances re-asks the server for the deterministic placement; a live chat turn returns one.
+ *
+ * Live chat needs a key: the operator's (`operatorKey`, kept on the server) or the visitor's own, which stays in
+ * this browser and goes with each chat request.
  */
-export function useExplore(aiAvailable: boolean) {
-  const [mode, setModeState] = useState<ExploreMode>(aiAvailable ? 'live' : 'demo');
+export function useExplore(operatorKey: boolean) {
+  const [mode, setModeState] = useState<ExploreMode>('live');
+  // Read after mount: storage does not exist while the page renders on the server.
+  const [visitorKey, setVisitorKey] = useState<StoredKey | null>(null);
+  const [keyLoaded, setKeyLoaded] = useState(operatorKey);
+  const [keyNotice, setKeyNotice] = useState<string | null>(null);
   const [demoId, setDemoId] = useState<string | null>(null);
   const [demoStep, setDemoStep] = useState(0);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -24,6 +35,26 @@ export function useExplore(aiAvailable: boolean) {
   const [placement, setPlacement] = useState<Placement | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (operatorKey) return;
+    setVisitorKey(loadKey());
+    setKeyLoaded(true);
+  }, [operatorKey]);
+
+  const acceptKey = (stored: StoredKey) => {
+    saveKey(stored);
+    setVisitorKey(stored);
+    setKeyNotice(null);
+    setError(null);
+  };
+  /** Clears the key from memory and from both storages. */
+  const forget = (notice: string | null = null) => {
+    forgetKey();
+    setVisitorKey(null);
+    setKeyNotice(notice);
+  };
+  const liveReady = operatorKey || visitorKey !== null;
 
   // The stances the current placement was computed from, so a chat turn's own placement is not fetched again.
   const placedKey = useRef('{}');
@@ -59,14 +90,14 @@ export function useExplore(aiAvailable: boolean) {
 
   const send = async (text: string) => {
     const content = text.trim();
-    if (!content || pending || mode !== 'live') return false;
+    if (!content || pending || mode !== 'live' || !liveReady) return false;
     const history: ChatMessage[] = [...messages, { role: 'user', content }];
     setMessages(history);
     setPending(true);
     setError(null);
     const id = ++requestId.current;
     try {
-      const r = await chatTurn(history, stances, writeup);
+      const r = await chatTurn(history, stances, writeup, visitorKey?.key ?? null);
       if (id !== requestId.current) return false;
       placedKey.current = JSON.stringify(r.stances);
       setMessages([...history, { role: 'assistant', content: r.reply }]);
@@ -79,7 +110,12 @@ export function useExplore(aiAvailable: boolean) {
       if (id !== requestId.current) return false;
       // Give the visitor their words back so a failed turn can be retried.
       setMessages(messages);
-      setError(e instanceof Error ? e.message : String(e));
+      const message = e instanceof Error ? e.message : String(e);
+      if (e instanceof ExploreError && e.code && SETUP_CODES.has(e.code) && !operatorKey) {
+        forget(message);
+      } else {
+        setError(message);
+      }
       return false;
     } finally {
       if (id === requestId.current) setPending(false);
@@ -112,7 +148,7 @@ export function useExplore(aiAvailable: boolean) {
   });
 
   return {
-    mode, setMode, aiAvailable, messages, stances, writeup, setWriteup, suggested, placement, pending, error,
+    mode, setMode, operatorKey, visitorKey, keyLoaded, keyNotice, liveReady, acceptKey, forget, messages, stances, writeup, setWriteup, suggested, placement, pending, error,
     send, reset, demo, demoStep, startDemo, nextDemoTurn, editStance, clearStance,
   };
 }

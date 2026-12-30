@@ -38,7 +38,7 @@ function initialTab(): Tab {
   return TABS.some((x) => x.value === t) ? (t as Tab) : 'map';
 }
 
-export default function App({ aiAvailable }: { aiAvailable: boolean }) {
+export default function App({ operatorKey }: { operatorKey: boolean }) {
   const { all: ALL, anchors: ANCHORS, byId: BY_ID, dimensions: DIMENSIONS, anchorDistances: ANCHOR_D } = useDataset();
   const COLOR_BY = useMemo(() => [{ value: 'family', label: 'Ideological family' }, ...DIMENSIONS.map((d, i) => ({ value: String(i), label: `Axis: ${d.label}` }))], [DIMENSIONS]);
   const OVERLAY_COUNT = useMemo(() => Object.fromEntries(OVERLAYS.map(({ key }) => [key, ALL.filter((e) => overlayOf(e) === key).length])) as Record<Overlay, number>, [ALL]);
@@ -54,7 +54,7 @@ export default function App({ aiAvailable }: { aiAvailable: boolean }) {
   const [search, setSearch] = useState('');
   const [cmpA, setCmpA] = useState('obama');
   const [cmpB, setCmpB] = useState('neoliberal');
-  const explore = useExplore(aiAvailable);
+  const explore = useExplore(operatorKey);
   const [showYou, setShowYou] = useState(true);
 
   // Ideology map (anchors only) — recomputed only when projection settings change.

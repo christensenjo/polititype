@@ -1,3 +1,3 @@
 mod explorer;
 
-pub use explorer::{ExplorerAgent, ExplorerTurn, available};
+pub use explorer::{ExplorerAgent, ExplorerTurn};

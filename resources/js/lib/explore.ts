@@ -33,26 +33,38 @@ export interface Demo { id: string; title: string; summary: string; turns: DemoT
 export const MAX_MESSAGE_CHARS = 2000;
 export const MAX_MESSAGES = 24;
 
+/** A failed request. `code` names a key problem the page can act on, such as "invalid_key" or "no_credits". */
 export class ExploreError extends Error {
   readonly status: number;
-  constructor(message: string, status: number) { super(message); this.status = status; }
+  readonly code: string | null;
+  constructor(message: string, status: number, code: string | null = null) { super(message); this.status = status; this.code = code; }
 }
 
-async function post<T>(url: string, body: unknown): Promise<T> {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify(body),
-  });
+/** `key` is the visitor's own API key. It goes in a header, never the URL or body, and only to this site. */
+async function post<T>(url: string, body: unknown, key?: string | null): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json', ...(key ? { 'x-provider-key': key } : {}) },
+      body: JSON.stringify(body),
+      credentials: 'same-origin',
+    });
+  } catch {
+    throw new ExploreError('Your browser could not reach Polititype. Check your internet connection and try again.', 0);
+  }
   const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ExploreError(json.reason ?? json.message ?? 'Something went wrong. Please try again.', res.status);
+  if (!res.ok) throw new ExploreError(json.message ?? 'Something went wrong. Please try again.', res.status, json.code ?? null);
   return json as T;
 }
 
 export const placeStances = (stances: Stances) => post<Placement>('/api/explore/place', { stances });
 
-export const chatTurn = (messages: ChatMessage[], stances: Stances, writeup: string) =>
-  post<ChatResult>('/api/explore/chat', { messages, stances, writeup: writeup || null });
+export const chatTurn = (messages: ChatMessage[], stances: Stances, writeup: string, key: string | null) =>
+  post<ChatResult>('/api/explore/chat', { messages, stances, writeup: writeup || null }, key);
+
+/** Asks Anthropic, through this site, whether the key works. Costs nothing. */
+export const verifyKey = (key: string) => post<{ ok: true }>('/api/explore/verify-key', {}, key);
 
 /** Demo turns are applied in the browser with the server's rule: a visitor's own edits win. */
 export function applyDemoUpdates(stances: Stances, updates: AxisScoreUpdate[]): Stances {

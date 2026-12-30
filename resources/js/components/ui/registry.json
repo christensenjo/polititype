@@ -98,6 +98,17 @@
       ]
     },
     {
+      "id": "key-input",
+      "name": "KeyInput",
+      "source": "resources/js/components/ui/Field.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/password-input: PasswordInput, PasswordInputControl, PasswordInputToggle (native input whose type follows a show toggle with aria-pressed; hides again when the page is hidden)",
+      "doc": "docs/system/components/key-input.md",
+      "replacesLegacy": [
+        "raw <input type=\"password\">"
+      ]
+    },
+    {
       "id": "score-slider",
       "name": "ScoreSlider",
       "source": "resources/js/components/ui/Slider.tsx",

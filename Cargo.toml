@@ -22,6 +22,8 @@ tracing = "0.1"
 [dev-dependencies]
 # Parse the TypeScript parity snapshot's floats exactly.
 serde_json = { version = "1", features = ["float_roundtrip"] }
+# Capture every log line and span during a request to prove a visitor's key never reaches them.
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std"] }
 
 # Line tables keep panic and backtrace locations while making builds faster and binaries smaller.
 [profile.dev]
