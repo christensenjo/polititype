@@ -90,7 +90,9 @@ impl StanceNotes {
             let err = |message: String| StanceNotesError(format!("stance-notes/{file}: {message}"));
             let parsed: FileNotes = serde_json::from_str(json).map_err(|error| err(error.to_string()))?;
             for (id, by_axis) in parsed {
-                let entity = dataset.entity(&id).ok_or_else(|| err(format!("unknown entity \"{id}\"")))?;
+                let entity = dataset
+                    .entity(&id)
+                    .ok_or_else(|| err(format!("unknown entity \"{id}\"")))?;
                 if let Some(other) = owner.insert(id.clone(), file) {
                     return Err(err(format!("\"{id}\" already has notes in {other}")));
                 }
@@ -129,7 +131,11 @@ fn is_https_url(url: &str) -> bool {
     };
     let (host, path) = rest.split_once('/').unwrap_or((rest, ""));
     host.contains('.')
-        && host.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-')
+        && host
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-')
         && !path.is_empty()
-        && url.bytes().all(|b| b.is_ascii_graphic() && !b"\"<>\\^`{|}#".contains(&b))
+        && url
+            .bytes()
+            .all(|b| b.is_ascii_graphic() && !b"\"<>\\^`{|}#".contains(&b))
 }

@@ -317,7 +317,11 @@ fn scored_and_unscored() -> (String, String, String) {
         .iter()
         .find(|e| e.vals.iter().any(Option::is_none) && e.vals.iter().any(Option::is_some))
         .expect("some entity has no stance on an axis");
-    let key = |want: bool| ds.dimensions[e.vals.iter().position(|v| v.is_some() == want).unwrap()].key.clone();
+    let key = |want: bool| {
+        ds.dimensions[e.vals.iter().position(|v| v.is_some() == want).unwrap()]
+            .key
+            .clone()
+    };
     (e.raw.id.clone(), key(true), key(false))
 }
 
