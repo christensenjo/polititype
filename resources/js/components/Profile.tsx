@@ -19,7 +19,7 @@ export function Badges({ e }: { e: Entity }) {
   );
 }
 
-/** \`onSeeMore\`, when given, ends the details with a button to the entry's glossary page. */
+/** onSeeMore, when given, ends the details with a button to the entry's glossary page. */
 export function Profile({ e, onSelect, onCompare, onOpenCompare, onSeeMore }: {
   e: Entity; onSelect: (id: string) => void; onCompare: (id: string) => void; onOpenCompare: (a: string, b: string) => void; onSeeMore?: (id: string) => void;
 }) {
