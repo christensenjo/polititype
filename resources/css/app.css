@@ -384,6 +384,34 @@ b { font-weight: var(--weight-semibold); }
 .gloss-section + .gloss-section { margin-top: var(--space-6); }
 .gloss-section > .gloss-section-head { justify-content: space-between; margin-top: 0; }
 .gloss-section-count { color: var(--muted); font-size: var(--text-md); font-weight: var(--weight-medium); }
+.gloss-toggle-all { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
+.gloss-toggle-all .ds-btn { color: var(--muted); font-size: var(--text-sm); }
+.gloss-toggle-all .ds-btn:disabled { color: var(--faint); cursor: default; text-decoration: none; }
+.ds-btn.gloss-section-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; min-height: var(--control-h-sm);
+  height: auto; margin: 0; padding: 0; border: 0; border-radius: var(--radius); background: none; box-shadow: none; white-space: normal; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer;
+}
+/* Glossary layer headers: underline the title only; no hover band and no press movement. */
+.ds-btn.ds-btn--ghost.gloss-section-toggle { transition: none; transform: none; }
+.ds-btn.ds-btn--ghost.gloss-section-toggle:not(:disabled):hover,
+.ds-btn.ds-btn--ghost.gloss-section-toggle:not(:disabled):active {
+  background: none; border-color: transparent; box-shadow: none; cursor: pointer; transform: none; scale: none; translate: none;
+}
+.ds-btn.ds-btn--ghost.gloss-section-toggle:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+@media (hover: hover) {
+  .ds-btn.gloss-section-toggle:hover > span:first-child {
+    text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: .2em;
+  }
+}
+.ds-btn.gloss-section-toggle:focus-visible > span:first-child {
+  text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: .2em;
+}
+.gloss-section-end { display: inline-flex; align-items: center; gap: var(--space-2); }
+.gloss-section-toggle .ds-icon { transition: transform var(--motion-micro); }
+.gloss-section-toggle[aria-expanded="false"] .ds-icon { transform: rotate(-90deg); }
+.gloss-section--closed > .gloss-section-head { margin-bottom: 0; }
+.gloss-grid[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .gloss-section-toggle .ds-icon { transition: none; } }
 /* A card opens its entry's page: the title link covers the card, under its vocabulary links and buttons. */
 .gcard--link { position: relative; }
 .gcard-open { color: inherit; text-decoration: none; }
@@ -561,16 +589,21 @@ table.dims .dims-group th {
 .gcard-head > div { min-width: 0; flex: 1; }
 .photo-credited { position: relative; display: inline-flex; flex: none; align-self: flex-start; }
 .entity-head > .photo-credited { align-self: center; }
-.ds-btn.photo-info, .gcard--link .ds-btn.photo-info {
+.ds-btn.photo-info {
   position: absolute; right: 0; bottom: 0; z-index: 1; width: var(--space-5); height: var(--space-5); padding: 0;
   background: var(--panel); color: var(--muted); border-color: var(--line); border-radius: var(--radius); box-shadow: none;
 }
 .ds-btn.photo-info:hover, .ds-btn.photo-info:focus-visible { color: var(--ink); }
-.gcard--link .photo-info { z-index: 1; }
 .photo-credit-pop { display: grid; gap: var(--space-1); width: max-content; max-width: min(var(--size-tooltip), calc(100vw - 2 * var(--space-4))); pointer-events: auto; overflow-wrap: anywhere; }
 .photo-credit-pop a { color: var(--ink); text-decoration: underline; text-underline-offset: var(--space-0-5); }
 .photo-credit-change { color: var(--muted); font-size: var(--text-sm); }
 .photo-credit-all { margin-top: var(--space-1); padding-top: var(--space-1-5); border-top: var(--border-hairline) solid var(--line); }
+.photo-credit { display: flex; white-space: pre; max-width: 100%; min-width: 0; font-size: var(--text-xs); color: var(--muted); }
+.photo-credit-author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.photo-credit-license { flex: none; white-space: pre; }
+.gcard--link .photo-credit .photo-credit-author { display: block; }
+.gcard--link .photo-credit a { color: inherit; text-decoration: none; }
+.gcard--link .photo-credit a:hover, .gcard--link .photo-credit a:focus-visible { text-decoration: underline; }
 .credits { columns: var(--size-card-min) auto; column-gap: var(--space-6); padding-left: 0; list-style: none; font-size: var(--text-sm); }
 .credits li { break-inside: avoid; margin-bottom: var(--space-1-5); line-height: var(--leading-snug); }
 .legend-row .ev:not(:first-child) { margin-left: var(--space-2); }
