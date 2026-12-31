@@ -139,12 +139,13 @@ b { font-weight: var(--weight-semibold); }
 .pt:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
 .pt .g-ideo, .pt .g-person, .pt .g-policy { stroke: var(--bg); stroke-width: 1.5; }
 .pt:hover .g-ideo, .pt:hover .g-person, .pt:hover .g-policy { stroke: var(--sel); }
+.pt:hover .g-past { stroke-width: 2.6; }
 .sel-ring { fill: none; stroke: var(--sel); stroke-width: 2; }
 .lbl { fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
 .lbl-ideology { font-weight: var(--weight-semibold); }
 .lbl-descriptor { font-style: italic; fill: var(--muted); }
 .lbl-group { font-weight: var(--weight-semibold); }
-.lbl-person, .lbl-policy { fill: var(--muted); }
+.lbl-us-officeholder, .lbl-us-commentator, .lbl-intl-leader, .lbl-historical, .lbl-policy { fill: var(--muted); }
 .lbl-hover { fill: var(--ink); }
 .link line { stroke: var(--ink); stroke-opacity: .45; }
 .link text { fill: var(--ink); font-family: var(--font-mono); font-size: var(--text-2xs); font-weight: var(--weight-medium); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }

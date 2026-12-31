@@ -7,9 +7,9 @@ Built on: `@ui-sdk/react/checkbox` (Checkbox): a button with `role="checkbox"` a
 ## Examples
 
 ```tsx
-<Checkbox checked={layers.person} onChange={(on) => setLayers({ ...layers, person: on })}
-  trailing={<Meta as="span"><Num>57</Num></Meta>}>
-  <span className="layer-key"><LayerMarker layer="person" /></span>Politicians & pundits
+<Checkbox checked={layers['us-officeholder']} onChange={(on) => setLayers({ ...layers, 'us-officeholder': on })}
+  trailing={<Meta as="span"><Num>40</Num></Meta>}>
+  <span className="layer-key"><LayerMarker layer="us-officeholder" /></span>US officeholders
 </Checkbox>
 <Checkbox size="sm" checked={joint} onChange={setJoint}>Joint embedding (overlays shape the map)</Checkbox>
 ```

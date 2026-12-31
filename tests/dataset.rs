@@ -116,7 +116,7 @@ fn out_of_range_scores_and_duplicate_ids_are_rejected() {
 
     let mut files = Files::bundled();
     let mut copy = files.ideologies[0].clone();
-    copy["layer"] = json!("person");
+    copy["layer"] = json!("us-officeholder");
     files.people.as_array_mut().unwrap().push(copy);
     assert!(files.load().unwrap_err().contains("people.json: duplicate id \"left\""));
 }

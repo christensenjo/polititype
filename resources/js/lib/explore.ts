@@ -6,7 +6,7 @@ export type Stances = Record<string, Stance>;
 
 export interface AxisNote { axis: string; label: string; you: number; them: number }
 export interface Match {
-  id: string; label: string; layer: Layer; family: Family; international: boolean;
+  id: string; label: string; layer: Layer; family: Family;
   distance: number; affinity: number; agreements: AxisNote[]; differences: AxisNote[];
   core_match?: { total: number; hit: number; misses: string[] };
 }

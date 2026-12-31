@@ -13,8 +13,7 @@ const get = (id: string) => {
 
 const counts: Record<string, number> = {};
 for (const e of ALL) {
-  const key = e.layer === 'person' ? (e.international ? 'person_international' : 'person_us') : e.layer;
-  counts[key] = (counts[key] ?? 0) + 1;
+  counts[e.layer] = (counts[e.layer] ?? 0) + 1;
 }
 
 const pairs = [];

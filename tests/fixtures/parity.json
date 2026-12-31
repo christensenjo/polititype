@@ -5,8 +5,10 @@
   "counts": {
     "ideology": 49,
     "descriptor": 24,
-    "person_us": 57,
-    "person_international": 22,
+    "us-officeholder": 40,
+    "us-commentator": 14,
+    "historical": 23,
+    "intl-leader": 2,
     "policy": 44,
     "group": 9
   },

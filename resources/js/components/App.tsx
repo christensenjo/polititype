@@ -5,6 +5,7 @@ import { distance, distanceMatrix } from '../lib/vectors';
 import { embedWithScale, placeOnMap, type Method } from '../lib/embed';
 import { interpretAxes, type AxisInfo } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER } from '../lib/colors';
+import { LAYERS, PERSON_LAYER_LABEL } from '../lib/layers';
 import { SiteFooter } from './SiteFooter';
 import { AxisColorLegend, AxisKey, MapView, YOU_ID, YouMarker, type Frame, type Placed, type YouOverlay } from './MapView';
 import { Profile } from './Profile';
@@ -22,17 +23,10 @@ import {
   PageNav, Sidebar, SidebarSection, SidebarTrigger, useSidebar,
 } from './ui';
 
-/** A layer toggle. People split into two toggles: US figures ('person') and international figures ('intl'). */
-type Overlay = Layer | 'intl';
-const overlayOf = (e: Entity): Overlay => (e.layer === 'person' && e.international ? 'intl' : e.layer);
-const OVERLAYS: { key: Overlay; layer: Layer; label: string }[] = [
-  { key: 'ideology', layer: 'ideology', label: 'Ideologies' },
-  { key: 'descriptor', layer: 'descriptor', label: 'Descriptor terms' },
-  { key: 'person', layer: 'person', label: 'US politicians & pundits' },
-  { key: 'intl', layer: 'person', label: 'International figures' },
-  { key: 'policy', layer: 'policy', label: 'Policies' },
-  { key: 'group', layer: 'group', label: 'Electorate (Pew 2026)' },
-];
+/** The layer toggles, in sidebar order. */
+const SIDEBAR_LABEL: Record<Layer, string> = {
+  ideology: 'Ideologies', descriptor: 'Descriptor terms', ...PERSON_LAYER_LABEL, policy: 'Policies', group: 'Electorate (Pew 2026)',
+};
 
 /** At this width and above the detail panel floats over the map and can be hidden; narrower, it sits under the map. Matches app.css. */
 const FLOATING_DETAIL = '(min-width: 1101px)';
@@ -59,7 +53,7 @@ const urlSeed = (): number => {
 export default function App({ operatorKey }: { operatorKey: boolean }) {
   const { all: ALL, anchors: ANCHORS, byId: BY_ID, dimensions: DIMENSIONS, anchorDistances: ANCHOR_D, slugOf, idOfSlug } = useDataset();
   const COLOR_BY = useMemo(() => [{ value: 'family', label: 'Ideological family' }, ...DIMENSIONS.map((d, i) => ({ value: String(i), label: `Axis: ${d.label}` }))], [DIMENSIONS]);
-  const OVERLAY_COUNT = useMemo(() => Object.fromEntries(OVERLAYS.map(({ key }) => [key, ALL.filter((e) => overlayOf(e) === key).length])) as Record<Overlay, number>, [ALL]);
+  const LAYER_COUNT = useMemo(() => Object.fromEntries(LAYERS.map((l) => [l, ALL.filter((e) => e.layer === l).length])) as Record<Layer, number>, [ALL]);
   const [page, setPage] = useState<Page>(initialPage);
   /** An entry id from the URL (/compare?a=…&b=…), or null when it names nothing. */
   const urlEntity = (name: string) => { const v = queryParam(name); return v && BY_ID.has(v) ? v : null; };
@@ -81,9 +75,9 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const [colorBy, setColorBy] = useState<'family' | number>('family');
   // A map link names its selection (/map?select=…); its layer starts on so the point shows.
   const [initialSelect] = useState(() => (initialPage() === 'map' ? urlEntity('select') : null));
-  const [layers, setLayers] = useState<Record<Overlay, boolean>>(() => {
-    const on = { ideology: true, descriptor: true, person: false, intl: false, policy: false, group: false };
-    return initialSelect ? { ...on, [overlayOf(BY_ID.get(initialSelect)!)]: true } : on;
+  const [layers, setLayers] = useState<Record<Layer, boolean>>(() => {
+    const on = Object.fromEntries(LAYERS.map((l) => [l, l === 'ideology' || l === 'descriptor'])) as Record<Layer, boolean>;
+    return initialSelect ? { ...on, [BY_ID.get(initialSelect)!.layer]: true } : on;
   });
   const [labelOverlays, setLabelOverlays] = useState(false);
   const [selected, setSelected] = useState<string | null>(initialSelect);
@@ -110,11 +104,11 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const anchorEmb = useMemo(() => embedWithScale(ANCHOR_D, { method, dims, seed }), [ANCHOR_D, method, dims, seed]);
   const anchorPos = anchorEmb.Y;
 
-  const jointKey = joint ? (Object.keys(layers) as Overlay[]).filter((l) => layers[l] && l !== 'ideology' && l !== 'descriptor').join(',') : '';
+  const jointKey = joint ? LAYERS.filter((l) => layers[l] && l !== 'ideology' && l !== 'descriptor').join(',') : '';
   const { points, unit, axes, anchorP } = useMemo((): { points: Placed[]; unit: number | null; axes: AxisInfo[] | null; anchorP: number[][] } => {
-    const visible = (e: Entity) => layers[overlayOf(e)];
+    const visible = (e: Entity) => layers[e.layer];
     if (joint) {
-      const extra = ALL.filter((e) => e.layer !== 'ideology' && e.layer !== 'descriptor' && jointKey.split(',').includes(overlayOf(e)));
+      const extra = ALL.filter((e) => e.layer !== 'ideology' && e.layer !== 'descriptor' && jointKey.split(',').includes(e.layer));
       const set = [...ANCHORS, ...extra];
       const Dset = distanceMatrix(set);
       const { Y: pos, unit } = embedWithScale(Dset, { method, dims, seed });
@@ -213,7 +207,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     const id = trail.ids[trail.at + by];
     if (!id) return;
     if (id === YOU_ID) setShowYou(true);
-    else setLayers((l) => ({ ...l, [overlayOf(BY_ID.get(id)!)]: true }));
+    else setLayers((l) => ({ ...l, [BY_ID.get(id)!.layer]: true }));
     setTrail({ ...trail, at: trail.at + by });
     setSelected(id);
   };
@@ -221,7 +215,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const backTo = nameOf(trail.ids[trail.at - 1]), forwardTo = nameOf(trail.ids[trail.at + 1]);
   const showOnMap = (id: string) => {
     const e = BY_ID.get(id)!;
-    setLayers((l) => ({ ...l, [overlayOf(e)]: true }));
+    setLayers((l) => ({ ...l, [e.layer]: true }));
     select(id);
     navigate('map');
   };
@@ -286,7 +280,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   /** Shows the rough area, with the layers of its closest figures turned on so their highlights are visible. */
   const showYouOnMap = () => {
     setShowYou(true);
-    setLayers((l) => ({ ...l, ...Object.fromEntries(youNear.map((m) => [overlayOf(BY_ID.get(m.id)!), true])) }));
+    setLayers((l) => ({ ...l, ...Object.fromEntries(youNear.map((m) => [m.layer, true])) }));
     select(null);
     navigate('map');
   };
@@ -300,10 +294,10 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   );
   /** Every layer toggle, and the visitor's placement when there is one, on or off together. */
   const allLayers = (on: boolean) => {
-    setLayers(Object.fromEntries(OVERLAYS.map(({ key }) => [key, on])) as Record<Overlay, boolean>);
+    setLayers(Object.fromEntries(LAYERS.map((l) => [l, on])) as Record<Layer, boolean>);
     if (placement) setShowYou(on);
   };
-  const layerStates = [...OVERLAYS.map(({ key }) => layers[key]), ...(placement ? [showYou] : [])];
+  const layerStates = [...LAYERS.map((l) => layers[l]), ...(placement ? [showYou] : [])];
   const youSelected = selected === YOU_ID && you !== null;
   const pickLabel = picking ? BY_ID.get(picking)?.label : undefined;
   // The one control that collapses the sidebar sits inside it; the sheet on phones has its own close button instead.
@@ -330,10 +324,10 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                 <Button variant="link" size="sm" disabled={layerStates.every(Boolean)} onClick={() => allLayers(true)}>Select all</Button>
                 <Button variant="link" size="sm" disabled={!layerStates.some(Boolean)} onClick={() => allLayers(false)}>Unselect all</Button>
               </div>
-              {OVERLAYS.map(({ key, layer, label }) => (
-                <Checkbox key={key} checked={layers[key]} onChange={(on) => setLayers({ ...layers, [key]: on })}
-                  trailing={<Meta as="span"><Num>{OVERLAY_COUNT[key]}</Num></Meta>}>
-                  <span className="layer-key"><LayerMarker layer={layer} /></span>{label}
+              {LAYERS.map((l) => (
+                <Checkbox key={l} checked={layers[l]} onChange={(on) => setLayers({ ...layers, [l]: on })}
+                  trailing={<Meta as="span"><Num>{LAYER_COUNT[l]}</Num></Meta>}>
+                  <span className="layer-key"><LayerMarker layer={l} /></span>{SIDEBAR_LABEL[l]}
                 </Checkbox>
               ))}
               <Checkbox size="sm" checked={labelOverlays} onChange={setLabelOverlays}>Label people & policies</Checkbox>
@@ -471,7 +465,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                   <p>Polititype maps the vocabulary of American politics. Each dot is a political term placed by how similar its <b>stances</b> are across <Num>{DIMENSIONS.length}</Num> policy and value axes, from redistribution and trade to foreign intervention, trust in experts, and civic vs. ethnic nationhood. Dots that sit close together take similar positions; colors show each term’s conventional ideological family.</p>
                   <p><b>Select any point</b> to see its definition, how the word is used (and abused), its closest neighbors, and its full stance profile.</p>
                   <ul className="intro-uses">
-                    <li><b>Layers</b>, in the left sidebar, add US politicians and pundits, international figures, policies and Pew’s 2026 electorate groups to the same map.</li>
+                    <li><b>Layers</b>, in the left sidebar, add US officeholders, US commentators & thinkers, international leaders, historical figures, policies and Pew’s 2026 electorate groups to the same map.</li>
                     <li>{pageLink('explore', 'Explore')} is a conversation about the political questions you care about. It places you on the map as a rough area and lists your closest ideologies, figures and electorate groups.</li>
                     <li>{pageLink('compare', 'Compare')} sets any two entries side by side: how much their stances overlap, and the axes where they agree and split.</li>
                     <li>{pageLink('glossary', 'Glossary')} lists every term with its definition, {pageLink('electorate', 'Electorate')} shows Pew’s nine typology groups, and {pageLink('method', 'Method')} explains how the map is built and what to distrust.</li>
@@ -481,8 +475,8 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                       {[['demsoc', 'Democratic socialist vs. social democrat'], ['neoliberal', 'Who is actually “neoliberal”?'], ['woke', 'What “woke” really encodes'], ['maha', 'MAHA: left-meets-right'], ['globalist', '“Globalist” and its baggage']].map(([id, t]) => (
                         <li key={id}><Button variant="link" onClick={() => showOnMap(id)}>{t}</Button></li>
                       ))}
-                      <li><Button variant="link" onClick={() => setLayers({ ...layers, person: true })}>Turn on US politicians & pundits</Button></li>
-                      <li><Button variant="link" onClick={() => setLayers({ ...layers, intl: true })}>Turn on international figures</Button></li>
+                      <li><Button variant="link" onClick={() => setLayers({ ...layers, 'us-officeholder': true, 'us-commentator': true })}>Turn on US officeholders & commentators</Button></li>
+                      <li><Button variant="link" onClick={() => setLayers({ ...layers, 'intl-leader': true, historical: true })}>Turn on international leaders & historical figures</Button></li>
                       <li><Button variant="link" onClick={() => compare('obama', 'neoliberal')}>Obama vs. neoliberalism vs. socialism</Button></li>
                     </ul>
                   </SidebarSection>
