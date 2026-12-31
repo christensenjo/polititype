@@ -20,8 +20,10 @@ export interface Placement {
   uncovered_axes: { key: string; label: string; group: string }[];
 }
 
-/** `wrapUp` marks the site's wrap-up, shown as its own guide message. */
-export interface ChatMessage { role: 'user' | 'assistant'; content: string; wrapUp?: boolean }
+/** `wrapUp` marks the site's wrap-up and `note` a site notice, such as cleared scores; each shows as its own message. */
+export interface ChatMessage { role: 'user' | 'assistant'; content: string; wrapUp?: boolean; note?: boolean }
+/** A reset the guide proposed because the visitor asked. Nothing is cleared until the visitor confirms. */
+export type ResetProposal = { scope: 'all' } | { scope: 'scores' } | { scope: 'axes'; axes: string[] };
 /** The results at the last wrap-up, so a new one is offered only after a meaningful change. */
 export interface WrapUpSnapshot { matches: string[]; scores: Record<string, number> }
 export interface AxisScoreUpdate { axis_id: string; score: number; core: boolean; quote: string; rationale: string }
@@ -33,6 +35,7 @@ export interface ChatResult {
   finished: boolean;
   wrap_up: string | null;
   wrapped: WrapUpSnapshot | null;
+  reset: ResetProposal | null;
 }
 
 export interface DemoTurn { user: string; reply: string; updates: AxisScoreUpdate[]; writeup: string; suggested_prompts: string[] }
@@ -111,6 +114,8 @@ export const placeStances = (stances: Stances) => post<Placement>('/api/explore/
 export const chatTurn = (
   messages: ChatMessage[], stances: Stances, writeup: string, key: string | null,
   refining: boolean, wrapped: WrapUpSnapshot | null,
+  /** After a scores reset, how many of the visitor's latest messages came after it: only those back new scores. */
+  quotable: number | null,
 ) =>
   post<ChatResult>('/api/explore/chat', {
     messages: recentMessages(messages),
@@ -118,6 +123,7 @@ export const chatTurn = (
     stances,
     writeup: writeup.slice(0, MAX_MESSAGE_CHARS) || null,
     ...(refining ? { refining: true, wrapped } : {}),
+    ...(quotable !== null ? { quotable } : {}),
   }, key);
 
 /** Asks Anthropic, through this site, whether the key works. Costs nothing. */

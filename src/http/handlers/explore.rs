@@ -77,6 +77,9 @@ pub struct ChatRequest {
     pub refining: Option<bool>,
     /// The results at the last wrap-up, kept in the browser, so a new one is offered only after a real change.
     pub wrapped: Option<WrappedInput>,
+    /// After the visitor cleared their scores, how many of their latest messages came after that. Only those
+    /// may back new scores, so the guide cannot restore what the visitor just cleared.
+    pub quotable: Option<u32>,
 }
 
 /// The browser's copy of the results at the last wrap-up.
@@ -216,12 +219,17 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
     };
     let turn = response.output;
 
+    // A reset is only proposed here; the browser clears nothing until the visitor confirms.
+    let reset = explore::check_reset(ds, &stances, &turn.reset);
     // Quotes must come from the visitor's messages the model saw, or from quotes already on the profile.
-    let said: Vec<&str> = window
+    let mut said: Vec<&str> = window
         .iter()
         .filter(|m| m.role == "user")
         .map(|m| m.content.as_str())
         .collect();
+    if let Some(n) = input.quotable {
+        said.drain(..said.len().saturating_sub(n as usize));
+    }
     let rejected = explore::apply_updates(ds, &mut stances, turn.updates, &said);
     let suggested_prompts: Vec<String> = turn
         .suggested_prompts
@@ -259,6 +267,7 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
         "wrap_up": wrap_up.then(|| explore::wrap_up_text(&placement, refining)),
         "wrapped": wrap_up.then(|| WrapUpSnapshot::of(&stances, &placement)),
         "placement": placement,
+        "reset": reset,
     }))
     .into_response())
 }

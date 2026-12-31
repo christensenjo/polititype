@@ -4,8 +4,8 @@
 use app::ai::agents::{ExplorerAgent, ExplorerTurn};
 use app::domain::dataset::dataset;
 use app::domain::explore::{
-    AxisScoreUpdate, MAX_BODY_BYTES, MAX_MESSAGE_CHARS, MAX_SENT_MESSAGES, Stance, Stances, apply_updates, place,
-    uncertainty_radius,
+    AxisScoreUpdate, MAX_BODY_BYTES, MAX_MESSAGE_CHARS, MAX_SENT_MESSAGES, ResetProposal, Stance, Stances,
+    apply_updates, check_reset, place, uncertainty_radius,
 };
 use app::domain::vectors::distance;
 use laravel::ai::Agent;
@@ -462,6 +462,7 @@ fn scripted_turn() -> ExplorerTurn {
         ],
         writeup: "Based only on what you said so far, you agree with social democrats on taxes.".into(),
         suggested_prompts: vec!["What do critics of a wealth tax say?".into(), "  ".into()],
+        reset: vec![],
     }
 }
 
@@ -494,6 +495,78 @@ async fn a_chat_turn_merges_only_checked_scores_and_places_the_profile(app: Appl
 
     fake.assert_prompted(|prompt| prompt.text().contains("stay out of foreign wars"));
     fake.assert_prompted_times(1);
+}
+
+#[test]
+fn a_proposed_reset_is_checked_against_the_profile() {
+    let ds = dataset();
+    let scored = profile(&[("redist", 1.0), ("protect", -1.0)], &[]);
+    let check = |stances: &Stances, words: &[&str]| {
+        let words: Vec<String> = words.iter().map(|w| (*w).to_owned()).collect();
+        check_reset(ds, stances, &words)
+    };
+    assert_eq!(check(&scored, &[]), None);
+    assert_eq!(check(&scored, &["protect", " ALL "]), Some(ResetProposal::All));
+    assert_eq!(check(&scored, &["protect", "scores"]), Some(ResetProposal::Scores));
+    // Only axes that exist and have a score can be forgotten, in the dataset's order.
+    assert_eq!(
+        check(&scored, &["protect", "hawk", "nonsense", "redist"]),
+        Some(ResetProposal::Axes {
+            axes: vec!["redist".into(), "protect".into()]
+        })
+    );
+    assert_eq!(check(&scored, &["hawk", "nonsense"]), None);
+    // With nothing scored, only starting over entirely is left.
+    assert_eq!(check(&Stances::new(), &["scores", "protect"]), None);
+    assert_eq!(check(&Stances::new(), &["all"]), Some(ResetProposal::All));
+}
+
+#[laravel::test(app = app_with_key)]
+async fn a_reset_is_proposed_not_applied(app: Application) {
+    let turn = ExplorerTurn {
+        reset: vec!["protect".into(), "bogus".into()],
+        updates: vec![],
+        ..scripted_turn()
+    };
+    let _fake = ExplorerAgent::fake().reply(turn);
+    app.post("/api/explore/chat")
+        .json(json!({
+            "messages": [user("Forget what I said about trade.")],
+            "stances": { "protect": { "score": -1 }, "redist": { "score": 1 } },
+        }))
+        .await
+        .assert_ok()
+        .assert_json_path("reset.scope", "axes")
+        .assert_json_path("reset.axes", json!(["protect"]))
+        .assert_json_path("stances.protect.score", -1.0)
+        .assert_json_path("placement.scored_axes", 2);
+
+    let _fake = ExplorerAgent::fake().reply(scripted_turn());
+    app.post("/api/explore/chat")
+        .json(chat_body(vec![user("hi")]))
+        .await
+        .assert_ok()
+        .assert_json_path("reset", Value::Null);
+}
+
+#[laravel::test(app = app_with_key)]
+async fn after_a_reset_only_later_messages_back_new_scores(app: Application) {
+    let _fake = ExplorerAgent::fake().reply(scripted_turn());
+    app.post("/api/explore/chat")
+        .json(json!({
+            "messages": [
+                user("Taxes on the very rich should go up."),
+                { "role": "assistant", "content": "Your scores are cleared." },
+                user("And we should stay out of foreign wars."),
+            ],
+            "stances": {},
+            "quotable": 1,
+        }))
+        .await
+        .assert_ok()
+        .assert_json_missing_path("stances.redist")
+        .assert_json_path("stances.hawk.score", -2.0)
+        .assert_json_path("rejected_updates.0.axis_id", "redist");
 }
 
 #[laravel::test(app = app_with_key)]

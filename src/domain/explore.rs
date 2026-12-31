@@ -443,3 +443,38 @@ pub fn wrap_up_text(placement: &Placement, refining: bool) -> String {
          change any that feel off, or see your rough area on the map."
     )
 }
+
+/// A reset the guide proposed because the visitor asked for one. The browser asks the visitor to confirm before
+/// anything is cleared, and it never touches the visitor's API key.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(tag = "scope", rename_all = "lowercase")]
+pub enum ResetProposal {
+    /// Clear the scores, write-up and conversation.
+    All,
+    /// Clear the scores and write-up; the conversation goes on.
+    Scores,
+    /// Forget these axes only.
+    Axes { axes: Vec<String> },
+}
+
+/// Check the guide's proposed reset: "all", "scores", or axis keys the visitor has a score on. "all" wins over
+/// "scores", which wins over axes; unknown words and axes are dropped. `None` when nothing is left to clear.
+pub fn check_reset(ds: &Dataset, stances: &Stances, requested: &[String]) -> Option<ResetProposal> {
+    let words: Vec<String> = requested.iter().map(|w| w.trim().to_lowercase()).collect();
+    if words.iter().any(|w| w == "all") {
+        return Some(ResetProposal::All);
+    }
+    if stances.is_empty() {
+        return None;
+    }
+    if words.iter().any(|w| w == "scores") {
+        return Some(ResetProposal::Scores);
+    }
+    let axes: Vec<String> = ds
+        .dimensions
+        .iter()
+        .filter(|d| stances.contains_key(&d.key) && words.contains(&d.key.to_lowercase()))
+        .map(|d| d.key.clone())
+        .collect();
+    (!axes.is_empty()).then_some(ResetProposal::Axes { axes })
+}

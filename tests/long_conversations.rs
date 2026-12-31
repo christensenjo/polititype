@@ -45,6 +45,7 @@ fn turn(updates: Vec<AxisScoreUpdate>) -> ExplorerTurn {
         updates,
         writeup: "Approximate, based only on what you said.".into(),
         suggested_prompts: vec!["What do critics say?".into()],
+        reset: vec![],
     }
 }
 

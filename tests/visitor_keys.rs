@@ -32,6 +32,7 @@ fn anthropic_reply() -> Value {
         updates: vec![],
         writeup: String::new(),
         suggested_prompts: vec!["What do critics of a wealth tax say?".into()],
+        reset: vec![],
     };
     json!({
         "id": "msg_test", "type": "message", "role": "assistant", "model": "claude-sonnet-5-5",

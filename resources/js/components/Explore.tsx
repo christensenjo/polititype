@@ -76,6 +76,7 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
         <div className="explore-main-head">
           <SegmentedControl<Tab> label="How to place yourself" value={tab} onChange={setTab}
             options={[{ value: 'guided', label: 'Guided' }, { value: 'manual', label: 'Manual' }]} />
+          <StartOver session={s} />
         </div>
         <div className="explore-chat-body">
           {tab === 'manual' ? (
@@ -301,14 +302,15 @@ function Thread({ session: s }: { session: ExploreSession }) {
     <div className="explore-thread">
       <ol className="explore-msgs" aria-live="polite">
         {s.messages.map((m, i) => (
-          <li key={i} className={`explore-msg explore-msg--${m.role}${m.wrapUp ? ' explore-msg--wrapup' : ''}`}>
-            <Meta as="span">{m.role === 'user' ? (s.mode === 'demo' ? 'Sample visitor' : 'You') : m.wrapUp ? 'Wrap-up' : 'Guide'}</Meta>
+          <li key={i} className={`explore-msg explore-msg--${m.role}${m.wrapUp || m.note ? ' explore-msg--wrapup' : ''}`}>
+            <Meta as="span">{m.role === 'user' ? (s.mode === 'demo' ? 'Sample visitor' : 'You') : m.wrapUp ? 'Wrap-up' : m.note ? 'Polititype' : 'Guide'}</Meta>
             <p>{m.content}</p>
           </li>
         ))}
         {s.pending && <li className="explore-msg explore-msg--assistant"><Meta as="span">Guide</Meta><Meta>Thinking…</Meta></li>}
       </ol>
       {s.error && <p className="explore-error" role="alert">{s.error}</p>}
+      {s.proposal && !s.pending && <ProposedReset session={s} />}
       {s.suggested.length > 0 && !s.pending && (s.mode === 'live' ? (
         <div className="explore-suggested">
           <Meta as="span">Try next</Meta>
@@ -321,6 +323,65 @@ function Thread({ session: s }: { session: ExploreSession }) {
   );
 }
 
+/** Reset copy shared by the visitor's own Start over and the guide's proposal. The API key is never touched. */
+const RESET_SCORES = 'This clears your scores and write-up and takes you off the map. Your API key stays where it is.';
+
+/** A reset waiting for the visitor's yes or no. Escape cancels. */
+function ConfirmReset({ title, children, actions, onCancel }: { title: string; children: ReactNode; actions: ReactNode; onCancel: () => void }) {
+  return (
+    <Card className="explore-confirm" role="alertdialog" aria-label={title}
+      onKeyDown={(e) => { if (e.key === 'Escape') onCancel(); }}>
+      <h3>{title}</h3>
+      <p>{children}</p>
+      <div className="row">
+        {actions}
+        <Button variant="ghost" onClick={onCancel}>Cancel</Button>
+      </div>
+    </Card>
+  );
+}
+
+/** Start over, in Guided and Manual alike: asks first, and offers to keep the conversation when there is one. */
+function StartOver({ session: s }: { session: ExploreSession }) {
+  const [open, setOpen] = useState(false);
+  const chat = s.mode === 'live' && s.messages.length > 0;
+  if (!chat && Object.keys(s.stances).length === 0 && !s.writeup) return null;
+  const done = (scope: 'all' | 'scores') => { setOpen(false); s.applyReset({ scope }); };
+  return open ? (
+    <ConfirmReset title={chat ? 'Start over?' : 'Reset your scores?'} onCancel={() => setOpen(false)}
+      actions={chat ? (
+        <>
+          <Button autoFocus onClick={() => done('scores')}>Reset scores only</Button>
+          <Button variant="primary" onClick={() => done('all')}>Reset everything</Button>
+        </>
+      ) : <Button autoFocus variant="primary" onClick={() => done('all')}>Yes, reset</Button>}>
+      {chat
+        ? 'Reset scores only clears your scores and write-up and keeps the conversation going. Reset everything also clears the conversation. Your API key stays where it is.'
+        : RESET_SCORES}
+    </ConfirmReset>
+  ) : <Button size="sm" variant="ghost" className="explore-start-over" onClick={() => setOpen(true)}>Start over</Button>;
+}
+
+/** The guide proposed a reset because the visitor asked; nothing is cleared until they say yes. */
+function ProposedReset({ session: s }: { session: ExploreSession }) {
+  const { dimensions } = useDataset();
+  const p = s.proposal;
+  if (!p) return null;
+  const labels = p.scope === 'axes' ? p.axes.map((a) => dimensions.find((d) => d.key === a)?.label ?? a) : [];
+  const title = p.scope === 'all' ? 'Start over?' : p.scope === 'scores' ? 'Reset your scores?' : `Forget your score on ${labels.join(' and ')}?`;
+  const body = p.scope === 'all'
+    ? 'This clears your scores, write-up and this conversation. Your API key stays where it is.'
+    : p.scope === 'scores'
+      ? `${RESET_SCORES} The conversation goes on, and the guide asks about the axes again.`
+      : 'Only this score goes; the rest of your profile and the conversation stay.';
+  return (
+    <ConfirmReset title={title} onCancel={s.dismissProposal}
+      actions={<Button autoFocus variant="primary" onClick={() => s.applyReset(p)}>Yes</Button>}>
+      {body}
+    </ConfirmReset>
+  );
+}
+
 /** Shown in place of the message box once every axis is scored and the guide has wrapped up. */
 function Finished({ session: s, onShowOnMap }: { session: ExploreSession; onShowOnMap: () => void }) {
   return (
@@ -330,7 +391,7 @@ function Finished({ session: s, onShowOnMap }: { session: ExploreSession; onShow
       <div className="row">
         <Button variant="primary" onClick={s.keepRefining}>Keep talking to refine my results</Button>
         <Button icon="recenter" onClick={onShowOnMap}>View on Map</Button>
-        <Button variant="ghost" onClick={s.reset}>Start over</Button>
+        {EXPLORE_LAYOUT === 'columns' && <StartOver session={s} />}
       </div>
     </Card>
   );
@@ -353,7 +414,7 @@ function Composer({ session: s }: { session: ExploreSession }) {
       <div className="row explore-composer-foot">
         <Meta as="span"><Num>{text.length}/{MAX_MESSAGE_CHARS}</Num></Meta>
         <span className="explore-spacer" />
-        {s.messages.length > 0 && <Button size="sm" variant="ghost" onClick={s.reset}>Start over</Button>}
+        {EXPLORE_LAYOUT === 'columns' && <StartOver session={s} />}
         <Button variant="primary" size="sm" disabled={s.pending || full || !text.trim()} onClick={() => submit(text)}>Send</Button>
       </div>
     </div>

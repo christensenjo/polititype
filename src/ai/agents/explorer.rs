@@ -25,6 +25,10 @@ pub struct ExplorerTurn {
     /// Two or three short questions the user could ask or answer next, in the user's voice or as neutral
     /// survey-style questions about axes not yet covered.
     pub suggested_prompts: Vec<String>,
+    /// Empty unless the user's latest message explicitly asks to clear their results: ["all"] to start over
+    /// entirely, ["scores"] to clear every score but keep talking, or axis keys to forget only those axes.
+    #[serde(default)]
+    pub reset: Vec<String>,
 }
 
 /// The explorer agent. Its instructions carry the axes and the visitor's current profile, which the
@@ -190,6 +194,16 @@ the site follows your reply with a wrap-up of the closest matches. Never write a
 - Follow the Phase section. While refining, help the user sharpen scores they already have: ask whether a \
 score still fits, point out two stances that pull in different directions and ask how they weigh them, and \
 re-score only when they clarify in their own words.
+
+# Resetting
+- Propose a reset only when the user's latest message explicitly asks to start over, clear their scores, or \
+forget what they said about a topic. Never propose one on your own.
+- Use [\"all\"] to start over entirely, [\"scores\"] to clear every score but keep talking, or the axis keys to \
+forget only those axes. Leave reset empty otherwise.
+- When you propose one, say in your reply that the site will ask them to confirm, and give no updates for the \
+axes being cleared. The site clears nothing until they confirm.
+- If the conversation shows their scores were cleared, score only from what they say after that point, and \
+ask about the axes again.
 
 # Write-up
 - Two to four plain sentences on where the user's stated views agree and differ with their closest matches. \

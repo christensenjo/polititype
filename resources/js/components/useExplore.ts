@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import demosJson from '../../../data/explore-demos.json';
 import {
   applyDemoUpdates, chatTurn, ExploreError, placeStances,
-  type ChatMessage, type Demo, type Placement, type Stance, type Stances, type WrapUpSnapshot,
+  type ChatMessage, type Demo, type Placement, type ResetProposal, type Stance, type Stances, type WrapUpSnapshot,
 } from '../lib/explore';
 import { forgetKey, loadKey, saveKey, type StoredKey } from '../lib/providerKey';
 
@@ -39,6 +39,10 @@ export function useExplore(operatorKey: boolean) {
   const [finished, setFinished] = useState(false);
   const [refining, setRefining] = useState(false);
   const [wrapped, setWrapped] = useState<WrapUpSnapshot | null>(null);
+  // A reset the guide proposed, waiting for the visitor to confirm or cancel.
+  const [proposal, setProposal] = useState<ResetProposal | null>(null);
+  // How many messages the visitor had sent when they last cleared their scores; only later ones back new scores.
+  const [resetAt, setResetAt] = useState<number | null>(null);
 
   useEffect(() => {
     if (operatorKey) return;
@@ -89,7 +93,35 @@ export function useExplore(operatorKey: boolean) {
     setMessages([]); setStances({}); setWriteup(''); setSuggested([]); setPlacement(null); setError(null); setPending(false);
     setDemoId(null); setDemoStep(0);
     setFinished(false); setRefining(false); setWrapped(null);
+    setProposal(null); setResetAt(null);
   }, []);
+
+  /**
+   * Clears the scores and write-up, which takes the visitor off the map, and keeps the conversation going: the
+   * guide asks about the axes again and may score only what the visitor says from here on. The key is untouched.
+   */
+  const resetScores = () => {
+    requestId.current++;
+    setStances({}); setWriteup(''); setSuggested([]); setError(null); setPending(false);
+    setFinished(false); setRefining(false); setWrapped(null); setProposal(null);
+    if (mode === 'live' && messages.length > 0) {
+      setResetAt(messages.filter((m) => m.role === 'user').length);
+      setMessages([...messages, { role: 'assistant', note: true, content: 'Your scores are cleared. Tell me again where you stand on the questions you care about, and your scores will build up from what you say from here on.' }]);
+    }
+  };
+
+  /** Forgets some axes only; the rest of the profile and the conversation stay. */
+  const forgetAxes = (axes: string[]) => {
+    setStances((s) => Object.fromEntries(Object.entries(s).filter(([k]) => !axes.includes(k))));
+    setFinished(false); setWrapped(null); setProposal(null);
+  };
+
+  /** Carries out a reset the visitor confirmed: the guide's proposal, or their own choice. */
+  const applyReset = (p: ResetProposal) => {
+    if (p.scope === 'all') reset();
+    else if (p.scope === 'scores') resetScores();
+    else forgetAxes(p.axes);
+  };
 
   /** Reopens the input after the wrap-up, so the visitor can keep shaping their scores. */
   const keepRefining = () => { setFinished(false); setRefining(true); };
@@ -105,7 +137,8 @@ export function useExplore(operatorKey: boolean) {
     setError(null);
     const id = ++requestId.current;
     try {
-      const r = await chatTurn(history, stances, writeup, visitorKey?.key ?? null, refining, wrapped);
+      const sent = history.filter((m) => m.role === 'user').length;
+      const r = await chatTurn(history, stances, writeup, visitorKey?.key ?? null, refining, wrapped, resetAt === null ? null : sent - resetAt);
       if (id !== requestId.current) return false;
       placedKey.current = JSON.stringify(r.stances);
       const replies: ChatMessage[] = [{ role: 'assistant', content: r.reply }];
@@ -117,6 +150,7 @@ export function useExplore(operatorKey: boolean) {
       setWriteup(r.writeup);
       setSuggested(r.suggested_prompts);
       setPlacement(r.placement);
+      setProposal(r.reset);
       return true;
     } catch (e) {
       if (id !== requestId.current) return false;
@@ -161,7 +195,7 @@ export function useExplore(operatorKey: boolean) {
 
   return {
     finished, refining, keepRefining, mode, setMode, operatorKey, visitorKey, keyLoaded, keyNotice, liveReady, acceptKey, forget, messages, stances, writeup, setWriteup, suggested, placement, pending, error,
-    send, reset, demo, demoStep, startDemo, nextDemoTurn, editStance, clearStance,
+    send, reset, proposal, dismissProposal: () => setProposal(null), applyReset, demo, demoStep, startDemo, nextDemoTurn, editStance, clearStance,
   };
 }
 
