@@ -11,6 +11,7 @@ pub fn routes(route: &mut Router) {
             .get(&format!("/{path}"), home::show)
             .with_head(Head::new().title(title));
     }
+    route.get("/glossary/{slug}", home::entry);
 
     route.fallback(home::fallback);
 }
