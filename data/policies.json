@@ -95,7 +95,7 @@
     "layer": "policy",
     "family": "cross-cutting",
     "role": "Proposed (Yang 2020)",
-    "v": "1 -1 . 2* -1 | . . . . . | . . . . . | . . 1 1 . | . 1 . . . . | .",
+    "v": "1 -1 . 2* 0 | . . . . . | . . . . . | . . 1 1 . | . 1 . . . . | .",
     "summary": "Unconditional cash for everyone. Supporters come from the left, from libertarians (via Milton Friedman’s negative income tax), and from tech.",
     "confidence": "medium"
   },
@@ -175,7 +175,7 @@
     "layer": "policy",
     "family": "center",
     "role": "Proposed (economists’ consensus)",
-    "v": "0 1 . . . | . . . . . | . . . . . | . . . . 2* | . -1 . . . 2 | .",
+    "v": "1 1 . . . | . . . . . | . . . . . | . . . . 2* | . -1 . . . 2 | .",
     "summary": "A market-based carbon price favored by economists, the classic technocratic climate policy.",
     "confidence": "medium"
   },
@@ -325,7 +325,7 @@
     "layer": "policy",
     "family": "cross-cutting",
     "role": "Legal in 24 states",
-    "v": ". . . . . | . . . . 1 | -1 . -1 . . | . 2* -1 . . | -2* . . . . . | .",
+    "v": ". . . . . | . . . . 1 | -1 . -1 . . | . 2* -1 . . | -1* . . . . . | .",
     "summary": "End cannabis prohibition. Popular with progressives and libertarians.",
     "confidence": "medium"
   },

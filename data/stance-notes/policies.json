@@ -398,7 +398,7 @@
   },
   "carbontax": {
     "redist": {
-      "text": "In the fee-and-dividend version, carbon revenue is returned to households as equal checks, which roughly offsets the higher energy prices for most families. It neither taxes the rich nor cuts taxes on net."
+      "text": "In the fee-and-dividend version, carbon revenue is returned to households as equal checks. Households that emit less, which tend to have lower incomes, generally come out ahead of higher-emitting, wealthier ones, so the policy redistributes mildly without taxing the rich directly."
     },
     "reg": {
       "text": "Puts a price on emissions rather than regulating specific technologies, a market-based form of government intervention."

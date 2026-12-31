@@ -34,7 +34,7 @@
     "label": "Centrist",
     "layer": "ideology",
     "family": "center",
-    "v": "0 0 -1 0 0 | -1 0 0 0 0 | 0 0 0 0 1 | 0 0 0 -2 0 | 0 -2* 2 0 0 1 | -1",
+    "v": "0 0 -1 0 0 | -1 0 0 0 0 | 0 0 0 0 1 | 0 0 0 -1 0 | 0 -2* 2 0 0 1 | -1",
     "summary": "A deliberate ideology of the middle: compromise, bipartisanship, institutions, and incremental reform.",
     "usage": "Overlaps with “moderate,” but it is more often a chosen identity (No Labels, the “radical center”). The left sometimes uses it as a pejorative for defenders of the status quo.",
     "figures": [
@@ -177,7 +177,7 @@
     "label": "Marxist-Leninist (“tankie”)",
     "layer": "ideology",
     "family": "far-left",
-    "v": "2 2 2* 2 1 | 1 0 -1 0 0 | -2 0 1 -1 -2 | 0 -2 2* 1 0 | 0 2 -2* 2 -2 -1 | .",
+    "v": "2 2 2* 2 1 | 1 0 -1 0 0 | -2 0 1 0 -2 | 0 -2 2* 1 0 | 0 2 -2* 2 -2 -1 | .",
     "summary": "Communism following the Soviet model: a vanguard party, state control, and support for anti-Western states.",
     "usage": "“Tankie” is a pejorative from other leftists, named for defenders of Soviet tanks crushing Hungary in 1956. It now refers to leftists who defend authoritarian regimes such as the USSR, China, or Russia.",
     "pejorative": true,
@@ -412,7 +412,7 @@
     "label": "Reagan / fusionist conservative",
     "layer": "ideology",
     "family": "right",
-    "v": "-2* -2 -2 -1 -2 | -2 0 -1 -2 -1 | 1 2 1 2 1 | 1 0 -2 0 -1 | 1 -1 1 -1 0 0 | -1",
+    "v": "-2* -2 -2 -1 -2 | -2 0 -1 -2 -1 | 1 1 1 2 1 | 1 0 -2 0 -1 | 1 -1 1 -1 0 0 | -1",
     "summary": "“Three-legged stool” conservatism: free markets, traditional values, and anti-communist strong defense. It dominated the GOP from 1980 to 2016.",
     "usage": "Fusionism was Frank Meyer’s attempt to combine libertarians and traditionalists. Its breakdown after 2016 explains much of today’s right-wing realignment.",
     "figures": [
@@ -564,7 +564,7 @@
     "label": "Alt-right",
     "layer": "ideology",
     "family": "far-right",
-    "v": "0 -1 -1 -1 -1 | 2 2* -2 -1 -2* | 0 2 2 -2 -2 | 2* 0 -1 2 -1 | 1 2 -2 0 2 -2 | 2*",
+    "v": "0 0 -1 -1 -1 | 2 2* -2 0 -2* | 0 2 2 -2 -2 | 2* 0 -1 2 -1 | 1 2 -2 0 2 -2 | 2*",
     "summary": "A loose 2010s online white-identitarian movement that used irony and memes. It largely collapsed after Charlottesville in 2017.",
     "usage": "Coined by Richard Spencer. It is often confused with the broader “online right.” Its successors include the “groyper” movement.",
     "figures": [

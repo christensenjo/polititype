@@ -5,7 +5,7 @@
     "layer": "us-officeholder",
     "family": "center-left",
     "role": "44th President (2009–17)",
-    "v": "1 1 -1 1 1 | -1 0 2 2 1 | 0 -1 0 1 2 | 0 -1 1 -1 1 | 0 -1 2 0 -1 2 | -2",
+    "v": "1 1 -1 1 1 | -1 0 2 2 1 | 0 -2 0 1 2 | 0 -1 1 -1 1 | 0 -1 2 0 -1 2 | -2",
     "summary": "Passed the ACA with a market-based design, pushed the TPP trade deal, expanded drone warfare and NSA programs, created DACA while deporting record numbers, and moved to support same-sex marriage in 2012. A technocratic liberal-internationalist.",
     "confidence": "high"
   },
@@ -25,7 +25,7 @@
     "layer": "us-officeholder",
     "family": "center-left",
     "role": "VP (2021–25), 2024 nominee",
-    "v": "1 1 -1 2 1 | 0 0 2 2 2 | -1 -1 1 0 2 | 0 0 1 -1 2 | -1 -1 2 1 -1 2 | -2",
+    "v": "1 1 -1 2 1 | 0 0 2 2 2 | -1 -2 1 0 2 | 0 0 1 -1 2 | -1 -1 2 1 -1 2 | -2",
     "summary": "Former prosecutor. Ran to the left in 2019, then moved to the center in 2024 with a tougher border stance and outreach to Republicans.",
     "confidence": "medium"
   },
@@ -65,7 +65,7 @@
     "layer": "us-officeholder",
     "family": "far-left",
     "role": "US Rep. (NY)",
-    "v": "2 2 1 2 2 | 1 -2 2 2 2 | -1 -2 -2 -2 0 | -1 1 1 2 2 | -2 2 2 2 -1 0 | -2",
+    "v": "2 2 1 2 2 | 0 -2 2 2 2 | -1 -2 -2 -2 0 | -1 1 1 2 2 | -2 2 2 2 -1 0 | -2",
     "summary": "DSA-backed. Co-authored the Green New Deal and supported “abolish ICE.” The most prominent figure of the post-2018 progressive insurgency.",
     "confidence": "high"
   },
@@ -85,7 +85,7 @@
     "layer": "us-officeholder",
     "family": "far-left",
     "role": "Mayor of New York City (2026–)",
-    "v": "2 2 1 2 2 | . -2 2 2 2 | -1 -1 -1 -2 -1 | -1 1 . 2 2 | -2 2 2 2 -1 0 | -2",
+    "v": "2 2 1 2 2 | . -2 2 2 2 | -1 -1 -1 -2 1 | -1 1 . 2 2 | -2 1 2 2 1 0 | -2",
     "summary": "DSA member elected in Nov 2025 on affordability: a rent freeze, fare-free buses, city-owned grocery stores, and taxing millionaires. A sharp critic of Israel’s Gaza war. Kept Jessica Tisch as police commissioner.",
     "confidence": "medium"
   },
@@ -95,7 +95,7 @@
     "layer": "us-officeholder",
     "family": "far-left",
     "role": "US Rep. (MN)",
-    "v": "2 2 1 2 2 | 0 -2 2 2 2 | -1 -2 -2 -2 -1 | -2 1 1 2 2 | -2 2 2 2 -1 -1 | -2",
+    "v": "2 2 1 2 2 | 0 -2 2 2 2 | -1 -2 -2 -2 -1 | -2 1 1 2 2 | -2 2 2 2 1 -1 | -2",
     "summary": "Member of “the Squad.” Anti-interventionist, a critic of US and Israeli military policy, and progressive across the board.",
     "confidence": "medium"
   },
@@ -205,7 +205,7 @@
     "layer": "us-officeholder",
     "family": "center",
     "role": "Former US Senator (WV)",
-    "v": "0 0 -1 -1 0 | 0 1 0 -1 0 | 1 2 1 1 1 | 1 0 -1 -1 -2 | 1 -2 1 0 0 1 | -1",
+    "v": "0 0 -1 -1 0 | 0 1 0 -1 0 | 1 2 1 0 1 | 1 0 -1 -1 -2 | 1 -2 1 0 0 1 | -1",
     "summary": "Coal-state Blue Dog. Single-handedly cut Build Back Better down to the IRA. Pro-life-leaning and pro-gun. Left the Democratic Party in 2024.",
     "confidence": "high"
   },
@@ -276,7 +276,7 @@
     "layer": "us-officeholder",
     "family": "right",
     "role": "Vice President (2025–)",
-    "v": "0 0 -1 0 1 | 2 2 -2 -2 -2 | 2 2 2 -1 -2 | 2 -1 1 2 -2 | 2 2 -1 1 1 -2 | 0.5",
+    "v": "0 0 -1 0 1 | 2 2 -2 -2 -2 | 2 2 2 -1 -1 | 2 -1 1 2 -2 | 2 2 -1 1 1 -2 | 0.5",
     "summary": "Catholic national conservative and postliberal-adjacent populist. Restraint on Ukraine, skeptical of Big Tech while tied to Peter Thiel. The intellectual heir of MAGA.",
     "confidence": "medium"
   },
@@ -336,7 +336,7 @@
     "layer": "us-officeholder",
     "family": "center-right",
     "role": "Vice President (2001–09)",
-    "v": "-2 -2 -2 -1 -2 | -1 1 -1 -1 -1 | 1 2 2 2 1 | 1 -2 1 -2 -2 | 1 -1 0 -2 0 1 | -1",
+    "v": "-2 -2 -2 -1 -2 | -1 1 1 -1 -1 | 1 2 2 2 1 | 1 -2 1 -2 -2 | 1 -1 0 -2 0 -1 | -1",
     "summary": "The defining neoconservative: architect of the Iraq War, “enhanced interrogation,” warrantless surveillance, and the unitary-executive doctrine.",
     "confidence": "high",
     "years": "1941–2025"
@@ -368,7 +368,7 @@
     "layer": "us-officeholder",
     "family": "center-right",
     "role": "Vice President (2017–21)",
-    "v": "-2 -2 -2 -1 -2 | -1 1 -2 -2 -1 | 2 2 1 2 2 | 1 0 -1 -2 -1 | 2 -1 2 -1 0 0 | -1",
+    "v": "-2 -2 -2 -1 -2 | -1 1 -2 -2 -1 | 2 2 1 2 2 | 1 -1 -1 -2 -1 | 2 -1 2 -1 0 0 | -1",
     "summary": "Evangelical Reaganite. Refused to overturn the 2020 election and now opposes Trump’s tariffs and Ukraine policy.",
     "confidence": "high"
   },
@@ -388,7 +388,7 @@
     "layer": "us-officeholder",
     "family": "center-right",
     "role": "US Senator (SC, 2003–26)",
-    "v": "-1 -1 -1 -1 -1 | 0 1 -1 -2 -1 | 1 2 1 2 1 | 1 -1 -1 -1 -1 | 1 -1 1 -1 0 0 | -1",
+    "v": "-1 -1 -1 -1 -1 | 0 1 -1 -2 -1 | 1 1 1 2 1 | 1 -1 -1 -1 -1 | 1 -1 1 -1 0 0 | -1",
     "summary": "The archetypal Republican hawk (Russia, Iran) who became a close Trump ally. Died on July 11, 2026.",
     "confidence": "medium",
     "years": "1955–2026"
@@ -399,7 +399,7 @@
     "layer": "us-officeholder",
     "family": "right",
     "role": "US Senator (TX)",
-    "v": "-2 -2 -2 -2 -2 | 0 2 -2 -2 -2 | 2 2 2 1 0 | 1 0 -2 1 -2 | 2 1 0 -1 1 -2 | 0",
+    "v": "-2 -2 -2 -2 -2 | 0 2 -2 -2 -2 | 2 2 2 1 0 | 1 0 -2 1 -2 | 2 1 -1 -1 1 -2 | 1",
     "summary": "Tea Party constitutionalist and evangelical conservative who became a Trump ally and podcast host. Hawkish on Iran.",
     "confidence": "medium"
   },
@@ -409,7 +409,7 @@
     "layer": "us-officeholder",
     "family": "right",
     "role": "Speaker of the House",
-    "v": "-2 -1 -1 -1 -1 | 0 2 -2 -2 -2 | 2 2 2 1 0 | 1 0 -1 1 -2 | 2 0 0 -1 0 -1 | 0",
+    "v": "-2 -1 -1 -1 -1 | 0 2 -2 -2 -2 | 2 2 2 1 0 | 1 -1 -1 1 -2 | 2 0 -1 -1 0 -1 | 1",
     "summary": "Southern Baptist social conservative and constitutional lawyer who governs as a Trump loyalist.",
     "confidence": "medium"
   },
@@ -419,7 +419,7 @@
     "layer": "us-officeholder",
     "family": "right",
     "role": "US Senator (MO)",
-    "v": "0 0 -1 0 1 | 2 2 -2 -2 -2 | 2 2 2 0 -1 | 2 -1 0 2 -2 | 2 1 -1 2 0 -1 | 0.5",
+    "v": "0 0 -1 0 0 | 2 2 -2 -2 -2 | 2 1 2 0 -1 | 2 -1 0 2 -2 | 2 1 -1 2 0 -1 | 0.5",
     "summary": "National conservative and populist who backs union bills (co-sponsored the Teamsters’ Faster Labor Contracts Act), Big Tech breakups, and a stock-trading ban.",
     "confidence": "medium"
   },
@@ -439,7 +439,7 @@
     "layer": "us-officeholder",
     "family": "libertarian",
     "role": "US Rep. (KY)",
-    "v": "-2 -2 -2 -2 -1 | 0 1 -1 -2 -1 | 1 2 0 -2 -2 | 1 2 -2 2 -2 | 1 1 1 0 2 -2 | 0",
+    "v": "-2 -2 -2 -2 -1 | 0 0 -1 -2 -1 | 1 2 0 -2 -2 | 1 2 -2 2 -2 | 1 1 1 0 2 -2 | 0",
     "summary": "Libertarian-populist contrarian who led the Epstein files discharge petition and votes against spending, war, and surveillance.",
     "confidence": "medium"
   },
@@ -469,7 +469,7 @@
     "layer": "us-commentator",
     "family": "right",
     "role": "2026 Ohio gubernatorial nominee",
-    "v": "-2 -2 -2 -2 -1 | 1 2 -1 -1 -2 | 1 2 1 -1 -2 | 2 0 -1 2 -2 | 1 2 0 0 2 -2 | -1",
+    "v": "-1 -2 -2 -2 -1 | 1 2 -1 -1 -2 | 1 2 1 -1 -2 | 2 0 -1 2 -2 | 1 2 0 0 2 -2 | -1",
     "summary": "Anti-ESG biotech entrepreneur, briefly co-lead of DOGE. A tech-right and MAGA hybrid.",
     "confidence": "medium"
   },
@@ -479,7 +479,7 @@
     "layer": "us-officeholder",
     "family": "cross-cutting",
     "role": "Secretary of HHS (2025–)",
-    "v": "1 1 0 1 1 | 1 1 0 1 0 | 0 0 1 -1 -1 | 1 1 0 2 1 | 0 2 0 2 2 -2 | 0",
+    "v": "1 1 0 1 1 | 1 1 0 1 0 | 0 0 0 -1 -1 | 1 1 0 2 1 | 0 2 0 2 2 -2 | 0",
     "summary": "Former environmental lawyer and Democrat turned MAHA leader. Anti-pharma and vaccine-skeptical, with left-populist economics. Moved to Trump’s cabinet.",
     "confidence": "low"
   },
@@ -489,7 +489,7 @@
     "layer": "us-officeholder",
     "family": "cross-cutting",
     "role": "Director of National Intelligence (2025–26)",
-    "v": "0 0 -1 0 0 | 1 1 0 0 -1 | 1 1 1 -2 -2 | 1 1 0 2 0 | 1 1 0 1 2 -2 | 0",
+    "v": "0 0 -1 1 1 | 1 1 0 0 -1 | 1 1 0 -2 -2 | 1 1 0 2 1 | 1 1 0 1 2 -2 | 0",
     "summary": "Former Sanders-backing Democrat and anti-interventionist who left the party in 2022 and became a Trump official. Resigned as director of national intelligence in June 2026.",
     "confidence": "low"
   },
@@ -499,7 +499,7 @@
     "layer": "us-commentator",
     "family": "right",
     "role": "War Room host, strategist",
-    "v": "0 0 -1 0 1 | 2 2 -2 -2 -2 | 1 2 2 -2 -2 | 2 -1 0 2 -2 | 2 2 -2 2 1 -2 | 1",
+    "v": "0 0 -1 0 1 | 2 2 -2 -2 -2 | 1 2 2 -2 -1 | 2 -1 0 2 -2 | 2 2 -2 2 1 -2 | 1",
     "summary": "Economic nationalist and the self-described “Leninist” of MAGA, who wants to “deconstruct the administrative state.” Leads the populist side against the tech right.",
     "confidence": "medium"
   },
@@ -529,7 +529,7 @@
     "layer": "us-commentator",
     "family": "right",
     "role": "Turning Point USA founder",
-    "v": "-2 -1 -1 -1 -1 | 1 2 -2 -2 -2 | 2 2 2 0 -1 | 2 0 -1 2 -2 | 2 1 0 0 2 -2 | 0.5",
+    "v": "-2 -1 -1 -1 -1 | 1 2 -2 -2 -2 | 2 2 2 0 -1 | 2 0 -1 2 -2 | 2 1 -1 0 2 -2 | 0.5",
     "summary": "Built the largest conservative youth organization and moved from free-market conservatism to Christian MAGA nationalism. Assassinated at Utah Valley University in Sept 2025.",
     "confidence": "medium",
     "years": "1993–2025"
@@ -540,7 +540,7 @@
     "layer": "us-commentator",
     "family": "far-right",
     "role": "Livestreamer, “groyper” leader",
-    "v": "0 0 0 0 0 | 2 2 -2 -2 -2 | 2 2 2 -2 -2 | 2 -1 1 2 -2 | 2 2 -2 1 2 -2 | 2",
+    "v": "0 0 0 0 0 | 2 2 -2 -2 -2 | 2 2 1 -1 -2 | 2 -1 1 2 -2 | 2 2 -2 1 -2 -2 | 2",
     "summary": "Openly white nationalist and Catholic integralist. His influence on young right-wingers was a major right-wing controversy in late 2025.",
     "confidence": "medium"
   },
@@ -550,7 +550,7 @@
     "layer": "us-commentator",
     "family": "right",
     "role": "CEO of Tesla & SpaceX, ex-DOGE",
-    "v": "-1 -2 -2 -2 -2 | 0 1 -2 0 -2 | 0 1 1 -1 -2 | 1 0 -1 2 0 | 0 2 -1 -1 2 -2 | 0.5",
+    "v": "-1 -2 -2 -1 -2 | 0 1 -2 -1 -2 | 0 1 1 -1 -2 | 1 0 -1 2 1 | 0 2 -1 -1 2 -2 | 0.5",
     "summary": "Former Obama voter turned Trump’s biggest donor and head of DOGE. Broke with Trump in mid-2025 over spending. Defines the tech right: anti-regulation, anti-woke, pro-H-1B.",
     "confidence": "low"
   },
@@ -560,7 +560,7 @@
     "layer": "us-commentator",
     "family": "right",
     "role": "Investor (PayPal, Palantir)",
-    "v": "-2 -2 -2 -2 -2 | 1 1 0 0 -1 | 0 1 1 0 -2 | 1 -1 0 1 -2 | 1 2 -2 -1 1 -2 | 0",
+    "v": "-2 -2 -2 -2 -2 | 1 1 0 0 -1 | 0 1 1 0 -1 | 1 -1 0 1 -2 | 1 2 -2 -1 1 -2 | 0",
     "summary": "Libertarian turned national-conservative patron (backed Vance and Masters). Wrote that he no longer believes “freedom and democracy are compatible.”",
     "confidence": "low"
   },
@@ -570,7 +570,7 @@
     "layer": "us-commentator",
     "family": "cross-cutting",
     "role": "Podcaster",
-    "v": "0 0 -1 0 0 | 0 1 0 1 0 | 0 2 1 -1 -1 | 1 1 -1 2 0 | 0 1 0 1 2 -2 | 0",
+    "v": "0 0 -1 1 0 | 0 0 0 1 0 | 0 2 1 -1 -1 | 1 1 -1 2 0 | 0 1 0 1 2 -2 | 0",
     "summary": "Former Bernie endorser who endorsed Trump in 2024. Libertarian-ish, anti-woke, and anti-establishment. The center of the “manosphere” podcast world.",
     "confidence": "low"
   },
@@ -580,7 +580,7 @@
     "layer": "us-commentator",
     "family": "far-left",
     "role": "Twitch streamer",
-    "v": "2 2 2 2 2 | 1 -2 2 2 2 | -2 0 -2 -2 -1 | -2 1 1 2 2 | -2 2 1 2 0 -1 | -2",
+    "v": "2 2 2 2 2 | 1 -2 2 2 2 | -2 -1 -2 -2 -1 | -2 1 1 2 2 | -2 2 0 2 0 -1 | -2",
     "summary": "Socialist streamer and the most-watched left voice for Gen Z. Anti-imperialist and anti-liberal.",
     "confidence": "medium"
   },
@@ -721,7 +721,7 @@
     "layer": "historical",
     "family": "libertarian",
     "role": "1964 nominee",
-    "v": "-2 -2 -2 -2 -2 | -1 0 1 1 -2 | -1 2 1 2 1 | 1 1 -2 1 . | 0 1 1 -1 1 -1 | 0",
+    "v": "-2 -2 -2 -2 -2 | -1 0 1 1 -2 | -1 1 1 2 1 | 1 1 -2 1 . | 0 1 1 -1 1 -1 | 0",
     "summary": "“Extremism in the defense of liberty is no vice.” Opposed the 1964 Civil Rights Act on states’ rights grounds. Later supported gay service members and abortion rights, and fought the religious right.",
     "confidence": "low",
     "years": "1909–1998"
@@ -732,7 +732,7 @@
     "layer": "historical",
     "family": "cross-cutting",
     "role": "Leader of Libya (1969–2011)",
-    "v": "2 2 2 2 0 | 1 . -2 . . | 1 . 2 2 -1 | 1 -2 2 2 . | 1 2* -2* 2 -2 -1 | .",
+    "v": "2 2 2 2 -2 | 1 . -2 . . | 1 . 2 2 -1 | 1 -2 2 2 . | 1 2* -2* 2 -2 -1 | .",
     "summary": "Took power in a 1969 coup as an Arab nationalist and later championed Pan-Africanism; his Green Book’s “Third International Theory” rejected capitalism, communism, and representative democracy, and he ran a state-led oil economy with extensive welfare and free education and healthcare. He banned opposition parties, imprisoned and tortured dissidents (including the 1996 Abu Salim prison massacre), armed movements abroad such as the Provisional IRA, and was overthrown and killed in 2011 during a NATO-backed uprising.",
     "confidence": "low",
     "years": "1942–2011"
