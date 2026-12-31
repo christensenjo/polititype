@@ -1,0 +1,355 @@
+{
+  "marx": {
+    "redist": {
+      "text": "Marx and Engels proposed a steeply graduated income tax and the abolition of inheritance rights.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "reg": {
+      "text": "The Manifesto called for a common plan to bring more land into cultivation and improve the soil.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "owner": {
+      "text": "Marx and Engels distinguished personal possessions from the capital they wanted to turn into common property.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "welfare": {
+      "text": "Marx set aside part of the social product for schools, health services and people unable to work.",
+      "source": "https://www.marxists.org/archive/marx/works/1875/gotha/ch01.htm"
+    },
+    "labor": {
+      "text": "Marx and Engels described workers forming unions over wages as a step toward organizing as a class.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch01.htm"
+    },
+    "protect": {
+      "text": "Marx favored free trade because he thought it would sharpen class conflict and hasten revolution.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/01/09ft.htm"
+    },
+    "relig": {
+      "text": "Marx saw religion as both an expression of suffering and a consolation for it. He called for changing the conditions that made that consolation necessary.",
+      "source": "https://www.marxists.org/archive/marx/works/1843/critique-hpr/intro.htm"
+    },
+    "guns": {
+      "text": "In 1850 Marx and Engels urged workers to keep their arms and resist attempts to disarm them.",
+      "source": "https://www.marxists.org/archive/marx/works/1847/communist-league/1850-ad1.htm"
+    },
+    "nation": {
+      "text": "The Manifesto denied that workers had a country of their own, while acknowledging that they first had to win power nationally.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "civlib": {
+      "text": "His distinction between personal freedom and the freedom to trade suggests that he would protect some individual choices while curtailing others.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm",
+      "inferred": true
+    },
+    "central": {
+      "text": "The Manifesto proposed concentrating credit in a national bank and transport in state hands.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "popul": {
+      "text": "Marx and Engels contrasted the movement of the vast majority with earlier movements serving minorities.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch01.htm"
+    },
+    "trad": {
+      "text": "Marx and Engels challenged the family arrangements they saw as resting on capital and inheritance.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "radical": {
+      "text": "Marx and Engels called for a revolutionary break with existing property relations.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "demo": {
+      "text": "Marx and Engels wanted workers to win political supremacy and use it to suppress the old class order. They described the first step as winning the battle of democracy.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "corp": {
+      "text": "Marx and Engels argued that industrial competition concentrated capital in fewer hands and made workers dependent on factory owners.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch01.htm"
+    },
+    "speech": {
+      "text": "Marx challenged Prussian censorship in his articles on the provincial assembly’s press debates.",
+      "source": "https://www.marxists.org/archive/marx/works/1842/free-press/index.htm"
+    }
+  },
+  "lenin": {
+    "redist": {
+      "text": "Lenin’s land decree took estates from landowners without compensation for redistribution to peasants.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "reg": {
+      "text": "Under War Communism the government requisitioned grain and tried to eliminate private trade.",
+      "source": "https://en.wikipedia.org/wiki/War_communism"
+    },
+    "owner": {
+      "text": "Lenin’s government nationalized industry, then allowed some private enterprise under the New Economic Policy.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "welfare": {
+      "text": "State responsibility for distributing food and necessities suggests a broad public role in provisioning, though wartime rationing offers limited evidence about peacetime benefits.",
+      "source": "https://en.wikipedia.org/wiki/War_communism",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Lenin decreed an eight-hour day and called for elected workers’ committees to monitor management.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "protect": {
+      "text": "Lenin opposed relaxing the state monopoly on foreign trade, arguing that tariffs alone would not suffice.",
+      "source": "https://www.marxists.org/archive/lenin/works/1922/dec/13.htm"
+    },
+    "abort": {
+      "text": "In 1913 Lenin called for repeal of all laws punishing abortion, even as he opposed campaigns to limit working-class births.",
+      "source": "https://www.marxists.org/archive/lenin/works/1913/jun/29.htm"
+    },
+    "relig": {
+      "text": "Lenin’s government separated church and state and sought to dismantle organized religion.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "police": {
+      "text": "Lenin’s government created the Cheka to combat counterrevolution and sabotage.",
+      "source": "https://en.wikipedia.org/wiki/Cheka"
+    },
+    "hawk": {
+      "text": "Lenin accepted large territorial losses to leave World War I but later backed the Red Army’s advance into Poland.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "nation": {
+      "text": "Lenin looked to revolutions abroad to sustain the Russian Revolution and helped found the Communist International.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "civlib": {
+      "text": "Lenin backed the Red Terror, including the use of hostages and executions against perceived class enemies.",
+      "source": "https://en.wikipedia.org/wiki/Red_Terror"
+    },
+    "central": {
+      "text": "Lenin’s resolution on party unity ordered the dissolution of factions and gave the central leadership power to enforce the ban.",
+      "source": "https://www.marxists.org/archive/lenin/works/1921/10thcong/ch04.htm"
+    },
+    "popul": {
+      "text": "Lenin appealed to workers and peasants to take power from the landowners and capitalists he identified with the Provisional Government.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "trad": {
+      "text": "The Bolsheviks eased divorce restrictions and expanded women’s economic independence.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "radical": {
+      "text": "Lenin pressed his party to overthrow the Provisional Government by armed insurrection in 1917.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "demo": {
+      "text": "The Bolsheviks dispersed the elected Constituent Assembly after its first sitting, rejecting its claim to govern over the soviets.",
+      "source": "https://en.wikipedia.org/wiki/Russian_Constituent_Assembly"
+    },
+    "corp": {
+      "text": "Lenin proposed investigating newspaper financing to break the influence of wealthy owners over the press.",
+      "source": "https://www.marxists.org/archive/lenin/works/1917/nov/04.htm"
+    },
+    "speech": {
+      "text": "Lenin proposed public ownership of printing presses and an allocation of newsprint to groups meeting a membership threshold.",
+      "source": "https://www.marxists.org/archive/lenin/works/1917/nov/04.htm"
+    }
+  },
+  "luxemburg": {
+    "redist": {
+      "text": "Luxemburg argued that workers should share the wealth they produced rather than depend on charity from the rich.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm"
+    },
+    "reg": {
+      "text": "Her proposal for communal production suggests collective decisions about investment and output rather than leaving them to individual employers.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Luxemburg wanted land, factories and other means of production to become communal property.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm"
+    },
+    "welfare": {
+      "text": "Her insistence that society guarantee more than occasional alms suggests support for collective provision against poverty.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Luxemburg saw mass strikes as a way for workers to develop their own political capacity through action.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "relig": {
+      "text": "Luxemburg defended freedom of conscience and opposed clergy using their authority to turn workers against socialism.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm"
+    },
+    "hawk": {
+      "text": "Luxemburg helped organize opposition to World War I after her party voted for war credits.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "nation": {
+      "text": "She rejected a separate Polish nationalist program in favor of organizing workers across borders.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "civlib": {
+      "text": "Luxemburg argued that political freedom had to extend to opponents of the government.",
+      "source": "https://www.marxists.org/archive/luxemburg/1918/russian-revolution/ch06.htm"
+    },
+    "central": {
+      "text": "Luxemburg criticized Lenin’s organizational centralism for leaving too little initiative to ordinary party members.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "popul": {
+      "text": "Luxemburg argued that a handful of party leaders could not substitute for the political activity of the masses.",
+      "source": "https://www.marxists.org/archive/luxemburg/1918/russian-revolution/ch06.htm"
+    },
+    "trad": {
+      "text": "Her challenge to clerical authority suggests a willingness to question inherited social hierarchies.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Luxemburg defended the struggle for reforms but rejected reform as a substitute for revolution.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "demo": {
+      "text": "She warned that without general elections and public debate even workers’ councils would lose their political life.",
+      "source": "https://www.marxists.org/archive/luxemburg/1918/russian-revolution/ch06.htm"
+    },
+    "corp": {
+      "text": "Luxemburg traced imperial expansion to the pressure on capital to find markets outside the capitalist economy.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "speech": {
+      "text": "She called for unrestricted freedom of the press and assembly in revolutionary Russia.",
+      "source": "https://www.marxists.org/archive/luxemburg/1918/russian-revolution/ch06.htm"
+    }
+  },
+  "debs": {
+    "redist": {
+      "text": "Debs argued that the millions who produced industrial wealth should share its benefits rather than live in poverty.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm"
+    },
+    "reg": {
+      "text": "His preference for cooperation over competition suggests he wanted collective control over business decisions, beyond regulating private trusts.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Debs made social ownership of industry the dividing line between his party and its rivals.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm"
+    },
+    "welfare": {
+      "text": "His argument that industrial abundance could end mass poverty suggests support for assuring everyone a livelihood.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Debs led the American Railway Union in its boycott of Pullman cars in support of striking workers.",
+      "source": "https://en.wikipedia.org/wiki/Eugene_V._Debs"
+    },
+    "immig": {
+      "text": "Debs opposed excluding immigrants even if taking that stand cost the Socialist Party votes.",
+      "source": "https://www.marxists.org/archive/debs/works/1910/immigration.htm"
+    },
+    "race": {
+      "text": "Debs acknowledged the particular oppression of Black workers but rejected a separate party appeal based on race.",
+      "source": "https://www.marxists.org/archive/debs/works/1903/negro.htm"
+    },
+    "police": {
+      "text": "Debs described prison as a school for crime and challenged the use of prisoners as a source of cheap labor.",
+      "source": "https://www.marxists.org/archive/debs/works/1899/prison.htm"
+    },
+    "hawk": {
+      "text": "In Canton, Debs argued that the people who fought wars had little say in the decision to start them.",
+      "source": "https://www.marxists.org/archive/debs/works/1918/canton.htm"
+    },
+    "nation": {
+      "text": "Debs identified with socialists across national lines, including German opponents of the war.",
+      "source": "https://www.marxists.org/archive/debs/works/1918/canton.htm"
+    },
+    "civlib": {
+      "text": "Debs defended imprisoned antiwar activists and questioned the freedom Americans had to criticize the war.",
+      "source": "https://www.marxists.org/archive/debs/works/1918/canton.htm"
+    },
+    "popul": {
+      "text": "He portrayed the two major parties as political instruments of the same ruling class.",
+      "source": "https://www.marxists.org/archive/debs/works/1918/canton.htm"
+    },
+    "radical": {
+      "text": "Debs wanted socialism to replace capitalism and dismissed tariff adjustments as a remedy for poverty.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm"
+    },
+    "demo": {
+      "text": "Debs repeatedly sought power through elections, running for president five times, once from prison.",
+      "source": "https://en.wikipedia.org/wiki/Eugene_V._Debs"
+    },
+    "corp": {
+      "text": "He criticized industrial trusts for extracting profits from workers and extending their influence into public life.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm"
+    },
+    "speech": {
+      "text": "Debs invoked his constitutional right to speak against the war at the start of his Canton address.",
+      "source": "https://www.marxists.org/archive/debs/works/1918/canton.htm"
+    }
+  },
+  "goldman": {
+    "redist": {
+      "text": "Goldman argued that those who produced wealth should enjoy it directly instead of surrendering it to property owners.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "owner": {
+      "text": "She favored voluntary associations of producers with access to the means of production.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "labor": {
+      "text": "Goldman credited direct action by workers with securing gains such as shorter hours.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "lgbt": {
+      "text": "Goldman publicly defended same-sex love and challenged prejudice against gay people.",
+      "source": "https://en.wikipedia.org/wiki/Emma_Goldman"
+    },
+    "relig": {
+      "text": "She argued that atheism returned responsibility for human affairs to people themselves.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-the-philosophy-of-atheism"
+    },
+    "police": {
+      "text": "Goldman argued that prisons reproduced crime and failed to address its social causes.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "hawk": {
+      "text": "Goldman helped organize the No-Conscription League to oppose the wartime draft.",
+      "source": "https://en.wikipedia.org/wiki/No-Conscription_League"
+    },
+    "nation": {
+      "text": "She argued that patriotic education encouraged people to see those born elsewhere as enemies.",
+      "source": "https://www.marxists.org/reference/archive/goldman/works/1911/patriotism.htm"
+    },
+    "civlib": {
+      "text": "Goldman saw freedom from coercive authority as a condition for individual development.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "central": {
+      "text": "Her anarchism called for voluntary cooperation in place of government at any level.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "popul": {
+      "text": "She accused a small minority of monopolizing wealth while the people who produced it went without.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "trad": {
+      "text": "Goldman separated love from legal marriage, which she viewed as an economic arrangement that made women dependent.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-marriage-and-love"
+    },
+    "radical": {
+      "text": "She wanted to abolish coercive government and the property system that sustained it.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "demo": {
+      "text": "Goldman opposed majority rule as a source of authority over dissenters and doubted that voting alone could emancipate women.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "corp": {
+      "text": "She blamed the concentration of property for giving employers power over workers’ livelihoods.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "speech": {
+      "text": "Goldman campaigned for the right to hold public meetings and speak on controversial subjects, including birth control.",
+      "source": "https://en.wikipedia.org/wiki/Emma_Goldman"
+    }
+  }
+}

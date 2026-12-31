@@ -30,6 +30,7 @@ pub struct StanceNotesSources<'a> {
     pub policies: &'a str,
     pub people_us_1: &'a str,
     pub people_us_2: &'a str,
+    pub people_new: &'a str,
     pub people_intl: &'a str,
     pub electorate: &'a str,
 }
@@ -41,6 +42,7 @@ impl StanceNotesSources<'static> {
         policies: include_str!("../../data/stance-notes/policies.json"),
         people_us_1: include_str!("../../data/stance-notes/people-us-1.json"),
         people_us_2: include_str!("../../data/stance-notes/people-us-2.json"),
+        people_new: include_str!("../../data/stance-notes/people-new.json"),
         people_intl: include_str!("../../data/stance-notes/people-intl.json"),
         electorate: include_str!("../../data/stance-notes/electorate.json"),
     };
@@ -74,6 +76,7 @@ impl StanceNotes {
             ("policies.json", sources.policies),
             ("people-us-1.json", sources.people_us_1),
             ("people-us-2.json", sources.people_us_2),
+            ("people-new.json", sources.people_new),
             ("people-intl.json", sources.people_intl),
             ("electorate.json", sources.electorate),
         ];
