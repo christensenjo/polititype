@@ -259,7 +259,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const section = (key: keyof typeof sections) => ({ open: sections[key], onOpenChange: (open: boolean) => setSections((s) => ({ ...s, [key]: open })) });
   const mapView = (you: YouOverlay | null, highlight: string) => (
     <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={highlight} labelOverlays={labelOverlays} unit={unit} axes={labelAxes ? axes : null} you={you} onSelect={select}
-      frame={frame} spinSpeed={spinSpeed} />
+      frame={frame} spinSpeed={spinSpeed} pickFrom={picking} onCompare={compare} />
   );
   /** Every layer toggle, and the visitor's placement when there is one, on or off together. */
   const allLayers = (on: boolean) => {

@@ -95,7 +95,9 @@ b { font-weight: var(--weight-semibold); }
 .advanced-value { min-width: 6ch; text-align: right; }
 /* "Compare with…": both panels dim while the map waits for the second point. */
 .app[data-picking] :is(.ds-sidebar, .detail) { pointer-events: none; }
-.app[data-picking] :is(.ds-sidebar, .detail) > * { opacity: .4; transition: opacity var(--motion-micro); }
+.app[data-picking] :is(.ds-sidebar, .detail) > * { opacity: var(--opacity-faded); transition: opacity var(--motion-micro); }
+/* A hidden panel stays hidden until the pick ends; its reopen button would sit under the prompt on phones. */
+.app[data-picking] .panel-reopen { visibility: hidden; }
 .pick-bar { position: absolute; top: var(--sidebar-top); z-index: 2; display: flex; justify-content: center; padding: 0 var(--space-3); pointer-events: none; }
 .pick-prompt {
   display: flex; align-items: center; gap: var(--space-2); min-height: var(--page-header-h); padding: var(--space-0-5) var(--space-0-5) var(--space-0-5) var(--space-3);
@@ -119,6 +121,10 @@ b { font-weight: var(--weight-semibold); }
 .measure .m-box { fill: var(--panel); stroke: var(--line); }
 .measure text { fill: var(--muted); font-family: var(--font-mono); font-size: var(--text-xs); }
 .measure .m-title { fill: var(--ink); font-weight: var(--weight-medium); }
+.measure .m-action { fill: var(--ink); font-weight: var(--weight-semibold); }
+.measure .m-hint { font-size: var(--text-2xs); }
+/* While two entries are compared (hover, keyboard or a pick), every other mark steps back. The CSS opacity wins over the depth fade on the element. */
+.map-wrap .faded { opacity: var(--opacity-faded); transition: opacity var(--motion-micro); }
 .pt { cursor: pointer; }
 .pt:focus { outline: none; }
 .pt:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }

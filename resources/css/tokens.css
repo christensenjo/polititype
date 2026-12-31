@@ -194,6 +194,7 @@
 
   /* ── Motion ─────────────────────────────────────────────── */
   --motion-micro: 150ms ease-out; /* hover tint on data bars */
+  --opacity-faded: .3;           /* what steps back while two entries are compared: other map marks, and both panels in a pick */
   --duration-panel: 200ms;
   --motion-panel: var(--duration-panel) cubic-bezier(0.2, 0, 0, 1); /* a floating panel sliding away and back */
   --motion-press: 120ms cubic-bezier(0.2, 0, 0, 1); /* button press scale */

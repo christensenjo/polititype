@@ -30,6 +30,10 @@ interface Props {
   frame?: Frame;
   /** 3D auto-rotation speed, a multiple of the default; 0 keeps the cloud still. */
   spinSpeed?: number;
+  /** The entry a "Compare with…" pick started from; a click on another point picks it (the page handles that in onSelect). */
+  pickFrom?: string | null;
+  /** Opens Compare with the pair: a right-click, or C, on a second point while one is selected. */
+  onCompare?: (a: string, b: string) => void;
 }
 export interface Frame { left: number; right: number; top: number; bottom: number }
 const NO_FRAME: Frame = { left: 0, right: 0, top: 0, bottom: 0 };
@@ -144,7 +148,7 @@ export function colorFor(e: Entity, colorBy: 'family' | number) {
   return v === null ? 'var(--faint)' : getDimScale()(v);
 }
 
-export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, you, onSelect, frame = NO_FRAME, spinSpeed = 1 }: Props) {
+export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, you, onSelect, frame = NO_FRAME, spinSpeed = 1, pickFrom = null, onCompare }: Props) {
   const { ideologies } = useDataset();
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -152,7 +156,8 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const [zt, setZt] = useState(d3.zoomIdentity);
   const [rot, setRot] = useState({ yaw: 0.6, pitch: -0.35 });
   const [spin, setSpin] = useState(true);
-  const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
+  // `key` marks a readout opened by keyboard focus rather than the pointer.
+  const [hover, setHover] = useState<{ id: string; x: number; y: number; key?: boolean } | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
   // Label widths are measured in Mona Sans; re-measure once the web font has loaded.
   const [fontEpoch, setFontEpoch] = useState(0);
@@ -295,7 +300,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const tabStop = present(focusId) ? focusId : present(selectedId) ? selectedId : order[0];
   const showReadout = (id: string) => {
     const pt = byId.get(id), box = svgRef.current?.getBoundingClientRect();
-    if (pt && box) setHover({ id, x: box.left + pt.x, y: box.top + pt.y });
+    if (pt && box) setHover({ id, x: box.left + pt.x, y: box.top + pt.y, key: true });
   };
   const onPointKey = (ev: KeyboardEvent<SVGGElement>, id: string) => {
     const i = order.indexOf(id);
@@ -306,13 +311,20 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     else if (ev.key === 'End') j = order.length - 1;
     else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onSelect(id); return; }
     else if (ev.key === 'Escape') { onSelect(null); return; }
+    else if ((ev.key === 'c' || ev.key === 'C') && !ev.metaKey && !ev.ctrlKey && !ev.altKey && anchor && onCompare && id !== anchor.e.id && id !== YOU_ID) {
+      ev.preventDefault(); onCompare(anchor.e.id, id); return;
+    }
     if (j === null) return;
     ev.preventDefault();
     const next = order[j];
     setFocusId(next);
     pointRefs.current.get(next)?.focus();
   };
-  const measuring = sel && hovered && hovered.e.id !== sel.e.id ? hovered : undefined;
+  // The pair in focus: the selected entry (or the one a pick started from) and the point under the pointer or
+  // keyboard. Hovering in either mode fades every other mark the same way, so the two and their connector stand out.
+  const anchor = (pickFrom ? byId.get(pickFrom) : undefined) ?? sel;
+  const measuring = anchor && hovered && hovered.e.id !== anchor.e.id ? hovered : undefined;
+  const faded = (id: string) => (measuring && id !== anchor!.e.id && id !== measuring.e.id ? ' faded' : '');
 
   return (
     <div className="map-wrap" ref={wrap}
@@ -324,14 +336,14 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
           ? <Grid2D box={[x0, y0, x1, y1]} size={size} zt={zt} cx={cx} cy={cy} R={R} unit={unit} axes={axes} />
           : <Grid3D project={project} axes={axes} />}
         {youAt && you && (
-          <g className="you-under" aria-hidden="true">
+          <g className={`you-under${measuring ? ' faded' : ''}`} aria-hidden="true">
             <circle cx={youAt.x} cy={youAt.y} r={Math.max(10, you.radius * R * zt.k)} className="you-halo" />
             {youNear.map((q) => <line key={q.e.id} x1={youAt.x} y1={youAt.y} x2={q.x} y2={q.y} className="you-link" />)}
             {youNear.map((q) => <circle key={q.e.id} cx={q.x} cy={q.y} r={11 * depthScale(q.depth)} className="you-ring" />)}
           </g>
         )}
         {links.map((l, i) => (
-          <g key={i} className="link">
+          <g key={i} className={`link${measuring && l.to!.e.id !== measuring.e.id ? ' faded' : ''}`}>
             <line x1={sel!.x} y1={sel!.y} x2={l.to!.x} y2={l.to!.y} strokeWidth={1 + 3 * l.s} />
             <text x={(sel!.x + l.to!.x) / 2} y={(sel!.y + l.to!.y) / 2 - 4}>{Math.round(l.s * 100)}%</text>
           </g>
@@ -343,7 +355,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
           const fill = colorFor(e, colorBy);
           const isSel = e.id === selectedId;
           return (
-            <g key={e.id} transform={`translate(${x},${y})`} opacity={dim} className="pt"
+            <g key={e.id} transform={`translate(${x},${y})`} opacity={dim} className={`pt${faded(e.id)}`}
               role="option" aria-selected={isSel} aria-label={e.label} tabIndex={e.id === tabStop ? 0 : -1}
               ref={(el) => { if (el) pointRefs.current.set(e.id, el); else pointRefs.current.delete(e.id); }}
               onFocus={() => { setFocusId(e.id); showReadout(e.id); }}
@@ -352,13 +364,17 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
               onMouseEnter={(ev) => setHover({ id: e.id, x: ev.clientX, y: ev.clientY })}
               onMouseMove={(ev) => setHover({ id: e.id, x: ev.clientX, y: ev.clientY })}
               onMouseLeave={() => setHover(null)}
-              onClick={(ev) => { ev.stopPropagation(); onSelect(e.id); }}>
+              onClick={(ev) => { ev.stopPropagation(); onSelect(e.id); }}
+              onContextMenu={(ev) => {
+                if (!anchor || !onCompare || e.id === anchor.e.id) return;
+                ev.preventDefault(); ev.stopPropagation(); onCompare(anchor.e.id, e.id);
+              }}>
               <Glyph e={e} fill={fill} k={k} sel={isSel} />
             </g>
           );
         })}
         {youAt && (
-          <g className="you-mark" transform={`translate(${youAt.x},${youAt.y})`} role="option" aria-label="You (approximate)"
+          <g className={`you-mark${measuring ? ' faded' : ''}`} transform={`translate(${youAt.x},${youAt.y})`} role="option" aria-label="You (approximate)"
             aria-selected={selectedId === YOU_ID} tabIndex={tabStop === YOU_ID ? 0 : -1}
             ref={(el) => { if (el) pointRefs.current.set(YOU_ID, el); else pointRefs.current.delete(YOU_ID); }}
             onFocus={() => setFocusId(YOU_ID)} onKeyDown={(ev) => onPointKey(ev, YOU_ID)}
@@ -376,15 +392,15 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
             const k = depthScale(depth);
             const dim = q && !matches(e) ? 0.12 : dims === 3 ? 0.45 + 0.55 * ((depth + 1) / 2) : 1;
             return (
-              <text key={e.id} className={`lbl lbl-${e.layer}`} x={x + spot.x} y={y + spot.y} textAnchor={spot.anchor} fontSize={LABEL_PX[e.layer] * k} opacity={dim}>
+              <text key={e.id} className={`lbl lbl-${e.layer}${faded(e.id)}`} x={x + spot.x} y={y + spot.y} textAnchor={spot.anchor} fontSize={LABEL_PX[e.layer] * k} opacity={dim}>
                 {e.label}
               </text>
             );
           })}
         </g>
         {/* The visitor's label sits above every other label, which keep clear of it. */}
-        {youAt && <text x={youAt.x + 10} y={youAt.y + 4} className="you-label" aria-hidden="true">{YOU_LABEL}</text>}
-        {measuring && <Measure a={sel!} b={measuring} unit={unit} />}
+        {youAt && <text x={youAt.x + 10} y={youAt.y + 4} className={`you-label${measuring ? ' faded' : ''}`} aria-hidden="true">{YOU_LABEL}</text>}
+        {measuring && <Measure a={anchor!} b={measuring} pick={!!pickFrom} keyboard={!!hover?.key} bounds={[x0, x1]} />}
       </svg>
       {/* View controls sit at the bottom right, under the scale bar, apart from the page's own buttons at the top. */}
       <div className="map-ctrls">
@@ -394,7 +410,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       {/* The hint needs one line, or it runs into the view controls; narrow maps (and touch screens, which cannot scroll to zoom) go without it. */}
       {x1 - x0 >= 900 && (
         <div className="map-hint">
-          {dims === 3 ? 'Drag to rotate · shift/right-drag to pan · scroll to zoom' : 'Drag to pan · scroll to zoom'} · double-click to reset · click a point, then hover another to measure · Tab to the points, arrows to move
+          {dims === 3 ? 'Drag to rotate · shift/right-drag to pan · scroll to zoom' : 'Drag to pan · scroll to zoom'} · double-click to reset · click a point, then hover another to compare · Tab to the points, arrows to move
         </div>
       )}
       {hovered && hover && !measuring && <Tooltip e={hovered.e} x={hover.x} y={hover.y} onDismiss={() => setHover(null)} />}
@@ -501,24 +517,30 @@ function Grid3D({ project, axes }: { project: (p: number[]) => { x: number; y: n
   );
 }
 
-/** Selected → hovered: map distance vs. the true high-dimensional stance distance. */
-function Measure({ a, b, unit }: { a: { e: Entity; p: number[]; x: number; y: number }; b: { e: Entity; p: number[]; x: number; y: number }; unit: number | null }) {
-  const mapD = Math.hypot(...a.p.map((v, i) => v - (b.p[i] ?? 0)));
-  const trueD = distance(a.e, b.e);
+/**
+ * Selected → hovered: how alike the two are in stance, and how to open them in Compare. In a pick a click picks;
+ * otherwise a right-click does, and C from the keyboard.
+ */
+function Measure({ a, b, pick, keyboard, bounds: [left, right] }: { a: { e: Entity; x: number; y: number }; b: { e: Entity; x: number; y: number }; pick: boolean; keyboard: boolean; bounds: [number, number] }) {
+  const d = distance(a.e, b.e);
   const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-  const lines = [
-    `${a.e.label} ↔ ${b.e.label}`,
-    `True stance affinity ${Math.round(affinity(trueD) * 100)}% (distance ${trueD.toFixed(2)})`,
-    unit ? `On map: ${(mapD * unit).toFixed(2)} (MDS, to scale)` : `On map: ${mapD.toFixed(2)} map units (not to scale)`,
-  ];
+  const title = `${a.e.label} ↔ ${b.e.label}`;
+  const stat = `${Math.round(affinity(d) * 100)}% similar · distance ${d.toFixed(2)}`;
+  const action = pick ? 'Click to compare' : 'Right-click to compare';
+  const hint = keyboard ? (pick ? ' or press Enter' : ' or press C') : '';
+  // Readout is set in IBM Plex Mono: 0.6em per character, 6.6px at 11px and 6px for the 10px hint.
+  const width = Math.max(title.length * 6.6, stat.length * 6.6, action.length * 6.6 + hint.length * 6) + 16;
+  // Beside the connector's midpoint, flipped to its left when the box would run under the right-hand panel.
+  const tx = mx + 10 + width > right - 8 ? Math.max(left + 8, mx - 10 - width) : mx + 10;
   return (
     <g className="measure" pointerEvents="none">
       <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
       <circle cx={b.x} cy={b.y} r={11} className="m-ring" />
-      <g transform={`translate(${mx + 10},${my - 34})`}>
-        {/* Readout is set in IBM Plex Mono at 11px, so each character is 0.6em = 6.6px wide. */}
-        <rect width={Math.max(...lines.map((l) => l.length)) * 6.6 + 16} height={lines.length * 15 + 10} className="m-box" />
-        {lines.map((l, i) => <text key={i} x={8} y={17 + i * 15} className={i === 0 ? 'm-title' : ''}>{l}</text>)}
+      <g transform={`translate(${tx},${my - 34})`}>
+        <rect width={width} height={3 * 15 + 10} className="m-box" />
+        <text x={8} y={17} className="m-title">{title}</text>
+        <text x={8} y={32}>{stat}</text>
+        <text x={8} y={47}><tspan className="m-action">{action}</tspan>{hint && <tspan className="m-hint">{hint}</tspan>}</text>
       </g>
     </g>
   );
