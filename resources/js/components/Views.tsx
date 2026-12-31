@@ -53,7 +53,7 @@ function Gauge({ a, b, label }: { a: number; b: number; label: string }) {
   );
 }
 
-export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string; setA: (s: string) => void; setB: (s: string) => void }) {
+export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId: string; setA: (s: string) => void; setB: (s: string) => void; onShow: (id: string) => void }) {
   const { byId, dimensions } = useDataset();
   const a = byId.get(aId)!, b = byId.get(bId)!;
   const s = affinity(distance(a, b));
@@ -63,6 +63,13 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
   const cmA = coreMatch(b, a), cmB = coreMatch(a, b);
   const fmt = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 2).toFixed(v * 2 % 1 ? 1 : 0);
   const nav = useVocabNav();
+  const mapLink = (e: Entity) => (
+    <a className="cmp-map-link" href={`/map?select=${encodeURIComponent(e.id)}`} title={`Show ${e.label} on the map`} onClick={(ev) => {
+      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      onShow(e.id);
+    }}>{e.label}</a>
+  );
   return (
     <div className="compare">
       <div className="cmp-head">
@@ -78,7 +85,7 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
           </div>
           {cmA.total > 0 && <Text size="sm"><b>{b.label}</b> shares <Num>{cmA.hit}/{cmA.total}</Num> of <b>{a.label}</b>’s defining tenets.</Text>}
           {cmB.total > 0 && <Text size="sm"><b>{a.label}</b> shares <Num>{cmB.hit}/{cmB.total}</Num> of <b>{b.label}</b>’s defining tenets.</Text>}
-          <div className="legend-row"><EntityVisual subject={a} /><Dot color="var(--a)" size="lg" /> {a.label} <EntityVisual subject={b} /><Dot color="var(--b)" size="lg" /> {b.label}</div>
+          <div className="legend-row"><EntityVisual subject={a} /><Dot color="var(--a)" size="lg" /> {mapLink(a)} <EntityVisual subject={b} /><Dot color="var(--b)" size="lg" /> {mapLink(b)}</div>
           <ProfileChart a={a} b={b} />
         </Card>
         <div className="cmp-side">
@@ -120,7 +127,7 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
           <h3 className="card-title">About them</h3>
           {[a, b].map((e, i) => (
             <div key={e.id} className="mini">
-              <div className="mini-name"><EntityVisual subject={e} size="md" /><Dot color={i === 0 ? 'var(--a)' : 'var(--b)'} size="sm" /><b>{e.label}</b></div>
+              <div className="mini-name"><EntityVisual subject={e} size="md" /><Dot color={i === 0 ? 'var(--a)' : 'var(--b)'} size="sm" /><b>{mapLink(e)}</b></div>
               <Badges e={e} /><p>{vocabLinker(nav, e.id)(e.summary)}</p>
             </div>
           ))}
