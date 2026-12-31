@@ -473,6 +473,9 @@ b { font-weight: var(--weight-semibold); }
 .mini + .mini { margin-top: var(--space-5); }
 .card-title + .mini { margin-top: var(--space-3); }
 .mini-name { display: flex; align-items: center; gap: var(--space-1-5); }
+a.cmp-map-link { color: inherit; font: inherit; text-decoration: none; }
+a.cmp-map-link:focus-visible { text-decoration: underline; }
+@media (hover: hover) { a.cmp-map-link:hover { text-decoration: underline; text-decoration-thickness: var(--border-hairline); } }
 .mini p { margin: 0; line-height: var(--leading-snug); }
 
 /* ── Electorate ───────────────────────────────────────────── */

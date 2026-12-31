@@ -494,7 +494,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
         {page !== 'map' && page !== 'explore' && (
           <main className={`page page--${page}`} key={page}>
             <div className="page-body">
-              {page === 'compare' && <CompareView aId={cmpA} bId={cmpB} setA={setCmpA} setB={setCmpB} />}
+              {page === 'compare' && <CompareView aId={cmpA} bId={cmpB} setA={setCmpA} setB={setCmpB} onShow={showOnMap} />}
               {page === 'glossary' && (glossEntry
                 ? <GlossaryEntry key={glossEntry} id={glossEntry} onBack={glossaryBack} onOpen={openEntry} onShow={showOnMap} onCompare={compareWith} />
                 : <GlossaryList onShow={showOnMap} onOpen={openEntry} />)}
