@@ -2446,5 +2446,156 @@
       "text": "Belonging is defined in open, civic and often post-national terms, rejecting any idea of the nation as a racial, ethnic or religious community. Diversity and mixing across borders are treated as normal and beneficial.",
       "source": "https://en.wikipedia.org/wiki/Cosmopolitanism"
     }
+  },
+  "americafirst": {
+    "protect": {
+      "text": "Tariffs are a signature America First tool, used to protect manufacturing, punish trade partners seen as cheating, and bring supply chains home. Trump’s steel, aluminum and China tariffs and his withdrawal from the TPP exemplify the approach.",
+      "source": "https://en.wikipedia.org/wiki/America_First_(policy)"
+    },
+    "immig": {
+      "text": "Strict border enforcement and lower immigration are core commitments, including a border wall, mass deportations, asylum restrictions and travel bans. The rationale combines wage protection for American workers, national security and cultural cohesion.",
+      "source": "https://en.wikipedia.org/wiki/America_First_(policy)"
+    },
+    "hawk": {
+      "text": "Avoiding foreign wars is central to the slogan’s identity, from the 1940–41 committee opposing entry into World War II to Trump’s attacks on the Iraq war and “forever wars.” Supporters prefer deterrence and strength at home to nation-building abroad.",
+      "source": "https://en.wikipedia.org/wiki/America_First_(policy)"
+    },
+    "multi": {
+      "text": "Alliances and international bodies are treated as deals that must pay off for the United States. America First rhetoric questions NATO burden-sharing, exits agreements like the Paris accord and the Iran deal, and rejects global governance that constrains US sovereignty.",
+      "source": "https://en.wikipedia.org/wiki/America_First_(policy)"
+    },
+    "nation": {
+      "text": "As the name says, American interests come first in every decision on trade, war and immigration. Policy is judged by whether it benefits American citizens and workers, not by abstract commitments to a global order.",
+      "source": "https://en.wikipedia.org/wiki/America_First_(policy)"
+    },
+    "popul": {
+      "text": "The movement draws on resentment of bipartisan foreign-policy and trade elites who, in its telling, sacrificed ordinary Americans for globalization and wars. That anti-establishment edge is real, though it is mainly aimed at foreign and trade policy.",
+      "source": "https://en.wikipedia.org/wiki/America_First_(policy)",
+      "inferred": true
+    }
+  },
+  "hawk": {
+    "hawk": {
+      "text": "Hawks favor a strong military, high defense spending and willingness to use force to deter or defeat adversaries. They see credible threats and power projection as the best guarantees of peace, citing the failures of appeasement in the 1930s.",
+      "source": "https://en.wikipedia.org/wiki/War_hawk"
+    },
+    "multi": {
+      "text": "Many hawks value alliances like NATO as force multipliers and a way to contain rivals such as Russia, China or Iran. Some are wary of UN constraints on action, so support for international institutions is a lean rather than a principle.",
+      "source": "https://en.wikipedia.org/wiki/War_hawk",
+      "inferred": true
+    },
+    "nation": {
+      "text": "A hawkish posture often comes with a strong sense of national interest and pride in national power. Hawks tend to frame foreign policy around protecting the nation’s security and credibility, though many also invoke universal ideals.",
+      "source": "https://en.wikipedia.org/wiki/War_hawk",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Hawks tend to accept expanded intelligence and surveillance powers as necessary for national security, as with the Patriot Act after 9/11. They generally weigh security threats more heavily than concerns about state power over individuals.",
+      "source": "https://en.wikipedia.org/wiki/Patriot_Act",
+      "inferred": true
+    }
+  },
+  "dove": {
+    "hawk": {
+      "text": "Doves prefer diplomacy, negotiation, sanctions relief and arms control to military force, viewing war as costly, unpredictable and often counterproductive. Opposition to the Vietnam and Iraq wars and support for deals like the Iran nuclear agreement typify the stance.",
+      "source": "https://en.wikipedia.org/wiki/War_hawk"
+    },
+    "multi": {
+      "text": "International institutions and treaties are generally welcomed as channels for peaceful conflict resolution, such as UN diplomacy and arms-control regimes. Some doves are skeptical of military alliances like NATO, which keeps the support a lean.",
+      "source": "https://en.wikipedia.org/wiki/Peace_movement",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Doves often worry that war and permanent security threats erode freedoms at home, pointing to wartime surveillance, secrecy and crackdowns on dissent. Skepticism of the national-security state commonly accompanies opposition to military action.",
+      "source": "https://en.wikipedia.org/wiki/Anti-war_movement",
+      "inferred": true
+    }
+  },
+  "isolationist": {
+    "protect": {
+      "text": "Isolationists often favor economic self-sufficiency and tariffs, as in the high-tariff era of the 1920s and 1930s, to reduce dependence on foreign markets. Less entanglement in global trade is seen as less entanglement in foreign conflicts.",
+      "source": "https://en.wikipedia.org/wiki/Smoot%E2%80%93Hawley_Tariff_Act",
+      "inferred": true
+    },
+    "immig": {
+      "text": "A preference for keeping the outside world at arm’s length often extends to immigration, as with the restrictive 1924 quota law passed in the isolationist interwar years. The stance is a lean, not a defining feature.",
+      "source": "https://en.wikipedia.org/wiki/Immigration_Act_of_1924",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Staying out of foreign wars is the central commitment, echoing Washington’s warning against “entangling alliances” and the interwar neutrality acts. Military force is reserved for direct defense of the homeland.",
+      "source": "https://en.wikipedia.org/wiki/United_States_non-interventionism"
+    },
+    "multi": {
+      "text": "Isolationists reject binding alliances and international bodies, as when the Senate refused to join the League of Nations in 1919–20. Membership in NATO or the UN is seen as a pathway into other countries’ wars and a loss of sovereignty.",
+      "source": "https://en.wikipedia.org/wiki/Isolationism"
+    },
+    "nation": {
+      "text": "The stance leans nation-first, focusing resources and attention on domestic concerns rather than global missions. Its emphasis is more on minding one’s own affairs than on aggressive national assertion.",
+      "source": "https://en.wikipedia.org/wiki/Isolationism",
+      "inferred": true
+    }
+  },
+  "restrainer": {
+    "hawk": {
+      "text": "Restrainers argue that the United States has overused military force since the Cold War, with Iraq, Libya and Afghanistan as cautionary examples. They favor offshore balancing, a smaller overseas footprint and war only when vital interests are directly at stake.",
+      "source": "https://en.wikipedia.org/wiki/Offshore_balancing"
+    },
+    "multi": {
+      "text": "Alliances are judged case by case, by whether they serve concrete security interests, not valued for their own sake. Realists like John Mearsheimer and Stephen Walt accept some partnerships while questioning NATO expansion and open-ended commitments.",
+      "source": "https://en.wikipedia.org/wiki/Realism_(international_relations)"
+    },
+    "nation": {
+      "text": "Realists center foreign policy on the national interest but avoid nationalist fervor or ideological crusades. The approach is pragmatic and analytic, treating states as actors balancing power rather than as vehicles for identity.",
+      "source": "https://plato.stanford.edu/entries/realism-intl-relations/"
+    },
+    "civlib": {
+      "text": "Restrainers commonly warn that an expansive military posture abroad feeds a surveillance and security state at home. Shrinking overseas commitments is seen as a way to limit executive war powers and protect domestic liberties.",
+      "source": "https://en.wikipedia.org/wiki/Quincy_Institute_for_Responsible_Statecraft",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Realism prizes stability, prudence and the balance of power over sweeping transformation, abroad or at home. Its critique of interventionism is a call for caution, not upheaval of the international system.",
+      "source": "https://plato.stanford.edu/entries/realism-intl-relations/",
+      "inferred": true
+    }
+  },
+  "interventionist": {
+    "protect": {
+      "text": "Liberal internationalists generally back open trade as part of a rules-based order, seeing economic interdependence as a source of prosperity and peace. Some accept targeted trade measures for security or labor reasons, so the support is a lean.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_internationalism"
+    },
+    "hawk": {
+      "text": "Willingness to use force in defense of allies, democracy and human rights is central, as in the Kosovo intervention, the Libya campaign and the “responsibility to protect” doctrine. American power is seen as a guarantor of global order.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_internationalism"
+    },
+    "multi": {
+      "text": "Alliances and institutions such as NATO, the UN, the WTO and the postwar Bretton Woods system are treated as the backbone of a stable world order. Leadership through coalitions is preferred over unilateral action.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_international_order"
+    },
+    "nation": {
+      "text": "National interest is framed broadly as tied to universal values and global stability, rather than narrowly nation-first. The outlook leans cosmopolitan while still assuming American leadership.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_internationalism",
+      "inferred": true
+    },
+    "popul": {
+      "text": "The approach is associated with the foreign-policy establishment, from think tanks to the State Department, and generally trusts its judgment. Critics on the populist left and right blame that same establishment for costly wars.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_internationalism",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Promoting and defending liberal democracy abroad is a core goal, and the approach assumes democratic institutions, elections and rule of law at home. Spreading democracy is seen as making the world more peaceful.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_peace_theory"
+    },
+    "expert": {
+      "text": "Liberal internationalists lean on diplomats, intelligence analysts and policy specialists to guide decisions. Institutional expertise is generally trusted as essential for managing a complex international system.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_internationalism",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "The outlook treats national belonging as civic and creedal, tied to shared democratic values that anyone can embrace. It rejects ethnic or religious definitions of the nation in favor of universal principles.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_internationalism",
+      "inferred": true
+    }
   }
 }
