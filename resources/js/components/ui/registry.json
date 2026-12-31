@@ -251,6 +251,17 @@
       ]
     },
     {
+      "id": "hint",
+      "name": "Hint",
+      "source": "resources/js/components/ui/Surface.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/tooltip: Tooltip, TooltipTrigger, TooltipContent (hover and focus, 150 ms delay, aria-describedby, Escape)",
+      "doc": "docs/system/components/tooltip.md",
+      "replacesLegacy": [
+        "native title tooltips that explain a control or row"
+      ]
+    },
+    {
       "id": "icon",
       "name": "Icon",
       "source": "resources/js/components/ui/Icon.tsx",

@@ -39,3 +39,32 @@ Text only. It has `pointer-events: none`, so nothing inside it can be clicked. E
 ## Tokens
 
 `--panel`, `--line`, `--ink`, `--shadow-pop`, `--radius`, `--size-tooltip`, `--text-md`.
+
+# Hint
+
+A short hint on hover or keyboard focus of one trigger element, such as a button or a list row. It opens after 150 ms, much sooner than a native `title`.
+
+Built on: `@ui-sdk/react/tooltip` (Tooltip, TooltipTrigger, TooltipContent). The trigger is the child element, through TooltipTrigger's `render`.
+
+## Examples
+
+```tsx
+<Hint toggleable tip="Larger ringed dots are defining tenets.">
+  <Button variant="ghost" size="sm" icon="info" label="About the stance profile" />
+</Hint>
+<Hint tip={<PoleTip d={d} />}>
+  <Button variant="row" onClick={open}>…</Button>
+</Hint>
+```
+
+## Props
+
+`tip` (the content), `toggleable` (a press opens and closes it, so touch screens can show it; for info buttons whose only job is the hint), `children` (one element, the trigger).
+
+## Usage
+
+Text only. Put anything a reader needs elsewhere too, since touch screens never hover. Opens above the trigger and flips away from the viewport edges.
+
+## Accessibility
+
+`role="tooltip"`, linked to the trigger with `aria-describedby`. Escape closes it.
