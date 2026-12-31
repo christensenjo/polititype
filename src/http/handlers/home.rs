@@ -1,9 +1,14 @@
+use std::collections::BTreeMap;
+
+use laravel::head::{self, Head};
 use laravel::inertia;
 use laravel::prelude::*;
+use laravel::routing::Params;
 use serde::Serialize;
 
 use crate::ai::keys::operator_key_configured;
 use crate::domain::dataset::{Payload, dataset};
+use crate::domain::glossary::glossary;
 
 /// The app's pages, each at `/{page}`, with their titles. Keep in step with `PAGES` in `resources/js/lib/pages.ts`.
 pub const PAGES: [(&str, &str); 6] = [
@@ -22,22 +27,51 @@ struct HomeProps {
     /// Whether the operator configured an AI key, so visitors can chat without their own. The key itself
     /// never leaves the server.
     operator_key: bool,
+    /// Every glossary entry's id and its page's slug, `/glossary/{slug}`.
+    slugs: BTreeMap<&'static str, &'static str>,
 }
 
 /// Every page renders the whole app; the browser receives the full dataset, runs the projections itself and
 /// shows the page its URL names.
 pub async fn show(request: Request) -> Response {
-    if let Some(to) = legacy_tab(&request) {
+    if let Some(to) = legacy_tab(&request).or_else(|| legacy_term(&request)) {
         return Redirect::to(to).into_response();
     }
+    render()
+}
+
+/// One glossary entry's page, `/glossary/{slug}`: the same app, titled with the entry. Unknown slugs are not found.
+pub async fn entry(Params(slug): Params<String>) -> Response {
+    let Some(entry) = glossary().by_slug(&slug) else {
+        return laravel::abort(404).into_response();
+    };
+    head::merge(Head::new().title(format!("{} · Glossary", entry.label)));
+    render()
+}
+
+fn render() -> Response {
     inertia::render(
         "home",
         HomeProps {
             dataset: dataset().payload(),
             operator_key: operator_key_configured(),
+            slugs: glossary().slugs(),
         },
     )
     .into_response()
+}
+
+/// Glossary links used to be `/glossary?term={id}`. Such a link now opens the entry's own page.
+fn legacy_term(request: &Request) -> Option<String> {
+    if request.uri().path().trim_end_matches('/') != "/glossary" {
+        return None;
+    }
+    let id = request
+        .uri()
+        .query()?
+        .split('&')
+        .find_map(|p| p.strip_prefix("term="))?;
+    Some(format!("/glossary/{}", glossary().slug_of(id)?))
 }
 
 /// `/` opens the map. An old `/?tab=explore` link opens that page instead.

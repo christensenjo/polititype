@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import type { Dimension, Entity } from '../data/types';
 import { useDataset } from '../data';
 import { coreMatch, dimDiffs, rankAgainst } from '../lib/vectors';
 import { groupDimensions } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
-import { useVocabNav, vocabLinker } from '../lib/vocab';
+import { figureTarget, useVocabNav, vocabLink, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Checkbox, Dot, Hint, Meta, Num, SectionLabel, Text } from './ui';
 import { EntityVisual, PhotoCredit } from './EntityVisual';
 
@@ -19,8 +19,9 @@ export function Badges({ e }: { e: Entity }) {
   );
 }
 
-export function Profile({ e, onSelect, onCompare, onOpenCompare }: {
-  e: Entity; onSelect: (id: string) => void; onCompare: (id: string) => void; onOpenCompare: (a: string, b: string) => void;
+/** \`onSeeMore\`, when given, ends the details with a button to the entry's glossary page. */
+export function Profile({ e, onSelect, onCompare, onOpenCompare, onSeeMore }: {
+  e: Entity; onSelect: (id: string) => void; onCompare: (id: string) => void; onOpenCompare: (a: string, b: string) => void; onSeeMore?: (id: string) => void;
 }) {
   const link = vocabLinker(useVocabNav(), e.id);
   return (
@@ -38,13 +39,47 @@ export function Profile({ e, onSelect, onCompare, onOpenCompare }: {
       <p className="summary">{link(e.summary)}</p>
       {e.usage && (<><SectionLabel>How the word is used</SectionLabel><p className="usage">{link(e.usage)}</p></>)}
       {e.aka && <p className="meta"><b>Also:</b> {e.aka.join(', ')}</p>}
-      {e.figures && <p className="meta"><b>Associated:</b> {e.figures.join(', ')}</p>}
+      {e.figures && <p className="meta"><b>Associated:</b> <Figures e={e} /></p>}
       <Button onClick={() => onCompare(e.id)}>Compare with…</Button>
 
       <Closest key={e.id} e={e} onSelect={onSelect} onOpenCompare={onOpenCompare} />
 
       <Stance key={e.id} e={e} />
+      {onSeeMore && <Button className="profile-more" onClick={() => onSeeMore(e.id)}>See more</Button>}
     </div>
+  );
+}
+
+/**
+ * The entries closest to `e` by affinity, with how many of each one's defining tenets `e` shares, then the
+ * furthest. `pool` picks whom to rank: ideologies, ideologies and descriptor terms, or people.
+ */
+export function Ranking({ e, pool, onSelect }: { e: Entity; pool: 'ideologies' | 'anchors' | 'people'; onSelect: (id: string) => void }) {
+  const { all, anchors, ideologies, dimensions } = useDataset();
+  const people = useMemo(() => all.filter((x) => x.layer === 'person'), [all]);
+  const ranked = rankAgainst(e, pool === 'people' ? people : pool === 'anchors' ? anchors : ideologies);
+  const top = ranked.slice(0, 8);
+  const bottom = ranked.slice(-3).reverse();
+  return (
+    <>
+      <ul className="rank">
+        {top.map(({ a, s }) => {
+          const cm = coreMatch(e, a);
+          return (
+            <li key={a.id}>
+              <Button variant="row" className="rank-row" onClick={() => onSelect(a.id)} title={cm.total ? `Misses: ${cm.misses.map((i) => dimensions[i].label).join(', ') || 'none'}` : undefined}>
+                <span className="rk-label"><Dot color={FAMILY_COLOR[a.family]} />{a.label}</span>
+                <span className="rk-bar"><span style={{ width: `${s * 100}%`, background: FAMILY_COLOR[a.family] }} /></span>
+                <Num className="rk-val">{Math.round(s * 100)}%</Num>
+                {cm.total > 0 ? <Badge tone={cm.hit === cm.total ? 'ok' : 'default'}><Num>{cm.hit}/{cm.total}</Num> core</Badge> : <span />}
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+      <Meta>Furthest: {bottom.map((b) => `${b.a.label} (${Math.round(b.s * 100)}%)`).join(', ')}</Meta>
+      {pool !== 'people' && <Meta>Affinity measures how much two stance profiles overlap. It is not a label or membership claim. “Core” counts how many of that ideology’s defining tenets this entry shares. Hover a row to see which ones it misses.</Meta>}
+    </>
   );
 }
 
@@ -342,4 +377,14 @@ function AxisFocus({ e, d, i, onBack }: { e: Entity; d: Dimension; i: number; on
       <Meta>{v !== null && 'Written from this score and the two pole definitions; the dataset has no sourced quote for this axis, so read it as an estimate, not a statement of fact. '}The poles are not “left” and “right” in the partisan sense.</Meta>
     </div>
   );
+}
+
+/** An entry's associated figures, each linked to its entry like vocabulary in descriptions. The entry itself stays plain. */
+export function Figures({ e }: { e: Entity }) {
+  const { byName } = useDataset();
+  const nav = useVocabNav();
+  return (e.figures ?? []).map((f, i) => {
+    const to = figureTarget(f, byName);
+    return <Fragment key={f}>{i > 0 && ', '}{nav && to && to !== e.id ? vocabLink(nav, to, f) : f}</Fragment>;
+  });
 }

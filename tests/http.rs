@@ -1,4 +1,5 @@
 use app::domain::dataset::dataset;
+use app::domain::glossary::glossary;
 use laravel::testing::prelude::*;
 
 const PAGES: [(&str, &str); 6] = [
@@ -79,4 +80,53 @@ async fn unknown_pages_are_not_found(app: Application) {
     app.get("/nope").await.assert_status(404);
     app.get("/nope?tab=nope").await.assert_status(404);
     app.get("/map/extra").await.assert_status(404);
+}
+
+#[laravel::test]
+async fn every_glossary_entry_has_its_own_page(app: Application) {
+    for entry in glossary().entries() {
+        let response = app.get(format!("/glossary/{}", entry.slug)).await;
+        response
+            .assert_ok()
+            .assert_head()
+            .title(&format!("{} · Glossary · Polititype", entry.label));
+        // The browser draws its links from the same slugs the server routes.
+        response
+            .assert_inertia()
+            .component("home")
+            .has("entities")
+            .equals(&format!("slugs.{}", entry.id), &entry.slug);
+    }
+    let response = app.get("/glossary/marco-rubio").await;
+    response
+        .assert_ok()
+        .assert_head()
+        .title("Marco Rubio · Glossary · Polititype");
+    response
+        .assert_inertia()
+        .equals("slugs.rubio", "marco-rubio")
+        .has_count("slugs", glossary().entries().len());
+    app.get("/glossary/medicare-for-all").await.assert_ok();
+    app.get("/glossary/gang-of-eight").await.assert_ok();
+}
+
+#[laravel::test]
+async fn unknown_glossary_entries_are_not_found(app: Application) {
+    app.get("/glossary/nope").await.assert_status(404);
+    app.get("/glossary/Marco-Rubio").await.assert_status(404);
+    // An id is not a slug.
+    app.get("/glossary/rubio").await.assert_status(404);
+    app.get("/glossary/marco-rubio/extra").await.assert_status(404);
+}
+
+#[laravel::test]
+async fn old_glossary_term_links_open_the_entry_page(app: Application) {
+    app.get("/glossary?term=rubio")
+        .await
+        .assert_redirect_to("/glossary/marco-rubio");
+    app.get("/glossary?term=term-gang-of-eight")
+        .await
+        .assert_redirect_to("/glossary/gang-of-eight");
+    // An unknown term keeps the list.
+    app.get("/glossary?term=nope").await.assert_ok();
 }
