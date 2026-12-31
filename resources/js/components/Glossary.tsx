@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { useDataset } from '../data';
+import { HIDDEN_FROM_MAP_NOTE, lowConfidenceNote, useDataset } from '../data';
 import type { Entity, Family, Layer } from '../data/types';
 import { rankAgainst } from '../lib/vectors';
 import { FAMILY_LABEL, FAMILY_ORDER } from '../lib/colors';
@@ -116,9 +116,11 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
         <Badges e={e} />
         <p>{link(e.summary)}</p>
         {e.usage && <p className="usage"><b>Usage:</b> {link(e.usage)}</p>}
-        <Meta>Nearest: {near}</Meta>
+        <Meta>{e.hiddenFromMap ? 'Nearest (low confidence): ' : 'Nearest: '}{near}</Meta>
         <PhotoCredit id={e.id} />
-        <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>
+        {e.hiddenFromMap
+          ? <Meta>{HIDDEN_FROM_MAP_NOTE}</Meta>
+          : <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>}
       </>
     ));
   };
@@ -240,7 +242,9 @@ export function GlossaryEntry({ id, onBack, onOpen, onShow, onCompare }: {
             )}
             {e && (
               <div className="gentry-actions">
-                <Button variant="primary" onClick={() => onShow(e.id)}>Find on the map</Button>
+                {e.hiddenFromMap
+                  ? <Meta>{HIDDEN_FROM_MAP_NOTE}</Meta>
+                  : <Button variant="primary" onClick={() => onShow(e.id)}>Find on the map</Button>}
                 <Button onClick={() => onCompare(e.id)}>Compare with…</Button>
               </div>
             )}
@@ -248,6 +252,7 @@ export function GlossaryEntry({ id, onBack, onOpen, onShow, onCompare }: {
           </div>
           {e && (
             <div className="gentry-side">
+              {e.hiddenFromMap && <Meta>{lowConfidenceNote(e)}</Meta>}
               <div className="sec-head">
                 <SectionLabel>Closest ideologies</SectionLabel>
                 <Checkbox size="sm" checked={withDesc} onChange={setWithDesc}>Include descriptor terms</Checkbox>

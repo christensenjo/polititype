@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import type { Dimension, Entity } from '../data/types';
-import { useDataset } from '../data';
+import { lowConfidenceNote, useDataset } from '../data';
 import { coreMatch, dimDiffs, rankAgainst } from '../lib/vectors';
 import { groupDimensions } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
@@ -61,6 +61,7 @@ export function Ranking({ e, pool, onSelect }: { e: Entity; pool: 'ideologies' |
   const ranked = rankAgainst(e, pool === 'people' ? people : pool === 'anchors' ? anchors : ideologies);
   const top = ranked.slice(0, 8);
   const bottom = ranked.slice(-3).reverse();
+  const uncertain = [...new Set([...top, ...bottom].map(({ a }) => a))].filter((a) => a.hiddenFromMap);
   return (
     <>
       <ul className="rank">
@@ -79,6 +80,7 @@ export function Ranking({ e, pool, onSelect }: { e: Entity; pool: 'ideologies' |
         })}
       </ul>
       <Meta>Furthest: {bottom.map((b) => `${b.a.label} (${Math.round(b.s * 100)}%)`).join(', ')}</Meta>
+      {uncertain.map((a) => <Meta key={a.id}>{lowConfidenceNote(a)}</Meta>)}
       {pool !== 'people' && <Meta>Affinity measures how much two stance profiles overlap. It is not a label or membership claim. “Core” counts how many of that ideology’s defining tenets this entry shares. Hover a row to see which ones it misses.</Meta>}
     </>
   );

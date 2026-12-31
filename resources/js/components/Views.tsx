@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
-import { useDataset } from '../data';
+import { lowConfidenceNote, useDataset } from '../data';
 import type { Electorate as ElectorateData, Entity } from '../data/types';
 import { affinity, dimDiffs, distance, rankAgainst, CORE_WEIGHT, coreMatch } from '../lib/vectors';
 import { FAMILY_COLOR, LAYER_LABEL } from '../lib/colors';
@@ -54,7 +54,7 @@ function Gauge({ a, b, label }: { a: number; b: number; label: string }) {
 }
 
 export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId: string; setA: (s: string) => void; setB: (s: string) => void; onShow: (id: string) => void }) {
-  const { byId, dimensions } = useDataset();
+  const { byId, dimensions, slugOf } = useDataset();
   const a = byId.get(aId)!, b = byId.get(bId)!;
   const s = affinity(distance(a, b));
   const diffs = dimDiffs(a, b).sort((x, y) => x.diff - y.diff);
@@ -63,7 +63,13 @@ export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId
   const cmA = coreMatch(b, a), cmB = coreMatch(a, b);
   const fmt = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 2).toFixed(v * 2 % 1 ? 1 : 0);
   const nav = useVocabNav();
-  const mapLink = (e: Entity) => (
+  const mapLink = (e: Entity) => e.hiddenFromMap ? (
+    <a className="cmp-map-link" href={"/glossary/" + slugOf.get(e.id)} title={"Show " + e.label + " in the Glossary"} onClick={(ev) => {
+      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      onShow(e.id);
+    }}>{e.label}</a>
+  ) : (
     <a className="cmp-map-link" href={`/map?select=${encodeURIComponent(e.id)}`} title={`Show ${e.label} on the map`} onClick={(ev) => {
       if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
       ev.preventDefault();
@@ -83,6 +89,7 @@ export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId
             <Num className="big">{Math.round(s * 100)}%</Num>
             <div>profile affinity<br /><Meta as="span"><Num>{diffs.length}</Num> shared axes</Meta></div>
           </div>
+          {[a, b].filter((e, i) => e.hiddenFromMap && (i === 0 || a.id !== b.id)).map((e) => <Meta key={e.id}>{lowConfidenceNote(e)}</Meta>)}
           {cmA.total > 0 && <Text size="sm"><b>{b.label}</b> shares <Num>{cmA.hit}/{cmA.total}</Num> of <b>{a.label}</b>’s defining tenets.</Text>}
           {cmB.total > 0 && <Text size="sm"><b>{a.label}</b> shares <Num>{cmB.hit}/{cmB.total}</Num> of <b>{b.label}</b>’s defining tenets.</Text>}
           <div className="legend-row"><EntityVisual subject={a} /><Dot color="var(--a)" size="lg" /> {mapLink(a)} <EntityVisual subject={b} /><Dot color="var(--b)" size="lg" /> {mapLink(b)}</div>
@@ -287,6 +294,7 @@ export function Method() {
         <li><b><Ext href={WIKI.mds}>Classical MDS</Ext></b> (multidimensional scaling) is deterministic and preserves global distances as well as a flat projection can. It is the most “honest” view of the overall layout, and the first axis usually lines up with left–right.</li>
       </ul>
       <p>Only <b>ideologies and descriptor terms</b> define the map. In <i>anchored</i> mode (the default), people, policies, and Pew groups are placed at the weighted average position of their 4 nearest ideologies in the full space, so adding a layer never warps the ideology map. <i>Joint</i> mode embeds everything together instead. Change the seed to check which structure is stable: real clusters survive re-seeding.</p>
+      <p>People with scores on fewer than half of the axes are not shown on the map and are left out of joint embeddings. Their glossary pages remain, and their comparisons are marked as low confidence.</p>
       <p>Colors show conventional family labels. <b>Position</b> comes only from stance similarity across {dimensions.length} axes. When a point sits far from others of its color, that is the interesting part.</p>
       <h3>4. Where the numbers come from, and what to distrust</h3>
       <ul>

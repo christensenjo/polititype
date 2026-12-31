@@ -377,3 +377,42 @@ fn bad_stance_notes_are_rejected() {
         bad(json!({ &scored: { "text": "x", "source": url } }), "bad source");
     }
 }
+
+#[test]
+fn people_need_scores_on_half_the_axes_to_appear_on_the_map() {
+    let dims = dataset().dimensions.len();
+    let half = dims.div_ceil(2);
+    let line = |n: usize| {
+        (0..dims)
+            .map(|i| match i {
+                _ if i >= n => ".",
+                0 => "0",
+                1 => "1.5*",
+                _ => "-1",
+            })
+            .collect::<Vec<_>>()
+            .join(" ")
+    };
+
+    for layer in ["us-officeholder", "us-commentator", "intl-leader", "historical"] {
+        for scored in [0, 1, half - 1, half, dims] {
+            let mut files = Files::bundled();
+            files.people[0]["layer"] = json!(layer);
+            files.people[0]["v"] = json!(line(scored));
+            let id = files.people[0]["id"].as_str().unwrap().to_owned();
+            // Other kinds of entries are never hidden by this rule.
+            files.policies[0]["v"] = json!(line(0));
+            let policy = files.policies[0]["id"].as_str().unwrap().to_owned();
+            let ds = files.load().unwrap();
+            let payload = ds.payload();
+            assert_eq!(
+                payload.hidden_from_map.contains(&id.as_str()),
+                scored < half,
+                "{layer} with {scored} of {dims} axes"
+            );
+            assert!(!payload.hidden_from_map.contains(&policy.as_str()));
+            // Hidden people are still sent, for the Glossary and Compare.
+            assert!(payload.entities.iter().any(|e| e.id == id));
+        }
+    }
+}
