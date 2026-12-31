@@ -1385,5 +1385,343 @@
       "text": "He rejects David French's classical-liberal commitment to neutral free-speech norms, backing government regulation of social-media speech policies and public restrictions on pornography and drag events.",
       "source": "https://firstthings.com/against-david-french-ism"
     }
+  },
+  "hazony": {
+    "reg": {
+      "text": "Hazony defends private enterprise as the driver of prosperity while breaking with pure libertarianism, arguing that the public sphere and state policy may curb market excesses when national cohesion or family life is threatened.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "owner": {
+      "text": "He praises Ronald Reagan and Margaret Thatcher for defeating socialism and favors private property and market-driven economic growth within traditional religious and national guardrails.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "welfare": {
+      "text": "Hazony's national-conservative framework emphasizes strengthening families and social cohesion over purely libertarian individualism, suggesting openness to targeted pro-family public support.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Breaking with postwar free-market fusionism, Hazony and the national-conservative movement he chairs argue that trade and industrial policy should prioritize domestic resilience and strategic independence, especially against China.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "immig": {
+      "text": "Hazony argues that a sovereign nation must strictly control its borders and keep immigration small and selective enough for newcomers to assimilate into the country's inherited language, culture and traditions.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "lgbt": {
+      "text": "He attributes modern confusion over sex and gender to the removal of God and scripture from public life and calls for restoring traditional biblical family norms in the public square.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "abort": {
+      "text": "His advocacy for restoring traditional biblical morality as the basis of public life and his leadership in national conservatism point to strong opposition to abortion rights.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism",
+      "inferred": true
+    },
+    "race": {
+      "text": "Hazony characterizes \"woke neo-Marxism\" and progressive identity politics as a rival public religion that divides citizens and detaches nations from their shared historical inheritance.",
+      "source": "https://en.wikipedia.org/wiki/Yoram_Hazony"
+    },
+    "relig": {
+      "text": "In Conservatism: A Rediscovery, Hazony argues that \"a conservative approach to politics and morals cannot be made to work without the God of scripture,\" calling to discard the post-1945 doctrine of strict church-state separation so states may restore Christianity and scripture in public life.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "police": {
+      "text": "He stresses social order, authority, national defense and public decency—including calling for the return of mandatory military service in Britain—reflecting a strong emphasis on law and public order.",
+      "source": "https://en.wikipedia.org/wiki/Yoram_Hazony",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Hazony criticizes post-Cold War U.S. \"world's policeman\" interventions in Iraq, Afghanistan and Somalia, while viewing China as a major strategic rival and praising Reagan-era strength and Benjamin Netanyahu's leadership.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "multi": {
+      "text": "In The Virtue of Nationalism he opposes supranational governance such as the European Union and UN courts as modern empires, and he argues European states must handle their own security rather than relying on the United States.",
+      "source": "https://en.wikipedia.org/wiki/The_Virtue_of_Nationalism"
+    },
+    "nation": {
+      "text": "Chairman of the Edmund Burke Foundation and author of The Virtue of Nationalism, Hazony contends that the independent nation-state is the best political order for securing collective self-rule and ordered liberty.",
+      "source": "https://en.wikipedia.org/wiki/The_Virtue_of_Nationalism"
+    },
+    "central": {
+      "text": "Hazony calls for reviving American federalism so individual states can reflect their own religious and cultural traditions rather than being governed by federal courts and national bureaucracy, while defending a strong national constitutional framework.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "popul": {
+      "text": "He challenges postwar globalist, academic and bureaucratic elites and has influenced nationalist-populist leaders including Viktor Orbán, Giorgia Meloni and JD Vance.",
+      "source": "https://en.wikipedia.org/wiki/Yoram_Hazony"
+    },
+    "trad": {
+      "text": "Drawing on Edmund Burke, John Selden and Hebrew scripture, Hazony defines conservatism as conserving and transmitting a nation's inherited religious, familial and constitutional traditions.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "radical": {
+      "text": "Hazony distinguishes conservative \"restoration\" from revolution, arguing that while conservatives must fight vigorously to reverse cultural decay, their aim is to restore inherited institutions rather than start over from scratch.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "demo": {
+      "text": "He praises representative self-government and the U.S. Constitution, yet rejects postwar \"liberal democracy\" as an ideological imposition and has been embraced by illiberal nationalist leaders such as Viktor Orbán.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "corp": {
+      "text": "While valuing free enterprise, Hazony warns that pursuing economic growth without religious and national guardrails erodes social order and backs state limits on corporate and technological excesses.",
+      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "expert": {
+      "text": "He criticizes the rule of unelected bureaucracies, courts and academic orthodoxy, warning in both American politics and religious scholarship against credentialed echo chambers detached from inherited tradition.",
+      "source": "https://en.wikipedia.org/wiki/Yoram_Hazony"
+    },
+    "ethno": {
+      "text": "While saying national identity rests on shared culture, language and history rather than biology, Hazony rejects purely creedal liberalism, champions Israel as a Jewish nation-state, and argues Christian nations should ground public life in their Christian inheritance.",
+      "source": "https://en.wikipedia.org/wiki/The_Virtue_of_Nationalism"
+    }
+  },
+  "mearsheimer": {
+    "hawk": {
+      "text": "A realist critic of U.S. military interventionism, Mearsheimer opposed the 2003 Iraq War, argued against arming Ukraine to pull it into NATO, and called the 2026 war with Iran \"the greatest strategic blunder in US history.\"",
+      "source": "https://mearsheimer.substack.com/p/the-mother-of-all-strategic-blunders"
+    },
+    "multi": {
+      "text": "In \"The False Promise of International Institutions\" and The Great Delusion, he argues that international institutions cannot prevent great-power war and blames NATO and EU eastward enlargement for provoking the conflict in Ukraine.",
+      "source": "https://en.wikipedia.org/wiki/John_Mearsheimer"
+    },
+    "nation": {
+      "text": "Mearsheimer argues in The Great Delusion that nationalism is a far more powerful and enduring force in world politics than liberal internationalism, and that U.S. policy should prioritize strict national security interests over spreading liberal norms.",
+      "source": "https://en.wikipedia.org/wiki/John_Mearsheimer"
+    },
+    "popul": {
+      "text": "He frequently challenges the bipartisan Washington foreign-policy establishment, arguing in The Israel Lobby and later writings that entrenched elites and interest groups steer U.S. foreign policy away from the public interest.",
+      "source": "https://en.wikipedia.org/wiki/John_Mearsheimer"
+    },
+    "speech": {
+      "text": "Having faced intense backlash over The Israel Lobby and his Ukraine arguments, Mearsheimer has defended open academic debate and free inquiry on controversial foreign-policy questions.",
+      "source": "https://en.wikipedia.org/wiki/John_Mearsheimer",
+      "inferred": true
+    }
+  },
+  "andreessen": {
+    "redist": {
+      "text": "Andreessen opposed Joe Biden's reelection in part over fears of higher taxes on billionaires and argues in his Techno-Optimist Manifesto that technological productivity and falling prices—not redistribution—raise living standards.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "reg": {
+      "text": "In his Techno-Optimist Manifesto he denounces the \"Precautionary Principle\" and regulatory capture as enemies of progress, and he broke with Democrats over what he viewed as aggressive Biden-era regulation of AI and cryptocurrency.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "owner": {
+      "text": "He declares statism, collectivism, central planning and socialism enemies in his Techno-Optimist Manifesto, arguing that private free markets are the only effective system for organizing a technological economy.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "welfare": {
+      "text": "While writing that market wealth pays for social welfare programs, Andreessen rejects Universal Basic Income as turning people \"into zoo animals to be farmed by the state.\"",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "protect": {
+      "text": "His Techno-Optimist Manifesto endorses David Ricardo's principle of comparative advantage, specialization and open trade as drivers of lower prices and broad prosperity.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "immig": {
+      "text": "Andreessen long backed high-skilled immigration for the tech sector, but by 2025 said he was reconsidering that view and warned in leaked messages that \"the combination of DEI and immigration\" shut Trump voters' children out of elite institutions.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "race": {
+      "text": "He strongly opposes DEI mandates and corporate board diversity quotas, calling NASDAQ's diversity rules \"crazy\" and warning elite universities such as Stanford and MIT that they \"will pay the price\" for DEI policies.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "police": {
+      "text": "His public writings focus primarily on technology, markets and regulation, though his alignment with the Trump coalition and Silicon Valley critics of progressive urban governance suggests support for tougher public order.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Andreessen argues that liberal democracies need technological and military \"hard power\" to deter autocratic rivals and invests heavily in defense startups such as Anduril and Shield AI through his firm's American Dynamism fund.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "nation": {
+      "text": "He describes technology as \"universalist\" and built by a \"virtual United Nations of talent,\" while backing his firm's \"American Dynamism\" initiative to strengthen U.S. defense, manufacturing and national competitiveness.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "civlib": {
+      "text": "He champions individualism, agency, open-source software and free inquiry, and protested what he described as unfair \"debanking\" of cryptocurrency entrepreneurs.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "popul": {
+      "text": "Andreessen attacks legacy universities, bureaucracies and media as \"compromised and corroded,\" donated millions to pro-Trump super PACs, and helped recruit talent for Elon Musk's DOGE effort.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "climate": {
+      "text": "His Techno-Optimist Manifesto lists \"sustainability,\" \"ESG\" and \"de-growth\" among its enemies, advocating vast energy expansion—especially nuclear fission and fusion—over emissions-cutting restrictions.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "trad": {
+      "text": "He names \"blind deference to tradition\" and gerontocracy as enemies of progress, celebrating technological disruption and futuristic transformation over preserving inherited customs.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "radical": {
+      "text": "Andreessen embraces \"accelerationism,\" backs sweeping cuts to Washington bureaucracy via DOGE, and invests in experimental \"Network State\" special economic zones outside traditional jurisdictions.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "demo": {
+      "text": "He writes in his manifesto that strong liberal democracies safeguard liberty, while also discussing Robert Michels's \"Iron Law of Oligarchy\" and engaging with Curtis Yarvin's work while saying one can read Yarvin without becoming a monarchist.",
+      "source": "https://lexfridman.com/marc-andreessen-2-transcript/"
+    },
+    "corp": {
+      "text": "A venture capitalist and Meta board member, Andreessen celebrates entrepreneurs and private firms as \"inherently philanthropic\" engines of innovation and social surplus.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "speech": {
+      "text": "He condemns \"speech control and thought control\" in his Techno-Optimist Manifesto, champions free speech and academic freedom, and praised Substack and X for breaking what he viewed as an institutional censorship complex.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "expert": {
+      "text": "Quoting Richard Feynman's line that \"science is the belief in the ignorance of experts,\" Andreessen attacks \"the know-it-all credentialed expert worldview\" and reportedly called for the National Science Foundation to receive \"the bureaucratic death penalty.\"",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "ethno": {
+      "text": "He writes that technology \"doesn't care about your ethnicity, race, religion, national origin\" and is \"the ultimate open society,\" though he has also raised concerns about how DEI and immigration affect native-born students.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    }
+  },
+  "kristol": {
+    "redist": {
+      "text": "Kristol favors a market economy paired with a moderate safety net and says he prefers centrist, pro-market Democrats over progressive tax-and-spend agendas, while expressing greater openness to liberal critiques of capitalism than in the past.",
+      "source": "https://www.cmcforum.com/post/bill-kristol-on-friendship-neoconservatism-and-zohran-mamdani"
+    },
+    "reg": {
+      "text": "A longtime trustee of the free-market Manhattan Institute, he opposes excessive government planning and has endorsed dialing back overly burdensome environmental and housing regulations.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "owner": {
+      "text": "Kristol consistently favors private free-market enterprise over state-run industry, dismissing proposals for government-run grocery stores as \"silly\" and less effective than private businesses.",
+      "source": "https://www.cmcforum.com/post/bill-kristol-on-friendship-neoconservatism-and-zohran-mamdani"
+    },
+    "welfare": {
+      "text": "He led conservative opposition that defeated the 1993 Clinton health care plan and remains skeptical of expansive single-payer programs, while accepting \"a market system with a welfare state.\"",
+      "source": "https://www.cmcforum.com/post/bill-kristol-on-friendship-neoconservatism-and-zohran-mamdani"
+    },
+    "protect": {
+      "text": "Kristol defends the postwar free-trade order, fought paleoconservative protectionism in the 1990s, and calls Donald Trump's tariffs \"reprehensible\" and \"foolish economic policy.\"",
+      "source": "https://www.cmcforum.com/post/bill-kristol-on-friendship-neoconservatism-and-zohran-mamdani"
+    },
+    "immig": {
+      "text": "He advocates welcoming immigrants as part of a tolerant nation, calls Trump's immigration crackdowns \"reprehensible,\" and in 2026 argued ICE and CBP should be \"ripped up root and branch\" after killings during deportation raids.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "lgbt": {
+      "text": "Having previously opposed same-sex marriage, Kristol later reversed his position, backing marriage equality and defending transgender people's right to live as they choose against \"mean-spirited\" conservative rollbacks.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "abort": {
+      "text": "Kristol historically held pro-life positions and served on the board of the Susan B. Anthony List, though since leaving the Republican Party he has aligned with Democrats and prioritized defending democratic norms over abortion restrictions.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "race": {
+      "text": "He says he has become more respectful of liberal concerns about racism and condemned dismantling Black-majority congressional districts as \"appalling,\" while still preferring Democrats less focused on left-wing identity politics.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "police": {
+      "text": "Kristol describes himself as \"pro-law and order\" and praised protesters who thanked police officers at peaceful rallies, while sharply condemning federal immigration-enforcement abuses.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "hawk": {
+      "text": "A leading neoconservative co-founder of the Project for the New American Century, Kristol championed the 2003 Iraq War, the 2007 troop surge, the 2011 Libya intervention, military aid to Ukraine, and U.S. strikes against Iran's nuclear program.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "multi": {
+      "text": "He strongly defends NATO, the U.S.-EU partnership and the post-1945 American-led international order, warning that abandoning democratic allies risks a dangerous \"dog-eat-dog world.\"",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "nation": {
+      "text": "Kristol champions American global leadership and conservative internationalism while opposing \"America First\" nationalism and nativist isolationism.",
+      "source": "https://www.gmfus.org/news/populism-foreign-policy-and-party-politics-ahead-2020-elections"
+    },
+    "civlib": {
+      "text": "He once urged harsh action against WikiLeaks and backed post-9/11 national-security measures, while in the Trump era emphasizing constitutional rights, limits on executive power and the rule of law.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "popul": {
+      "text": "A quintessential Washington institutionalist who served in the Reagan and George H. W. Bush administrations, Kristol warns that populist demagoguery overrides constitutional processes and fuels authoritarianism.",
+      "source": "https://www.gmfus.org/news/populism-foreign-policy-and-party-politics-ahead-2020-elections"
+    },
+    "trad": {
+      "text": "Influenced by Edmund Burke and Alexis de Tocqueville, he values constitutional continuity and civic norms while describing himself as \"more American and less traditionalist\" and updating his views on social issues like marriage equality.",
+      "source": "https://www.cmcforum.com/post/bill-kristol-on-friendship-neoconservatism-and-zohran-mamdani"
+    },
+    "radical": {
+      "text": "Kristol favors incremental reform within established institutions, arguing that when dissatisfied with the status quo Americans should fix things steadily rather than \"kick over the card table.\"",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "demo": {
+      "text": "Founder of Defending Democracy Together and editor-at-large of The Bulwark, Kristol broke with the Republican Party over Donald Trump's challenges to elections, checks and balances, and the rule of law, eventually becoming a Democrat in 2026.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "corp": {
+      "text": "He generally supports free markets and business enterprise, though he has criticized major corporations and law firms for accommodating authoritarian political pressure to protect deals and mergers.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "expert": {
+      "text": "A Harvard-trained political scientist who hosts longform interviews with academics and policy scholars, Kristol defends institutional expertise, constitutional norms and mainstream foreign-policy analysis against populist anti-elitism.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "ethno": {
+      "text": "Kristol grounds American identity in the Declaration of Independence's creed that all people are created equal, consistently denouncing nativism, bigotry and ethnic scapegoating.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    }
+  },
+  "dthompson": {
+    "redist": {
+      "text": "Thompson argues that sharply reducing American poverty requires redistributing income from the rich to the poor alongside expanding the Child Tax Credit and Earned Income Tax Credit.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript"
+    },
+    "reg": {
+      "text": "In Abundance, co-authored with Ezra Klein, he contends that restrictive zoning codes, lengthy environmental reviews like NEPA and CEQA, and procedural red tape in liberal cities obstruct housing, transit and clean energy.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    },
+    "owner": {
+      "text": "His abundance agenda relies primarily on private developers, entrepreneurs and market supply—supported by targeted public R&D—rather than state ownership of industry, distancing itself from the \"socialist left.\"",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    },
+    "welfare": {
+      "text": "Thompson backs expanding cash welfare, the Child Tax Credit and the Earned Income Tax Credit, praising high-trust Nordic social democracies while arguing transfers must be paired with supply-side abundance.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript"
+    },
+    "labor": {
+      "text": "While aiming to boost working-class affordability and upward mobility, Thompson has criticized attaching costly procedural and labor mandates to public infrastructure grants when they stall construction.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Thompson strongly criticizes broad tariffs—such as 25% duties on Canadian lumber and Mexican drywall—arguing they raise housing and consumer costs and undermine economic growth.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript"
+    },
+    "immig": {
+      "text": "As part of his abundance framework, he views immigration and easing licensing barriers as ways to expand the supply of skilled workers, health care providers and innovators.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript",
+      "inferred": true
+    },
+    "police": {
+      "text": "Thompson's main writing focuses on economics, housing and innovation rather than criminal justice, though his center-left liberal outlook points away from harsh policing while acknowledging voter frustration over urban disorder.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript",
+      "inferred": true
+    },
+    "climate": {
+      "text": "He prioritizes rapid decarbonization through building vast amounts of clean energy—including solar, wind, geothermal, nuclear and grid transmission—rather than energy austerity.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript"
+    },
+    "radical": {
+      "text": "In Abundance he frames supply-side liberalism as a pragmatic, reformist alternative intended to strengthen mainstream governance and reduce the appeal of both the socialist left and the populist right.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    },
+    "demo": {
+      "text": "Thompson warns against executive centralization that strips away checks and balances and describes the abundance agenda as a way to restore voter trust in democratic governance.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript"
+    },
+    "corp": {
+      "text": "He welcomes private-sector innovation and housing development to drive down prices, while critics from the progressive left argue his abundance agenda places less emphasis on antitrust action against corporate monopolies.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    },
+    "expert": {
+      "text": "Thompson grounds his journalism in empirical economics, urban-planning studies and scientific R&D, arguing for reforming institutions like the NIH so experts and researchers can deliver faster results.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    }
   }
 }
