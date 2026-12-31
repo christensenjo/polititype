@@ -696,5 +696,694 @@
       "text": "In The Philadelphia Negro he used household research and statistical evidence to study the conditions facing Black residents.",
       "source": "https://en.wikipedia.org/wiki/The_Philadelphia_Negro"
     }
+  },
+  "tlaib": {
+    "redist": {
+      "text": "Tlaib favors higher taxes on the wealthy and ending corporate tax breaks, and backed large federal spending packages such as the American Rescue Plan.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "reg": {
+      "text": "She supports restoring net neutrality, tightening EPA greenhouse-gas and Clean Water Act rules, and maintaining permitting rules for data centers and energy transmission.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "owner": {
+      "text": "As a member of the Democratic Socialists of America who favors replacing private health insurance with Medicare for All, her platform suggests support for a larger public role in key sectors.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Tlaib advocates Medicare for All, tuition-free higher education, and protecting Social Security and Medicare from cuts. She voted against the 2021 bipartisan infrastructure bill when it was decoupled from the Build Back Better social spending package.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "labor": {
+      "text": "She backs an $18 to $20 minimum wage, sponsored legislation to strengthen union organizing, and has supported allowing college athletes to unionize.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "immig": {
+      "text": "Tlaib was an early backer of abolishing ICE, opposed border-funding and detention measures including the Laken Riley Act, and supports a pathway to citizenship for all undocumented residents.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "lgbt": {
+      "text": "She belongs to the Congressional Equality Caucus and has backed civil rights legislation expanding protections against gender and sexual-orientation discrimination.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "abort": {
+      "text": "Tlaib supports unrestricted abortion access, opposed criminalizing late-term procedures in the Michigan legislature, and has been endorsed by NARAL Pro-Choice America.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "race": {
+      "text": "She has described American policing as \"inherently and intentionally racist,\" supported private lawsuits over racial discrimination in schools, and campaigned against voting restrictions affecting minority communities.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "relig": {
+      "text": "A Muslim member of the Congressional Freethought Caucus, her advocacy against religious immigration bans and Islamophobia suggests support for religious freedom alongside a secular state.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib",
+      "inferred": true
+    },
+    "police": {
+      "text": "Following the killing of Daunte Wright, Tlaib called American policing \"inherently and intentionally racist\" and said, \"No more policing, incarceration, and militarization.\" She was one of two House members to vote against a 2023 National Police Week resolution.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "hawk": {
+      "text": "Tlaib opposes U.S. military intervention in the Middle East, voted to withdraw U.S. troops from Syria and repeal the 2002 Iraq war authorization, and backed measures to halt U.S. military aid to Israel and end U.S. hostilities in the 2026 Iran war.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "multi": {
+      "text": "While she cites international law and human-rights findings in criticizing Israeli policy, her opposition to unconditional U.S. defense aid and security partnerships suggests skepticism toward traditional U.S.-led military alignments.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib",
+      "inferred": true
+    },
+    "nation": {
+      "text": "She aligns with international socialist and human-rights movements and has said her advocacy centers on justice and dignity for all people regardless of faith or ethnicity, opposing unconditional U.S. backing for allied governments.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "civlib": {
+      "text": "Tlaib supports descheduling cannabis and expunging convictions under the MORE Act, opposes the federal death penalty, and has defended boycotts as protected free speech.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "central": {
+      "text": "She favors national standards and federal programs including Medicare for All, federal education standards, and nationwide voting-access legislation.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "popul": {
+      "text": "Tlaib frequently criticizes both major-party establishments and \"corporate-backed Democratic obstructionists,\" breaking with House Democratic leadership on major bills and challenging both the Trump and Biden administrations.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "climate": {
+      "text": "She backs the Green New Deal, phasing out fossil fuels, expanding wind and solar power, and maintaining EPA greenhouse-gas and methane regulations.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "trad": {
+      "text": "Her backing for the Equal Rights Amendment, abortion rights, cannabis legalization, and overhauling policing and immigration enforcement points to a sharp break with traditional social institutions.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Tlaib supports abolishing ICE, replacing private health insurance with Medicare for All, and dismantling rather than reforming policing, favoring sweeping structural change over incremental legislation.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "demo": {
+      "text": "She sponsored legislation to expand voter registration and ballot access, make Election Day a federal holiday, grant Washington, D.C. statehood, overturn Citizens United, and curb presidential power.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "corp": {
+      "text": "Tlaib opposes corporate tax breaks and corporate campaign donations, supports corporate transparency mandates, and blames corporate-backed lawmakers for blocking social legislation.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "expert": {
+      "text": "Her anti-establishment challenges to bipartisan economic and foreign-policy consensus suggest skepticism toward policy elites, though her voting record backs EPA environmental standards.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "She sponsored legislation banning religion-based immigration restrictions, opposed the Laken Riley Act, and framed her work around equal rights and dignity for people of every faith and ethnicity.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    }
+  },
+  "elsayed": {
+    "redist": {
+      "text": "El-Sayed supports eliminating corporate tax breaks, regulating and taxing billionaires to fund public infrastructure, and scrapping the Social Security payroll tax cap so high earners pay more.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "reg": {
+      "text": "In 2026 he proposed federal regulation of artificial intelligence and pausing new data centers until safeguards are in place, alongside tougher environmental enforcement and stronger anti-monopoly rules.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "owner": {
+      "text": "El-Sayed has described himself as \"a capitalist who understands how capitalism works\" rather than a socialist, while advocating a government-run single-payer health insurance system and removing profit motives from public education.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "welfare": {
+      "text": "Medicare for All is a centerpiece of his platform, and he co-authored a book on single-payer health care. As Wayne County health director, he launched a program to buy and erase residents' medical debt.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "labor": {
+      "text": "A former member of SEIU, AFT, UAW and the National Writers Union, El-Sayed backs the Protecting the Right to Organize Act and argues stronger unions are needed to protect workers as artificial intelligence expands.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "protect": {
+      "text": "He has criticized free-trade agreements as favoring elites over workers, though in 2026 he also argued that broad tariffs had hurt American manufacturers and workers.",
+      "source": "https://www.ontheissues.org/Senate/Abdul_El-Sayed.htm"
+    },
+    "immig": {
+      "text": "El-Sayed favors abolishing ICE, calling the agency \"corrupted at its soul,\" while supporting border law enforcement alongside a clear pathway to citizenship for undocumented immigrants.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "lgbt": {
+      "text": "He expressed comprehensive support for LGBTQ+ rights in both his 2018 gubernatorial and 2026 Senate campaigns, including affirming transgender rights in a November 2026 interview.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "abort": {
+      "text": "El-Sayed supports abortion rights and Planned Parenthood as part of his reproductive health care platform.",
+      "source": "https://www.ontheissues.org/Senate/Abdul_El-Sayed.htm"
+    },
+    "race": {
+      "text": "He has championed environmental justice on lead exposure, argued that diverse families should inspire a more representative government, and campaigned on equal rights regardless of skin color or faith.",
+      "source": "https://www.ontheissues.org/Senate/Abdul_El-Sayed.htm"
+    },
+    "relig": {
+      "text": "El-Sayed supports strict separation of church and state alongside First Amendment religious freedom protections for Jewish, Muslim, Christian and other Americans.",
+      "source": "https://www.ontheissues.org/Senate/Abdul_El-Sayed.htm"
+    },
+    "hawk": {
+      "text": "He generally opposes U.S. military aid abroad, called the 2026 Iran war illegal, opposed U.S. intervention to overthrow Iran's government, and urged halting unilateral military funding to Israel.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "multi": {
+      "text": "El-Sayed defended U.S. military aid to Ukraine as \"enforcing the rules of the rules-based international order in accordance with our allies\" through multinational institutions, and praised the Iran nuclear agreement.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "nation": {
+      "text": "He emphasizes international human rights, rules-based cooperation with allies, and speaking out against abuses such as China's persecution of Uyghurs, while arguing U.S. tax dollars should be invested at home rather than in foreign wars.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "civlib": {
+      "text": "El-Sayed defends First Amendment constitutional protections, backs ending marijuana prohibition, and argues immigration enforcement must remain consistent with constitutional rights.",
+      "source": "https://www.ontheissues.org/Senate/Abdul_El-Sayed.htm"
+    },
+    "central": {
+      "text": "He favors national programs such as Medicare for All and federal safeguards on artificial intelligence, while in 2018 also supporting repeal of state laws preempting local rent control and municipal taxes.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "popul": {
+      "text": "Running as an economic populist backed by Bernie Sanders, he refuses corporate PAC money and defeated an establishment-backed opponent in the 2026 Michigan Democratic Senate primary.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "climate": {
+      "text": "El-Sayed called for 100% renewable energy in Michigan by 2030, opposed higher refinery sulfur dioxide emissions as Detroit's health director, and installed air-quality monitors across Wayne County.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "trad": {
+      "text": "His backing for LGBTQ+ and transgender rights, abortion access, and cannabis legalization reflects a progressive outlook on social norms rather than traditionalism.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed",
+      "inferred": true
+    },
+    "radical": {
+      "text": "He campaigns on ambitious reforms such as Medicare for All and abolishing ICE, while working inside the Democratic Party and proposing to rebrand single-payer coverage as \"TrumpCare for All\" to win bipartisan backing.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "demo": {
+      "text": "El-Sayed calls voting a fundamental right, condemns authoritarian rule in Russia, Egypt and Iran, and argues democratic principles must take precedence over ethno-national identity.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "corp": {
+      "text": "He pledges to reject PAC donations, campaigns on getting corporate and special-interest money out of politics, and calls for stronger anti-monopoly enforcement and ending corporate tax breaks.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "expert": {
+      "text": "A physician and Oxford-trained epidemiologist who taught at Columbia University and led the Detroit and Wayne County health departments, El-Sayed anchors his platform in public health research and regulatory expertise.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "ethno": {
+      "text": "He has stated \"I don't believe in ethnostates\" and rejected attacks on his own Muslim background, arguing equal American rights apply regardless of race, heritage or faith.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    }
+  },
+  "talarico": {
+    "redist": {
+      "text": "Talarico proposes repealing tax cuts for the top 1%, raising the corporate tax rate, closing carried-interest and billionaire tax loopholes, and lifting the Social Security payroll tax cap above $400,000.",
+      "source": "https://www.texastribune.org/2026/02/04/on-the-issues-a-qa-with-the-texas-democrats-running-for-u-s-senate"
+    },
+    "reg": {
+      "text": "He favors aggressive antitrust enforcement, AI safeguards, and rules requiring data centers to cover their own grid costs, while also proposing to cut regulations on home building and reduce fees for new small businesses.",
+      "source": "https://en.wikipedia.org/wiki/James_Talarico"
+    },
+    "owner": {
+      "text": "Talarico emphasizes expanding credit and support for small businesses, lowering barriers for new competitors, and offering a public health-insurance buy-in alongside private insurers rather than nationalizing industry.",
+      "source": "https://jamestalarico.com/issue/labor-business"
+    },
+    "welfare": {
+      "text": "He backs \"Medicare for Y'all,\" a public health insurance option open to any American, alongside universal childcare, paid family leave, and an expanded Child Tax Credit.",
+      "source": "https://www.texastribune.org/2026/02/04/on-the-issues-a-qa-with-the-texas-democrats-running-for-u-s-senate"
+    },
+    "labor": {
+      "text": "Talarico supports the PRO Act, a $15 federal minimum wage, and expanded overtime protections, and has joined picket lines with striking workers in Texas.",
+      "source": "https://jamestalarico.com/issue/labor-business"
+    },
+    "immig": {
+      "text": "Describing the border as a \"front porch\" needing both a welcome mat and a lock on the door, he backs the bipartisan Dignity Act, pairing border barriers and targeted deportation of violent offenders with legal pathways for Dreamers and long-term residents.",
+      "source": "https://jamestalarico.com/issue/immigration-border-security"
+    },
+    "lgbt": {
+      "text": "Talarico backs the Equality Act and marriage equality and voted against Texas restrictions on transgender youth, though in 2026 he said he opposed transgender athletes in girls' sports if safety or fairness is affected and supported banning gender-affirming surgery for minors.",
+      "source": "https://www.texastribune.org/2026/09/22/james-talarico-trans-climate-policy-changes-election-2026"
+    },
+    "abort": {
+      "text": "He supports codifying Roe v. Wade into federal law and introduced Texas constitutional amendments to bar legislative restrictions on abortion and related health care.",
+      "source": "https://en.wikipedia.org/wiki/James_Talarico"
+    },
+    "relig": {
+      "text": "A Presbyterian seminarian, Talarico says Christian social teaching motivates his politics and economic views, while fiercely opposing Christian nationalism and state laws placing the Ten Commandments or chaplains in public schools.",
+      "source": "https://en.wikipedia.org/wiki/James_Talarico"
+    },
+    "guns": {
+      "text": "He opposed permitless carry in Texas and backs universal background checks, safe-storage laws, and raising the purchase age for certain semiautomatic rifles, while framing those steps as compatible with the Second Amendment.",
+      "source": "https://jamestalarico.com/issue/public-safety-justice"
+    },
+    "hawk": {
+      "text": "Talarico criticized the 2026 Iran war with the slogan \"No more forever wars\" and wants to halt offensive weapons sales to Israel, while supporting defensive Iron Dome aid and continued U.S. assistance to Ukraine.",
+      "source": "https://jamestalarico.com/issue/foreign-policy"
+    },
+    "multi": {
+      "text": "He calls for deepening cooperation with NATO, the European Union and other allies, restoring State Department and USAID funding, and working with European partners to defend Ukraine.",
+      "source": "https://jamestalarico.com/issue/foreign-policy"
+    },
+    "popul": {
+      "text": "Talarico describes America's core divide as \"not left versus right, but top versus bottom,\" campaigning against billionaire mega-donors while touting bipartisan dealmaking in the Texas House.",
+      "source": "https://www.texastribune.org/2026/09/22/james-talarico-trans-climate-policy-changes-election-2026"
+    },
+    "climate": {
+      "text": "He introduced the 2021 Texas Climate Action Act to cut carbon emissions and backs federal clean-energy tax credits, while campaigning in 2026 on an \"all-of-the-above\" strategy that protects Texas oil and gas alongside renewables.",
+      "source": "https://www.texastribune.org/2026/09/22/james-talarico-trans-climate-policy-changes-election-2026"
+    },
+    "trad": {
+      "text": "He invokes Christian scripture and family-support policies such as paid leave and childcare while backing abortion rights, marriage equality, and adult marijuana legalization.",
+      "source": "https://jamestalarico.com/issue/freedom-family-faith"
+    },
+    "radical": {
+      "text": "Talarico's voting record placed him near the middle of Texas House Democrats, and he highlights passing 60 bipartisan bills and working across the aisle rather than pursuing radical upheaval.",
+      "source": "https://www.texastribune.org/2026/09/22/james-talarico-trans-climate-policy-changes-election-2026"
+    },
+    "demo": {
+      "text": "He supports banning partisan gerrymandering, overturning Citizens United, setting congressional and Supreme Court term limits, and replacing the current Senate filibuster with a talking filibuster to pass voting-rights legislation.",
+      "source": "https://en.wikipedia.org/wiki/James_Talarico"
+    },
+    "corp": {
+      "text": "Talarico refuses corporate PAC contributions, favors breaking up vertically integrated health care firms, and backs higher corporate taxes and ending tax exemptions for large data centers.",
+      "source": "https://en.wikipedia.org/wiki/James_Talarico"
+    },
+    "ethno": {
+      "text": "He denounces Christian nationalism as \"a cancer on our religion\" and calls for a pluralistic democracy in which every person is free regardless of race, religion, gender or sexual orientation.",
+      "source": "https://jamestalarico.com/issue/freedom-family-faith"
+    }
+  },
+  "golden": {
+    "redist": {
+      "text": "Golden opposed eliminating the $10,000 SALT deduction cap as a \"tax break for millionaires\" and voted against Biden's student loan cancellation plan as a regressive transfer, while voting for the Inflation Reduction Act.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "welfare": {
+      "text": "He was the only House Democrat to vote against the Build Back Better Act and opposed the 2021 American Rescue Plan, while supporting the Affordable Care Act, Social Security, and Medicare drug-price negotiation.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "labor": {
+      "text": "Golden champions the PRO Act, authored the bipartisan Protect America's Workforce Act to restore collective bargaining for federal employees, and backed legislation helping unions secure first contracts.",
+      "source": "https://golden.house.gov/issues/workers-unions"
+    },
+    "protect": {
+      "text": "He introduced legislation for a 10% universal tariff on all imports, voted against the USMCA trade deal, and defended tariffs against House Democrats to shift the U.S. economy toward domestic production.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "immig": {
+      "text": "Golden broke with most Democrats to vote for the Laken Riley Act, DHS and ICE funding, and against the Farm Workforce Modernization Act, while supporting DACA protections through the American Dream and Promise Act.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "lgbt": {
+      "text": "A member of the Congressional Equality Caucus, he voted for the Respect for Marriage Act and the Equality Act, while also backing a defense policy bill barring Pentagon funding for gender-affirming surgeries.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "abort": {
+      "text": "Golden has maintained a consistent pro-choice voting record in the House, earning a 100% rating from Reproductive Freedom for All and an F grade from the anti-abortion Susan B. Anthony List.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "guns": {
+      "text": "After long opposing expanded background checks and voting against a 2022 assault weapons ban, Golden reversed course following the 2023 Lewiston shootings in his hometown and called for a federal assault weapons ban.",
+      "source": "https://www.cnn.com/2023/10/26/politics/jared-golden-assault-weapons-ban-lewiston"
+    },
+    "popul": {
+      "text": "Describing himself as an independent \"progressive conservative,\" he skipped Democratic caucus meetings for years and criticized a \"neoliberal economic agenda\" he said favored large corporations and Wall Street over working families.",
+      "source": "https://golden.house.gov/issues/workers-unions"
+    },
+    "radical": {
+      "text": "A member of the Blue Dog Coalition and Problem Solvers Caucus, Golden opposed Build Back Better and voted in 2026 for a resolution denouncing socialism, favoring bipartisan, incremental legislation.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "corp": {
+      "text": "He argues that decades of neoliberal policy benefited large corporations over local communities, backed Medicare drug-price negotiation, and co-sponsored legislation restricting corporate delays in union bargaining.",
+      "source": "https://golden.house.gov/issues/workers-unions"
+    }
+  },
+  "colby": {
+    "hawk": {
+      "text": "Colby advocates a \"strategy of denial\" shifting U.S. military resources toward Asia to deter or defeat a Chinese takeover of Taiwan, while favoring reduced U.S. military involvement in Europe and the Middle East.",
+      "source": "https://en.wikipedia.org/wiki/Elbridge_Colby"
+    },
+    "multi": {
+      "text": "He opposes Ukrainian membership in NATO, argues European allies should bear primary responsibility for deterring Russia, and pressed for a Pentagon review of the AUKUS pact while urging allies to raise defense spending.",
+      "source": "https://en.wikipedia.org/wiki/Elbridge_Colby"
+    },
+    "nation": {
+      "text": "Identifying as a realist, Colby prioritizes core American national interests—above all preventing Chinese hegemony in Asia—over open-ended ideological commitments or policing secondary regions.",
+      "source": "https://en.wikipedia.org/wiki/Elbridge_Colby"
+    }
+  },
+  "rufo": {
+    "redist": {
+      "text": "In 2017 Rufo joined a successful lawsuit blocking Seattle from imposing a 2.25% local income tax on high earners, and he praises the Reagan-era free-market revolution against \"socialist economics.\"",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
+    },
+    "reg": {
+      "text": "A senior fellow at the free-market Manhattan Institute, Rufo praises Reagan-era market economics and opposes progressive municipal mandates, though he backs using state authority to reshape public universities and schools.",
+      "source": "https://christopherrufo.com/about",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Rufo favors privatizing education through \"universal school choice\" and defends free-market capitalism against what he calls socialist economics.",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
+    },
+    "welfare": {
+      "text": "Drawing on his urban reporting and his paper on Seattle's homelessness policy, Rufo argues that poverty stems largely from social and familial dynamics rather than insufficient public programs and criticizes the \"homeless-industrial complex.\"",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
+    },
+    "immig": {
+      "text": "Rufo argues that the scale and speed of recent migration strain local housing, schools and assimilation, calling for tighter limits and selecting newcomers based on skills, language proficiency and cultural compatibility.",
+      "source": "https://www.city-journal.org/article/the-real-questions-of-the-immigration-debate"
+    },
+    "lgbt": {
+      "text": "He campaigned against \"gender ideology\" in schools, supported Florida's Parental Rights in Education Act restricting classroom discussion of LGBTQ topics, and backed state retaliation against Disney over the law.",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
+    },
+    "race": {
+      "text": "Rufo led the conservative campaign against critical race theory and DEI programs in government and universities, arguing for \"colorblind equality\" in place of race-conscious remedies.",
+      "source": "https://www.pbs.org/newshour/show/conservative-activist-christopher-rufo-on-his-push-to-scrutinize-higher-education"
+    },
+    "police": {
+      "text": "He characterizes progressive urban policies as enabling crime, addiction and street disorder, advocating tougher public-order enforcement in American cities.",
+      "source": "https://christopherrufo.com/about"
+    },
+    "hawk": {
+      "text": "Rufo's public work focuses primarily on domestic cultural and urban policy, though his alignment with conservative nationalism suggests a pragmatic, interest-based view of American power abroad.",
+      "source": "https://christopherrufo.com/about",
+      "inferred": true
+    },
+    "nation": {
+      "text": "A speaker at the National Conservatism Conference, Rufo defends national cultural assimilation against multiculturalism and argues that immigration policy should protect American traditions and native-born citizens' quality of life.",
+      "source": "https://www.city-journal.org/article/the-real-questions-of-the-immigration-debate"
+    },
+    "popul": {
+      "text": "He frames his activism as pitting ordinary citizens against an entrenched \"bureaucratic class\" and left-wing elite in universities, government agencies and legacy media.",
+      "source": "https://christopherrufo.com/about"
+    },
+    "trad": {
+      "text": "Rufo advocates a \"family-oriented society\" and restoring the classical liberal arts in higher education, opposing progressive shifts in gender norms and public-school pedagogy.",
+      "source": "https://christopherrufo.com/about"
+    },
+    "radical": {
+      "text": "Rather than seeking incremental accommodation, Rufo states his mission is to \"overthrow the left-wing ideological regime\" through aggressive institutional takeovers such as the overhaul of New College of Florida.",
+      "source": "https://christopherrufo.com/about"
+    },
+    "demo": {
+      "text": "He backs aggressive use of executive power—such as threatening federal funding cuts to compel changes at elite universities—while working through state legislatures, school boards and presidential orders.",
+      "source": "https://www.pbs.org/newshour/show/conservative-activist-christopher-rufo-on-his-push-to-scrutinize-higher-education"
+    },
+    "speech": {
+      "text": "Rufo argues that dismantling DEI policies expands viewpoint diversity on campuses, while also backing state laws and executive actions restricting how public schools and universities teach race and gender.",
+      "source": "https://www.pbs.org/newshour/show/conservative-activist-christopher-rufo-on-his-push-to-scrutinize-higher-education"
+    },
+    "expert": {
+      "text": "He routinely challenges universities, education specialists and legacy media as ideologically captured, stating that achieving universal school choice requires building \"universal public school distrust.\"",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
+    },
+    "ethno": {
+      "text": "Rufo endorses \"colorblind equality\" in a \"complex and multiracial society\" grounded in founding principles, though he also emphasizes cultural compatibility in immigration and drew criticism in 2026 for a podcast titled \"The Indian Question.\"",
+      "source": "https://www.pbs.org/newshour/show/conservative-activist-christopher-rufo-on-his-push-to-scrutinize-higher-education"
+    }
+  },
+  "yarvin": {
+    "redist": {
+      "text": "Influenced by Ludwig von Mises, Murray Rothbard and Silicon Valley libertarianism, Yarvin's market-oriented neocameralist model favors low state intervention in private economic life over progressive redistribution.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Yarvin has cited Peter Thiel's critique of expanding welfare constituencies as incompatible with freedom and has proposed replacing public welfare programs with private alternatives.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin"
+    },
+    "immig": {
+      "text": "In a 2025 Stimson Center interview, Yarvin spoke approvingly of European governments reversing mass migration and pursuing mass deportation once freed from U.S. liberal pressure.",
+      "source": "https://www.stimson.org/2025/curtis-yarvin-part-2-the-empire-of-love/"
+    },
+    "race": {
+      "text": "Yarvin rejects \"blank slate\" theories of human equality, has argued that racial groups differ in average skill sets and intelligence, and has harshly criticized U.S. civil rights programs.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "police": {
+      "text": "He considers the United States soft on crime and praises El Salvador's President Nayib Bukele, arguing that mass arrests and curtailing due process are worthwhile if they restore street order.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "hawk": {
+      "text": "Yarvin opposes American military interventions abroad, praising the U.S. withdrawal from Afghanistan, urging Washington to stay out of foreign conflicts such as Israel–Iran, and calling to close overseas bases.",
+      "source": "https://www.stimson.org/2025/curtis-yarvin-part-2-the-empire-of-love/"
+    },
+    "multi": {
+      "text": "He advocates withdrawing from the United Nations, shuttering U.S. embassies, and immediately dismantling NATO and the transatlantic alliance to end what he calls the \"Empire of Love.\"",
+      "source": "https://www.stimson.org/2025/curtis-yarvin-part-2-the-empire-of-love/"
+    },
+    "civlib": {
+      "text": "While socially permissive on some private matters, Yarvin rejects constitutional rights and due process as constraints on sovereign power, defending Bukele-style mass detentions and calling to shut down institutions like Harvard and The New York Times.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "central": {
+      "text": "Yarvin argues that sovereignty should be concentrated in a single accountable executive—a \"CEO-monarch\" with total authority—rather than divided across checks, balances and state governments.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "popul": {
+      "text": "He fiercely attacks established academic and media elites (\"the Cathedral\"), yet explicitly favors aristocratic hierarchy over popular rule and has scorned measures that chase \"populist wins\" at the expense of elite competence.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "climate": {
+      "text": "Yarvin has embraced heterodox, skeptical positions on global warming alongside his broader rejection of mainstream academic and media consensus.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin"
+    },
+    "radical": {
+      "text": "He rejects gradual reform in favor of a complete \"reboot\" of the U.S. government, coining \"RAGE\" (Retire All Government Employees) and urging a president to seize absolute power and replace the constitutional system.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "demo": {
+      "text": "Yarvin calls American democracy a failed experiment, told The New York Times \"I don't believe in voting at all,\" and advocates replacing representative government with a corporate-style monarchy.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "expert": {
+      "text": "He coins the term \"the Cathedral\" to dismiss universities, the civil service and mainstream journalism as an ideological priesthood enforcing progressive orthodoxy rather than neutral expertise.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin"
+    }
+  },
+  "deneen": {
+    "redist": {
+      "text": "Deneen criticizes rising economic inequality under liberalism and supports tax benefits and subsidies for families, especially larger families, alongside public investments aimed at working-class stability.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "reg": {
+      "text": "In Regime Change and debates with libertarians, he argues that corporations have civic, consumer and environmental obligations and supports state intervention to curb market forces that erode local communities.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "welfare": {
+      "text": "He supports pro-family economic policies including family subsidies, tax credits for households with children, and expanded vocational training to bolster working-class households.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "labor": {
+      "text": "Deneen advocates giving workers greater economic voice, including putting wage earners on corporate boards and shifting public support toward vocational trades and domestic manufacturing jobs.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "protect": {
+      "text": "In Regime Change he endorses tariffs and industrial subsidies to rebuild domestic manufacturing and protect working-class communities from globalized markets.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "immig": {
+      "text": "Deneen favors stricter immigration enforcement, proposing to prosecute employers who hire undocumented immigrants in order to protect domestic workers and local communities.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "lgbt": {
+      "text": "He calls for a return to traditional views of marriage, family and sexual identity, arguing that liberal individualism and sexual autonomy have undermined social stability.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "abort": {
+      "text": "A Catholic communitarian who joined the advisory board of the pro-life American Solidarity Party, Deneen's postliberal Catholic framework strongly opposes abortion rights.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen",
+      "inferred": true
+    },
+    "race": {
+      "text": "Deneen criticizes progressive discourses centered on race and gender as insular fixations of the managerial class and complains of ethnic studies eclipsing theology in higher education.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "relig": {
+      "text": "He calls for renewing Christianity in American public life, proposing measures such as public prayer and closing businesses on Christian holidays to restore a shared moral order.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "nation": {
+      "text": "While warning against overly centralized nationalism, Deneen has spoken at the National Conservatism Conference and argues the nation should defend its constitutive local communities against globalizing forces.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "central": {
+      "text": "A co-founder of the localist journal Front Porch Republic, he advocates decentralizing federal agencies out of Washington and strengthening local communities, even while proposing national policies to reshape elite institutions.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "popul": {
+      "text": "Deneen frames modern politics as a conflict between a culturally conservative working-class \"many\" and a corrupt, rootless liberal managerial \"few,\" calling for \"aristopopulism\" to replace the ruling class.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "trad": {
+      "text": "In Why Liberalism Failed and Regime Change, Deneen argues that liberalism hollowed out family, church, place and inherited custom, making the restoration of traditional Christian and communal norms his central goal.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "radical": {
+      "text": "He calls for peaceful \"regime change\" to overthrow the liberal ruling class through the \"raw assertion of political power,\" though critics note many of his concrete proposals work within existing constitutional forms.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "demo": {
+      "text": "Deneen explicitly rejects liberal democratic pluralism in favor of a postliberal \"mixed regime\" guided by a self-conscious conservative elite (\"aristoi\") that promotes a substantive common good.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "corp": {
+      "text": "He is suspicious of concentrated corporate power and wealth, arguing that unchecked capitalism erodes tight-knit communities and that corporations owe greater civic and social obligations.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "speech": {
+      "text": "In Regime Change he supports banning pornography, shaming media outlets that promote \"transgression and libertinism,\" and conditioning public university funding on respect for traditional social norms.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "expert": {
+      "text": "Deneen portrays modern universities and the credentialed \"managerial class\" as architects of a \"tyrannical liberalism,\" urging sharply reduced university enrollment and redirecting funding toward vocational training.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    }
+  },
+  "vermeule": {
+    "reg": {
+      "text": "An administrative law scholar who co-authored Law & Leviathan defending the regulatory state, Vermeule argues for a robust administrative apparatus exercising broad discretion to secure public health, safety and the common good.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "immig": {
+      "text": "As a Catholic integralist oriented toward a universal Church rather than secular ethno-nationalism, his framework differs from nativist restrictionism, though he treats state borders and thick civic integration as subject to the common good.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Vermeule's Catholic integralism and common-good constitutionalism reject liberal sexual-autonomy jurisprudence in favor of a legal order enforcing traditional Christian morality on marriage and family.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "abort": {
+      "text": "Under common-good constitutionalism, Vermeule rejects liberal individual-autonomy rights and calls for courts and lawmakers to read natural-law moral principles protecting unborn life into the constitutional order.",
+      "source": "https://en.wikipedia.org/wiki/Common_Good_Constitutionalism",
+      "inferred": true
+    },
+    "relig": {
+      "text": "A convert to Catholicism and leading theorist of integralism, Vermeule advocates a political and legal order oriented toward the primacy of the Catholic faith and natural law, with a candid willingness to \"legislate morality.\"",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "nation": {
+      "text": "Vermeule's integralism subordinates temporal political authority to the universal spiritual authority of the Catholic Church rather than treating the secular nation-state as an ultimate end.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "civlib": {
+      "text": "He argues that the aim of constitutionalism is \"certainly not to maximize individual autonomy or to minimize the abuse of power\" but to ensure rulers have strong authority to direct subjects toward the common good, even coercively.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "central": {
+      "text": "Rejecting localist retreat, Vermeule calls on postliberal actors to occupy the \"commanding heights of the administrative state\" and wield the powerful national bureaucracy created by liberalism for substantive moral ends.",
+      "source": "https://americanaffairsjournal.org/2018/02/integration-from-within/"
+    },
+    "trad": {
+      "text": "He seeks to recover the classical natural-law tradition of Thomas Aquinas, emphasizing respect for hierarchy, authority, family solidarity and inherited moral truth over modern liberal individualism.",
+      "source": "https://en.wikipedia.org/wiki/Common_Good_Constitutionalism"
+    },
+    "radical": {
+      "text": "Vermeule urges abandoning conservative originalism and transforming the liberal state \"from within\" into a nonliberal integralist regime rather than preserving the postwar constitutional consensus.",
+      "source": "https://americanaffairsjournal.org/2018/02/integration-from-within/"
+    },
+    "demo": {
+      "text": "He is skeptical of liberal democratic pluralism and judicial checks on executive authority, contending that rulers may exercise paternalistic authority for subjects' good even against subjects' own stated preferences.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "speech": {
+      "text": "Vermeule rejects libertarian free-speech absolutism as incompatible with the common good and has argued that postliberal institutions should root out liberal orthodoxy through rhetoric, norm-shaping and legal strictures.",
+      "source": "https://americanaffairsjournal.org/2018/02/integration-from-within/"
+    },
+    "expert": {
+      "text": "Unlike many conservatives hostile to bureaucracy, Vermeule has long defended agency expertise, judicial deference to administrators, and institutional competence in governance.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    }
+  },
+  "ahmari": {
+    "redist": {
+      "text": "In Tyranny, Inc. and interviews, Ahmari criticizes \"obscene disparities\" of wealth and praises the New Deal and European social democracy for rebalancing power between the asset-rich and working people.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "reg": {
+      "text": "He advocates strong workplace regulations, limits on forced corporate arbitration, curbs on private equity abuses, and government intervention to regulate social media platforms.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "owner": {
+      "text": "Ahmari rejects Marxist socialism and acknowledges capitalism's productivity, while arguing for a regulated \"political-exchange capitalism\" modeled on the New Deal and social democracy rather than laissez-faire.",
+      "source": "https://www.wbur.org/onpoint/2024/12/11/ahmari-conservative-labor-union-workers-politics"
+    },
+    "welfare": {
+      "text": "Calling himself a \"pro-life New Dealer,\" he praises protecting Social Security and social entitlements against libertarian cuts and argues a decent society should provide essential services without predatory fees.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "labor": {
+      "text": "Ahmari urges conservatives to embrace labor unions, a higher minimum wage and a heavily unionized labor market, calling organized labor \"a profoundly decent, humane force\" that counterbalances corporate power.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "protect": {
+      "text": "He broke with Wall Street Journal free-trade orthodoxy after 2016, blaming neoliberal globalization and the \"China shock\" for hollowing out American manufacturing and fueling working-class decline.",
+      "source": "https://www.wbur.org/onpoint/2024/12/11/ahmari-conservative-labor-union-workers-politics"
+    },
+    "immig": {
+      "text": "Aligned with the post-2016 populist right, Ahmari supports using state sovereignty and border enforcement to shield domestic workers and social cohesion from transnational flows.",
+      "source": "https://firstthings.com/against-david-french-ism",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "In \"Against David French-ism,\" Ahmari denounced children's drag-queen library events and progressive gender norms, rejecting accommodation with what he called \"libertine\" sexual autonomy.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    },
+    "abort": {
+      "text": "A convert to Roman Catholicism, Ahmari is staunchly pro-life and co-drafted a 2019 First Things manifesto rebuking conservatives willing to compromise on \"the dignity of every unborn life.\"",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "race": {
+      "text": "He criticized identity politics in The New Philistines, mocked progressive diversity workshops as condescending, and has also attacked \"the weird racial right\" and online white-identitarian figures.",
+      "source": "https://www.wbur.org/onpoint/2024/12/11/ahmari-conservative-labor-union-workers-politics"
+    },
+    "relig": {
+      "text": "Ahmari argues that conservatives should use public power to reorder the public square toward traditional Christian morality and the \"Highest Good\" rather than accepting secular neutrality.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    },
+    "hawk": {
+      "text": "After abandoning his earlier neoconservatism, Ahmari became a vocal critic of U.S. military interventionism, attacking the 2026 Iran war and Defense Secretary Pete Hegseth as a betrayal of MAGA's antiwar promise.",
+      "source": "https://unherd.com/newsroom/pete-hegseth-embodies-magas-foreign-policy-betrayal/"
+    },
+    "nation": {
+      "text": "He defends the sovereign political community as a necessary shield against transnational market and cultural forces, praising Trump's instinct to protect citizens from globalized disruption.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    },
+    "central": {
+      "text": "Ahmari rejects conservative libertarian \"horror of the state,\" arguing that national public power must be used actively to regulate markets, curb corporate coercion and uphold moral order.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    },
+    "popul": {
+      "text": "He backs working-class populism against \"failed elites\" in both parties, co-founded Compact to bridge anti-establishment left and right voices, and argued Trump alone offered a chance to chasten ruling elites.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "trad": {
+      "text": "Author of The Unbroken Thread: Discovering the Wisdom of Tradition in an Age of Chaos, Ahmari defines conservatism as a commitment to \"ordered continuity\" grounded in family, church and classical Christian ethics.",
+      "source": "https://www.wbur.org/onpoint/2024/12/11/ahmari-conservative-labor-union-workers-politics"
+    },
+    "radical": {
+      "text": "While rejecting revolutionary \"year zero\" disruption, he calls for breaking decisively with the pre-2016 conservative consensus and fighting the culture war to defeat opponents' institutions.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    },
+    "demo": {
+      "text": "He has supported Viktor Orbán's illiberal conservatism and argued that politics is a realm of \"war and enmity\" where conservatives should use state power to enforce their moral order rather than defer to liberal neutrality.",
+      "source": "https://en.wikipedia.org/wiki/Sohrab_Ahmari"
+    },
+    "corp": {
+      "text": "In Tyranny, Inc., Ahmari indicts private equity firms, giant employers and corporate bankruptcy tactics for exercising \"private tyranny\" that strips working Americans of liberty and dignity.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "speech": {
+      "text": "He rejects David French's classical-liberal commitment to neutral free-speech norms, backing government regulation of social-media speech policies and public restrictions on pornography and drag events.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    }
   }
 }
