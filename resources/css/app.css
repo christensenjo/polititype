@@ -26,6 +26,9 @@ b { font-weight: var(--weight-semibold); }
 .app {
   position: relative; height: 100vh; height: 100dvh; overflow: hidden;
   --page-header-h: calc(var(--control-h-md) + 2 * var(--space-0-5) + 2 * var(--border-hairline));
+  /* One width for the floating header on every page, the same as Explore's panel under it: a third of the
+     screen, and never narrower than --size-explore-main. */
+  --page-header-w: max(var(--size-explore-main), calc(100vw / 3));
 }
 .app-main { position: absolute; inset: 0; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 /* The top row: the page header, with the logo. It sits above the page, or floats over the map (and Explore on wide
@@ -35,10 +38,13 @@ b { font-weight: var(--weight-semibold); }
 .app[data-page="map"] .app-top { position: absolute; top: 0; left: 0; right: 0; }
 .page-header {
   flex: none; display: flex; align-items: center; gap: var(--space-2); min-height: var(--page-header-h); padding: var(--space-0-5);
+  width: min(var(--page-header-w), 100%);
   background: var(--panel); border: var(--border-hairline) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-pop);
 }
 .page-header-sep { width: var(--border-hairline); height: var(--icon-md); background: var(--line); }
 .page-header .logo { padding: 0 var(--space-1) 0 var(--space-2); }
+/* The theme switch closes the row at the header's right edge. */
+.page-header > .page-header-sep:last-of-type { margin-left: auto; }
 /* The map's sidebar and the panels' reopen buttons start below the header. */
 .app { --sidebar-top: calc(2 * var(--panel-gap) + var(--page-header-h)); }
 .sidebar-tools { display: flex; align-items: center; gap: var(--space-1); margin-right: calc(-1 * var(--space-2)); }
@@ -230,15 +236,20 @@ b { font-weight: var(--weight-semibold); }
 .explore[data-layout="columns"] .explore-profile { left: var(--panel-gap); width: var(--size-explore-profile); }
 .explore[data-layout="columns"] .explore-chat { left: calc(2 * var(--panel-gap) + var(--size-explore-profile)); width: var(--size-explore-chat); }
 .explore[data-layout="guided"] .explore-main {
-  left: var(--panel-gap); width: clamp(var(--size-explore-main), calc(100vw / 3), var(--size-explore-main-max));
+  left: var(--panel-gap); width: var(--page-header-w);
   display: flex; flex-direction: column;
 }
 /* The Guided / Manual switch stays in reach while the panel scrolls. */
-.explore-main-head { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-5); background: var(--panel); border-bottom: var(--border-hairline) solid var(--line); }
-.explore-main .explore-chat-body { padding-top: var(--space-4); width: 100%; max-width: none; }
+.explore-main-head { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
+  /* Its edges line up with the conversation's column, which is centred once the panel is wider than it. */
+  padding: var(--space-2) max(var(--space-5), calc((100% - var(--measure-prose)) / 2 + var(--space-5))); background: var(--panel); border-bottom: var(--border-hairline) solid var(--line); }
+/* The panel grows with the screen, a third of it at least; the conversation keeps a comfortable line length inside. */
+.explore-main .explore-chat-body { padding-top: var(--space-4); width: 100%; max-width: var(--measure-prose); }
 /* Guided fills the panel: the title on top, white space, then the way in, the message box and the key at the bottom. */
 .explore-main .explore-chat-body.explore-guided { flex: 1 0 auto; }
 .explore-gap { flex: 1; min-height: var(--space-8); }
+/* Before the first message the way in sits in the middle of the empty chat. */
+.explore-empty { flex: 1; display: flex; align-items: center; justify-content: center; min-height: var(--space-8); padding: var(--space-6) 0; }
 .explore-guided > .explore-thread { flex: 1; }
 .explore-head-tools { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
 .explore-confidence { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
@@ -248,7 +259,9 @@ b { font-weight: var(--weight-semibold); }
 .explore-start > p { margin: 0; color: var(--muted); }
 .explore-start .ds-meta { margin: 0; }
 .explore-carousel { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; }
-.explore-carousel > p { flex: 1; max-width: 46ch; margin: 0; min-height: var(--control-h-sm); display: flex; align-items: center; justify-content: center; font-size: var(--text-base); line-height: var(--leading-relaxed); }
+.explore-carousel > p { flex: 1; max-width: 46ch; margin: 0; display: flex; align-items: center; justify-content: center; font-size: var(--text-base); line-height: var(--leading-relaxed);
+  /* Room for the longest example at the narrowest panel, so flipping never moves anything around it. */
+  min-height: 3lh; }
 .explore-msg p.explore-next { margin-top: var(--space-2); }
 .explore-ai-note { margin: var(--space-1) 0 0; font-size: var(--text-xs); line-height: var(--leading-snug); }
 .explore-remember { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
@@ -404,6 +417,8 @@ table.dims .dims-group th {
   .explore > .canvas { position: relative; inset: auto; order: 2; height: 60vh; height: 60dvh; flex: none; border-top: var(--border-hairline) solid var(--line); }
   .explore[data-layout] .explore-panel { position: static; width: auto; overflow: visible; border: 0; box-shadow: none; }
   .explore-gap { min-height: var(--space-4); }
+  .explore-empty { padding: var(--space-4) 0; }
+  .explore-carousel > p { min-height: 4lh; }
   .explore-chat { order: 1; }
   .explore-profile { order: 3; border-top: var(--border-hairline) solid var(--line); }
   .app[data-page="explore"] .app-top { position: static; }

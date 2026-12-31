@@ -19,19 +19,19 @@ const REPO_URL = 'https://github.com/christensenjo/polititype';
 
 /** Example questions to start from, one per axis. Only inspiration: the visitor answers in their own words. */
 const EXAMPLES: { axis: string; q: string }[] = [
-  { axis: 'redist', q: 'Should people with very high incomes pay a larger share in taxes?' },
-  { axis: 'welfare', q: 'Should the government guarantee health care for everyone?' },
-  { axis: 'protect', q: 'Should trade policy protect jobs at home even if prices rise?' },
-  { axis: 'immig', q: 'Should the US admit more immigrants, fewer, or about the same number?' },
-  { axis: 'hawk', q: 'When, if ever, should the US use military force abroad?' },
-  { axis: 'climate', q: 'How much should the country give up to slow climate change?' },
-  { axis: 'speech', q: 'Should online platforms remove more harmful content, or less?' },
-  { axis: 'guns', q: 'Do stricter gun laws make people safer, or take away a basic right?' },
-  { axis: 'expert', q: 'How much should policy follow what scientists and other experts recommend?' },
-  { axis: 'radical', q: 'Should political institutions change step by step, or be replaced entirely?' },
+  { axis: 'redist', q: 'How do you think the tax burden should be shared between people with high and low incomes?' },
+  { axis: 'welfare', q: 'What part, if any, should government play in making sure people can get health care?' },
+  { axis: 'protect', q: 'How do you weigh jobs at home against lower prices when you think about trade?' },
+  { axis: 'immig', q: 'What do you think the country’s approach to immigration should be, and why?' },
+  { axis: 'hawk', q: 'When, if ever, do you think the US should use military force abroad?' },
+  { axis: 'climate', q: 'How do you think the country should respond to climate change?' },
+  { axis: 'speech', q: 'How should online platforms handle speech that some people find harmful?' },
+  { axis: 'guns', q: 'What do you think the law should say about owning and carrying guns?' },
+  { axis: 'expert', q: 'How much weight do you give scientists and other experts when you form a view on policy?' },
+  { axis: 'radical', q: 'How much do you think the country’s political institutions need to change, and how fast?' },
 ];
 
-const AI_NOTE = 'AI responses are not affiliated with or endorsed by Polititype or the sources cited here. We’ve tried to build the Guide to be agnostic to ideologies and simply help you explore and understand your own political ideas. Like all AI, it can be biased and make mistakes. Take its answers with a grain of salt, and if you need to, you can';
+const AI_NOTE = 'AI responses are not affiliated with or endorsed by Polititype or the sources cited here. We’ve built the Guide to be agnostic to ideologies and simply help you explore and understand your own political ideas. But like all AI, it can be biased and make mistakes. Take its answers with a grain of salt, and if you need to, you can';
 
 type Tab = 'guided' | 'manual';
 
@@ -143,8 +143,7 @@ function Conversation({ session: s, onShowOnMap, onManual }: { session: ExploreS
   if (!s.liveReady) return s.keyLoaded ? <><div className="explore-gap" aria-hidden="true" /><KeySetup session={s} onManual={onManual} /></> : null;
   return (
     <>
-      {s.messages.length || s.pending || s.error ? <Thread session={s} /> : <div className="explore-gap" aria-hidden="true" />}
-      {s.messages.length === 0 && !s.pending && <ChatStart session={s} />}
+      {s.messages.length || s.pending || s.error ? <Thread session={s} /> : <div className="explore-empty"><ChatStart session={s} /></div>}
       {s.finished ? <Finished session={s} onShowOnMap={onShowOnMap} /> : <Composer session={s} />}
       {!s.operatorKey && <KeyBar session={s} />}
     </>
@@ -450,8 +449,8 @@ function Composer({ session: s }: { session: ExploreSession }) {
         <Button variant="primary" size="sm" disabled={s.pending || full || !text.trim()} onClick={() => submit(text)}>Send</Button>
       </div>
       <Meta className="explore-ai-note">{AI_NOTE} {canReset(s)
-        ? <Button variant="link" onClick={() => s.setAskReset(true)}>Start over</Button>
-        : 'Start over'}.</Meta>
+        ? <Button variant="link" onClick={() => s.setAskReset(true)}>start over</Button>
+        : 'start over'}.</Meta>
     </div>
   );
 }
