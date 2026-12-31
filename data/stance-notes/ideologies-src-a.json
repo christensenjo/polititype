@@ -432,5 +432,516 @@
       "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
       "inferred": true
     }
+  },
+  "far-left": {
+    "redist": {
+      "text": "On the socialist far left, the Socialist Party USA proposes steep income and estate taxes and a ceiling on the gap between the highest and lowest incomes.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "reg": {
+      "text": "For anti-capitalists on the far left, regulating markets alone leaves the system they oppose in place.",
+      "source": "https://en.wikipedia.org/wiki/Far-left_politics",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Socialist currents on the far left favor social ownership. That can mean state ownership or control by workers themselves.",
+      "source": "https://en.wikipedia.org/wiki/Socialism",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "One anti-capitalist program, DSA’s, treats housing, education and medical care as common goods rather than businesses.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "labor": {
+      "text": "The socialist wing emphasizes workers’ power to organize, strike and take a direct role in running their unions.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "protect": {
+      "text": "The Socialist Party USA opposes the US–Mexico–Canada trade agreement as part of a broader critique of market-led trade.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "immig": {
+      "text": "The Socialist Party USA advocates free movement across borders and unconditional amnesty for immigrants.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Socialist feminists in DSA link queer liberation with access to gender-affirming care and freedom of gender expression.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "abort": {
+      "text": "The Socialist Party USA calls for a constitutional right to free abortion on demand.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "race": {
+      "text": "DSA’s program connects present inequalities to slavery and colonialism and calls for reparations.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "relig": {
+      "text": "One socialist approach protects religious choice by separating church and state.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Support for gun rights also exists on the far left. The Socialist Party USA defends workers’ right to bear arms and favors community training.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "police": {
+      "text": "Police abolitionists in DSA want to move funding to public services and eventually replace police and prisons.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Anti-imperialism is a common far-left position, expressed in opposition to wars seen as extending the power of dominant countries.",
+      "source": "https://en.wikipedia.org/wiki/Far-left_politics"
+    },
+    "multi": {
+      "text": "The Socialist Party USA calls for dismantling NATO and opposes the IMF, World Bank and World Trade Organization.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Marxist internationalism puts solidarity between workers in different countries ahead of national divisions.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_politics",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Anarchists oppose coercive state power, while some revolutionary Marxists defend a period of class rule after a revolution. That divide matters for individual liberties.",
+      "source": "https://en.wikipedia.org/wiki/Far-left_politics"
+    },
+    "central": {
+      "text": "The far left includes both anarchists who reject state authority and Marxists who see a role for a revolutionary state.",
+      "source": "https://en.wikipedia.org/wiki/Far-left_politics",
+      "inferred": true
+    },
+    "popul": {
+      "text": "DSA presents political conflict as a struggle between workers and a wealthy class that influences both major parties.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "climate": {
+      "text": "DSA’s Green New Deal calls for a transition away from fossil fuels led by workers, with publicly owned energy and transit.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Socialist feminists challenge traditional restrictions on marriage, divorce, childbirth and gender expression.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "radical": {
+      "text": "The far left generally seeks to replace capitalism rather than reform it in small steps.",
+      "source": "https://en.wikipedia.org/wiki/Far-left_politics"
+    },
+    "demo": {
+      "text": "Commitments to democracy are contested. Anarchists and democratic socialists oppose authoritarian rule, while some communist revolutions have produced authoritarian states.",
+      "source": "https://en.wikipedia.org/wiki/Far-left_politics"
+    },
+    "corp": {
+      "text": "Opposition to capitalism extends to the private control of production by large corporations.",
+      "source": "https://en.wikipedia.org/wiki/Far-left_politics",
+      "inferred": true
+    },
+    "speech": {
+      "text": "The Socialist Party USA explicitly defends freedom of speech, the press and assembly. Opposition to capitalism does not by itself settle questions about speech restrictions.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Opposition to existing institutions can coexist with reliance on specialists. The Socialist Party USA wants independent experts to determine how to handle nuclear waste.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "The Socialist Party USA calls for full civil rights for immigrants regardless of status, placing little weight on ancestry in deciding who belongs.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    }
+  },
+  "far-right": {
+    "redist": {
+      "text": "France’s National Rally has proposed cutting taxes for young adults and reducing taxes on energy and essential goods.",
+      "source": "https://en.wikipedia.org/wiki/National_Rally",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Germany’s AfD favors deregulation and a limited government role in the economy.",
+      "source": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+      "inferred": true
+    },
+    "owner": {
+      "text": "The AfD’s preference for markets and limited state intervention leaves most production in private hands.",
+      "source": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Some far-right parties favor reserving benefits for the native population rather than cutting welfare across the board.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    },
+    "labor": {
+      "text": "Fascist Italy excluded independent unions from bargaining by recognizing only fascist unions and the employers’ association.",
+      "source": "https://en.wikipedia.org/wiki/Fascism",
+      "inferred": true
+    },
+    "protect": {
+      "text": "France’s National Rally moved from free-market policies toward protectionism, which it describes as economic patriotism.",
+      "source": "https://en.wikipedia.org/wiki/National_Rally",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Opposition to immigration is especially prominent on the Western European far right, where it is often linked to preserving national identity.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    },
+    "lgbt": {
+      "text": "Germany’s AfD has opposed same-sex marriage while accepting civil unions.",
+      "source": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Germany’s AfD opposes abortion and rejects state support for it.",
+      "source": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+      "inferred": true
+    },
+    "race": {
+      "text": "Racial and ethnic exclusion have shaped parts of the far right. Other movements draw the boundary around culture or religion.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    },
+    "relig": {
+      "text": "Germany’s AfD has treated Islam as a question of national identity, calling for restrictions on minarets and religious dress.",
+      "source": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+      "inferred": true
+    },
+    "guns": {
+      "text": "American far-right militias have placed particular emphasis on the Second Amendment, seeing gun ownership as a safeguard against government power.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    },
+    "police": {
+      "text": "Law and order is a recurring theme on the far right, often paired with support for strong authority.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    },
+    "hawk": {
+      "text": "Opposition to particular military operations can coexist with nationalism. An AfD leader praised Spain for refusing use of its bases in the Iran conflict.",
+      "source": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Far-right movements often challenge international institutions that they see as undermining national sovereignty.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    },
+    "nation": {
+      "text": "Placing the nation above all is a defining far-right principle, and the people are understood as a homogeneous community with a shared destiny. National rebirth and sovereignty are central themes, from interwar fascism to today’s radical-right parties.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    },
+    "civlib": {
+      "text": "Far-right movements that prioritize a homogeneous national community can put collective identity ahead of individual freedoms.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics",
+      "inferred": true
+    },
+    "central": {
+      "text": "American militia groups have resisted federal authority, particularly over guns and taxation. This differs from far-right traditions that favor a powerful state.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Far-right populists accuse ruling elites of allowing national decline and present themselves as the alternative.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    },
+    "climate": {
+      "text": "Germany’s AfD accepts that the climate is changing but disputes the role of human activity and opposes the energy transition.",
+      "source": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+      "inferred": true
+    },
+    "trad": {
+      "text": "The far right often seeks to restore a social order it sees as threatened by cultural change and pluralism.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    },
+    "radical": {
+      "text": "Some far-right movements seek to replace the existing political order in the name of national renewal.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    },
+    "demo": {
+      "text": "The far right ranges from movements that challenge liberal pluralism to those that reject democracy altogether.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    },
+    "corp": {
+      "text": "Germany’s AfD generally favors limited intervention in business. Attempts to give smaller firms special priority have had less influence.",
+      "source": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+      "inferred": true
+    },
+    "speech": {
+      "text": "The AfD’s proposed restrictions on visible Islamic symbols would limit some forms of religious expression.",
+      "source": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+      "inferred": true
+    },
+    "expert": {
+      "text": "The AfD’s rejection of human causes of climate change puts it at odds with mainstream climate science.",
+      "source": "https://en.wikipedia.org/wiki/Alternative_for_Germany",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Far-right movements define the nation in ethnic, racial or religious terms, seeing belonging as inherited rather than chosen. This ranges from cultural nativism in radical-right parties to explicit white nationalism at the extreme.",
+      "source": "https://en.wikipedia.org/wiki/Far-right_politics"
+    }
+  },
+  "progressive": {
+    "redist": {
+      "text": "Congressional progressives want tax policy to reduce inequality and wealthy households to contribute more to public services.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "reg": {
+      "text": "Congressional progressives support stronger oversight of finance, consumer protections and rules on polluters.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "owner": {
+      "text": "The Congressional Progressive Caucus wants government to supply essential goods and curb monopolies without calling for public ownership of the entire economy.",
+      "source": "https://progressives.house.gov/the-progressive-promise",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Congressional progressives back Medicare for All, a living wage and a secure retirement.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "labor": {
+      "text": "Congressional progressives treat the right to organize as a basic protection for workers.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "protect": {
+      "text": "Bernie Sanders opposed NAFTA and argued that a replacement should protect jobs and prevent employers from moving work abroad to cut costs.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Congressional progressives call for humane immigration laws and oppose policies that marginalize immigrants.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "lgbt": {
+      "text": "Congressional progressives oppose laws that marginalize LGBTQ people and call for challenging stereotypes about them.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "abort": {
+      "text": "Congressional progressives consider reproductive rights fundamental and pledge to protect them.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "race": {
+      "text": "The Congressional Progressive Caucus calls for addressing racial inequality in every policy area, including reparations for slavery and discrimination.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "relig": {
+      "text": "Bernie Sanders illustrates the secular strand of progressivism with his support for separation of church and state.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Sanders supports an assault weapons ban, universal background checks and closing the gun show loophole.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
+      "inferred": true
+    },
+    "police": {
+      "text": "Congressional progressives call for ending mass incarceration and changing institutions that contribute to unequal treatment.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "hawk": {
+      "text": "Congressional progressives favor diplomacy, cuts to military spending and an end to prolonged wars.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "multi": {
+      "text": "The caucus’s preference for diplomacy over prolonged wars points toward international negotiation rather than unilateral force.",
+      "source": "https://progressives.house.gov/the-progressive-promise",
+      "inferred": true
+    },
+    "nation": {
+      "text": "The caucus frames obligations in terms of justice for everyone, including immigrants, rather than national prestige.",
+      "source": "https://progressives.house.gov/the-progressive-promise",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Sanders voted against the Patriot Act and its renewals, citing concerns about government surveillance.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
+      "inferred": true
+    },
+    "central": {
+      "text": "Congressional progressives defend a federal role in providing essential goods, regulating markets and confronting monopolies.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "popul": {
+      "text": "Congressional progressives contrast the influence of donors and corporate executives with the interests of ordinary voters.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "climate": {
+      "text": "The Congressional Progressive Caucus calls for urgent, far-reaching action on climate change that includes affected communities.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "trad": {
+      "text": "The caucus’s defense of reproductive freedom and LGBTQ inclusion challenges traditional restrictions on personal choices.",
+      "source": "https://progressives.house.gov/the-progressive-promise",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Congressional progressives call for structural change and reject small steps when they believe these fall short of urgent needs.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "demo": {
+      "text": "Congressional progressives want to expand ballot access and reduce the influence of money in elections.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "corp": {
+      "text": "Congressional progressives oppose corporate influence over elected officials and want the federal government to challenge monopolies.",
+      "source": "https://progressives.house.gov/the-progressive-promise"
+    },
+    "speech": {
+      "text": "The caucus calls on politicians to challenge stereotypes about minority groups. That commitment does not specify which speech, if any, should be restricted by law.",
+      "source": "https://progressives.house.gov/the-progressive-promise",
+      "inferred": true
+    },
+    "expert": {
+      "text": "On climate, progressives share the broader Democratic tendency to accept the scientific consensus.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "The caucus’s opposition to excluding immigrants and racial minorities suggests a view of membership that does not depend on ancestry.",
+      "source": "https://progressives.house.gov/the-progressive-promise",
+      "inferred": true
+    }
+  },
+  "liberal": {
+    "redist": {
+      "text": "American liberals support progressive taxes to fund services and reduce inequality.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Liberal Democrats back regulation to protect consumers, improve workplace safety and curb pollution.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "owner": {
+      "text": "American liberals favor a mixed economy that combines private enterprise with public programs.",
+      "source": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States"
+    },
+    "welfare": {
+      "text": "The New Deal helped make federal social insurance a central part of American liberalism.",
+      "source": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States"
+    },
+    "labor": {
+      "text": "Liberals generally support unions, minimum-wage increases and collective-bargaining rights, and organized labor is a core Democratic ally.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Democratic platforms have supported free trade alongside protections for workers and consumers.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Liberals favor comprehensive immigration reform with a path to citizenship, protections for Dreamers and enforcement of immigration law.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Liberal Democrats favor equal rights for same-sex couples and oppose discrimination against LGBT people.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Liberal Democrats support access to safe, legal abortion as part of reproductive health care.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "race": {
+      "text": "Support for civil rights and social equality has been central to modern American liberalism since the New Deal era.",
+      "source": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States"
+    },
+    "relig": {
+      "text": "American liberals share a wider tendency on the Western left to favor separation of church and state.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_politics",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Liberal Democrats have backed federal gun controls, including the Brady law and restrictions on assault weapons.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "police": {
+      "text": "Biden’s opposition to defunding police alongside his support for reform illustrates one approach among mainstream Democrats.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Biden’s backing for NATO intervention in the Balkans illustrates a liberal case for using military force to protect civilians.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Liberal Democrats generally favor working with other countries through international institutions.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "nation": {
+      "text": "A liberal view can combine national identity as a country of immigrants with cooperation abroad.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "American liberalism combines a commitment to individual civil liberties with support for social equality.",
+      "source": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States"
+    },
+    "central": {
+      "text": "New Deal and Great Society programs illustrate liberals’ willingness to use federal power to address economic insecurity.",
+      "source": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States"
+    },
+    "popul": {
+      "text": "Liberals have often pursued reform through established institutions, as in the federal programs of the New Deal.",
+      "source": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Liberal Democrats back renewable energy and lower emissions in response to climate change.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Cultural liberalism leaves individuals room to depart from established social conventions.",
+      "source": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States",
+      "inferred": true
+    },
+    "radical": {
+      "text": "The New Deal illustrates a liberal strategy of reforming a market economy through legislation rather than replacing it.",
+      "source": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Liberal democracy combines representative government with constitutional limits on power and protections for individual rights.",
+      "source": "https://en.wikipedia.org/wiki/Liberalism",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Support for consumer protection and workplace rules reflects a willingness to limit how businesses exercise their power.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Liberal commitments to individual liberty and freedom of expression weigh against government censorship.",
+      "source": "https://en.wikipedia.org/wiki/Liberalism",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Liberal Democrats generally accept the scientific consensus on climate change.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Equal opportunity and a path to citizenship for immigrants point toward a civic understanding of American identity.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    }
   }
 }
