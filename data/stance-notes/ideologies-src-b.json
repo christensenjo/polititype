@@ -1827,5 +1827,370 @@
       "text": "Right-populism mixes civic and ethnic appeals: it defines the people partly by shared heritage, language and culture, but mainstream figures avoid explicitly racial definitions of the nation.",
       "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
     }
+  },
+  "altright": {
+    "redist": {
+      "text": "Economics was secondary for the alt-right. Some figures favored a racially defined welfare state, while others drew from libertarian online circles, leaving no settled view on taxes and redistribution.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Economics was a low priority for the alt-right compared with race and identity. Although many early figures came from libertarian backgrounds, the movement generally did not favor laissez-faire economics.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right",
+      "inferred": true
+    },
+    "owner": {
+      "text": "The alt-right generally accepted private enterprise, with little interest in public ownership. Some writers flirted with national-socialist economic ideas, but this was not mainstream within the movement.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "The alt-right had no settled welfare platform because economic policy was secondary to racial identity. Some prominent figures, such as Richard Spencer, expressed support for social programs like single-payer health care when framed as benefiting white citizens.",
+      "source": "https://en.wikipedia.org/wiki/Richard_B._Spencer",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Organized labor drew little sympathy from the alt-right, which associated unions with the left. The movement’s focus on racial rather than class identity left labor a marginal issue.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right",
+      "inferred": true
+    },
+    "protect": {
+      "text": "The alt-right strongly favored tariffs and economic nationalism, embracing Trump’s 2016 attacks on free trade and globalism. Free trade was framed as a tool of cosmopolitan elites.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "immig": {
+      "text": "Halting nonwhite immigration was a central goal. Alt-right figures promoted the “Great Replacement” conspiracy theory and called for ending immigration and pursuing deportations to preserve a white majority.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "lgbt": {
+      "text": "The alt-right was hostile to LGBTQ rights and feminism, promoting rigid gender roles and mocking gender progressivism. A few early figures were openly gay, but the movement’s stance hardened against LGBTQ equality.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "abort": {
+      "text": "The alt-right showed less interest in abortion than mainstream U.S. conservatives and held mixed views. Scholar George Hawley noted that many alt-rightists were more sympathetic to legal abortion access than traditional conservatives, in part because they viewed it as disproportionately affecting nonwhite populations.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "race": {
+      "text": "The alt-right rejected the systemic-racism frame and civil-rights remedies entirely, promoting race realism and white identity politics instead. Spencer and others openly advocated white racial consciousness.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "relig": {
+      "text": "Religion divided the movement. Some adherents embraced traditional Christianity, others promoted European paganism, and many were secular or hostile to Christianity as a universalist creed.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "guns": {
+      "text": "The alt-right strongly supported gun rights, both as an American right and as protection against perceived threats. Armed displays featured at events like the 2017 Charlottesville rally.",
+      "source": "https://en.wikipedia.org/wiki/Unite_the_Right_rally",
+      "inferred": true
+    },
+    "police": {
+      "text": "Alt-right figures backed aggressive policing and harsh punishment, often citing crime statistics to argue racial claims. They opposed Black Lives Matter and police reform.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "hawk": {
+      "text": "The alt-right was strongly anti-interventionist, opposing wars in the Middle East and conflict with Russia. Its adherents saw neoconservative foreign policy as serving foreign or globalist interests.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "multi": {
+      "text": "International institutions like NATO, the UN and the EU were rejected as instruments of globalism. Many alt-right figures admired Putin’s Russia and favored national sovereignty over alliances.",
+      "source": "https://en.wikipedia.org/wiki/Richard_B._Spencer",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Nationalism, understood racially, was a defining tenet. The alt-right sought to rebuild Western nations as homelands for white Europeans, rejecting cosmopolitan universalism.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "civlib": {
+      "text": "Civil liberties views were mixed. Alt-right figures invoked free speech and opposed surveillance of their own activities, but envisioned an ethnostate that would heavily restrict outsiders and dissent.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right",
+      "inferred": true
+    },
+    "central": {
+      "text": "The alt-right leaned toward states’ rights and secessionist ideas, with some promoting regional white homelands. Its distrust of the federal government grew from seeing Washington as an enforcer of multiculturalism.",
+      "source": "https://en.wikipedia.org/wiki/White_ethnostate",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Alt-right figures cast themselves as rebels against a liberal establishment, the mainstream conservatives they derided as sellouts, and a media-academic elite. Anti-establishment trolling was central to its style.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "climate": {
+      "text": "Climate action was generally dismissed as a globalist or leftist agenda, though a minority eco-fascist strand embraced environmentalism linked to blood-and-soil ideas.",
+      "source": "https://en.wikipedia.org/wiki/Ecofascism",
+      "inferred": true
+    },
+    "trad": {
+      "text": "The alt-right extolled traditional gender roles and European heritage, but its ironic, meme-driven internet culture and paganist strands set it apart from conventional religious traditionalism.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "radical": {
+      "text": "The alt-right sought a radical rupture with the post-1965 multiracial order, with some advocating a white ethnostate through what Spencer called “peaceful ethnic cleansing.” It rejected gradual reform within mainstream conservatism.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "demo": {
+      "text": "Alt-right leaders openly questioned democracy and equality, favoring hierarchical, race-based rule. Many admired authoritarian figures and saw liberal pluralism as incompatible with their goals.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "corp": {
+      "text": "Corporate power drew mixed views: alt-right figures attacked “woke” companies and finance, which they often tied to conspiracy theories, but they had no coherent anti-corporate program.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Free speech was a central rallying cry as alt-right figures were banned from platforms and campuses. They framed deplatforming as censorship and used provocative irony to test speech limits.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "expert": {
+      "text": "The alt-right deeply distrusted mainstream media, academia and scientific consensus on race and other topics, dismissing them as controlled by liberal or hostile elites.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    },
+    "ethno": {
+      "text": "Defining the nation by race is the core of alt-right ideology. Its adherents argued America and Europe belong to white people and rejected the civic idea that anyone can become American.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right"
+    }
+  },
+  "whitenat": {
+    "redist": {
+      "text": "Economic views vary among white nationalists. Some favor generous support for white workers and families, while others hold libertarian views, and race rather than tax policy dominates their politics.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Business regulation is a secondary concern. Some white nationalists want curbs on finance and global firms they blame for national decline, while others oppose government intervention in general.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism",
+      "inferred": true
+    },
+    "owner": {
+      "text": "White nationalists generally accept private property and enterprise and reject socialism, though some invoke national-socialist ideas of a state-directed economy serving the racial community.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "White nationalists often support benefits for white citizens while opposing programs they claim mainly serve nonwhite groups or immigrants. The result is a racially conditioned rather than consistent view of the safety net.",
+      "source": "https://en.wikipedia.org/wiki/Welfare_chauvinism",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Views on unions are mixed. Some white nationalists court white workers and frame immigration as a threat to wages, while others associate organized labor with the left and oppose it.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism",
+      "inferred": true
+    },
+    "protect": {
+      "text": "White nationalists strongly favor tariffs and economic nationalism, arguing that globalization and free trade enrich cosmopolitan elites while destroying white working-class communities.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Ending nonwhite immigration is central. White nationalists promote “Great Replacement” claims that elites are engineering demographic change, and many call for mass deportation or remigration to restore a white majority.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism"
+    },
+    "lgbt": {
+      "text": "White nationalists firmly oppose LGBTQ rights and gender progressivism, which they see as undermining white family formation and birth rates. They promote rigid traditional gender roles.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Most white nationalists oppose abortion among white women on natalist grounds, viewing falling white birth rates as an existential threat. Some take inconsistent positions regarding other groups.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism",
+      "inferred": true
+    },
+    "race": {
+      "text": "White nationalists reject the systemic-racism frame and civil-rights remedies, arguing instead that white people face discrimination and that racial differences are innate. Racial identity is their organizing principle.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism"
+    },
+    "relig": {
+      "text": "Religion is divided within the movement. Christian Identity adherents fuse faith and race, other white nationalists favor European paganism, and many are secular, leaving no shared view on religion in public life.",
+      "source": "https://en.wikipedia.org/wiki/Christian_Identity",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Gun rights are strongly defended, with firearms often framed as essential to self-defense against government or racial conflict. Some militia-linked groups have stockpiled weapons.",
+      "source": "https://en.wikipedia.org/wiki/Militia_organizations_in_the_United_States",
+      "inferred": true
+    },
+    "police": {
+      "text": "White nationalists generally champion harsh policing and punishment, often linking crime to race. Some militant factions, however, view federal law enforcement as hostile to their movement.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "White nationalists generally oppose foreign wars, arguing they waste white lives for globalist or foreign interests. Some support force against perceived external threats to the West.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right",
+      "inferred": true
+    },
+    "multi": {
+      "text": "International institutions like the UN and NATO are rejected as tools of globalism that undermine national and racial sovereignty. White nationalists favor isolation or alliances only among white nations.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Racial nationalism is the defining principle: white nationalists argue the nation exists for its white people and must be preserved above all other commitments.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism"
+    },
+    "civlib": {
+      "text": "White nationalists invoke civil liberties when facing government scrutiny, but their envisioned ethnostate would impose sweeping restrictions on nonwhite people and dissenters.",
+      "source": "https://en.wikipedia.org/wiki/White_ethnostate",
+      "inferred": true
+    },
+    "central": {
+      "text": "Many white nationalists distrust the federal government as an enforcer of civil rights and integration. They lean toward states’ rights, localism and even secessionist homeland schemes like the Northwest Territorial Imperative.",
+      "source": "https://en.wikipedia.org/wiki/Northwest_Territorial_Imperative",
+      "inferred": true
+    },
+    "popul": {
+      "text": "White nationalists cast politics as a struggle between ordinary white people and a corrupt elite they accuse of betrayal, often drawing on antisemitic conspiracy theories about who controls media and finance.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Most white nationalists dismiss climate action as a leftist or globalist agenda. A minority eco-fascist strand links environmental protection to racial purity and anti-immigration politics.",
+      "source": "https://en.wikipedia.org/wiki/Ecofascism",
+      "inferred": true
+    },
+    "trad": {
+      "text": "White nationalists strongly promote traditional family structures, gender roles and European heritage, which they see as essential to racial survival. Cultural change is framed as part of white decline.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism",
+      "inferred": true
+    },
+    "radical": {
+      "text": "White nationalists seek a fundamental remaking of society into a white ethnostate, rejecting the existing multiracial order. Some factions advocate revolution or political violence to achieve it.",
+      "source": "https://en.wikipedia.org/wiki/White_ethnostate"
+    },
+    "demo": {
+      "text": "White nationalists reject liberal pluralism and equal citizenship across races, the foundations of modern democracy. Many favor authoritarian rule to secure a racially defined state.",
+      "source": "https://en.wikipedia.org/wiki/White_ethnostate"
+    },
+    "corp": {
+      "text": "White nationalists are often hostile to multinational corporations and finance, which they blame for promoting diversity and offshoring jobs, frequently through antisemitic conspiracy narratives.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism",
+      "inferred": true
+    },
+    "speech": {
+      "text": "White nationalists champion free speech when facing deplatforming, hate-speech laws and campus bans. Their commitment is largely instrumental, aimed at protecting their own expression.",
+      "source": "https://en.wikipedia.org/wiki/Alt-right",
+      "inferred": true
+    },
+    "expert": {
+      "text": "White nationalists deeply distrust mainstream media, academia and science, especially on race and genetics, accusing these institutions of suppressing what they call racial truths.",
+      "source": "https://en.wikipedia.org/wiki/Scientific_racism",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "White nationalists define the nation explicitly by race, holding that only white people can truly belong. They reject the civic idea that citizenship and shared values make someone American.",
+      "source": "https://en.wikipedia.org/wiki/White_nationalism"
+    }
+  },
+  "fascist": {
+    "redist": {
+      "text": "Fascist regimes neither embraced free markets nor socialist redistribution. They promised welfare for the national community while protecting property owners, so redistribution was subordinate to national goals.",
+      "source": "https://en.wikipedia.org/wiki/Economics_of_fascism"
+    },
+    "reg": {
+      "text": "Fascist economies were heavily state-directed. Mussolini’s corporatist system organized industries into state-controlled bodies, and Nazi Germany imposed rearmament priorities, price controls and economic planning.",
+      "source": "https://en.wikipedia.org/wiki/Economics_of_fascism"
+    },
+    "owner": {
+      "text": "Fascism mostly kept private ownership while subordinating firms to the state, mixing private enterprise with nationalizations such as Italy’s IRI holding company. It rejected both socialism and laissez-faire capitalism.",
+      "source": "https://en.wikipedia.org/wiki/Fascism"
+    },
+    "welfare": {
+      "text": "Fascist regimes offered programs like Nazi Germany’s Strength Through Joy and Winter Relief to bind citizens to the nation, but restricted benefits to those deemed part of the national community.",
+      "source": "https://en.wikipedia.org/wiki/National_Socialist_People%27s_Welfare"
+    },
+    "labor": {
+      "text": "Crushing independent unions was a hallmark: Mussolini abolished free unions in favor of state syndicates, and the Nazis dissolved them in 1933, replacing them with the German Labor Front.",
+      "source": "https://en.wikipedia.org/wiki/Economics_of_fascism"
+    },
+    "protect": {
+      "text": "Fascist regimes pursued autarky and economic self-sufficiency, using tariffs and controls to protect domestic industry and prepare for war. Mussolini’s “Battle for Grain” exemplified the approach.",
+      "source": "https://en.wikipedia.org/wiki/Battle_for_Grain"
+    },
+    "immig": {
+      "text": "Fascism treats outsiders as threats to national unity and purity. Fascist regimes restricted immigration, expelled or persecuted minorities, and in Nazi Germany pursued genocide.",
+      "source": "https://en.wikipedia.org/wiki/Fascism"
+    },
+    "lgbt": {
+      "text": "Fascist regimes enforced rigid gender roles and persecuted homosexuals; Nazi Germany expanded Paragraph 175 and sent thousands of gay men to concentration camps.",
+      "source": "https://en.wikipedia.org/wiki/Persecution_of_homosexuals_in_Nazi_Germany"
+    },
+    "abort": {
+      "text": "Fascist regimes banned abortion for women of the favored nation to boost birth rates, while in Nazi Germany forcing sterilization and abortion on groups deemed undesirable.",
+      "source": "https://en.wikipedia.org/wiki/Fascism"
+    },
+    "race": {
+      "text": "Fascism rejects any frame of systemic injustice against minorities, instead treating them as enemies of the nation. Nazi racial laws like the Nuremberg Laws codified a hierarchy rather than remedying discrimination.",
+      "source": "https://en.wikipedia.org/wiki/Nuremberg_Laws"
+    },
+    "relig": {
+      "text": "Fascist regimes used religion when useful, as with Mussolini’s 1929 Lateran Accords with the Catholic Church, but subordinated churches to the state and sometimes persecuted clergy who resisted.",
+      "source": "https://en.wikipedia.org/wiki/Lateran_Treaty"
+    },
+    "guns": {
+      "text": "Fascist regimes armed party militias like the Blackshirts and SA while disarming opponents and minorities, so private gun rights were neither a principle nor a target in themselves.",
+      "source": "https://en.wikipedia.org/wiki/Gun_control_in_Germany",
+      "inferred": true
+    },
+    "police": {
+      "text": "Fascism relies on a powerful police state to crush dissent and enforce order. The Gestapo and Italy’s OVRA secret police exemplify the central role of policing and terror.",
+      "source": "https://en.wikipedia.org/wiki/OVRA"
+    },
+    "hawk": {
+      "text": "Fascism glorifies war and expansion as national rebirth. Mussolini invaded Ethiopia, and Hitler launched World War II in pursuit of territorial conquest.",
+      "source": "https://en.wikipedia.org/wiki/Fascism"
+    },
+    "multi": {
+      "text": "Fascist states rejected international bodies and rules that limited national power; Italy and Germany both quit the League of Nations in the 1930s.",
+      "source": "https://en.wikipedia.org/wiki/League_of_Nations"
+    },
+    "nation": {
+      "text": "The nation is supreme in fascism, demanding total loyalty and subordinating the individual to national rebirth. Mussolini’s formula of everything within the state captures the idea.",
+      "source": "https://en.wikipedia.org/wiki/Fascism"
+    },
+    "civlib": {
+      "text": "Fascist regimes abolished civil liberties, banned opposition parties, censored the press and imprisoned or killed dissenters. Individual rights were rejected in favor of state power.",
+      "source": "https://en.wikipedia.org/wiki/Fascism"
+    },
+    "central": {
+      "text": "Fascism concentrates power in a centralized state under a single leader, eliminating regional autonomy and independent institutions. Nazi Gleichschaltung brought all institutions under party control.",
+      "source": "https://en.wikipedia.org/wiki/Gleichschaltung"
+    },
+    "popul": {
+      "text": "Fascist movements rose by attacking parliamentary elites and promising to unite the people against corrupt politicians and alleged internal enemies. In power, they built a new elite around the leader.",
+      "source": "https://en.wikipedia.org/wiki/Fascism"
+    },
+    "climate": {
+      "text": "Climate policy postdates historical fascism. Fascist regimes prioritized industrial and military expansion, and modern fascist movements typically dismiss climate action, though a fringe eco-fascist strand exists.",
+      "source": "https://en.wikipedia.org/wiki/Ecofascism",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Fascism exalts traditional family roles, national heritage and a mythic past while promising rebirth. Nazi ideology promoted women as mothers under the slogan Kinder, Küche, Kirche.",
+      "source": "https://en.wikipedia.org/wiki/Kinder,_K%C3%BCche,_Kirche"
+    },
+    "radical": {
+      "text": "Fascism presents itself as a revolution against liberal democracy, aiming to destroy the old order and forge a new national community. Its seizures of power, like the March on Rome, embodied that aim.",
+      "source": "https://en.wikipedia.org/wiki/March_on_Rome"
+    },
+    "demo": {
+      "text": "Fascism is fundamentally anti-democratic: it abolishes elections, parties and checks and balances in favor of one-party rule and a leader cult.",
+      "source": "https://en.wikipedia.org/wiki/Fascism"
+    },
+    "corp": {
+      "text": "Fascist regimes cooperated with big business that served national goals while subordinating it to the state and expropriating firms owned by persecuted groups. Industrialists like Krupp profited, but corporations had no independence.",
+      "source": "https://en.wikipedia.org/wiki/Economics_of_fascism"
+    },
+    "speech": {
+      "text": "Fascist regimes imposed sweeping censorship and propaganda, controlling the press, burning books and punishing dissent. Joseph Goebbels’s propaganda ministry made state control of speech central.",
+      "source": "https://en.wikipedia.org/wiki/Censorship_in_Nazi_Germany"
+    },
+    "expert": {
+      "text": "Fascist regimes distrusted independent intellectuals and purged universities, but used technical experts who served the state. Science was bent to ideology, as with Nazi racial pseudoscience.",
+      "source": "https://en.wikipedia.org/wiki/Deutsche_Physik",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Fascism usually defines the nation by ethnicity and ancestry, most extremely in Nazi racial ideology. Italian fascism was initially less racial but adopted antisemitic race laws in 1938.",
+      "source": "https://en.wikipedia.org/wiki/Italian_racial_laws"
+    }
   }
 }
