@@ -27,11 +27,10 @@ fn chat_body() -> Value {
 /// A Messages API reply whose text is the explorer's structured output.
 fn anthropic_reply() -> Value {
     let turn = ExplorerTurn {
-        reply: "Supporters of higher top rates stress fairness; critics point to investment. What matters more to you?"
-            .into(),
+        reply: "Supporters of higher top rates stress fairness; critics point to investment.".into(),
+        next_question: "What matters more to you?".into(),
         updates: vec![],
         writeup: String::new(),
-        suggested_prompts: vec!["What do critics of a wealth tax say?".into()],
         reset: vec![],
     };
     json!({
@@ -119,7 +118,7 @@ async fn a_visitors_key_pays_for_their_turn_and_is_never_kept(app: Application) 
 
     response
         .assert_ok()
-        .assert_json_path("suggested_prompts.0", "What do critics of a wealth tax say?")
+        .assert_json_path("next_question", "What matters more to you?")
         .assert_dont_see(VISITOR)
         .assert_header_missing("set-cookie");
     assert_eq!(

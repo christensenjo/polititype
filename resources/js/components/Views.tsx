@@ -339,8 +339,9 @@ export function Method() {
       <h3>4. Where the numbers come from, and what to distrust</h3>
       <ul>
         <li>Ideology scores are an <b>editorial synthesis</b> of standard political-science definitions, party platforms, and how each word is used in current US discourse. They are not survey data. Each entry carries a confidence rating.</li>
-        <li>People are scored from voting records, platforms, and public statements, weighted toward their recent stances. For members of Congress, <Ext href={VOTEVIEW_URL}>Voteview</Ext>’s DW-NOMINATE gives an empirical one- or two-dimensional benchmark, and a future version could calibrate against it.</li>
+        <li>People are scored from voting records, platforms, and public statements, weighted toward their recent stances. For members of Congress, <Ext href={VOTEVIEW_URL}>Voteview</Ext>’s DW-NOMINATE scores, built from every roll-call vote, are a useful outside benchmark: they place each member on one or two dimensions, so you can check our placements against them.</li>
         <li>Pew groups translate <Ext href={electorate.source}>Pew’s reported attitude percentages</Ext> onto the axes. The group shares come directly from Pew.</li>
+        <li>In Explore, <b>confidence</b> is the weighted share of axes you have scored. Every axis counts 1, and an axis you call a top priority counts 2. A score counts in full when it rests on your own words or you set it yourself, and half otherwise. It says how much of your profile is pinned down, not how right the placement is.</li>
         <li>Affinity is <b>not</b> a label. Two profiles can overlap on many policy positions and still differ on the tenet that defines an ideology. That is why rankings show defining-tenet matches next to affinity.</li>
       </ul>
       <h3>5. Sources and independence</h3>

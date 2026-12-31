@@ -6,7 +6,8 @@
     "turns": [
       {
         "user": "I want to understand where I fit. I think the government should make sure everyone has health care, but I don't think it needs to run the hospitals.",
-        "reply": "That pairs two separate questions: who guarantees coverage and who delivers care. Some countries guarantee coverage through private insurers and providers; others run the hospitals publicly. Supporters of public delivery point to lower administrative costs; critics point to waiting lists and less choice. What matters most to you in daily life right now: costs, housing, safety, or something else?",
+        "reply": "That pairs two separate questions: who guarantees coverage and who delivers care. Some countries guarantee coverage through private insurers and providers; others run the hospitals publicly. Supporters of public delivery point to lower administrative costs; critics point to waiting lists and less choice.",
+        "next": "What matters most to you in daily life right now: costs, housing, safety, or something else?",
         "updates": [
           {
             "axis_id": "welfare",
@@ -23,15 +24,12 @@
             "rationale": "Prefers private delivery over public ownership of services."
           }
         ],
-        "writeup": "",
-        "suggested_prompts": [
-          "Housing costs are what I care about most.",
-          "What do critics of single-payer health care say?"
-        ]
+        "writeup": ""
       },
       {
         "user": "Housing costs are the thing I care about most. Cities should make it much easier to build apartments, even if neighbors object.",
-        "reply": "Zoning reform is one of the few issues that splits both parties. Supporters argue more supply lowers rents; opponents worry about traffic, school crowding, and losing local control over how a neighborhood changes. A related tradeoff is who decides: city councils, or state governments that can override local rules. Where do you stand on taxes: should they go up, down, or stay roughly where they are?",
+        "reply": "Zoning reform is one of the few issues that splits both parties. Supporters argue more supply lowers rents; opponents worry about traffic, school crowding, and losing local control over how a neighborhood changes. A related tradeoff is who decides: city councils, or state governments that can override local rules.",
+        "next": "Where do you stand on taxes: should they go up, down, or stay roughly where they are?",
         "updates": [
           {
             "axis_id": "reg",
@@ -48,15 +46,12 @@
             "rationale": "Would let broader rules override local objections."
           }
         ],
-        "writeup": "Based only on what you have said so far, your closest matches are moderates and centrists, who also pair a guaranteed safety net with private delivery. Your push to build despite local objections also lines up with abundance liberals. Four axes are not enough for a reliable placement.",
-        "suggested_prompts": [
-          "I'd raise taxes on high earners to pay for child care.",
-          "Should states override local zoning?"
-        ]
+        "writeup": "Based only on what you have said so far, your closest matches are moderates and centrists, who also pair a guaranteed safety net with private delivery. Your push to build despite local objections also lines up with abundance liberals. Four axes are not enough for a reliable placement."
       },
       {
         "user": "On taxes, I'd raise them on high earners to pay for child care. I also trust scientists on climate and want clean energy built fast.",
-        "reply": "Raising top rates to fund child care is a common center-left proposal; critics argue it can discourage work and investment, and that tax credits target help more precisely. On energy, fast building often runs into the same permitting fights as housing. Which is closer to your view: immigrants mostly strengthen the country through their work and talents, or they mostly burden it by taking jobs, housing, and health care?",
+        "reply": "Raising top rates to fund child care is a common center-left proposal; critics argue it can discourage work and investment, and that tax credits target help more precisely. On energy, fast building often runs into the same permitting fights as housing.",
+        "next": "Which is closer to your view: immigrants mostly strengthen the country through their work and talents, or they mostly burden it by taking jobs, housing, and health care?",
         "updates": [
           {
             "axis_id": "redist",
@@ -80,15 +75,12 @@
             "rationale": "Favors rapid decarbonization."
           }
         ],
-        "writeup": "Approximately: your closest match is abundance liberalism, which pairs building fast with climate action and trust in experts. You share higher taxes on top earners and a broad safety net with the wider left, and differ from it on public ownership. This rests on seven axes.",
-        "suggested_prompts": [
-          "They mostly strengthen the country, though the border should be orderly.",
-          "What do critics of abundance liberalism say?"
-        ]
+        "writeup": "Approximately: your closest match is abundance liberalism, which pairs building fast with climate action and trust in experts. You share higher taxes on top earners and a broad safety net with the wider left, and differ from it on public ownership. This rests on seven axes."
       },
       {
         "user": "They mostly strengthen the country, though the border should be orderly.",
-        "reply": "That is the view of a majority of Americans in recent surveys, though people who share it disagree about how much enforcement \"orderly\" requires. The remaining big gaps in your profile are foreign policy and social issues such as abortion and guns. Would you like to explore either?",
+        "reply": "That is the view of a majority of Americans in recent surveys, though people who share it disagree about how much enforcement \"orderly\" requires. The remaining big gaps in your profile are foreign policy and social issues such as abortion and guns.",
+        "next": "On foreign policy: should the US take a more active role abroad, or focus on problems at home?",
         "updates": [
           {
             "axis_id": "immig",
@@ -98,11 +90,7 @@
             "rationale": "Positive about immigration, with a caveat about border order."
           }
         ],
-        "writeup": "Approximately: your closest matches are abundance liberals, the broad left, and moderates. You agree with them on taxes, the safety net, climate, and immigration, and differ from the further left by preferring private delivery over public ownership. Social issues and foreign policy are still uncovered, so the area on the map is still wide.",
-        "suggested_prompts": [
-          "Should the US do more to support allies abroad?",
-          "Where do the parties differ on gun policy?"
-        ]
+        "writeup": "Approximately: your closest matches are abundance liberals, the broad left, and moderates. You agree with them on taxes, the safety net, climate, and immigration, and differ from the further left by preferring private delivery over public ownership. Social issues and foreign policy are still uncovered, so the area on the map is still wide."
       }
     ]
   },
@@ -113,7 +101,8 @@
     "turns": [
       {
         "user": "I'm skeptical of government in general. Most regulations seem to protect big incumbents more than consumers.",
-        "reply": "That argument is often called regulatory capture: rules written with industry input can raise costs for new competitors. Supporters of regulation answer that many rules exist because of real harms, such as unsafe products or pollution, and that markets do not price those in on their own. Does your skepticism extend to personal choices, such as drug laws or what adults do in private?",
+        "reply": "That argument is often called regulatory capture: rules written with industry input can raise costs for new competitors. Supporters of regulation answer that many rules exist because of real harms, such as unsafe products or pollution, and that markets do not price those in on their own.",
+        "next": "Does your skepticism extend to personal choices, such as drug laws or what adults do in private?",
         "updates": [
           {
             "axis_id": "reg",
@@ -130,15 +119,12 @@
             "rationale": "General skepticism of concentrated government power."
           }
         ],
-        "writeup": "",
-        "suggested_prompts": [
-          "People should be free to live how they want.",
-          "What does regulatory capture look like in practice?"
-        ]
+        "writeup": ""
       },
       {
         "user": "People should be free to live how they want. What two adults do is not the state's business, and neither are drugs.",
-        "reply": "Decriminalization has supporters on the left and the right. Supporters cite lower incarceration and personal liberty; critics cite overdoses, public disorder, and effects on families. Some places that decriminalized have since partly reversed course. How do you feel about trade: should the US use tariffs to protect domestic industries?",
+        "reply": "Decriminalization has supporters on the left and the right. Supporters cite lower incarceration and personal liberty; critics cite overdoses, public disorder, and effects on families. Some places that decriminalized have since partly reversed course.",
+        "next": "How do you feel about trade: should the US use tariffs to protect domestic industries?",
         "updates": [
           {
             "axis_id": "civlib",
@@ -162,15 +148,12 @@
             "rationale": "Opposes criminal enforcement of drug use."
           }
         ],
-        "writeup": "Based only on what you have said, you match libertarians and classical liberals on civil liberties and regulation. Economic topics like taxes and the safety net are still uncovered.",
-        "suggested_prompts": [
-          "Free trade makes everyone richer.",
-          "Which is closer: a bigger government with more services, or a smaller one with fewer?"
-        ]
+        "writeup": "Based only on what you have said, you match libertarians and classical liberals on civil liberties and regulation. Economic topics like taxes and the safety net are still uncovered."
       },
       {
         "user": "Free trade makes everyone richer. Tariffs are just a tax on consumers.",
-        "reply": "Most economists agree that tariffs raise prices for buyers. Supporters of tariffs argue that the gains from trade are spread thin while job losses are concentrated in specific towns, and that some industries matter for national security. Which is closer to your view: the government should do more to solve problems, or it is doing too many things better left to businesses and individuals?",
+        "reply": "Most economists agree that tariffs raise prices for buyers. Supporters of tariffs argue that the gains from trade are spread thin while job losses are concentrated in specific towns, and that some industries matter for national security.",
+        "next": "Which is closer to your view: the government should do more to solve problems, or it is doing too many things better left to businesses and individuals?",
         "updates": [
           {
             "axis_id": "protect",
@@ -180,15 +163,12 @@
             "rationale": "Strongly favors free trade."
           }
         ],
-        "writeup": "Approximately: you agree with libertarians and classical liberals on trade, regulation, and civil liberties. You differ from many conservatives on drug laws and private relationships. This rests on six axes.",
-        "suggested_prompts": [
-          "I'd keep a basic safety net, but I'd cut a lot of spending and lower taxes.",
-          "What do supporters of tariffs argue?"
-        ]
+        "writeup": "Approximately: you agree with libertarians and classical liberals on trade, regulation, and civil liberties. You differ from many conservatives on drug laws and private relationships. This rests on six axes."
       },
       {
         "user": "I'd keep a basic safety net, but I'd cut a lot of spending and lower taxes.",
-        "reply": "A minimal safety net with lower taxes is a common classical-liberal position. Critics argue that cuts tend to fall on programs that older and poorer people rely on; supporters argue that lower spending and taxes leave more room for growth. The remaining gaps are foreign policy, guns, and religion in public life. Want to cover one of them?",
+        "reply": "A minimal safety net with lower taxes is a common classical-liberal position. Critics argue that cuts tend to fall on programs that older and poorer people rely on; supporters argue that lower spending and taxes leave more room for growth. The remaining gaps are foreign policy, guns, and religion in public life.",
+        "next": "On foreign policy: should the US stay out of conflicts abroad, or take an active role in them?",
         "updates": [
           {
             "axis_id": "welfare",
@@ -205,11 +185,7 @@
             "rationale": "Favors lower taxes and less spending."
           }
         ],
-        "writeup": "Approximately: your closest matches are libertarians and classical liberals. You share their positions on trade, taxes, regulation, and civil liberties, and you would keep more of a safety net than anarcho-capitalists. Foreign policy and guns are still uncovered.",
-        "suggested_prompts": [
-          "Should the US stay out of foreign conflicts?",
-          "Where do libertarians and conservatives split?"
-        ]
+        "writeup": "Approximately: your closest matches are libertarians and classical liberals. You share their positions on trade, taxes, regulation, and civil liberties, and you would keep more of a safety net than anarcho-capitalists. Foreign policy and guns are still uncovered."
       }
     ]
   },
@@ -220,7 +196,8 @@
     "turns": [
       {
         "user": "My town lost its factory to China and nobody in Washington cared. We should protect American jobs with tariffs.",
-        "reply": "Trade with China cost many manufacturing towns jobs, and economists still debate how large that effect was. Supporters of tariffs argue they protect workers and strategic industries; critics argue they raise prices and invite retaliation against farmers and exporters. Beyond jobs, what holds a community together for you?",
+        "reply": "Trade with China cost many manufacturing towns jobs, and economists still debate how large that effect was. Supporters of tariffs argue they protect workers and strategic industries; critics argue they raise prices and invite retaliation against farmers and exporters.",
+        "next": "Beyond jobs, what holds a community together for you?",
         "updates": [
           {
             "axis_id": "protect",
@@ -237,15 +214,12 @@
             "rationale": "Sees national elites as indifferent to ordinary people."
           }
         ],
-        "writeup": "",
-        "suggested_prompts": [
-          "Family and church hold communities together.",
-          "What do economists say about the China shock?"
-        ]
+        "writeup": ""
       },
       {
         "user": "Family and church hold communities together, and schools should respect that.",
-        "reply": "Debates over schools often turn on who decides: parents, elected boards, or professional educators. Supporters of more parental control see it as protecting family values; critics worry about curriculum gaps and about one group's values setting rules for everyone. How do you see big companies: mostly as job creators, or as having too much power?",
+        "reply": "Debates over schools often turn on who decides: parents, elected boards, or professional educators. Supporters of more parental control see it as protecting family values; critics worry about curriculum gaps and about one group's values setting rules for everyone.",
+        "next": "How do you see big companies: mostly as job creators, or as having too much power?",
         "updates": [
           {
             "axis_id": "trad",
@@ -262,15 +236,12 @@
             "rationale": "Wants public institutions to respect religious values."
           }
         ],
-        "writeup": "Based only on what you have said, you overlap with national conservatives and right-populists on trade and tradition. Economics beyond trade is still uncovered.",
-        "suggested_prompts": [
-          "Big tech companies have too much power.",
-          "Should unions have more power?"
-        ]
+        "writeup": "Based only on what you have said, you overlap with national conservatives and right-populists on trade and tradition. Economics beyond trade is still uncovered."
       },
       {
         "user": "Big tech companies have too much power, and I'd support unions if they keep jobs here.",
-        "reply": "Skepticism of big tech now appears on both the left and the right, though they often want different remedies: antitrust, content rules, or breaking companies up. Support for unions is less common on the right, but it is growing among some conservatives. Which is closer: immigrants strengthen the country, or the country should admit fewer people for now?",
+        "reply": "Skepticism of big tech now appears on both the left and the right, though they often want different remedies: antitrust, content rules, or breaking companies up. Support for unions is less common on the right, but it is growing among some conservatives.",
+        "next": "Which is closer: immigrants strengthen the country, or the country should admit fewer people for now?",
         "updates": [
           {
             "axis_id": "corp",
@@ -287,15 +258,12 @@
             "rationale": "Conditional support for organized labor."
           }
         ],
-        "writeup": "Approximately: your closest matches are national conservatives and right-populists, on trade, tradition, and corporate power. Your conditional support for unions is a position you share with left-populists. This rests on six axes.",
-        "suggested_prompts": [
-          "We need a lot less immigration until wages recover.",
-          "Where do left and right populists differ?"
-        ]
+        "writeup": "Approximately: your closest matches are national conservatives and right-populists, on trade, tradition, and corporate power. Your conditional support for unions is a position you share with left-populists. This rests on six axes."
       },
       {
         "user": "We need a lot less immigration until wages recover. And we should stop fighting other countries' wars.",
-        "reply": "Economists disagree about how much immigration affects wages; most find small average effects, with larger effects debated for some lower-wage jobs. Military restraint is another position that now draws support from parts of both the right and the left. The biggest remaining gaps are abortion, guns, and taxes. Want to cover one?",
+        "reply": "Economists disagree about how much immigration affects wages; most find small average effects, with larger effects debated for some lower-wage jobs. Military restraint is another position that now draws support from parts of both the right and the left. The biggest remaining gaps are abortion, guns, and taxes.",
+        "next": "On taxes: should people with very high incomes pay a larger share, or should taxes stay roughly where they are?",
         "updates": [
           {
             "axis_id": "immig",
@@ -312,11 +280,7 @@
             "rationale": "Favors military restraint abroad."
           }
         ],
-        "writeup": "Approximately: your closest matches are national conservatives and right-populists. You agree with them on trade, immigration, tradition, and restraint abroad, and you differ from free-market conservatives on unions and corporate power. Taxes and social issues are still uncovered.",
-        "suggested_prompts": [
-          "Should taxes go up on the wealthy?",
-          "What do critics of national conservatism say?"
-        ]
+        "writeup": "Approximately: your closest matches are national conservatives and right-populists. You agree with them on trade, immigration, tradition, and restraint abroad, and you differ from free-market conservatives on unions and corporate power. Taxes and social issues are still uncovered."
       }
     ]
   }

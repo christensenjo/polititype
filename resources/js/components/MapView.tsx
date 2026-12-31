@@ -458,17 +458,22 @@ function Grid2D({ box: [x0, y0, w, h], size, zt, cx, cy, R, unit, axes }: { box:
       <line x1={toX(0)} x2={toX(0)} y1={0} y2={size.h} className="g-origin" />
       <line x1={0} x2={size.w} y1={toY(0)} y2={toY(0)} className="g-origin" />
 
-      {/* MDS axis-end labels (screen y is flipped: the low end of dim 2 is at the top) */}
+      {/* MDS axis-end labels (screen y is flipped: the low end of dim 2 is at the top). They stay inside the visible
+          plot: the horizontal pair rides the origin line, clear of the top label and of the scale bar and hint at the
+          bottom; the vertical pair sits on the origin column, shifted left when a label would run past the right edge. */}
       {axes && (() => {
-        const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-        const ay = clamp(toY(0), y0 + 80, h - 60), ax = clamp(toX(0), x0 + 10, w - 260);
+        const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(v, Math.max(lo, hi)));
+        const pad = 10, top = y0 + 28, bottom = h - 100;
+        const labelW = (t: string) => labelWidth(t, 'ideology', 12);
+        const ay = clamp(toY(0) - 8, top + 36, bottom - 28);
+        const vx = (t: string) => clamp(toX(0) + 8, x0 + pad, w - pad - labelW(t));
+        const up = axes[1] && `↑ ${axes[1].low.join(' · ')}`, down = axes[1] && `↓ ${axes[1].high.join(' · ')}`;
         return (
           <g className="axis-ends">
-            <text x={x0 + 10} y={ay - 8}>← {axes[0].low.join(' · ')}</text>
-            <text x={w - 10} y={ay - 8} textAnchor="end">{axes[0].high.join(' · ')} →</text>
-            {/* Below the map buttons, which sit at the top right. */}
-            {axes[1] && <text x={ax + 8} y={y0 + 60}>↑ {axes[1].low.join(' · ')}</text>}
-            {axes[1] && <text x={ax + 8} y={h - 52}>↓ {axes[1].high.join(' · ')}</text>}
+            <text x={x0 + pad} y={ay}>← {axes[0].low.join(' · ')}</text>
+            <text x={w - pad} y={ay} textAnchor="end">{axes[0].high.join(' · ')} →</text>
+            {up && <text x={vx(up)} y={top}>{up}</text>}
+            {down && <text x={vx(down)} y={bottom}>{down}</text>}
           </g>
         );
       })()}

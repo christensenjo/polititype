@@ -1,7 +1,7 @@
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useDataset } from '../data';
 import { FAMILY_COLOR } from '../lib/colors';
-import { CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match } from '../lib/explore';
+import { confidence, CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match } from '../lib/explore';
 import { KEY_PATTERN } from '../lib/providerKey';
 import { EXPLORE_LAYOUT } from '../lib/layout';
 import { YouMarker } from './MapView';
@@ -14,15 +14,24 @@ const CONSOLE_URL = 'https://platform.claude.com';
 const BILLING_URL = 'https://platform.claude.com/spending/billing';
 const KEYS_URL = 'https://platform.claude.com/keys/api-keys';
 
-/** Tradeoffs and map questions to start from. Each is phrased as a question, so the reply stays an explanation. */
-const STARTERS = [
-  'What separates a social democrat from a democratic socialist?',
-  'Should trade policy protect domestic jobs even if prices rise?',
-  'How do people weigh immigration levels against labor shortages?',
-  'When should the US intervene militarily abroad, if ever?',
-  'How much should platforms be required to moderate speech?',
-  'Is it better to build more housing or to protect existing neighborhoods?',
+/** The repository, for anyone who wants to check what happens to their key. */
+const REPO_URL = 'https://github.com/christensenjo/polititype';
+
+/** Example questions to start from, one per axis. Only inspiration: the visitor answers in their own words. */
+const EXAMPLES: { axis: string; q: string }[] = [
+  { axis: 'redist', q: 'Should people with very high incomes pay a larger share in taxes?' },
+  { axis: 'welfare', q: 'Should the government guarantee health care for everyone?' },
+  { axis: 'protect', q: 'Should trade policy protect jobs at home even if prices rise?' },
+  { axis: 'immig', q: 'Should the US admit more immigrants, fewer, or about the same number?' },
+  { axis: 'hawk', q: 'When, if ever, should the US use military force abroad?' },
+  { axis: 'climate', q: 'How much should the country give up to slow climate change?' },
+  { axis: 'speech', q: 'Should online platforms remove more harmful content, or less?' },
+  { axis: 'guns', q: 'Do stricter gun laws make people safer, or take away a basic right?' },
+  { axis: 'expert', q: 'How much should policy follow what scientists and other experts recommend?' },
+  { axis: 'radical', q: 'Should political institutions change step by step, or be replaced entirely?' },
 ];
+
+const AI_NOTE = 'AI responses are not affiliated with or endorsed by Polititype or the sources cited here. We’ve tried to build the Guide to be agnostic to ideologies and simply help you explore and understand your own political ideas. Like all AI, it can be biased and make mistakes. Take its answers with a grain of salt, and if you need to, you can';
 
 type Tab = 'guided' | 'manual';
 
@@ -43,6 +52,14 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
 }) {
   const s = session;
   const [tab, setTab] = useState<Tab>('guided');
+  const panel = useRef<HTMLElement>(null);
+  // A finished conversation opens at the top of the panel, where its summary is.
+  useEffect(() => {
+    const el = panel.current;
+    if (!s.finished || !el) return;
+    el.scrollTop = 0;
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' });
+  }, [s.finished]);
   const intro = (
     <>
       <h2>Find yourself on the map</h2>
@@ -72,13 +89,16 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
   }
   return (
     <div className="explore" data-layout="guided">
-      <section className="explore-panel explore-chat explore-main" aria-label="Find yourself" data-float="left">
+      <section ref={panel} className="explore-panel explore-chat explore-main" aria-label="Find yourself" data-float="left">
         <div className="explore-main-head">
           <SegmentedControl<Tab> label="How to place yourself" value={tab} onChange={setTab}
             options={[{ value: 'guided', label: 'Guided' }, { value: 'manual', label: 'Manual' }]} />
-          <StartOver session={s} />
+          <div className="explore-head-tools">
+            {tab === 'guided' && <Confidence session={s} />}
+            <StartOver session={s} />
+          </div>
         </div>
-        <div className="explore-chat-body">
+        <div className={`explore-chat-body${tab === 'guided' && !s.finished ? ' explore-guided' : ''}`}>
           {tab === 'manual' ? (
             <>
               <h2>Place yourself by hand</h2>
@@ -102,12 +122,11 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
             </>
           ) : (
             <>
-              {intro}
-              <Placement session={s} compact />
-              <Conversation session={s} onShowOnMap={onShowOnMap} />
+              <h2>Find yourself on the map</h2>
+              <Conversation session={s} onShowOnMap={onShowOnMap} onManual={() => setTab('manual')} />
             </>
           )}
-          <SiteFooter />
+          {(tab === 'manual' || s.finished) && <SiteFooter />}
         </div>
       </section>
       {canvas}
@@ -115,27 +134,54 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
   );
 }
 
-/** The guided conversation: live with a key, or a scripted sample. */
-function Conversation({ session: s, onShowOnMap }: { session: ExploreSession; onShowOnMap: () => void }) {
+/**
+ * The guided conversation: live with a key, or a scripted sample. Before anything is said it is mostly white space:
+ * the key setup, or example questions above the message box, with the key in use named at the bottom.
+ */
+function Conversation({ session: s, onShowOnMap, onManual }: { session: ExploreSession; onShowOnMap: () => void; onManual?: () => void }) {
+  if (s.mode === 'demo') return <><DemoControls session={s} /><Thread session={s} /></>;
+  if (!s.liveReady) return s.keyLoaded ? <><div className="explore-gap" aria-hidden="true" /><KeySetup session={s} onManual={onManual} /></> : null;
   return (
     <>
-      <Card className="explore-banner">
-        <b>Approximate and exploratory.</b> A few answers cannot pin down a worldview, so the map shows a rough area, not a point.
-        This session lives only in this browser tab: <b>nothing is saved or logged</b>, and reloading clears it.
-      </Card>
-
-      <SegmentedControl label="Explore mode" value={s.mode} onChange={s.setMode}
-        options={[{ value: 'live', label: 'Live conversation' }, { value: 'demo', label: 'Sample conversations' }]} />
-
-      {s.mode === 'demo' ? <DemoControls session={s} /> : s.liveReady ? (
-        <>
-          {!s.operatorKey && <KeyBar session={s} />}
-          <LiveIntro session={s} />
-        </>
-      ) : s.keyLoaded && <KeySetup session={s} />}
-      <Thread session={s} />
-      {s.mode === 'live' && s.liveReady && (s.finished ? <Finished session={s} onShowOnMap={onShowOnMap} /> : <Composer session={s} />)}
+      {s.messages.length || s.pending || s.error ? <Thread session={s} /> : <div className="explore-gap" aria-hidden="true" />}
+      {s.messages.length === 0 && !s.pending && <ChatStart session={s} />}
+      {s.finished ? <Finished session={s} onShowOnMap={onShowOnMap} /> : <Composer session={s} />}
+      {!s.operatorKey && <KeyBar session={s} />}
     </>
+  );
+}
+
+/** Where to begin: one example question at a time, flipped with the arrows. Only inspiration; nothing is sent. */
+function ChatStart({ session: s }: { session: ExploreSession }) {
+  const [i, setI] = useState(0);
+  const flip = (by: number) => setI((n) => (n + by + EXAMPLES.length) % EXAMPLES.length);
+  return (
+    <div className="explore-start">
+      <p>Start by describing your core beliefs, or answer a question such as</p>
+      <div className="explore-carousel" role="group" aria-roledescription="carousel" aria-label="Example questions">
+        <Button variant="ghost" size="sm" icon="chevron-left" label="Previous example" onClick={() => flip(-1)} />
+        <p aria-live="polite" aria-atomic="true">“{EXAMPLES[i].q}”</p>
+        <Button variant="ghost" size="sm" icon="chevron-right" label="Next example" onClick={() => flip(1)} />
+      </div>
+      <Meta>Prefer to see how it works first? <Button variant="link" onClick={() => s.setMode('demo')}>Watch a sample conversation</Button></Meta>
+    </div>
+  );
+}
+
+/**
+ * How sure the guide can be of the visitor's place, as a slim bar and a percentage. See `confidence` in
+ * lib/explore.ts for the formula.
+ */
+function Confidence({ session: s }: { session: ExploreSession }) {
+  const { dimensions } = useDataset();
+  if (!s.messages.length && !Object.keys(s.stances).length) return null;
+  const pct = Math.round(confidence(s.stances, dimensions.map((d) => d.key)) * 100);
+  return (
+    <div className="explore-confidence" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}
+      aria-label="Confidence in your placement" title="How much of your profile is pinned down. Top priorities count double.">
+      <span className="explore-confidence-bar"><span style={{ width: `${pct}%` }} /></span>
+      <Meta as="span"><Num>{pct}%</Num> confidence</Meta>
+    </div>
   );
 }
 
@@ -173,7 +219,8 @@ function OutLink({ href, children }: { href: string; children: string }) {
 }
 
 /** Setup for a visitor's own Anthropic API key: what it is, how to get one, and a checked paste field. */
-function KeySetup({ session: s }: { session: ExploreSession }) {
+/** `onManual` switches to placing yourself by hand, where the layout has that mode. */
+function KeySetup({ session: s, onManual }: { session: ExploreSession; onManual?: () => void }) {
   const [draft, setDraft] = useState('');
   const [remember, setRemember] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -200,10 +247,10 @@ function KeySetup({ session: s }: { session: ExploreSession }) {
   };
 
   return (
-    <Card className="explore-setup">
-      <h3>Use your own Anthropic API key</h3>
+    <div className="explore-setup">
+      <h3>Use your own Anthropic API key{onManual && <>, or <Button variant="link" onClick={onManual}>place yourself by hand</Button></>}</h3>
       <p>
-        Live conversations run on Claude, an AI model made by Anthropic. To use it here, you need an <b>API key</b>: a
+        Guided conversations run on Claude, an AI model by Anthropic. To use it here, you need an <b>API key</b>: a
         private code that lets this page use your own Anthropic account. Anthropic bills the usage to your account,
         typically a few cents per conversation.
       </p>
@@ -213,10 +260,10 @@ function KeySetup({ session: s }: { session: ExploreSession }) {
         <li>On the <OutLink href={KEYS_URL}>API keys page</OutLink>, choose <b>Create Key</b> and give it any name. If asked where your code runs, choose <b>Somewhere else</b> (use an API key). Copy the key right away; Anthropic shows it only once.</li>
         <li>Paste it here. When you check it, we’ll make one tiny test request (a fraction of a cent) to make sure the key works and your account has credit.</li>
       </ol>
-      <div className="explore-setup-field">
-        <KeyInput label="Anthropic API key" value={draft} placeholder="sk-ant-…" disabled={checking}
-          onChange={(v) => { setDraft(v); setProblem(null); }} onSubmit={submit}
-          invalid={!!message} describedBy={message ? 'explore-key-problem' : undefined} />
+      <KeyInput label="Anthropic API key" value={draft} placeholder="sk-ant-…" disabled={checking}
+        onChange={(v) => { setDraft(v); setProblem(null); }} onSubmit={submit}
+        invalid={!!message} describedBy={message ? 'explore-key-problem' : undefined} />
+      <div className="explore-remember">
         <Checkbox size="sm" checked={remember} onChange={setRemember}>Remember on this device</Checkbox>
         <Meta>{remember
           ? 'Anyone who uses this browser could use your key. Leave this off on a shared or public computer.'
@@ -227,35 +274,20 @@ function KeySetup({ session: s }: { session: ExploreSession }) {
         <Button variant="primary" onClick={submit} disabled={checking}>Check and save key</Button>
         <Button variant="ghost" onClick={() => s.setMode('demo')}>Try a sample conversation first</Button>
       </div>
-      <p className="explore-privacy"><b>Your key stays in this browser. We never save it on our servers.</b></p>
-    </Card>
-  );
-}
-
-/** Shown while the visitor's own key is in use, with the way to remove it. */
-function KeyBar({ session: s }: { session: ExploreSession }) {
-  return (
-    <div className="explore-keybar" role="status">
-      <Badge tone="ok">Using your Anthropic key</Badge>
-      <Meta as="span">{s.visitorKey?.remember ? 'Remembered on this device.' : 'Kept in this tab only.'}</Meta>
-      <span className="explore-spacer" />
-      <Button size="sm" variant="ghost" icon="close" onClick={() => s.forget()}>Forget my key</Button>
+      <p className="explore-privacy"><b>Your key stays in this browser. We never save it on our servers. Inspect our <OutLink href={REPO_URL}>GitHub repo</OutLink> for confidence.</b></p>
     </div>
   );
 }
 
-function LiveIntro({ session: s }: { session: ExploreSession }) {
-  if (s.messages.length) return null;
+/** At the bottom of the conversation while the visitor's own key is in use, with the way to remove it. */
+function KeyBar({ session: s }: { session: ExploreSession }) {
   return (
-    <>
-      <SectionLabel>Start with a question or a tradeoff</SectionLabel>
-      <ul className="explore-starters">
-        {STARTERS.map((t) => (
-          <li key={t}><Button variant="link" disabled={s.pending} onClick={() => s.send(t)}>{t}</Button></li>
-        ))}
-      </ul>
-      <Meta>Or ask anything below. The guide answers neutrally, lays out the tradeoffs, and asks follow-up questions. It scores an axis only when you state a view on it, and quotes your words as evidence.</Meta>
-    </>
+    <div className="explore-keybar" role="status">
+      <Badge tone="ok">Using your Anthropic key</Badge>
+      <Meta as="span">{s.visitorKey?.remember ? 'Remembered on this device' : 'Kept in this tab only'}</Meta>
+      <span className="explore-spacer" />
+      <Button size="sm" variant="ghost" icon="close" onClick={() => s.forget()}>Forget my key</Button>
+    </div>
   );
 }
 
@@ -263,7 +295,11 @@ function DemoControls({ session: s }: { session: ExploreSession }) {
   const d = s.demo;
   return (
     <>
-      <Badge dashed>Sample conversations: scripted, with no live AI</Badge>
+      <div className="row explore-demo-head">
+        <Badge dashed>Sample conversations: scripted, with no live AI</Badge>
+        <span className="explore-spacer" />
+        <Button variant="link" onClick={() => s.setMode('live')}>Back to your own conversation</Button>
+      </div>
       {!d ? (
         <>
           <Meta>Each sample is a scripted conversation. Step through it to watch the scores, quotes, rough area and matches tighten turn by turn. You can still edit any score.</Meta>
@@ -304,21 +340,14 @@ function Thread({ session: s }: { session: ExploreSession }) {
         {s.messages.map((m, i) => (
           <li key={i} className={`explore-msg explore-msg--${m.role}${m.wrapUp || m.note ? ' explore-msg--wrapup' : ''}`}>
             <Meta as="span">{m.role === 'user' ? (s.mode === 'demo' ? 'Sample visitor' : 'You') : m.wrapUp ? 'Wrap-up' : m.note ? 'Polititype' : 'Guide'}</Meta>
-            <p>{m.content}</p>
+            {m.content && <p>{m.content}</p>}
+            {m.next && <p className="explore-next"><b>Next:</b> {m.next}</p>}
           </li>
         ))}
         {s.pending && <li className="explore-msg explore-msg--assistant"><Meta as="span">Guide</Meta><Meta>Thinking…</Meta></li>}
       </ol>
       {s.error && <p className="explore-error" role="alert">{s.error}</p>}
       {s.proposal && !s.pending && <ProposedReset session={s} />}
-      {s.suggested.length > 0 && !s.pending && (s.mode === 'live' ? (
-        <div className="explore-suggested">
-          <Meta as="span">Try next</Meta>
-          {s.suggested.map((p) => <Button key={p} size="sm" onClick={() => s.send(p)}>{p}</Button>)}
-        </div>
-      ) : (
-        <Meta>Suggested next questions: {s.suggested.map((p) => `“${p}”`).join(' · ')}</Meta>
-      ))}
     </div>
   );
 }
@@ -341,11 +370,14 @@ function ConfirmReset({ title, children, actions, onCancel }: { title: string; c
   );
 }
 
+/** Whether there is anything to start over from. */
+const canReset = (s: ExploreSession) => (s.mode === 'live' && s.messages.length > 0) || Object.keys(s.stances).length > 0 || !!s.writeup;
+
 /** Start over, in Guided and Manual alike: asks first, and offers to keep the conversation when there is one. */
 function StartOver({ session: s }: { session: ExploreSession }) {
-  const [open, setOpen] = useState(false);
+  const open = s.askReset, setOpen = s.setAskReset;
   const chat = s.mode === 'live' && s.messages.length > 0;
-  if (!chat && Object.keys(s.stances).length === 0 && !s.writeup) return null;
+  if (!canReset(s)) return null;
   const done = (scope: 'all' | 'scores') => { setOpen(false); s.applyReset({ scope }); };
   return open ? (
     <ConfirmReset title={chat ? 'Start over?' : 'Reset your scores?'} onCancel={() => setOpen(false)}
@@ -386,8 +418,8 @@ function ProposedReset({ session: s }: { session: ExploreSession }) {
 function Finished({ session: s, onShowOnMap }: { session: ExploreSession; onShowOnMap: () => void }) {
   return (
     <Card className="explore-finished" role="status">
-      <h3>Every axis has a score</h3>
-      <p>This conversation is complete. Review your scores, change any that feel off, or see your rough area on the map.</p>
+      <h3>This conversation is complete.</h3>
+      <p>Every axis has a score. Review your scores, change any that feel off, or see your rough area on the map.</p>
       <div className="row">
         <Button variant="primary" onClick={s.keepRefining}>Keep talking to refine my results</Button>
         <Button icon="recenter" onClick={onShowOnMap}>View on Map</Button>
@@ -417,6 +449,9 @@ function Composer({ session: s }: { session: ExploreSession }) {
         {EXPLORE_LAYOUT === 'columns' && <StartOver session={s} />}
         <Button variant="primary" size="sm" disabled={s.pending || full || !text.trim()} onClick={() => submit(text)}>Send</Button>
       </div>
+      <Meta className="explore-ai-note">{AI_NOTE} {canReset(s)
+        ? <Button variant="link" onClick={() => s.setAskReset(true)}>Start over</Button>
+        : 'Start over'}.</Meta>
     </div>
   );
 }

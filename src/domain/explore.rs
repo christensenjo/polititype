@@ -21,6 +21,13 @@ pub const RECENT_MESSAGES: usize = 16;
 pub const MAX_VISITOR_MESSAGES: usize = 100;
 /// Most messages one request may carry. The browser sends only the recent window; anything past it is trimmed.
 pub const MAX_SENT_MESSAGES: usize = 2 * MAX_VISITOR_MESSAGES;
+/// Longest next question the guide may ask, in characters.
+pub const MAX_NEXT_CHARS: usize = 400;
+/// How the browser joins a guide reply and its next question when it sends the conversation back, so the guide
+/// sees what it asked. A reply is bounded to leave room for both inside [`MAX_MESSAGE_CHARS`].
+pub const NEXT_PREFIX: &str = "\n\nNext: ";
+/// Longest guide reply, in characters: what is left of a message after the next question and its prefix.
+pub const MAX_REPLY_CHARS: usize = MAX_MESSAGE_CHARS - MAX_NEXT_CHARS - NEXT_PREFIX.len();
 /// Longest quote or rationale kept on a stance, in characters.
 pub const MAX_NOTE_CHARS: usize = 400;
 /// Largest request body the explorer routes accept.
@@ -477,4 +484,18 @@ pub fn check_reset(ds: &Dataset, stances: &Stances, requested: &[String]) -> Opt
         .map(|d| d.key.clone())
         .collect();
     (!axes.is_empty()).then_some(ResetProposal::Axes { axes })
+}
+
+/// The guide's next question, checked: trimmed, without a "Next:" label the model may have added (the site adds
+/// its own), within [`MAX_NEXT_CHARS`]. `None` when it is empty.
+pub fn next_question(raw: &str) -> Option<String> {
+    let mut q = raw.trim();
+    while let Some(rest) = q
+        .get(..5)
+        .filter(|p| p.eq_ignore_ascii_case("next:"))
+        .map(|_| q[5..].trim_start())
+    {
+        q = rest;
+    }
+    Some(truncate(q.trim(), MAX_NEXT_CHARS)).filter(|q| !q.is_empty())
 }

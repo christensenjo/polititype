@@ -31,7 +31,6 @@ export function useExplore(operatorKey: boolean) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [stances, setStances] = useState<Stances>({});
   const [writeup, setWriteup] = useState('');
-  const [suggested, setSuggested] = useState<string[]>([]);
   const [placement, setPlacement] = useState<Placement | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -43,6 +42,8 @@ export function useExplore(operatorKey: boolean) {
   const [proposal, setProposal] = useState<ResetProposal | null>(null);
   // How many messages the visitor had sent when they last cleared their scores; only later ones back new scores.
   const [resetAt, setResetAt] = useState<number | null>(null);
+  // The Start over confirmation is open; any Start over link can open it.
+  const [askReset, setAskReset] = useState(false);
 
   useEffect(() => {
     if (operatorKey) return;
@@ -90,10 +91,10 @@ export function useExplore(operatorKey: boolean) {
   const reset = useCallback(() => {
     requestId.current++;
     placedKey.current = '{}';
-    setMessages([]); setStances({}); setWriteup(''); setSuggested([]); setPlacement(null); setError(null); setPending(false);
+    setMessages([]); setStances({}); setWriteup(''); setPlacement(null); setError(null); setPending(false);
     setDemoId(null); setDemoStep(0);
     setFinished(false); setRefining(false); setWrapped(null);
-    setProposal(null); setResetAt(null);
+    setProposal(null); setResetAt(null); setAskReset(false);
   }, []);
 
   /**
@@ -102,8 +103,8 @@ export function useExplore(operatorKey: boolean) {
    */
   const resetScores = () => {
     requestId.current++;
-    setStances({}); setWriteup(''); setSuggested([]); setError(null); setPending(false);
-    setFinished(false); setRefining(false); setWrapped(null); setProposal(null);
+    setStances({}); setWriteup(''); setError(null); setPending(false);
+    setFinished(false); setRefining(false); setWrapped(null); setProposal(null); setAskReset(false);
     if (mode === 'live' && messages.length > 0) {
       setResetAt(messages.filter((m) => m.role === 'user').length);
       setMessages([...messages, { role: 'assistant', note: true, content: 'Your scores are cleared. Tell me again where you stand on the questions you care about, and your scores will build up from what you say from here on.' }]);
@@ -113,7 +114,7 @@ export function useExplore(operatorKey: boolean) {
   /** Forgets some axes only; the rest of the profile and the conversation stay. */
   const forgetAxes = (axes: string[]) => {
     setStances((s) => Object.fromEntries(Object.entries(s).filter(([k]) => !axes.includes(k))));
-    setFinished(false); setWrapped(null); setProposal(null);
+    setFinished(false); setWrapped(null); setProposal(null); setAskReset(false);
   };
 
   /** Carries out a reset the visitor confirmed: the guide's proposal, or their own choice. */
@@ -141,14 +142,13 @@ export function useExplore(operatorKey: boolean) {
       const r = await chatTurn(history, stances, writeup, visitorKey?.key ?? null, refining, wrapped, resetAt === null ? null : sent - resetAt);
       if (id !== requestId.current) return false;
       placedKey.current = JSON.stringify(r.stances);
-      const replies: ChatMessage[] = [{ role: 'assistant', content: r.reply }];
+      const replies: ChatMessage[] = [{ role: 'assistant', content: r.reply, ...(r.next_question ? { next: r.next_question } : {}) }];
       if (r.wrap_up) replies.push({ role: 'assistant', content: r.wrap_up, wrapUp: true });
       setMessages([...history, ...replies]);
       if (r.wrapped) setWrapped(r.wrapped);
       if (r.finished) setFinished(true);
       setStances(r.stances);
       setWriteup(r.writeup);
-      setSuggested(r.suggested_prompts);
       setPlacement(r.placement);
       setProposal(r.reset);
       return true;
@@ -174,10 +174,9 @@ export function useExplore(operatorKey: boolean) {
   const nextDemoTurn = () => {
     if (!demo || demoStep >= demo.turns.length) return;
     const t = demo.turns[demoStep];
-    setMessages((m) => [...m, { role: 'user', content: t.user }, { role: 'assistant', content: t.reply }]);
+    setMessages((m) => [...m, { role: 'user', content: t.user }, { role: 'assistant', content: t.reply, next: t.next }]);
     setStances((s) => applyDemoUpdates(s, t.updates));
     if (t.writeup) setWriteup(t.writeup);
-    setSuggested(t.suggested_prompts);
     setDemoStep(demoStep + 1);
   };
 
@@ -194,7 +193,7 @@ export function useExplore(operatorKey: boolean) {
   });
 
   return {
-    finished, refining, keepRefining, mode, setMode, operatorKey, visitorKey, keyLoaded, keyNotice, liveReady, acceptKey, forget, messages, stances, writeup, setWriteup, suggested, placement, pending, error,
+    finished, refining, keepRefining, mode, setMode, operatorKey, visitorKey, keyLoaded, keyNotice, liveReady, acceptKey, forget, messages, stances, writeup, setWriteup, placement, askReset, setAskReset, pending, error,
     send, reset, proposal, dismissProposal: () => setProposal(null), applyReset, demo, demoStep, startDemo, nextDemoTurn, editStance, clearStance,
   };
 }

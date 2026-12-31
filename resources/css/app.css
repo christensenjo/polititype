@@ -212,9 +212,6 @@ b { font-weight: var(--weight-semibold); }
 .you-label { pointer-events: none; fill: var(--ink); font-size: var(--text-sm); font-weight: var(--weight-semibold); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
 
 /* ── Explore ──────────────────────────────────────────────── */
-.explore-banner { max-width: var(--measure-lede); }
-.explore-banner p { margin: var(--space-2) 0 0; }
-.explore-banner code { font-family: var(--font-mono); font-size: var(--text-md); background: var(--chip); padding: var(--space-0-5) var(--space-1); }
 /* Wide: the map fills the page and the visitor's panels float over it, below the header row. EXPLORE_LAYOUT (lib/layout.ts)
    sets data-layout: columns puts the profile then the conversation on the left; guided puts the conversation (or the
    manual axes) on the left and the profile on the right. Narrower, the panels stack around the map. */
@@ -228,10 +225,32 @@ b { font-weight: var(--weight-semibold); }
 }
 .explore[data-layout="columns"] .explore-profile { left: var(--panel-gap); width: var(--size-explore-profile); }
 .explore[data-layout="columns"] .explore-chat { left: calc(2 * var(--panel-gap) + var(--size-explore-profile)); width: var(--size-explore-chat); }
-.explore[data-layout="guided"] .explore-main { left: var(--panel-gap); width: var(--size-explore-main); }
+.explore[data-layout="guided"] .explore-main {
+  left: var(--panel-gap); width: clamp(var(--size-explore-main), calc(100vw / 3), var(--size-explore-main-max));
+  display: flex; flex-direction: column;
+}
 /* The Guided / Manual switch stays in reach while the panel scrolls. */
 .explore-main-head { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-5); background: var(--panel); border-bottom: var(--border-hairline) solid var(--line); }
-.explore-main .explore-chat-body { padding-top: var(--space-4); }
+.explore-main .explore-chat-body { padding-top: var(--space-4); width: 100%; max-width: none; }
+/* Guided fills the panel: the title on top, white space, then the way in, the message box and the key at the bottom. */
+.explore-main .explore-chat-body.explore-guided { flex: 1 0 auto; }
+.explore-gap { flex: 1; min-height: var(--space-8); }
+.explore-guided > .explore-thread { flex: 1; }
+.explore-head-tools { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
+.explore-confidence { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+.explore-confidence-bar { display: block; width: var(--size-rank-bar); height: var(--space-1); background: var(--chip); }
+.explore-confidence-bar > span { display: block; height: 100%; background: var(--ink); transition: width var(--motion-micro); }
+.explore-start { display: flex; flex-direction: column; align-items: center; gap: var(--space-1-5); text-align: center; }
+.explore-start > p { margin: 0; color: var(--muted); }
+.explore-start .ds-meta { margin: 0; }
+.explore-carousel { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; }
+.explore-carousel > p { flex: 1; max-width: 46ch; margin: 0; min-height: var(--control-h-sm); display: flex; align-items: center; justify-content: center; font-size: var(--text-base); line-height: var(--leading-relaxed); }
+.explore-msg p.explore-next { margin-top: var(--space-2); }
+.explore-ai-note { margin: var(--space-1) 0 0; font-size: var(--text-xs); line-height: var(--leading-snug); }
+.explore-remember { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.explore-remember > .ds-check { flex: none; padding: 0; }
+.explore-remember > .ds-meta { margin: 0; max-width: 34ch; text-align: right; }
+.explore-demo-head { flex-wrap: wrap; gap: var(--space-2); }
 .explore-results { display: flex; flex-direction: column; gap: var(--space-2); }
 .explore-results .ds-section { margin: var(--space-3) 0 0; }
 .explore-results > .ds-section:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -250,8 +269,7 @@ b { font-weight: var(--weight-semibold); }
 .explore-place { display: flex; align-items: flex-start; gap: var(--space-2); }
 .explore-place .layer-key { margin-top: var(--space-0-5); }
 .explore-axis--unset .explore-axis-head { min-height: var(--control-h-sm); }
-.explore-starters, .explore-demos, .explore-msgs, .explore-axes, .explore-uncovered { list-style: none; padding: 0; margin: 0; }
-.explore-starters { line-height: var(--leading-loose); }
+.explore-demos, .explore-msgs, .explore-axes, .explore-uncovered { list-style: none; padding: 0; margin: 0; }
 .explore-demos { display: flex; flex-direction: column; gap: var(--space-1); }
 .explore-demo { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-0-5); text-align: left; }
 .explore-step { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
@@ -262,8 +280,6 @@ b { font-weight: var(--weight-semibold); }
 .explore-msg--user { background: var(--chip); border-color: transparent; margin-left: var(--space-8); }
 .explore-msg p { margin: var(--space-0-5) 0 0; line-height: var(--leading-relaxed); }
 .explore-error { margin: 0; color: var(--warn); font-size: var(--text-md); }
-.explore-suggested { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1-5); }
-.explore-suggested > .ds-meta { flex-basis: 100%; }
 .explore-composer { display: flex; flex-direction: column; gap: var(--space-1-5); }
 .explore-composer-foot { flex-wrap: wrap; }
 .explore-spacer { flex: 1; }
@@ -383,6 +399,7 @@ table.dims .dims-group th {
   .explore { position: static; display: flex; flex-direction: column; }
   .explore > .canvas { position: relative; inset: auto; order: 2; height: 60vh; height: 60dvh; flex: none; border-top: var(--border-hairline) solid var(--line); }
   .explore[data-layout] .explore-panel { position: static; width: auto; overflow: visible; border: 0; box-shadow: none; }
+  .explore-gap { min-height: var(--space-4); }
   .explore-chat { order: 1; }
   .explore-profile { order: 3; border-top: var(--border-hairline) solid var(--line); }
   .app[data-page="explore"] .app-top { position: static; }
@@ -404,16 +421,15 @@ table.dims .dims-group th {
 
 /* Explore: setup for a visitor's own API key */
 .explore-setup { display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--measure-lede); }
-.explore-setup h3 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-semibold); }
+.explore-setup h3 { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-semibold); line-height: var(--leading-snug); }
+.explore-setup h3 .ds-btn--link { font: inherit; }
 .explore-setup p { margin: 0; line-height: var(--leading-relaxed); }
 .explore-setup-steps { margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1-5); line-height: var(--leading-relaxed); }
-.explore-setup-field { display: flex; flex-direction: column; gap: var(--space-1-5); }
-.explore-setup-field .ds-meta { margin: 0; }
 .explore-setup > .row { flex-wrap: wrap; }
 .explore-outlink { color: var(--ink); text-underline-offset: var(--space-0-5); }
 .explore-outlink .ds-icon { margin-left: var(--space-0-5); vertical-align: -0.1em; }
 .explore-privacy { font-size: var(--text-md); }
-.explore-keybar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.explore-keybar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding-top: var(--space-3); border-top: var(--border-hairline) solid var(--line); }
 .explore-limit { line-height: var(--leading-relaxed); }
 .explore-msg--wrapup { border-color: var(--line-strong); }
 .explore-finished { display: flex; flex-direction: column; gap: var(--space-2); }

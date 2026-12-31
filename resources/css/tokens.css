@@ -190,6 +190,7 @@
   --size-explore-chat: 460px;    /* the Explore conversation column */
   --size-explore-profile: 380px; /* the Explore profile panel beside the map */
   --size-explore-main: 600px;    /* Explore's one wide panel (EXPLORE_LAYOUT guided) */
+  --size-explore-main-max: 960px; /* widest it grows: a third of the screen from about 1800px wide, so the map never takes more than two thirds up to about 2900px */
   --size-page: 1280px;           /* widest a Compare, Glossary or Electorate page grows */
 
   /* ── Motion ─────────────────────────────────────────────── */
