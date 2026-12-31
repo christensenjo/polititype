@@ -85,6 +85,14 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   });
   const [labelOverlays, setLabelOverlays] = useState(false);
   const [selected, setSelected] = useState<string | null>(initialSelect);
+  // Every item selected, in order, and the one shown: the detail panel's back and forward walk it the way a browser
+  // walks pages. Any selection (a point, a link in a description, a Closest row) adds an entry and drops what was ahead.
+  const [trail, setTrail] = useState(() => ({ ids: initialSelect ? [initialSelect] : [], at: initialSelect ? 0 : -1 }));
+  useEffect(() => {
+    if (selected) setTrail((t) => (t.ids[t.at] === selected ? t : { ids: [...t.ids.slice(0, t.at + 1), selected], at: t.at + 1 }));
+  }, [selected]);
+  // Each press of "Focus on map" glides the map to the selected item.
+  const [focusKey, setFocusKey] = useState(0);
   // The glossary entry a link opened (/glossary?term=…), outlined and scrolled to.
   const [glossTerm, setGlossTerm] = useState<string | null>(() => (initialPage() === 'glossary' ? urlTerm() : null));
   const [query, setQuery] = useState('');
@@ -191,6 +199,17 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     setSelected(id);
     if (id) setDetailOpen(true);
   };
+  /** Back (-1) or forward (+1) through the trail. The entry's layer comes back on, so the map can show it. */
+  const step = (by: -1 | 1) => {
+    const id = trail.ids[trail.at + by];
+    if (!id) return;
+    if (id === YOU_ID) setShowYou(true);
+    else setLayers((l) => ({ ...l, [overlayOf(BY_ID.get(id)!)]: true }));
+    setTrail({ ...trail, at: trail.at + by });
+    setSelected(id);
+  };
+  const nameOf = (id: string | undefined) => (id === YOU_ID ? 'You (approximate)' : id && BY_ID.get(id)?.label);
+  const backTo = nameOf(trail.ids[trail.at - 1]), forwardTo = nameOf(trail.ids[trail.at + 1]);
   const showOnMap = (id: string) => {
     const e = BY_ID.get(id)!;
     setLayers((l) => ({ ...l, [overlayOf(e)]: true }));
@@ -259,7 +278,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const section = (key: keyof typeof sections) => ({ open: sections[key], onOpenChange: (open: boolean) => setSections((s) => ({ ...s, [key]: open })) });
   const mapView = (you: YouOverlay | null, highlight: string) => (
     <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={highlight} labelOverlays={labelOverlays} unit={unit} axes={labelAxes ? axes : null} you={you} onSelect={select}
-      frame={frame} spinSpeed={spinSpeed} pickFrom={picking} onCompare={compare} />
+      frame={frame} spinSpeed={spinSpeed} pickFrom={picking} onCompare={compare} focusKey={focusKey} />
   );
   /** Every layer toggle, and the visitor's placement when there is one, on or off together. */
   const allLayers = (on: boolean) => {
@@ -407,9 +426,20 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
               )}
             </section>
             <aside className="detail" id="details" aria-label="Details" data-float="right" data-state={detailShown ? 'open' : 'closed'} inert={!detailShown || !!picking}>
-              {detailFloats && (
+              {(detailFloats || youSelected || sel) && (
                 <div className="detail-head">
-                  <Button variant="ghost" icon="panel-right" label="Hide details" title="Hide details" aria-controls="details" aria-expanded onClick={() => setDetailOpen(false)} />
+                  {(youSelected || sel) && (
+                    <div className="detail-nav" role="group" aria-label="Selection">
+                      <Button variant="ghost" icon="arrow-left" label={backTo ? `Back to ${backTo}` : 'Back'} title={backTo ? `Back to ${backTo}` : 'Back'}
+                        disabled={!backTo} onClick={() => step(-1)} />
+                      <Button variant="ghost" icon="arrow-right" label={forwardTo ? `Forward to ${forwardTo}` : 'Forward'} title={forwardTo ? `Forward to ${forwardTo}` : 'Forward'}
+                        disabled={!forwardTo} onClick={() => step(1)} />
+                      <Button variant="ghost" icon="focus" label="Focus on map" title="Focus on map" onClick={() => setFocusKey((n) => n + 1)} />
+                    </div>
+                  )}
+                  {detailFloats && (
+                    <Button variant="ghost" icon="panel-right" label="Hide details" title="Hide details" aria-controls="details" aria-expanded onClick={() => setDetailOpen(false)} />
+                  )}
                 </div>
               )}
               {youSelected ? (
