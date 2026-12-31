@@ -3,7 +3,7 @@ export { Icon, LayerMarker, type IconName } from './Icon';
 export { SegmentedControl, type SegmentOption } from './SegmentedControl';
 export { Sidebar, SidebarSection, SidebarTrigger, useSidebar, type SidebarState } from './Sidebar';
 export { PageNav, type PageNavItem } from './PageNav';
-export { Checkbox, KeyInput, Select, SearchInput, TextArea } from './Field';
+export { Checkbox, KeyInput, NumberField, Select, SearchInput, TextArea } from './Field';
 export { ScoreSlider } from './Slider';
 export { Text, Meta, Num, SectionLabel, Badge, Dot, HEADINGS, type HeadingStyle } from './Text';
 export { Card, TooltipSurface } from './Surface';

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import * as d3 from 'd3';
 import type { Entity } from '../data/types';
 import { FAMILY_COLOR } from '../lib/colors';
@@ -10,6 +10,8 @@ import { Button, Dot, Icon, Num, TooltipSurface } from './ui';
 export interface Placed { e: Entity; p: number[] }
 /** The visitor's approximate placement: a position, the radius of its rough area in map units, and the ids it is closest to. */
 export interface YouOverlay { p: number[]; radius: number; near: string[] }
+/** The id `onSelect` receives when the visitor's own mark is selected. */
+export const YOU_ID = '__you';
 
 interface Props {
   points: Placed[];
@@ -26,8 +28,6 @@ interface Props {
   onSelect: (id: string | null) => void;
   /** Pixels along each edge that floating panels cover. The map centres in the rest and places its labels and buttons there. */
   frame?: Frame;
-  /** Buttons shown beside Recenter, such as one that reopens a hidden panel. */
-  actions?: ReactNode;
 }
 export interface Frame { left: number; right: number; top: number; bottom: number }
 const NO_FRAME: Frame = { left: 0, right: 0, top: 0, bottom: 0 };
@@ -82,7 +82,7 @@ function glyphRadius(e: Entity, k: number) {
 type Box = [number, number, number, number]; // x0, y0, x1, y1
 const hits = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 function placeLabels(
-  pts: { e: Entity; x: number; y: number; k: number; forced: number | null }[], [bx0, by0, bx1, by1]: Box,
+  pts: { e: Entity; x: number; y: number; k: number; forced: number | null }[], [bx0, by0, bx1, by1]: Box, reserved: Box[] = [],
 ): Map<string, LabelSpot> {
   const out = new Map<string, LabelSpot>();
   // Every small mark is an obstacle; group discs are large and translucent, so labels may sit over them.
@@ -90,7 +90,7 @@ function placeLabels(
     const r = glyphRadius(p.e, p.k);
     return { id: p.e.id, b: [p.x - r, p.y - r, p.x + r, p.y + r] as Box };
   });
-  const placed: Box[] = [];
+  const placed: Box[] = [...reserved];
   const order = pts.slice().sort((a, b) => (a.forced ?? LABEL_RANK[a.e.layer]) - (b.forced ?? LABEL_RANK[b.e.layer]));
   for (const p of order) {
     if (p.x < bx0 - 200 || p.x > bx1 + 200 || p.y < by0 - 50 || p.y > by1 + 50) continue;
@@ -129,13 +129,20 @@ function placeLabels(
   return out;
 }
 
+/** Where the visitor's "You (approximate)" label sits beside its mark; other labels keep clear of it. */
+const YOU_LABEL = 'You (approximate)';
+const youLabelBox = (at: { x: number; y: number }): Box => {
+  const px = 13, w = labelWidth(YOU_LABEL, 'ideology', px);
+  return [at.x + 9, at.y + 4 - px * 0.75, at.x + 11 + w, at.y + 4 + px * 0.25];
+};
+
 export function colorFor(e: Entity, colorBy: 'family' | number) {
   if (colorBy === 'family') return FAMILY_COLOR[e.family];
   const v = e.vals[colorBy];
   return v === null ? 'var(--faint)' : getDimScale()(v);
 }
 
-export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, you, onSelect, frame = NO_FRAME, actions }: Props) {
+export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, you, onSelect, frame = NO_FRAME }: Props) {
   const { ideologies } = useDataset();
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -225,7 +232,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   );
 
   const byId = useMemo(() => new Map(projected.map((q) => [q.e.id, q])), [projected]);
-  const youAt = you ? project(you.p) : null;
+  const youAt = useMemo(() => (you ? project(you.p) : null), [you, project]);
   const youNear = you ? you.near.map((id) => byId.get(id)).filter((q) => q !== undefined) : [];
   const sel = selectedId ? byId.get(selectedId) : undefined;
   const links = useMemo(() => {
@@ -271,14 +278,17 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       e.layer === 'ideology' || e.layer === 'group' || e.layer === 'descriptor' || labelOverlays || e.id === selectedId || (q && matches(e)));
     return placeLabels(want.map(({ e, x, y, depth }) => ({
       e, x, y, k: depthScale(depth), forced: e.id === selectedId ? 0 : q && matches(e) ? 1 : null,
-    })), [x0, y0, x1, y1]);
+    })), [x0, y0, x1, y1], youAt ? [youLabelBox(youAt)] : []);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projected, labelOverlays, selectedId, q, x0, y0, x1, y1, fontEpoch]);
+  }, [projected, labelOverlays, selectedId, q, x0, y0, x1, y1, fontEpoch, youAt]);
 
   // Keyboard: the points are a listbox with one tab stop. Arrows walk left-to-right across the map,
   // Enter or Space selects, Escape clears the selection.
-  const order = useMemo(() => projected.slice().sort((a, b) => a.x - b.x || a.y - b.y).map((q) => q.e.id), [projected]);
-  const tabStop = focusId && byId.has(focusId) ? focusId : selectedId && byId.has(selectedId) ? selectedId : order[0];
+  // The visitor's own mark is one of the options, so arrows reach it like any point.
+  const order = useMemo(() => [...projected.map((q) => ({ id: q.e.id, x: q.x, y: q.y })), ...(youAt ? [{ id: YOU_ID, x: youAt.x, y: youAt.y }] : [])]
+    .sort((a, b) => a.x - b.x || a.y - b.y).map((q) => q.id), [projected, youAt]);
+  const present = (id: string | null): id is string => id !== null && (byId.has(id) || (id === YOU_ID && youAt !== null));
+  const tabStop = present(focusId) ? focusId : present(selectedId) ? selectedId : order[0];
   const showReadout = (id: string) => {
     const pt = byId.get(id), box = svgRef.current?.getBoundingClientRect();
     if (pt && box) setHover({ id, x: box.left + pt.x, y: box.top + pt.y });
@@ -343,6 +353,16 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
             </g>
           );
         })}
+        {youAt && (
+          <g className="you-mark" transform={`translate(${youAt.x},${youAt.y})`} role="option" aria-label="You (approximate)"
+            aria-selected={selectedId === YOU_ID} tabIndex={tabStop === YOU_ID ? 0 : -1}
+            ref={(el) => { if (el) pointRefs.current.set(YOU_ID, el); else pointRefs.current.delete(YOU_ID); }}
+            onFocus={() => setFocusId(YOU_ID)} onKeyDown={(ev) => onPointKey(ev, YOU_ID)}
+            onClick={(ev) => { ev.stopPropagation(); onSelect(YOU_ID); }}>
+            {selectedId === YOU_ID && <circle r={10} className="sel-ring" />}
+            <circle r={5.5} className="you-dot" />
+          </g>
+        )}
         </g>
         {/* Labels sit in their own layer above every mark, so no later dot paints over a name. The points carry the accessible names. */}
         <g className="labels" aria-hidden="true">
@@ -358,15 +378,10 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
             );
           })}
         </g>
-        {youAt && (
-          <g className="you-mark" transform={`translate(${youAt.x},${youAt.y})`} role="img" aria-label="You (approximate)">
-            <circle r={5.5} className="you-dot" />
-            <text x={10} y={4} className="you-label">You (approximate)</text>
-          </g>
-        )}
+        {/* The visitor's label sits above every other label, which keep clear of it. */}
+        {youAt && <text x={youAt.x + 10} y={youAt.y + 4} className="you-label" aria-hidden="true">{YOU_LABEL}</text>}
         {measuring && <Measure a={sel!} b={measuring} unit={unit} />}
       </svg>
-      {actions && <div className="map-btns">{actions}</div>}
       {/* View controls sit at the bottom right, under the scale bar, apart from the page's own buttons at the top. */}
       <div className="map-ctrls">
         {dims === 3 && <Button size="sm" icon={spin ? 'pause' : 'rotate'} onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</Button>}

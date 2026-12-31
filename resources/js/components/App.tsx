@@ -6,16 +6,16 @@ import { embedWithScale, placeOnMap, type Method } from '../lib/embed';
 import { interpretAxes, type AxisInfo } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER } from '../lib/colors';
 import { SiteFooter } from './SiteFooter';
-import { AxisColorLegend, AxisKey, MapView, YouMarker, type Frame, type Placed, type YouOverlay } from './MapView';
+import { AxisColorLegend, AxisKey, MapView, YOU_ID, YouMarker, type Frame, type Placed, type YouOverlay } from './MapView';
 import { Profile } from './Profile';
 import { CompareView, Electorate, Glossary, Method as MethodPage } from './Views';
 import { Logo } from './Logo';
-import { ExploreView } from './Explore';
+import { ExploreView, YouDetails } from './Explore';
 import { useExplore } from './useExplore';
-import { onPagePop, pageAt, PAGES, pushPage, type Page } from '../lib/pages';
-import { BRAND } from '../lib/layout';
+import { onPagePop, pageAt, PAGES, pushPage, queryParam, setQuery as setUrlQuery, type Page } from '../lib/pages';
+import { useTheme } from '../lib/theme';
 import {
-  Button, Checkbox, Dot, HEADINGS, HelpDialog, LayerMarker, Meta, Num, SearchInput, SegmentedControl, Select,
+  Button, Checkbox, Dot, HEADINGS, HelpDialog, LayerMarker, Meta, Num, NumberField, SearchInput, SegmentedControl, Select,
   PageNav, Sidebar, SidebarSection, SidebarTrigger, useSidebar,
 } from './ui';
 
@@ -45,11 +45,21 @@ const sameFrame = (a: Frame, b: Frame) => a.left === b.left && a.right === b.rig
 /** The page the address bar names. The server sends `/` and old `?tab=` links on to a page's own path. */
 const initialPage = (): Page => (typeof window === 'undefined' ? 'map' : pageAt(window.location.pathname) ?? 'map');
 
+/** The map's projection seed. The same seed always gives the same map; /map?seed=N names any other. */
+const DEFAULT_SEED = 7;
+const SEED_MAX = 99999;
+const urlSeed = (): number => {
+  const raw = queryParam('seed'), n = Number(raw);
+  return raw !== null && raw !== '' && Number.isInteger(n) && n >= 0 && n <= SEED_MAX ? n : DEFAULT_SEED;
+};
+
 export default function App({ operatorKey }: { operatorKey: boolean }) {
   const { all: ALL, anchors: ANCHORS, byId: BY_ID, dimensions: DIMENSIONS, anchorDistances: ANCHOR_D } = useDataset();
   const COLOR_BY = useMemo(() => [{ value: 'family', label: 'Ideological family' }, ...DIMENSIONS.map((d, i) => ({ value: String(i), label: `Axis: ${d.label}` }))], [DIMENSIONS]);
   const OVERLAY_COUNT = useMemo(() => Object.fromEntries(OVERLAYS.map(({ key }) => [key, ALL.filter((e) => overlayOf(e) === key).length])) as Record<Overlay, number>, [ALL]);
   const [page, setPage] = useState<Page>(initialPage);
+  /** An entry id from the URL (/compare?a=…&b=…), or null when it names nothing. */
+  const urlEntity = (name: string) => { const v = queryParam(name); return v && BY_ID.has(v) ? v : null; };
   const sidebar = useSidebar('polititype:sidebar');
   const [sections, setSections] = useState({ layers: true, projection: true, advanced: false, color: true, examples: false });
   const [detailOpen, setDetailOpen] = useState(true);
@@ -57,15 +67,18 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const detailShown = detailOpen || !detailFloats;
   const [method, setMethod] = useState<Method>('umap');
   const [dims, setDims] = useState<2 | 3>(2);
-  const [seed, setSeed] = useState(7);
+  const [seed, setSeed] = useState(() => (initialPage() === 'map' ? urlSeed() : DEFAULT_SEED));
   const [joint, setJoint] = useState(false);
   const [colorBy, setColorBy] = useState<'family' | number>('family');
   const [layers, setLayers] = useState<Record<Overlay, boolean>>({ ideology: true, descriptor: true, person: false, intl: false, policy: false, group: false });
   const [labelOverlays, setLabelOverlays] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState('');
-  const [cmpA, setCmpA] = useState('obama');
-  const [cmpB, setCmpB] = useState('neoliberal');
+  const [cmpA, setCmpA] = useState(() => (initialPage() === 'compare' && urlEntity('a')) || 'obama');
+  const [cmpB, setCmpB] = useState(() => (initialPage() === 'compare' && urlEntity('b')) || 'neoliberal');
+  // "Compare with…" on an entry's profile: the id waiting for a second point to be picked on the map.
+  const [picking, setPicking] = useState<string | null>(null);
+  const [theme, setTheme] = useTheme();
   const explore = useExplore(operatorKey);
   const [showYou, setShowYou] = useState(true);
 
@@ -107,17 +120,50 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   /** Shows a page without loading anything: every page is this component, so the map settings, the selection and the Explore session carry over. */
   const navigate = (p: Page) => {
     if (sidebar.sheet) sidebar.setOpen(false);
+    setPicking(null);
     if (p === page) return;
     pushPage(p);
     setPage(p);
   };
-  useEffect(() => onPagePop(setPage), []);
+  // Back and forward restore the page and the settings its URL names.
+  useEffect(() => onPagePop((p) => {
+    setPicking(null);
+    setPage(p);
+    if (p === 'map') setSeed(urlSeed());
+    if (p === 'compare') {
+      const valid = (name: string) => { const v = queryParam(name); return v && BY_ID.has(v) ? v : null; };
+      setCmpA((cur) => valid('a') ?? cur);
+      setCmpB((cur) => valid('b') ?? cur);
+    }
+  }), [BY_ID]);
+  // The page's settings live in its URL, on the current history entry: the map's seed (left out at the default),
+  // and the pair Compare shows. Other query parameters are kept.
+  useEffect(() => {
+    if (page === 'map') setUrlQuery({ seed: seed === DEFAULT_SEED ? null : String(seed) });
+    else if (page === 'compare') setUrlQuery({ a: cmpA, b: cmpB });
+  }, [page, seed, cmpA, cmpB]);
+  // Escape leaves the "Compare with…" pick.
+  useEffect(() => {
+    if (!picking) return;
+    const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape') setPicking(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [picking]);
   const title = PAGES.find((p) => p.value === page)!.label;
   // The server titles the first page; this keeps the title in step as pages change.
   useEffect(() => { document.title = `${title} · Polititype`; }, [title]);
 
-  /** Selects a point (or clears the selection); selecting opens the detail panel if it was hidden. */
+  /**
+   * Selects a point (or clears the selection); selecting opens the detail panel if it was hidden. While a
+   * "Compare with…" pick is waiting, another entry opens Compare with the pair instead.
+   */
   const select = (id: string | null) => {
+    if (picking) {
+      if (id === null) return setPicking(null);
+      if (id === picking || id === YOU_ID) return;
+      setPicking(null);
+      return compare(picking, id);
+    }
     setSelected(id);
     if (id) setDetailOpen(true);
   };
@@ -177,10 +223,18 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   };
   const compare = (a: string, b: string) => { setCmpA(a); setCmpB(b); navigate('compare'); };
   const section = (key: keyof typeof sections) => ({ open: sections[key], onOpenChange: (open: boolean) => setSections((s) => ({ ...s, [key]: open })) });
-  const mapView = (you: YouOverlay | null, highlight: string, actions?: ReactNode) => (
+  const mapView = (you: YouOverlay | null, highlight: string) => (
     <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={highlight} labelOverlays={labelOverlays} unit={unit} axes={axes} you={you} onSelect={select}
-      frame={frame} actions={actions} />
+      frame={frame} />
   );
+  /** Every layer toggle, and the visitor's placement when there is one, on or off together. */
+  const allLayers = (on: boolean) => {
+    setLayers(Object.fromEntries(OVERLAYS.map(({ key }) => [key, on])) as Record<Overlay, boolean>);
+    if (placement) setShowYou(on);
+  };
+  const layerStates = [...OVERLAYS.map(({ key }) => layers[key]), ...(placement ? [showYou] : [])];
+  const youSelected = selected === YOU_ID && you !== null;
+  const pickLabel = picking ? BY_ID.get(picking)?.label : undefined;
   // The one control that collapses the sidebar sits inside it; the sheet on phones has its own close button instead.
   const trigger = !sidebar.sheet && <SidebarTrigger controls="sidebar" state={sidebar} />;
 
@@ -195,13 +249,15 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   );
 
   return (
-    <div className="app" ref={appRef} data-page={page} data-brand={BRAND} data-headings={HEADINGS} data-sidebar={page !== 'map' ? 'none' : sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
+    <div className="app" ref={appRef} data-page={page} data-headings={HEADINGS} data-picking={picking ? '' : undefined}
+      data-sidebar={page !== 'map' ? 'none' : sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
       {page === 'map' && (
-        <Sidebar id="sidebar" label="Sidebar" state={sidebar} float="left"
-          header={BRAND === 'sidebar'
-            ? <><div className="sidebar-brand"><Logo />{trigger}</div>{search}</>
-            : <div className="sidebar-tools">{search}{trigger}</div>}>
+        <Sidebar id="sidebar" label="Sidebar" state={sidebar} float="left" header={<div className="sidebar-tools">{search}{trigger}</div>}>
             <SidebarSection title="Layers" {...section('layers')}>
+              <div className="layer-all">
+                <Button variant="link" size="sm" disabled={layerStates.every(Boolean)} onClick={() => allLayers(true)}>Select all</Button>
+                <Button variant="link" size="sm" disabled={!layerStates.some(Boolean)} onClick={() => allLayers(false)}>Unselect all</Button>
+              </div>
               {OVERLAYS.map(({ key, layer, label }) => (
                 <Checkbox key={key} checked={layers[key]} onChange={(on) => setLayers({ ...layers, [key]: on })}
                   trailing={<Meta as="span"><Num>{OVERLAY_COUNT[key]}</Num></Meta>}>
@@ -230,15 +286,25 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                   </HelpDialog>
                 )}
                 <SidebarSection nested title="Advanced" {...section('advanced')}>
-                  <div className="control-stack">
-                    <div className="row">
-                      <Button size="sm" icon="reseed" disabled={method === 'mds'} onClick={() => setSeed((s) => s + 1)}>Re-seed</Button>
-                      <Meta as="span"><Num>seed {seed}</Num></Meta>
+                  <div className="advanced">
+                    <div className="advanced-option">
+                      <div className="row">
+                        <span className="advanced-label">Seed</span>
+                        <NumberField label="Seed" value={seed} onChange={setSeed} min={0} max={SEED_MAX} disabled={method === 'mds'} />
+                        <Button variant="link" size="sm" disabled={seed === DEFAULT_SEED || method === 'mds'} onClick={() => setSeed(DEFAULT_SEED)}>Reset to default</Button>
+                      </div>
+                      <Meta className="advanced-note">{method === 'mds'
+                        ? 'MDS has no randomness, so the seed does not apply.'
+                        : 'The same seed always draws the same map. Try others to see which clusters hold.'}</Meta>
                     </div>
-                    <Checkbox size="sm" checked={joint} onChange={setJoint} title="Anchored: overlays are placed relative to the fixed ideology map. Joint: everything is embedded together.">
-                      Joint embedding
-                    </Checkbox>
-                    <Meta className="note">Embeds the people, policy and electorate layers you have on together with the ideologies, so they reshape the map. With those layers off, nothing changes.</Meta>
+                    <div className="advanced-option">
+                      <Checkbox size="sm" checked={joint} onChange={setJoint} title="Anchored: overlays are placed relative to the fixed ideology map. Joint: everything is embedded together.">
+                        Joint embedding
+                      </Checkbox>
+                      <div className="advanced-indent">
+                        <Meta className="advanced-note">Embeds the people, policy and electorate layers you have on together with the ideologies, so they reshape the map. With those layers off, nothing changes.</Meta>
+                      </div>
+                    </div>
                   </div>
                 </SidebarSection>
               </div>
@@ -255,30 +321,48 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
             </SidebarSection>
         </Sidebar>
       )}
-      {page === 'map' && !sidebar.open && <div className="sidebar-reopen"><SidebarTrigger controls="sidebar" state={sidebar} /></div>}
+      {page === 'map' && !sidebar.open && <div className="panel-reopen panel-reopen--left"><SidebarTrigger controls="sidebar" state={sidebar} /></div>}
+      {page === 'map' && !detailShown && (
+        <div className="panel-reopen panel-reopen--right">
+          <Button variant="ghost" icon="panel-right" label="Show details" title="Show details" aria-controls="details" aria-expanded={false} onClick={() => setDetailOpen(true)} />
+        </div>
+      )}
 
       <div className="app-main">
         <div className="app-top">
-          {BRAND === 'sidebar' && page !== 'map' && <div className="brand-panel"><Logo /></div>}
           <header className="page-header" data-float="top">
-            {BRAND === 'header' && <><Logo /><span className="page-header-sep" aria-hidden /></>}
+            <Logo /><span className="page-header-sep" aria-hidden />
             <PageNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
+            <span className="page-header-sep" aria-hidden />
+            <Button variant="ghost" icon={theme === 'dark' ? 'sun' : 'moon'} label={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'}
+              title={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
             <h1 className="visually-hidden">{title}</h1>
           </header>
         </div>
         {page === 'map' && (
           <main className="map-layout">
             <section className="canvas" aria-label="Map">
-              {mapView(you, query, !detailShown && <Button size="sm" icon="panel-right" onClick={() => setDetailOpen(true)} aria-controls="details" aria-expanded={false}>Show details</Button>)}
-            </section>
-            <aside className="detail" id="details" aria-label="Details" data-float="right" data-state={detailShown ? 'open' : 'closed'} inert={!detailShown}>
-              {detailFloats && (
-                <div className="detail-head">
-                  <Button variant="ghost" size="sm" icon="panel-right" label="Hide details" title="Hide details" aria-controls="details" aria-expanded onClick={() => setDetailOpen(false)} />
+              {mapView(you, query)}
+              {picking && (
+                <div className="pick-bar" style={{ left: frame.left, right: frame.right }}>
+                  <div className="pick-prompt" role="status">
+                    <span>Select something to compare with <b>{pickLabel}</b></span>
+                    <Button variant="ghost" size="sm" icon="close" label="Cancel" title="Cancel (Esc)" onClick={() => setPicking(null)} />
+                  </div>
                 </div>
               )}
-              {sel ? (
-                <Profile e={sel} onSelect={select} onCompare={(id) => compare(id, id === 'neoliberal' ? 'socialist' : 'neoliberal')} />
+            </section>
+            <aside className="detail" id="details" aria-label="Details" data-float="right" data-state={detailShown ? 'open' : 'closed'} inert={!detailShown || !!picking}>
+              {detailFloats && (
+                <div className="detail-head">
+                  <Button variant="ghost" icon="panel-right" label="Hide details" title="Hide details" aria-controls="details" aria-expanded onClick={() => setDetailOpen(false)} />
+                </div>
+              )}
+              {youSelected ? (
+                <YouDetails session={explore} onShow={showOnMap}
+                  onOpenExplore={<p className="meta">{pageLink('explore', 'Continue in Explore')} to refine it.</p>} />
+              ) : sel ? (
+                <Profile e={sel} onSelect={select} onCompare={(id) => { setPicking(id); if (sidebar.sheet) sidebar.setOpen(false); }} />
               ) : (
                 <div className="empty">
                   <h2>How to use Polititype</h2>

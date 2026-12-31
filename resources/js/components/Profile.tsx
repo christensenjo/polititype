@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
-import type { Dimension, Entity } from '../data/types';
+import type { Entity } from '../data/types';
 import { useDataset } from '../data';
 import { coreMatch, rankAgainst } from '../lib/vectors';
+import { groupDimensions } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
 import { Badge, Button, Checkbox, Dot, Meta, Num, SectionLabel } from './ui';
 
@@ -64,10 +65,7 @@ export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: 
 }
 
 const W = 300;
-/** Axes gathered under their group heading, in the order each group first appears, so a group is never split in two. */
-const groupDimensions = (dimensions: Dimension[]) => [...new Set(dimensions.map((d) => d.group))].map((group) => ({
-  group, dims: dimensions.map((d, i) => ({ d, i })).filter(({ d }) => d.group === group),
-}));
+
 export function ProfileChart({ a, b }: { a: Entity; b?: Entity }) {
   const { dimensions } = useDataset();
   const GROUPED = useMemo(() => groupDimensions(dimensions), [dimensions]);

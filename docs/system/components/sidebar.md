@@ -1,6 +1,6 @@
 # Sidebar
 
-The map's left panel: the search (and the logo when `BRAND` in `lib/layout.ts` is `sidebar`) with the collapse trigger, then the map's controls in sections that open and close. Pages with no controls of their own have no sidebar; page links live in [PageNav](page-nav.md) in the page header. On wider screens it floats over the page as an inset panel (`--panel-gap` from the edges, square `--radius` corners, `--shadow-pop`) and slides offcanvas when collapsed. At 768px and below it is a sheet over the page.
+The map's left panel: the search with the collapse trigger, then the map's controls in sections that open and close. Pages with no controls of their own have no sidebar; page links live in [PageNav](page-nav.md) in the page header. On wider screens it floats over the page as an inset panel (`--panel-gap` from the edges, square `--radius` corners, `--shadow-pop`) and slides offcanvas when collapsed. At 768px and below it is a sheet over the page.
 
 Built on: `@ui-sdk/react/collapsible` for each section and `@ui-sdk/react/dialog` for the sheet.
 
@@ -34,7 +34,7 @@ const sidebar = useSidebar('polititype:sidebar');
 </div>
 ```
 
-The map runs underneath the panel and centers its content in the area the panels leave uncovered (MapView's `frame` prop). Panels mark the edge they float over with `data-float`, which `Sidebar` sets from `float`. With `BRAND` `header`, the panel and the reopen button start below the page header (`--sidebar-top`), so the header sits in the same place on every page.
+The map runs underneath the panel and centers its content in the area the panels leave uncovered (MapView's `frame` prop). Panels mark the edge they float over with `data-float`, which `Sidebar` sets from `float`. The panel and the reopen button start below the page header, which holds the logo (`--sidebar-top`), so the header sits in the same place on every page.
 
 ## States
 

@@ -189,6 +189,7 @@
   --size-rank-core: 64px;
   --size-explore-chat: 460px;    /* the Explore conversation column */
   --size-explore-profile: 380px; /* the Explore profile panel beside the map */
+  --size-explore-main: 600px;    /* Explore's one wide panel (EXPLORE_LAYOUT guided) */
   --size-page: 1280px;           /* widest a Compare, Glossary or Electorate page grows */
 
   /* ── Motion ─────────────────────────────────────────────── */
@@ -201,9 +202,30 @@
   color-scheme: light;
 }
 
-/* ── Dark theme: gunmetal ───────────────────────────────────── */
+/* ── Dark theme: gunmetal ───────────────────────────────────
+   Follows the system setting unless the visitor picked light; a picked dark theme applies everywhere
+   (data-theme on <html>, see lib/theme.ts). Keep the two blocks identical. */
+:root[data-theme="dark"] {
+  --bg: var(--gunmetal-950);
+  --panel: var(--gunmetal-900);
+  --raised: var(--gunmetal-850);
+  --thumb: var(--gunmetal-750);
+  --chip: var(--gunmetal-800);
+  --line: var(--gunmetal-750);
+  --line-strong: var(--gunmetal-600);
+  --ink: var(--gunmetal-100);
+  --muted: var(--gunmetal-300);
+  --faint: var(--gunmetal-700);
+  --on-ink: var(--gunmetal-950);
+  --a: var(--hue-blue-light);
+  --b: var(--hue-orange-light);
+  --shadow-bevel: inset 0 1px 0 var(--white-05);
+  --shadow-pop: 0 10px 28px var(--black-45);
+  --scrim: var(--black-70); /* a dark page needs a deeper scrim to read as dimmed */
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: var(--gunmetal-950);
     --panel: var(--gunmetal-900);
     --raised: var(--gunmetal-850);

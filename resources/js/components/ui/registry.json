@@ -124,6 +124,17 @@
       ]
     },
     {
+      "id": "number-field",
+      "name": "NumberField",
+      "source": "resources/js/components/ui/Field.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/number-input: NumberInput, NumberInputGroup, NumberInputControl, NumberInputDecrement, NumberInputIncrement (text field with spinbutton keys, step buttons that repeat while held, clamped to min and max)",
+      "doc": "docs/system/components/number-field.md",
+      "replacesLegacy": [
+        "raw <input type=\"number\">"
+      ]
+    },
+    {
       "id": "score-slider",
       "name": "ScoreSlider",
       "source": "resources/js/components/ui/Slider.tsx",

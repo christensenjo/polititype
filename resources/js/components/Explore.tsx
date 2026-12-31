@@ -27,11 +27,12 @@ const STARTERS = [
 type Tab = 'guided' | 'manual';
 
 /**
- * Explore: the visitor's panels float over a full-bleed map that shows their rough area. EXPLORE_LAYOUT picks how:
- * - columns: scores and write-up on the far left, the conversation beside them, the map in the rest.
- * - guided: one panel that switches between the guided conversation and setting the axes by hand (no key needed),
- *   the placement, write-up and matches in a panel on the right, the map between them.
- * Narrower screens stack the panels around the map instead.
+ * Explore: the visitor's panels float over a full-bleed map that shows their rough area in the part the panels
+ * leave uncovered. EXPLORE_LAYOUT picks how:
+ * - guided: one wide panel with a Guided / Manual switch. Guided shows the conversation until every axis has a
+ *   score, then the results in the same panel; Manual shows the axis sliders with the results and needs no key.
+ * - columns: scores and write-up on the far left, the conversation beside them.
+ * Narrower screens stack the panels above the map instead.
  */
 export function ExploreView({ session, map, onShowOnMap, onShow }: {
   session: ExploreSession;
@@ -52,7 +53,12 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
   if (EXPLORE_LAYOUT === 'columns') {
     return (
       <div className="explore" data-layout="columns">
-        <ProfilePanel session={s} onShow={onShow} onShowOnMap={onShowOnMap} axes />
+        <aside className="explore-panel explore-profile" aria-label="Your profile" data-float="left">
+          <Placement session={s} onShowOnMap={onShowOnMap} />
+          <Writeup session={s} />
+          <Matches session={s} onShow={onShow} />
+          <ScoredAxes session={s} />
+        </aside>
         <section className="explore-panel explore-chat" aria-label="Conversation" data-float="left">
           <div className="explore-chat-body">
             {intro}
@@ -66,17 +72,44 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
   }
   return (
     <div className="explore" data-layout="guided">
-      <section className="explore-panel explore-chat" aria-label="Find yourself" data-float="left">
-        <div className="explore-chat-body">
-          {intro}
+      <section className="explore-panel explore-chat explore-main" aria-label="Find yourself" data-float="left">
+        <div className="explore-main-head">
           <SegmentedControl<Tab> label="How to place yourself" value={tab} onChange={setTab}
             options={[{ value: 'guided', label: 'Guided' }, { value: 'manual', label: 'Manual' }]} />
-          {tab === 'guided' ? <Conversation session={s} onShowOnMap={onShowOnMap} /> : <ManualAxes session={s} />}
+        </div>
+        <div className="explore-chat-body">
+          {tab === 'manual' ? (
+            <>
+              <h2>Place yourself by hand</h2>
+              <p className="lede">Set your view on the axes you care about. The map, your closest matches and the write-up follow as you go. No API key needed.</p>
+              <div className="explore-results">
+                <Placement session={s} onShowOnMap={onShowOnMap} />
+                <Matches session={s} onShow={onShow} />
+              </div>
+              <ManualAxes session={s} />
+              <Writeup session={s} />
+            </>
+          ) : s.finished ? (
+            <>
+              <Finished session={s} onShowOnMap={onShowOnMap} />
+              <div className="explore-results">
+                <Placement session={s} />
+                <Writeup session={s} />
+                <Matches session={s} onShow={onShow} />
+                <ScoredAxes session={s} />
+              </div>
+            </>
+          ) : (
+            <>
+              {intro}
+              <Placement session={s} compact />
+              <Conversation session={s} onShowOnMap={onShowOnMap} />
+            </>
+          )}
           <SiteFooter />
         </div>
       </section>
       {canvas}
-      <ProfilePanel session={s} onShow={onShow} onShowOnMap={onShowOnMap} axes={false} />
     </div>
   );
 }
@@ -110,7 +143,8 @@ function ManualAxes({ session: s }: { session: ExploreSession }) {
   const { dimensions } = useDataset();
   return (
     <>
-      <Meta>Set your own view on any axis. Each one starts unset; set it to place it on the map, then move the slider. You need no API key, and the scores carry over to the guided conversation.</Meta>
+      <SectionLabel as="h3">Your axes</SectionLabel>
+      <Meta>Each axis starts unset. Set one to place it on the map, then move the slider. Your scores carry over to the guided conversation.</Meta>
       <ul className="explore-axes">
         {dimensions.map((d) => (s.stances[d.key]
           ? <AxisItem key={d.key} session={s} axis={d.key} />
@@ -292,7 +326,7 @@ function Finished({ session: s, onShowOnMap }: { session: ExploreSession; onShow
   return (
     <Card className="explore-finished" role="status">
       <h3>Every axis has a score</h3>
-      <p>This conversation is complete. Review your scores in the profile, change any that feel off, or see your rough area on the map.</p>
+      <p>This conversation is complete. Review your scores, change any that feel off, or see your rough area on the map.</p>
       <div className="row">
         <Button variant="primary" onClick={s.keepRefining}>Keep talking to refine my results</Button>
         <Button icon="recenter" onClick={onShowOnMap}>View on Map</Button>
@@ -326,49 +360,59 @@ function Composer({ session: s }: { session: ExploreSession }) {
   );
 }
 
-/** The placement, write-up and matches, and with `axes` the scored axes to edit and the ones not yet covered. */
-function ProfilePanel({ session: s, onShow, onShowOnMap, axes }: {
-  session: ExploreSession; onShow: (id: string) => void; onShowOnMap: () => void; axes: boolean;
-}) {
-  const { dimensions } = useDataset();
+/** How much of the visitor is placed, with the way to the map. `compact` leaves out the heading, for the conversation. */
+function Placement({ session: s, onShowOnMap, compact }: { session: ExploreSession; onShowOnMap?: () => void; compact?: boolean }) {
   const p = s.placement;
-  const scored = dimensions.filter((d) => s.stances[d.key]);
-  const uncovered = dimensions.filter((d) => !s.stances[d.key]);
   return (
-    <aside className="explore-panel explore-profile" aria-label="Your profile" data-float={axes ? 'left' : 'right'}>
-      <SectionLabel as="h3">Your rough placement</SectionLabel>
+    <>
+      {!compact && <SectionLabel as="h3">Your rough placement</SectionLabel>}
       <div className="explore-place" role="status">
         <span className="layer-key"><YouMarker /></span>
         {p
           ? <Meta as="span">Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes. The map shows your rough area (radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units) and its closest matches.</Meta>
           : <Meta as="span">Your rough area appears on the map once you share a view or score an axis yourself.</Meta>}
       </div>
-      {p && <Button size="sm" icon="recenter" onClick={onShowOnMap}>View on Map</Button>}
+      {p && onShowOnMap && <Button size="sm" icon="recenter" onClick={onShowOnMap}>View on Map</Button>}
+    </>
+  );
+}
 
+function Writeup({ session: s }: { session: ExploreSession }) {
+  return (
+    <>
       <SectionLabel as="h3">Write-up</SectionLabel>
       <TextArea label="Write-up of your agreements and differences" value={s.writeup} onChange={s.setWriteup} rows={3}
         placeholder="A short summary of where you agree and differ with your closest matches appears here. Edit it freely." />
       <Meta>Approximate. Edit it to say it your way; live turns refine from your version.</Meta>
+    </>
+  );
+}
 
-      {p && (
-        <>
-          <MatchList title="Closest ideologies" items={p.closest_ideologies} onShow={onShow} />
-          <MatchList title="Closest figures" items={p.closest_figures} onShow={onShow} />
-          <MatchList title="Closest electorate groups" items={p.closest_groups} onShow={onShow} />
-        </>
-      )}
+function Matches({ session: s, onShow }: { session: ExploreSession; onShow: (id: string) => void }) {
+  const p = s.placement;
+  if (!p) return null;
+  return (
+    <>
+      <MatchList title="Closest ideologies" items={p.closest_ideologies} onShow={onShow} />
+      <MatchList title="Closest figures" items={p.closest_figures} onShow={onShow} />
+      <MatchList title="Closest electorate groups" items={p.closest_groups} onShow={onShow} />
+    </>
+  );
+}
 
-      {axes && (
-        <>
-          <SectionLabel as="h3">Scored axes</SectionLabel>
-          {scored.length === 0 && <Meta>None yet.</Meta>}
-          <ul className="explore-axes">
-            {scored.map((d) => <AxisItem key={d.key} session={s} axis={d.key} />)}
-          </ul>
-        </>
-      )}
-
-      {axes && uncovered.length > 0 && (
+/** The scored axes to edit, and the ones not yet covered, to add. */
+function ScoredAxes({ session: s }: { session: ExploreSession }) {
+  const { dimensions } = useDataset();
+  const scored = dimensions.filter((d) => s.stances[d.key]);
+  const uncovered = dimensions.filter((d) => !s.stances[d.key]);
+  return (
+    <>
+      <SectionLabel as="h3">Scored axes</SectionLabel>
+      {scored.length === 0 && <Meta>None yet.</Meta>}
+      <ul className="explore-axes">
+        {scored.map((d) => <AxisItem key={d.key} session={s} axis={d.key} />)}
+      </ul>
+      {uncovered.length > 0 && (
         <>
           <SectionLabel as="h3">Not yet covered</SectionLabel>
           <Meta>Add one to score it yourself. It starts at neutral; move the slider to your view.</Meta>
@@ -379,7 +423,25 @@ function ProfilePanel({ session: s, onShow, onShowOnMap, axes }: {
           </ul>
         </>
       )}
-    </aside>
+    </>
+  );
+}
+
+/**
+ * The visitor's rough placement as the map's detail panel shows it when "You (approximate)" is selected: the same
+ * placement, write-up, matches and scores as Explore, from the same session.
+ */
+export function YouDetails({ session: s, onShow, onOpenExplore }: { session: ExploreSession; onShow: (id: string) => void; onOpenExplore: ReactNode }) {
+  return (
+    <div className="profile explore-you">
+      <h2>You (approximate)</h2>
+      <div className="role">From your Explore session</div>
+      <Placement session={s} compact />
+      {onOpenExplore}
+      <Writeup session={s} />
+      <Matches session={s} onShow={onShow} />
+      <ScoredAxes session={s} />
+    </div>
   );
 }
 

@@ -1,9 +1,10 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { useDataset } from '../data';
 import type { Electorate as ElectorateData, Entity, Family, Layer } from '../data/types';
 import { affinity, dimDiffs, distance, rankAgainst, CORE_WEIGHT, coreMatch } from '../lib/vectors';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER, LAYER_LABEL } from '../lib/colors';
 import { Badges, ProfileChart } from './Profile';
+import { groupDimensions } from '../lib/axes';
 import { Badge, Button, Card, Dot, Meta, Num, SearchInput, Select, Text } from './ui';
 
 // ───────────────────────────────────────── Entity picker
@@ -260,37 +261,64 @@ function GallupBars({ gallup }: { gallup: ElectorateData['gallup'] }) {
 }
 
 // ───────────────────────────────────────── Method
+/** Outside pages the method cites, each checked to load on December 31, 2026. */
+const WIKI = {
+  rms: 'https://en.wikipedia.org/wiki/Root_mean_square',
+  weighted: 'https://en.wikipedia.org/wiki/Weighted_arithmetic_mean',
+  umap: 'https://en.wikipedia.org/wiki/Uniform_Manifold_Approximation_and_Projection',
+  tsne: 'https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding',
+  mds: 'https://en.wikipedia.org/wiki/Multidimensional_scaling#Classical_multidimensional_scaling',
+};
+const VOTEVIEW_URL = 'https://voteview.com/';
+const DSA_URL = 'https://www.dsausa.org/';
+
+/** A link to an outside page, in a new tab. */
+function Ext({ href, children }: { href: string; children: ReactNode }) {
+  return <a href={href} target="_blank" rel="noreferrer">{children}</a>;
+}
+
 export function Method() {
-  const { dimensions } = useDataset();
+  const { dimensions, electorate } = useDataset();
+  const groups = useMemo(() => groupDimensions(dimensions), [dimensions]);
   return (
     <div className="prose">
       <h2>How this map is built</h2>
       <p>Every ideology, descriptor, politician, policy, and electorate group is a point in a <b>{dimensions.length}-dimensional stance space</b>. Each axis runs from −2 to +2. A score can be marked <b>“no stance”</b>: “hawk” says nothing about taxes, and the math respects that. A score can also be marked a <b>defining tenet</b> (weighted {CORE_WEIGHT}×). For example, public ownership is what makes socialism socialism.</p>
       <h3>1. The axes</h3>
       <table className="dims">
-        <thead><tr><th>Axis</th><th>−2 pole</th><th>+2 pole</th></tr></thead>
-        <tbody>{dimensions.map((d) => <tr key={d.key}><td><b>{d.label}</b><Meta as="div">{d.group}</Meta></td><td>{d.neg}</td><td>{d.pos}</td></tr>)}</tbody>
+        <thead><tr><th scope="col">Axis</th><th scope="col">−2 pole</th><th scope="col">+2 pole</th></tr></thead>
+        {groups.map(({ group, dims }) => (
+          <tbody key={group}>
+            <tr className="dims-group"><th colSpan={3} scope="colgroup">{group}</th></tr>
+            {dims.map(({ d }) => <tr key={d.key}><td><b>{d.label}</b></td><td>{d.neg}</td><td>{d.pos}</td></tr>)}
+          </tbody>
+        ))}
       </table>
       <h3>2. Distance</h3>
-      <p>The distance between two points is a <b>masked, weighted RMS difference</b>. Axes where both have a stance count fully, with defining tenets weighted more. Axes where only one has a stance are compared against neutral at about a third of the weight. Axes where neither has a stance are ignored. Without this, single-issue words like “hawk” would collapse to the center. <b>Affinity</b> is <code>exp(−d²/0.5)</code>: 100% means an identical profile, and about 50% means substantial but partial overlap.</p>
+      <p>How far apart two entries sit is a <b>masked, weighted RMS difference</b>. In plain terms: go axis by axis, take the gap between the two scores and square it, take a <Ext href={WIKI.weighted}>weighted average</Ext> of those squares, then the square root. That is a <Ext href={WIKI.rms}>root mean square</Ext> (RMS). Squaring makes one wide disagreement count for more than several small ones. The weights decide how much each axis counts:</p>
+      <ul>
+        <li><b>Both have a stance:</b> the axis counts fully. A normal axis weighs 1 and a defining tenet {CORE_WEIGHT}; the axis takes the average of the two sides’ weights, so a tenet for one side and a normal axis for the other weighs 2.</li>
+        <li><b>Only one has a stance:</b> the other side counts as neutral, and the axis weighs 0.35 of that side’s weight, about a third.</li>
+        <li><b>Neither has a stance:</b> the axis is left out. This is the “masked” part: a missing stance is skipped, not read as neutral.</li>
+      </ul>
+      <p>Without the mask, single-issue words like “hawk” would collapse to the center. Distances run from 0 (identical) to 2 (opposite poles on every axis compared). <b>Affinity</b> turns a distance into a percentage, <code>exp(−d²/0.5)</code>: 100% means an identical profile, and about 50% (a distance of about 0.6) means substantial but partial overlap.</p>
       <h3>3. Projection</h3>
       <ul>
-        <li><b>UMAP</b> (default) keeps local neighborhoods. Clusters are meaningful, but distances between far-apart clusters are only roughly to scale.</li>
-        <li><b>t-SNE</b> separates clusters even more aggressively. Use it to see families, not global geometry.</li>
-        <li><b>Classical MDS</b> is deterministic and preserves global distances as well as a flat projection can. It is the most “honest” view of the overall layout, and the first axis usually lines up with left–right.</li>
+        <li><b><Ext href={WIKI.umap}>UMAP</Ext></b> (default) keeps local neighborhoods. Clusters are meaningful, but distances between far-apart clusters are only roughly to scale.</li>
+        <li><b><Ext href={WIKI.tsne}>t-SNE</Ext></b> separates clusters even more aggressively. Use it to see families, not global geometry.</li>
+        <li><b><Ext href={WIKI.mds}>Classical MDS</Ext></b> (multidimensional scaling) is deterministic and preserves global distances as well as a flat projection can. It is the most “honest” view of the overall layout, and the first axis usually lines up with left–right.</li>
       </ul>
       <p>Only <b>ideologies and descriptor terms</b> define the map. In <i>anchored</i> mode (the default), politicians, policies, and Pew groups are placed at the weighted average position of their 4 nearest ideologies in the full space, so adding a layer never warps the ideology map. <i>Joint</i> mode embeds everything together instead. Change the seed to check which structure is stable: real clusters survive re-seeding.</p>
       <p>Colors show conventional family labels. <b>Position</b> comes only from stance similarity across {dimensions.length} axes. When a point sits far from others of its color, that is the interesting part.</p>
       <h3>4. Where the numbers come from, and what to distrust</h3>
       <ul>
         <li>Ideology scores are an <b>editorial synthesis</b> of standard political-science definitions, party platforms, and how each word is used in current US discourse. They are not survey data. Each entry carries a confidence rating.</li>
-        <li>People are scored from voting records, platforms, and public statements, weighted toward their recent stances. For members of Congress, Voteview’s DW-NOMINATE gives an empirical one- or two-dimensional benchmark, and a future version could calibrate against it.</li>
-        <li>Pew groups translate Pew’s reported attitude percentages onto the axes. The group shares come directly from Pew.</li>
+        <li>People are scored from voting records, platforms, and public statements, weighted toward their recent stances. For members of Congress, <Ext href={VOTEVIEW_URL}>Voteview</Ext>’s DW-NOMINATE gives an empirical one- or two-dimensional benchmark, and a future version could calibrate against it.</li>
+        <li>Pew groups translate <Ext href={electorate.source}>Pew’s reported attitude percentages</Ext> onto the axes. The group shares come directly from Pew.</li>
         <li>Affinity is <b>not</b> a label. Two profiles can overlap on many policy positions and still differ on the tenet that defines an ideology. That is why rankings show defining-tenet matches next to affinity.</li>
-        <li>Edit any score in <code>data/*.json</code>. Every vector is a single readable line.</li>
       </ul>
       <h3>5. Sources and independence</h3>
-      <p>Polititype is an independent project. It is not affiliated with, sponsored by or endorsed by Pew Research Center, Gallup, Democratic Socialists of America, Voteview or any other organization or person it cites or maps. Pew’s typology groups and shares are cited from “Beyond Red vs. Blue: The Political Typology,” Pew Research Center, Washington, D.C. (June 10, 2026); Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Gallup figures are cited from Gallup’s published article and linked to it.</p>
+      <p>Polititype is an independent project. It is not affiliated with, sponsored by or endorsed by Pew Research Center, Gallup, <Ext href={DSA_URL}>Democratic Socialists of America</Ext>, <Ext href={VOTEVIEW_URL}>Voteview</Ext> or any other organization or person it cites or maps. Pew’s typology groups and shares are cited from <Ext href={electorate.source}>“Beyond Red vs. Blue: The Political Typology,” Pew Research Center, Washington, D.C. (June 10, 2026)</Ext>; Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Gallup figures are cited from <Ext href={electorate.gallup.source}>Gallup’s published article</Ext>.</p>
     </div>
   );
 }

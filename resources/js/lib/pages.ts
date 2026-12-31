@@ -10,11 +10,51 @@ export const PAGES: { value: Page; label: string; href: string }[] = (
 
 export const pageAt = (path: string): Page | null => PAGES.find((p) => p.href === path.replace(/\/+$/, ''))?.value ?? null;
 
-/** Adds a history entry for `page`. It keeps Inertia's page state with the new URL, so a reload or a return from another site restores the page. */
+/** The history state for `href`: Inertia's page state with the new URL, so a reload or a return from another site restores the page. */
+const stateFor = (href: string) => {
+  const st = window.history.state;
+  return st?.page && typeof st.page === 'object' ? { ...st, page: { ...st.page, url: href } } : st;
+};
+
+/** Adds a history entry for `page`, without the last page's query; the page sets its own with `setQuery`. */
 export function pushPage(page: Page) {
-  const href = `/${page}`, st = window.history.state;
-  window.history.pushState(st?.page && typeof st.page === 'object' ? { ...st, page: { ...st.page, url: href } } : st, '', href);
+  const href = `/${page}`;
+  window.history.pushState(stateFor(href), '', href);
 }
+
+// On the first load Inertia writes the history entry itself, after the page has rendered, and announces it with
+// its first navigate event. Query changes made before then wait for it, or Inertia's write would undo them.
+let inertiaReady = false;
+let pending: (() => void)[] = [];
+if (typeof document !== 'undefined') {
+  document.addEventListener('inertia:navigate', () => {
+    inertiaReady = true;
+    pending.forEach((write) => write());
+    pending = [];
+  }, { once: true });
+}
+
+/**
+ * Sets query parameters on the current history entry without adding one, so a page's settings (the map's seed,
+ * the compared pair) are in its URL and back and forward still move between pages. `null` removes a parameter;
+ * parameters not named are kept.
+ */
+export function setQuery(params: Record<string, string | null>) {
+  if (!inertiaReady) {
+    pending.push(() => setQuery(params));
+    return;
+  }
+  const url = new URL(window.location.href);
+  for (const [k, v] of Object.entries(params)) {
+    if (v === null) url.searchParams.delete(k);
+    else url.searchParams.set(k, v);
+  }
+  const href = url.pathname + url.search + url.hash;
+  if (href !== window.location.pathname + window.location.search + window.location.hash) window.history.replaceState(stateFor(href), '', href);
+}
+
+/** A query parameter of the current URL, or null. */
+export const queryParam = (name: string): string | null => (typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get(name));
 
 let onPop: ((page: Page) => void) | null = null;
 
