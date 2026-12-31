@@ -451,12 +451,12 @@
     },
     "welfare": {
       "text": "One anti-capitalist program, DSA’s, treats housing, education and medical care as common goods rather than businesses.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "labor": {
       "text": "The socialist wing emphasizes workers’ power to organize, strike and take a direct role in running their unions.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "protect": {
@@ -471,7 +471,7 @@
     },
     "lgbt": {
       "text": "Socialist feminists in DSA link queer liberation with access to gender-affirming care and freedom of gender expression.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "abort": {
@@ -481,7 +481,7 @@
     },
     "race": {
       "text": "DSA’s program connects present inequalities to slavery and colonialism and calls for reparations.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "relig": {
@@ -496,7 +496,7 @@
     },
     "police": {
       "text": "Police abolitionists in DSA want to move funding to public services and eventually replace police and prisons.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "hawk": {
@@ -524,17 +524,17 @@
     },
     "popul": {
       "text": "DSA presents political conflict as a struggle between workers and a wealthy class that influences both major parties.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "climate": {
       "text": "DSA’s Green New Deal calls for a transition away from fossil fuels led by workers, with publicly owned energy and transit.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "trad": {
       "text": "Socialist feminists challenge traditional restrictions on marriage, divorce, childbirth and gender expression.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "radical": {
@@ -947,12 +947,12 @@
   "leftist": {
     "redist": {
       "text": "For anti-capitalist leftists, taxing large fortunes can shift resources from wealthy owners into goods and services shared by everyone.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "reg": {
       "text": "Leftists in DSA favor strict controls on investment properties and universal rent control alongside public housing.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "owner": {
@@ -962,12 +962,12 @@
     },
     "welfare": {
       "text": "DSA illustrates the leftist case for treating housing, health care and education as rights rather than goods sold for profit.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "labor": {
       "text": "Leftists in the labor movement seek power both at work and inside unions, defending strikes and rank-and-file organizing.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "protect": {
@@ -977,7 +977,7 @@
     },
     "immig": {
       "text": "DSA’s call to abolish ICE, end deportations and remove visa quotas illustrates the open-borders strand of the American left.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "lgbt": {
@@ -987,7 +987,7 @@
     },
     "abort": {
       "text": "Socialist feminists advocate removing restrictions on abortion and covering reproductive care through universal health care.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "race": {
@@ -1011,7 +1011,7 @@
     },
     "hawk": {
       "text": "Antiwar leftists in DSA call for an end to foreign wars and the closure of overseas military bases.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "multi": {
@@ -1030,22 +1030,22 @@
     },
     "central": {
       "text": "Demands for a federal jobs guarantee and national voting reforms imply a substantial federal role in a leftist program.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "popul": {
       "text": "DSA frames political conflict in class terms, contrasting workers with the billionaires it sees as influential in both major parties.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "climate": {
       "text": "The leftist case for a Green New Deal combines a fossil fuel phaseout with public ownership of energy and transit.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "trad": {
       "text": "Socialist feminism challenges restrictions on gender expression and on personal decisions about marriage and childbearing.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "radical": {
@@ -1055,12 +1055,12 @@
     },
     "demo": {
       "text": "DSA illustrates a participatory strand of leftism with proposals for multiparty elections, proportional representation and broader voting rights.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "corp": {
       "text": "Some leftists want the largest corporations brought under public ownership so that the public can direct their decisions.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "speech": {
@@ -1075,7 +1075,7 @@
     },
     "ethno": {
       "text": "Extending voting rights to all permanent residents, as DSA proposes, would tie political membership to residence rather than ancestry.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     }
   },
@@ -1096,7 +1096,7 @@
     },
     "welfare": {
       "text": "American socialists in DSA envision publicly funded retirement, housing as a right and free access to education and medical care.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "labor": {
@@ -1204,7 +1204,7 @@
   "demsoc": {
     "redist": {
       "text": "American democratic socialists in DSA propose wealth taxes on the richest people and corporations to pay for public goods.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "reg": {
@@ -1217,7 +1217,7 @@
     },
     "welfare": {
       "text": "DSA’s program illustrates the case for providing health care and education free of charge and building publicly owned housing.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "labor": {
@@ -1231,22 +1231,22 @@
     },
     "immig": {
       "text": "DSA takes an expansive approach to migration, calling for legalization and a path to citizenship for all permanent residents.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "lgbt": {
       "text": "DSA makes freedom of gender expression and access to gender-affirming care part of its socialist feminist program.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "abort": {
       "text": "DSA calls for an end to restrictions on abortion and for reproductive care at no cost to patients.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "race": {
       "text": "DSA links racial inequality to slavery and colonialism and backs reparations and investment in neglected communities.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "relig": {
@@ -1260,7 +1260,7 @@
     },
     "police": {
       "text": "One wing of democratic socialism, represented by DSA, supports moving money from police departments into public services.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "hawk": {
@@ -1290,7 +1290,7 @@
     },
     "climate": {
       "text": "American democratic socialists in DSA want a Green New Deal with publicly owned energy and transit and a phaseout of fossil fuels.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "trad": {
@@ -1308,7 +1308,7 @@
     },
     "corp": {
       "text": "DSA calls for public ownership of the largest corporations as a way to make them accountable to the public.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "speech": {
@@ -1329,23 +1329,23 @@
   "dsa": {
     "redist": {
       "text": "DSA calls for wealth taxes on the richest individuals and corporations to fund public goods and infrastructure.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "reg": {
       "text": "DSA backs strict regulation of investment properties, universal rent control and a right to legal counsel for tenants.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "owner": {
       "text": "DSA wants the largest corporations and essential industries brought under public ownership and democratic control.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "welfare": {
       "text": "DSA calls for free universal health care, public education through college and new publicly owned housing.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "labor": {
       "text": "DSA wants workers in every industry to have the right to form unions and strike. It also supports members organizing to make their unions more democratic.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "protect": {
       "text": "DSA campaigned against NAFTA and took part in protests at the World Trade Organization meeting in Seattle in 1999.",
@@ -1353,23 +1353,23 @@
     },
     "immig": {
       "text": "DSA calls for abolishing ICE, ending detention and deportations, granting amnesty and removing visa caps.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "lgbt": {
       "text": "DSA supports queer liberation, freedom of gender expression and access to gender-affirming care at no cost.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "abort": {
       "text": "DSA opposes restrictions on abortion and wants universal health care to cover reproductive services at no cost.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "race": {
       "text": "DSA calls for reparations, stronger anti-discrimination laws and investment in communities affected by slavery and colonialism.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "relig": {
       "text": "DSA’s vision of a society where no one suffers because of religion puts equal treatment ahead of religious privilege.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "guns": {
@@ -1379,11 +1379,11 @@
     },
     "police": {
       "text": "DSA calls for redirecting police funding to public services as a step toward abolishing police and prisons.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "hawk": {
       "text": "DSA wants to end foreign wars, close overseas bases and cut military spending.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "multi": {
       "text": "DSA advocates US withdrawal from NATO. Its position on the alliance’s role in Ukraine has drawn disagreement within the organization.",
@@ -1391,41 +1391,41 @@
     },
     "nation": {
       "text": "DSA’s opposition to US interference abroad and support for self-determination put solidarity across borders ahead of American dominance.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "civlib": {
       "text": "DSA calls for ending qualified immunity for police, giving civilians oversight powers and ending immigration detention.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "central": {
       "text": "A federal jobs guarantee and a stronger Congress would give national institutions a major role in DSA’s program.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "popul": {
       "text": "DSA frames politics as a struggle between workers and billionaires who influence both major parties.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "climate": {
       "text": "DSA calls for a worker-led Green New Deal, public ownership of energy and transit infrastructure and a phaseout of fossil fuels.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "trad": {
       "text": "DSA’s socialist feminism challenges restrictions on marriage, divorce, gender expression and decisions about having children.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "radical": {
       "text": "DSA wants to replace capitalism and draft a new constitution for a democratic socialist republic.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "demo": {
       "text": "DSA calls for multiparty democracy, proportional representation and ranked-choice voting. It would abolish the Senate and make the executive and judiciary answer to Congress.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "corp": {
       "text": "DSA argues that private ownership gives large firms too much power and proposes public ownership of the biggest corporations.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "speech": {
       "text": "DSA’s Afrosocialists and Socialists of Color Caucus defended the right to protest immigration enforcement in a statement approved for publication by the national leadership.",
@@ -1433,12 +1433,12 @@
     },
     "expert": {
       "text": "DSA wants workers to lead the energy transition. That places the final political choices with workers rather than technical specialists alone.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
     "ethno": {
       "text": "DSA would extend voting rights to all permanent residents, making residence rather than ancestry the test for political participation.",
-      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     }
   },
