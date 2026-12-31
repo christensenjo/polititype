@@ -1034,6 +1034,116 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "wikidata": "Q8023",
       "faceCrop": true
+    },
+    "marx": {
+      "file": "/headshots/marx.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Karl_Marx_001_restored.jpg",
+      "title": "Karl Marx 001 restored.jpg",
+      "author": "John Jabez Edwin Mayall",
+      "attribution": "John Jabez Edwin Mayall",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q9061",
+      "faceCrop": true
+    },
+    "lenin": {
+      "file": "/headshots/lenin.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Vlad%C3%ADmir_Lenin_(fotograf%C3%ADa_coloreada).jpg",
+      "title": "Vladímir Lenin (fotografía coloreada).jpg",
+      "author": "Pavel Zhukov",
+      "attribution": "Pavel Zhukov",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q1394",
+      "faceCrop": true
+    },
+    "luxemburg": {
+      "file": "/headshots/luxemburg.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Rosa_Luxemburg.jpg",
+      "title": "Rosa Luxemburg.jpg",
+      "author": "Unknown author Unknown author",
+      "attribution": "Unknown author Unknown author",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q7231",
+      "faceCrop": true
+    },
+    "debs": {
+      "file": "/headshots/debs.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Eugene_V_Debs_1912.jpg",
+      "title": "Eugene V Debs 1912.jpg",
+      "author": "Unknown author",
+      "attribution": "Unknown author",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q334993",
+      "faceCrop": true
+    },
+    "goldman": {
+      "file": "/headshots/goldman.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Emma_Goldman_seated.jpg",
+      "title": "Emma Goldman seated.jpg",
+      "author": "Takuma Kajiwara",
+      "attribution": "Takuma Kajiwara",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q79969",
+      "faceCrop": true
+    },
+    "rothbard": {
+      "file": "/headshots/rothbard.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:MurrayBW.jpg",
+      "title": "MurrayBW.jpg",
+      "author": "Ludwig von Mises Institute",
+      "attribution": "Ludwig von Mises Institute",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "wikidata": "Q297079",
+      "faceCrop": true
+    },
+    "buckley": {
+      "file": "/headshots/buckley.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:William_F._Buckley,_Jr._1985.jpg",
+      "title": "William F. Buckley, Jr. 1985.jpg",
+      "author": "SPC 5 Bert Goulait, US Military",
+      "attribution": "SPC 5 Bert Goulait, US Military",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q378098",
+      "faceCrop": true
+    },
+    "buchanan": {
+      "file": "/headshots/buchanan.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Patrickjbuchanan.JPG",
+      "title": "Patrickjbuchanan.JPG",
+      "author": "Bbsrock",
+      "attribution": "Bbsrock",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "wikidata": "Q149127",
+      "faceCrop": true
+    },
+    "bryan": {
+      "file": "/headshots/bryan.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:William_Jennings_Bryan.JPG",
+      "title": "William Jennings Bryan.JPG",
+      "author": "Unknown author Unknown author",
+      "attribution": "Unknown author Unknown author",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q205282",
+      "faceCrop": true
+    },
+    "dubois": {
+      "file": "/headshots/dubois.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:W.E.B._Du_Bois_by_James_E._Purdy,_1907_(cropped).jpg",
+      "title": "W.E.B. Du Bois by James E. Purdy, 1907 (cropped).jpg",
+      "author": "James E. Purdy / Adam Cuerden",
+      "attribution": "James E. Purdy / Adam Cuerden",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "wikidata": "Q158060",
+      "faceCrop": true
     }
   }
 }

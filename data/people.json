@@ -1000,5 +1000,115 @@
     "summary": "Anti-apartheid leader who co-founded the ANC’s armed wing in 1961 and was imprisoned for 27 years, then negotiated the end of apartheid and became South Africa’s first democratically elected president. His government set up the Truth and Reconciliation Commission, adopted a constitution banning discrimination by sexual orientation, and moved from nationalization toward market-oriented policy.",
     "confidence": "low",
     "years": "1918–2013"
+  },
+  {
+    "id": "marx",
+    "label": "Karl Marx",
+    "layer": "historical",
+    "family": "far-left",
+    "role": "Philosopher, co-author of The Communist Manifesto",
+    "v": "2 2 2* 2 2* | -1 . . . . | -2 1 . . . | -2 0 1 2 . | -2 2* -1 2* 1 . | .",
+    "summary": "German philosopher and economist who developed historical materialism and the critique of capital. The Communist Manifesto (1848, with Engels) called for abolishing private property in the means of production, centralizing production in the state, and a “dictatorship of the proletariat”; he called religion “the opium of the people” and wrote that “the working men have no country.”",
+    "confidence": "low",
+    "years": "1818–1883"
+  },
+  {
+    "id": "lenin",
+    "label": "Vladimir Lenin",
+    "layer": "historical",
+    "family": "far-left",
+    "role": "Bolshevik leader, head of Soviet Russia (1917–24)",
+    "v": "2 2 2* 2 1 | 2 . . 2 . | -2 . 2 0 . | -2 -2* 2* 2 . | -1 2* -2* 2 -2 . | .",
+    "summary": "Led the Bolshevik seizure of power in October 1917 and founded the Soviet state. His government nationalized industry under War Communism, kept a state monopoly of foreign trade, dissolved the elected Constituent Assembly, closed opposition newspapers, banned factions within the party, and ran the Cheka’s Red Terror; it also legalized abortion in 1920. Retreated to a partial market with the New Economic Policy in 1921.",
+    "confidence": "low",
+    "years": "1870–1924"
+  },
+  {
+    "id": "luxemburg",
+    "label": "Rosa Luxemburg",
+    "layer": "historical",
+    "family": "far-left",
+    "role": "Marxist theorist, Spartacus League co-founder",
+    "v": "2 2 2* 2 2* | . . . . . | -1 . . -2* . | -2 2* -1 2 . | -1 2* 1 2 2* . | .",
+    "summary": "Polish-German revolutionary who argued for socialism through mass strikes rather than reform, opposed World War I from prison, and rejected Polish nationalism for working-class internationalism. Criticized Lenin’s centralism and the Bolsheviks’ suppression of elections and the press: “Freedom is always the freedom of the one who thinks differently.” Murdered by Freikorps soldiers during the 1919 Spartacist uprising.",
+    "confidence": "low",
+    "years": "1871–1919"
+  },
+  {
+    "id": "debs",
+    "label": "Eugene Debs",
+    "layer": "historical",
+    "family": "far-left",
+    "role": "Socialist Party presidential nominee (5 times)",
+    "v": "2 2 2* 2 2* | . -2 . . -1 | . . -2 -2* . | -1 2 . 2 . | . 2 2 2* 2 . | .",
+    "summary": "Railroad union leader jailed after the 1894 Pullman Strike who became the Socialist Party’s nominee five times, winning 6% in 1912. Called for public ownership of industry, opposed immigration restriction within his party, and treated racism as part of the class question. Sentenced to ten years for his 1918 anti-war speech in Canton, Ohio, he ran for president from prison in 1920.",
+    "confidence": "low",
+    "years": "1855–1926"
+  },
+  {
+    "id": "goldman",
+    "label": "Emma Goldman",
+    "layer": "historical",
+    "family": "far-left",
+    "role": "Anarchist writer and organizer",
+    "v": "2 . 1 . 2 | . . 2 . . | -2 . -2* -2 . | -2 2* -2* 2 . | -2 2* 0 2 2 . | .",
+    "summary": "Anarchist who argued for abolishing the state, capitalism, and organized religion, and wrote against prisons, patriotism, and marriage. Jailed for distributing birth control information in 1916 and for opposing the military draft in 1917, she was deported to Soviet Russia in 1919 and then broke with the Bolsheviks over their repression. Among the first public defenders of homosexuals in America.",
+    "confidence": "low",
+    "years": "1869–1940"
+  },
+  {
+    "id": "rothbard",
+    "label": "Murray Rothbard",
+    "layer": "historical",
+    "family": "libertarian",
+    "role": "Economist, anarcho-capitalist theorist",
+    "v": "-2* -2* -2* -2* -1 | -2 1 . 1 -2 | . . 1 -2* -2 | . 2 -2* 2 . | 1 2 0 -1 2 -1 | .",
+    "summary": "Austrian School economist who argued for replacing the state entirely with private property and markets (For a New Liberty, The Ethics of Liberty), opposed US wars, and supported legal abortion. In the 1990s he allied with paleoconservatives: his “right-wing populism” called for abolishing welfare and affirmative action and “unleashing the cops,” and “Nations by Consent” argued a fully privatized country would restrict immigration.",
+    "confidence": "low",
+    "years": "1926–1995"
+  },
+  {
+    "id": "buckley",
+    "label": "William F. Buckley Jr.",
+    "layer": "historical",
+    "family": "right",
+    "role": "Founder of National Review, host of Firing Line",
+    "v": "-2 -2 -1 -1 . | . . -1 -1 -1 | 2 . 0 2 -1 | 1 -1 -2 0 . | 2* -1 1 -1 . . | .",
+    "summary": "Founded National Review in 1955 to “stand athwart history, yelling Stop,” and built the fusion of free-market, traditionalist, and anti-communist conservatism. Attacked secularism at Yale, backed rollback against the Soviet Union, defended Joseph McCarthy, and opposed federal civil rights law in the 1950s (a position he later called wrong). Later endorsed drug legalization.",
+    "confidence": "low",
+    "years": "1925–2008"
+  },
+  {
+    "id": "buchanan",
+    "label": "Pat Buchanan",
+    "layer": "historical",
+    "family": "right",
+    "role": "Commentator; 1992/96 GOP candidate, 2000 Reform nominee (retired)",
+    "v": ". . . . . | 2* 2* -2 -2 -2 | 2 . 2 -2* -2 | 2* . . 2 -1 | 2* 1 . 1 . . | 1",
+    "summary": "Nixon and Reagan aide whose “America First” campaigns attacked free trade, mass immigration, and foreign wars. His 1992 convention speech declared a “cultural war … for the soul of America” against abortion rights and gay rights. Co-founded The American Conservative, retired from his column in 2023, and is regarded as a forerunner of Trump’s politics.",
+    "confidence": "medium",
+    "years": "1938–"
+  },
+  {
+    "id": "bryan",
+    "label": "William Jennings Bryan",
+    "layer": "historical",
+    "family": "cross-cutting",
+    "role": "Democratic nominee (1896, 1900, 1908), Sec. of State",
+    "v": "2 2 1 . 1 | . . . . . | 2 . . -2* 1 | . . 0 2* . | 2 1 1 2* . -1 | .",
+    "summary": "Populist Democrat whose “Cross of Gold” speech attacked the gold standard on behalf of farmers and workers. Campaigned against “plutocracy” and trusts, for an income tax, against the annexation of the Philippines, and in 1906 for public ownership of railroads. Resigned as Wilson’s Secretary of State in 1915 over the drift toward war, then campaigned for Prohibition and prosecuted the 1925 Scopes trial against teaching evolution.",
+    "confidence": "low",
+    "years": "1860–1925"
+  },
+  {
+    "id": "dubois",
+    "label": "W. E. B. Du Bois",
+    "layer": "historical",
+    "family": "far-left",
+    "role": "Sociologist, NAACP co-founder, Pan-Africanist",
+    "v": "2 . 2 . . | . . . . 2* | . . . -1 1 | . 1 . 2 . | . 1 0 2 . 1 | .",
+    "summary": "Sociologist and historian (The Philadelphia Negro, The Souls of Black Folk) who co-founded the NAACP and edited The Crisis. Organized Pan-African congresses, petitioned the United Nations in 1947 over US racism, and was indicted in 1951 for his peace activism, then acquitted. Joined the Communist Party in 1961 and died a citizen of Ghana.",
+    "confidence": "low",
+    "years": "1868–1963"
   }
 ]
