@@ -7,7 +7,7 @@ import { formsOf, GLOSSARY_TERMS, TERM_BY_ID, useVocabNav, vocabLinker, type Glo
 import readMoreJson from '../../../data/read-more.json';
 import { clearNames, morph, vtName } from '../lib/morph';
 import { Badges, Figures, ProfileChart, Ranking } from './Profile';
-import { CreditedVisual } from './EntityVisual';
+import { CreditedVisual, EntityVisual, PhotoCredit } from './EntityVisual';
 import { Badge, Button, Card, Checkbox, Icon, Meta, Num, SearchInput, SectionLabel, Select } from './ui';
 
 /** Verified "Read more" pages by entry id. data/read-more.json says how each was checked. */
@@ -83,7 +83,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
   const card = (subject: Entity | GlossaryTerm, children: ReactNode) => (
     <Card as="article" key={subject.id} id={`gloss-${subject.id}`} className="gcard gcard--link">
       <div className="gcard-head">
-        <CreditedVisual subject={subject} />
+        <EntityVisual subject={subject} />
         <div>
           <h3><a className="gcard-open" href={`/glossary/${slugOf.get(subject.id)}`} onClick={(ev) => open(subject.id, ev)}>{subject.label}</a></h3>
           {'role' in subject && subject.role && <div className="role">{subject.role}</div>}
@@ -101,6 +101,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
         <p>{link(e.summary)}</p>
         {e.usage && <p className="usage"><b>Usage:</b> {link(e.usage)}</p>}
         <Meta>Nearest: {near}</Meta>
+        <PhotoCredit id={e.id} />
         <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>
       </>
     ));

@@ -6,7 +6,7 @@ import { FAMILY_COLOR } from '../lib/colors';
 import { GLYPH_STYLE, entityGlyph, glyphLayout, termGlyph, type GlyphData, type GlyphLayout, type GlyphStyle } from '../lib/glyph';
 import { HEADSHOTS } from '../lib/headshots';
 import type { GlossaryTerm } from '../lib/vocab';
-import { Icon } from './ui';
+import { Icon, Meta } from './ui';
 
 /** Rendered sizes in px: list cards, compare rows, the detail header. */
 const PX = { sm: 36, md: 44, lg: 72 } as const;
@@ -177,5 +177,21 @@ export function CreditedVisual({ subject, size = 'sm', className }: { subject: E
         </PopoverContent>
       </Popover>
     </span>
+  );
+}
+
+/** A short credit on Glossary list cards, where the photo is too small for an info button. */
+export function PhotoCredit({ id }: { id: string }) {
+  const photo = HEADSHOTS.get(id);
+  if (!photo) return null;
+  const full = 'Photo: ' + photo.author + ' · ' + photo.license;
+  const title = full + (photo.attribution && photo.attribution !== photo.author ? '\n' + photo.attribution : '') + '\nvia Wikimedia Commons';
+  return (
+    <Meta className="photo-credit" title={title}>
+      <a className="photo-credit-author" href={photo.source} target="_blank" rel="noreferrer" title={title}>Photo: {photo.author}</a>
+      <span className="photo-credit-license">
+        {' · '}<a href={photo.licenseUrl} target="_blank" rel="noreferrer" title={title}>{photo.license}</a>
+      </span>
+    </Meta>
   );
 }
