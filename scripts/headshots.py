@@ -59,6 +59,9 @@ TITLES = {
     "suharto": "Suharto", "pahlavi": "Mohammad Reza Pahlavi", "lky": "Lee Kuan Yew",
     "adenauer": "Konrad Adenauer", "degaulle": "Charles de Gaulle", "thatcher": "Margaret Thatcher",
     "nehru": "Jawaharlal Nehru", "mandela": "Nelson Mandela",
+    "marx": "Karl Marx", "lenin": "Vladimir Lenin", "luxemburg": "Rosa Luxemburg", "debs": "Eugene V. Debs",
+    "goldman": "Emma Goldman", "rothbard": "Murray Rothbard", "buckley": "William F. Buckley Jr.",
+    "buchanan": "Pat Buchanan", "bryan": "William Jennings Bryan", "dubois": "W. E. B. Du Bois",
 }
 
 # Commons files to use instead of the Wikidata image, when that image does not show the face. Same license check.
