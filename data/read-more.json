@@ -598,8 +598,8 @@
       "label": "Nelson Mandela"
     },
     "m4a": {
-      "url": "https://en.wikipedia.org/wiki/Medicare_for_All_Act",
-      "label": "Medicare for All Act"
+      "url": "https://en.wikipedia.org/wiki/Single-payer_healthcare#United_States",
+      "label": "Single-payer healthcare (United States)"
     },
     "publicoption": {
       "url": "https://en.wikipedia.org/wiki/Public_health_insurance_option",
@@ -614,8 +614,8 @@
       "label": "Medicare Drug Price Negotiation Program"
     },
     "minwage": {
-      "url": "https://en.wikipedia.org/wiki/Raise_the_Wage_Act",
-      "label": "Raise the Wage Act"
+      "url": "https://en.wikipedia.org/wiki/Minimum_wage_in_the_United_States",
+      "label": "Minimum wage in the United States"
     },
     "wealthtax": {
       "url": "https://en.wikipedia.org/wiki/Wealth_tax",
@@ -662,8 +662,8 @@
       "label": "Carbon fee and dividend"
     },
     "tariffs": {
-      "url": "https://en.wikipedia.org/wiki/Liberation_Day_tariffs",
-      "label": "Liberation Day tariffs"
+      "url": "https://en.wikipedia.org/wiki/Tariffs_in_the_second_Trump_administration",
+      "label": "Tariffs in the second Trump administration"
     },
     "freetrade": {
       "url": "https://en.wikipedia.org/wiki/Free_trade_agreements_of_the_United_States",
@@ -690,8 +690,8 @@
       "label": "H-1B visa"
     },
     "codifyroe": {
-      "url": "https://en.wikipedia.org/wiki/Women's_Health_Protection_Act",
-      "label": "Women's Health Protection Act"
+      "url": "https://en.wikipedia.org/wiki/Abortion_in_the_United_States#Federal_legislation",
+      "label": "Abortion in the United States (Federal legislation)"
     },
     "ssm": {
       "url": "https://en.wikipedia.org/wiki/Same-sex_marriage_in_the_United_States",
@@ -1108,6 +1108,30 @@
     "term-yoram-hazony": {
       "url": "https://en.wikipedia.org/wiki/Yoram_Hazony",
       "label": "Yoram Hazony"
+    },
+    "ssexpand": {
+      "url": "https://en.wikipedia.org/wiki/Social_Security_debate_in_the_United_States",
+      "label": "Social Security debate in the United States"
+    },
+    "abortionban": {
+      "url": "https://en.wikipedia.org/wiki/Abortion_in_the_United_States#Federal_legislation",
+      "label": "Abortion in the United States (Federal legislation)"
+    },
+    "antiwoke": {
+      "url": "https://en.wikipedia.org/wiki/Woke#2019%E2%80%93present:_Emergence_of_pejorative_use",
+      "label": "Woke (2019–present: Emergence of pejorative use)"
+    },
+    "tencomm": {
+      "url": "https://en.wikipedia.org/wiki/Ten_Commandments#In_public_schools",
+      "label": "Ten Commandments (In public schools)"
+    },
+    "studentdebt": {
+      "url": "https://en.wikipedia.org/wiki/Student_loans_in_the_United_States#Reform_proposals",
+      "label": "Student loans in the United States (Reform proposals)"
+    },
+    "gacban": {
+      "url": "https://en.wikipedia.org/wiki/Transgender_health_care#United_States",
+      "label": "Transgender health care (United States)"
     }
   }
 }
