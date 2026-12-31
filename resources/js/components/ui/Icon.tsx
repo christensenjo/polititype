@@ -8,6 +8,7 @@ const PATHS = {
   swap: <path d="M3 5h10M10 2l3 3-3 3M13 11H3M6 8l-3 3 3 3" />,
   pause: <path d="M5.5 3.5v9M10.5 3.5v9" />,
   rotate: <path d="M3 8a5 5 0 1 0 1.5-3.5M3 2.5v3h3" />,
+  'arrow-left': <path d="M13.5 8h-11M6.5 4 2.5 8l4 4" />,
   'chevron-down': <path d="M4 6l4 4 4-4" />,
   'chevron-left': <path d="M10 4 6 8l4 4" />,
   'chevron-right': <path d="M6 4l4 4-4 4" />,
