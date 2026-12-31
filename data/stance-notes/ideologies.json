@@ -380,7 +380,7 @@
       "inferred": true
     },
     "civlib": {
-      "text": "A moderate approach can weigh individual privacy against public safety rather than treating either as absolute.",
+      "text": "Moderates appear to favor a middle course on civil liberties, avoiding the extreme positions on either side.",
       "source": "https://en.wikipedia.org/wiki/Moderate",
       "inferred": true
     },
@@ -1368,7 +1368,7 @@
       "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
     },
     "relig": {
-      "text": "DSA’s vision of a society where no one suffers because of religion puts equal treatment ahead of religious privilege.",
+      "text": "DSA has brought together activists from different backgrounds, including religious socialists. Historically, its members held a range of beliefs rather than a single religious position.",
       "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
       "inferred": true
     },
@@ -2094,7 +2094,7 @@
       "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders"
     },
     "police": {
-      "text": "Left-populists tend to support criminal-justice reform, ending private prisons and cash bail, and addressing poverty as a root cause of crime. Some avoid 'defund' slogans as politically damaging.",
+      "text": "Bernie Sanders, a prominent left-populist, has called for cutting the U.S. prison population in half through sentencing and drug-policy reform, ending cash bail and restricting police use of force.",
       "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
       "inferred": true
     },
@@ -2175,8 +2175,9 @@
       "source": "https://en.wikipedia.org/wiki/Thatcherism"
     },
     "welfare": {
-      "text": "Neoliberals favor reforming and trimming entitlements to encourage work, as with the 1996 US welfare reform. Some support means-tested or market-based programs over universal ones.",
-      "source": "https://en.wikipedia.org/wiki/Personal_Responsibility_and_Work_Opportunity_Act"
+      "text": "Neoliberal policy has included reducing welfare commitments. The 1996 U.S. welfare reform gave states more control over benefits and imposed a five-year lifetime limit, after which the number of federal welfare recipients fell sharply.",
+      "source": "https://en.wikipedia.org/wiki/Personal_Responsibility_and_Work_Opportunity_Act",
+      "inferred": true
     },
     "labor": {
       "text": "Neoliberal policy has generally weakened unions, seen as distorting labor markets, as with Reagan's firing of striking air traffic controllers and Thatcher's battles with the miners. Labor-market flexibility is prioritized.",
@@ -2316,8 +2317,8 @@
       "source": "https://en.wikipedia.org/wiki/Illegal_Immigration_Reform_and_Immigrant_Responsibility_Act_of_1996"
     },
     "lgbt": {
-      "text": "New Democrats moved cautiously toward gay rights, ending explicit bans on gay federal workers but also signing Don’t Ask, Don’t Tell and the Defense of Marriage Act. Over time most of the tradition embraced same-sex marriage as public opinion shifted.",
-      "source": "https://en.wikipedia.org/wiki/Defense_of_Marriage_Act"
+      "text": "Bill Clinton's Third Way administration took a mixed approach to gay rights. His Don't Ask, Don't Tell compromise allowed gay service members to serve only if they kept their sexuality secret, and in 1996 he signed the Defense of Marriage Act, which defined federal marriage as between one man and one woman.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Clinton"
     },
     "abort": {
       "text": "Abortion rights were defended under the formula that abortion should be “safe, legal and rare.” The phrasing aimed to keep pro-choice policy while reassuring moderate and religious voters uneasy about the issue.",
@@ -2529,8 +2530,9 @@
       "inferred": true
     },
     "immig": {
-      "text": "Blue Dogs tend to emphasize border security and enforcement, often supporting tougher measures and breaking with their party on immigration votes. They reflect rural and Southern constituents worried about illegal immigration.",
-      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition"
+      "text": "Blue Dogs make up the most conservative grouping of House Democrats. Their recent focus on centrism and the views of their own constituencies suggests that their immigration positions are shaped largely by local voters.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
     },
     "lgbt": {
       "text": "Members range from socially conservative to moderate on LGBTQ issues; many were slow to back same-sex marriage, while others have since shifted with public opinion. The caucus typically avoids leading on these issues.",
@@ -2687,7 +2689,7 @@
       "inferred": true
     },
     "police": {
-      "text": "The tradition values the rule of law and protection of property, which requires effective policing, while also insisting on due process and limits on police power. Views on crime policy are therefore balanced.",
+      "text": "Liberalism emphasizes the rule of law, due process and individual liberty, as well as protection of property. These principles suggest support for law enforcement that operates within legal limits.",
       "source": "https://plato.stanford.edu/entries/liberalism/",
       "inferred": true
     },
@@ -2791,7 +2793,7 @@
       "inferred": true
     },
     "demo": {
-      "text": "Technocrats usually support liberal democracy and institutional checks, but their preference for insulated expert bodies like central banks can sit uneasily with democratic accountability. They generally prefer rule-bound institutions.",
+      "text": "Technocracy can coexist with democracy by delegating specific functions, such as central banking, to experts or unelected central bankers. It is often seen as a challenge to democracy because it bases political legitimacy on expertise rather than democratic accountability.",
       "source": "https://en.wikipedia.org/wiki/Technocracy"
     },
     "corp": {
@@ -2816,8 +2818,9 @@
       "inferred": true
     },
     "multi": {
-      "text": "Support for NATO, the UN, the WTO and the postwar liberal international order is a hallmark of establishment politics. Its leaders see U.S. leadership of alliances as essential to stability and prosperity.",
-      "source": "https://en.wikipedia.org/wiki/Liberal_international_order"
+      "text": "The establishment appears to favor the post-war liberal international order, in which countries cooperate through institutions such as the United Nations, the World Trade Organization and the IMF.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_international_order",
+      "inferred": true
     },
     "popul": {
       "text": "The establishment is, by definition, the elite target of populist politics: party leaders, donors, officials and institutions that defend existing arrangements. It sees itself as a guardian of stability against demagoguery.",
@@ -3264,7 +3267,7 @@
       "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States"
     },
     "abort": {
-      "text": "Ending abortion is the signature cause, grounded in the belief that human life begins at conception and deserves legal protection. The movement worked for decades to overturn Roe v. Wade, achieved in Dobbs (2022), and now pursues state bans and pregnancy-support programs.",
+      "text": "Social conservatives supported overturning Roe v. Wade and generally identify as pro-life, often arguing that a fetus is a person with a right to life.",
       "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States"
     },
     "race": {
@@ -3789,7 +3792,7 @@
       "inferred": true
     },
     "central": {
-      "text": "Reagan's “New Federalism” sought to return power and programs to the states and shrink Washington's reach. Conservatives of this school see federal centralization as a threat to liberty and self-government.",
+      "text": "Under Reagan's New Federalism, the federal government consolidated many specific grants into broader block grants, giving states more discretion. He also proposed transferring responsibility for some welfare programs to the states.",
       "source": "https://en.wikipedia.org/wiki/New_Federalism"
     },
     "popul": {
@@ -4188,9 +4191,8 @@
       "source": "https://www.pewresearch.org/religion/2011/02/23/tea-party-and-religion/"
     },
     "radical": {
-      "text": "The Tea Party sought sweeping cuts and a dramatic restoration of constitutional limits, pushing brinkmanship like the 2011 debt-ceiling standoff and the 2013 government shutdown. It worked through elections and primaries rather than revolution.",
-      "source": "https://en.wikipedia.org/wiki/Contract_from_America",
-      "inferred": true
+      "text": "The Tea Party pushed for sharp limits on taxes and government spending through electoral Republican politics. Tea Party Republicans strongly resisted compromise during the 2011 debt-ceiling crisis and later debt-ceiling disputes.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement"
     },
     "demo": {
       "text": "The movement operated through elections, primaries and peaceful protest, and appealed to constitutional checks and balances. Its hostility to compromise and willingness to use shutdowns strained norms, leaving the overall stance in the middle.",
@@ -4529,7 +4531,7 @@
       "inferred": true
     },
     "nation": {
-      "text": "Postliberals favor a strong sense of national community and solidarity over cosmopolitan universalism. Yet integralists ultimately place the Church’s universal authority above the nation, so their nationalism is real but bounded.",
+      "text": "Postliberals reject liberal individualism and globalization in favor of a communitarian view that emphasizes social solidarity and mutual responsibility.",
       "source": "https://en.wikipedia.org/wiki/Postliberalism"
     },
     "civlib": {
@@ -5496,7 +5498,7 @@
       "inferred": true
     },
     "speech": {
-      "text": "Opposition to cancel culture and progressive speech norms is central. Anti-woke voices defend controversial speech and criticize campus codes, though some have also backed laws restricting classroom discussion of race and gender.",
+      "text": "Critics of progressive activism often accuse the left of using cancel culture against people considered insufficiently woke.",
       "source": "https://en.wikipedia.org/wiki/Woke"
     },
     "expert": {
@@ -5562,8 +5564,8 @@
   },
   "populist": {
     "protect": {
-      "text": "Populists of both left and right tend to favor tariffs and skepticism of trade deals like NAFTA, framing globalization as a bargain struck by elites that shipped ordinary people’s jobs overseas. Support is common but varies with the economic program the style is attached to.",
-      "source": "https://en.wikipedia.org/wiki/Populism"
+      "text": "Right-wing populist parties and movements are often associated with protectionism and opposition to globalization, as seen in Donald Trump's protectionist rhetoric.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
     },
     "popul": {
       "text": "The core of populism is a moral split between a virtuous, ordinary people and a self-serving establishment of politicians, bureaucrats, donors and media. Leaders claim to speak directly for the people and cast existing parties and institutions as captured or corrupt.",
@@ -5594,7 +5596,7 @@
       "inferred": true
     },
     "multi": {
-      "text": "Supranational bodies such as the UN, EU, WTO and sometimes NATO are viewed with suspicion as constraints on national sovereignty. Nationalists prefer bilateral deals and freedom of action over binding commitments to international institutions or courts.",
+      "text": "Nationalists hold that a nation should govern itself without outside interference and is the only rightful source of political power. This suggests skepticism toward international institutions that limit national sovereignty.",
       "source": "https://en.wikipedia.org/wiki/Nationalism",
       "inferred": true
     },
@@ -5682,7 +5684,7 @@
   },
   "hawk": {
     "hawk": {
-      "text": "Hawks favor a strong military, high defense spending and willingness to use force to deter or defeat adversaries. They see credible threats and power projection as the best guarantees of peace, citing the failures of appeasement in the 1930s.",
+      "text": "Hawks favor starting or escalating armed conflicts rather than resolving disputes through diplomacy. The term can also describe support for a strong or aggressive military policy.",
       "source": "https://en.wikipedia.org/wiki/War_hawk"
     },
     "multi": {
@@ -5712,7 +5714,7 @@
       "inferred": true
     },
     "civlib": {
-      "text": "Doves often worry that war and permanent security threats erode freedoms at home, pointing to wartime surveillance, secrecy and crackdowns on dissent. Skepticism of the national-security state commonly accompanies opposition to military action.",
+      "text": "Anti-war advocates have themselves faced restrictions on civil liberties. During World War I, the Espionage and Sedition Acts allowed U.S. authorities to close newspapers and imprison people for anti-war views.",
       "source": "https://en.wikipedia.org/wiki/Anti-war_movement",
       "inferred": true
     }
@@ -6155,8 +6157,9 @@
       "inferred": true
     },
     "corp": {
-      "text": "Western multinational corporations are often seen as agents of neocolonialism, a term Nkrumah popularized, extracting Africa’s resources for foreign profit. Nationalizing mines and oil fields was a common response.",
-      "source": "https://en.wikipedia.org/wiki/Neocolonialism"
+      "text": "Kwame Nkrumah used the concept of neocolonialism to describe the continuing dependence of newly independent African countries. Critics of neocolonialism argue that multinational corporations extract resources while bringing few benefits to local communities.",
+      "source": "https://en.wikipedia.org/wiki/Neocolonialism",
+      "inferred": true
     },
     "ethno": {
       "text": "Shared African descent and heritage form the basis of Pan-African solidarity, linking the continent and the diaspora. Most versions emphasize political unity and anti-colonialism rather than exclusive racial nationalism.",
@@ -6379,7 +6382,7 @@
       "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism"
     },
     "demo": {
-      "text": "Revolutionary socialists view liberal democracy as dominated by capital and favor workers’ councils or soviets instead. Many claim to stand for deeper democracy, but they reject existing parliamentary institutions as the main path to change.",
+      "text": "Various revolutionary socialists, including council communists and Leninists, have regarded workers' councils as necessary for organizing revolution and building a socialist society. Soviets in Russia developed as an alternative way of organizing society outside the state.",
       "source": "https://en.wikipedia.org/wiki/Workers%27_council"
     },
     "corp": {
