@@ -337,10 +337,11 @@
     "label": "Lindsey Graham",
     "layer": "person",
     "family": "center-right",
-    "role": "US Senator (SC)",
+    "role": "US Senator (SC, 2003–26)",
     "v": "-1 -1 -1 -1 -1 | 0 1 -1 -2 -1 | 1 2 1 2 1 | 1 -1 -1 -1 -1 | 1 -1 1 -1 0 0 | -1",
-    "summary": "The archetypal Republican hawk (Russia, Iran) and now a close Trump ally.",
-    "confidence": "medium"
+    "summary": "The archetypal Republican hawk (Russia, Iran) who became a close Trump ally. Died on July 11, 2026.",
+    "confidence": "medium",
+    "years": "1955–2026"
   },
   {
     "id": "cruz",
@@ -417,7 +418,7 @@
     "label": "Vivek Ramaswamy",
     "layer": "person",
     "family": "right",
-    "role": "Ohio gubernatorial candidate",
+    "role": "2026 Ohio gubernatorial nominee",
     "v": "-2 -2 -2 -2 -1 | 1 2 -1 -1 -2 | 1 2 1 -1 -2 | 2 0 -1 2 -2 | 1 2 0 0 2 -2 | -1",
     "summary": "Anti-ESG biotech entrepreneur, briefly co-lead of DOGE. A tech-right and MAGA hybrid.",
     "confidence": "medium"
@@ -437,9 +438,9 @@
     "label": "Tulsi Gabbard",
     "layer": "person",
     "family": "cross-cutting",
-    "role": "Director of National Intelligence",
+    "role": "Director of National Intelligence (2025–26)",
     "v": "0 0 -1 0 0 | 1 1 0 0 -1 | 1 1 1 -2 -2 | 1 1 0 2 0 | 1 1 0 1 2 -2 | 0",
-    "summary": "Former Sanders-backing Democrat and anti-interventionist who left the party in 2022 and became a Trump official.",
+    "summary": "Former Sanders-backing Democrat and anti-interventionist who left the party in 2022 and became a Trump official. Resigned as director of national intelligence in June 2026.",
     "confidence": "low"
   },
   {

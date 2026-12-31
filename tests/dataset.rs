@@ -224,8 +224,12 @@ fn read_more_links_are_well_formed() {
         assert!(!path.is_empty(), "{id}: {url} has no page");
         assert!(
             url.bytes()
-                .all(|b| b.is_ascii_graphic() && !b"\"<>\\^`{|}#".contains(&b)),
+                .all(|b| b.is_ascii_graphic() && !b"\"<>\\^`{|}".contains(&b)),
             "{id}: {url} has characters a URL must escape"
+        );
+        assert!(
+            !path.starts_with('#') && rest.matches('#').count() <= 1 && !rest.ends_with('#'),
+            "{id}: {url} has an invalid section anchor"
         );
         assert!(
             !link["label"].as_str().unwrap().trim().is_empty(),
