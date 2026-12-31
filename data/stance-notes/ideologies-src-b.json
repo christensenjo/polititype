@@ -2597,5 +2597,275 @@
       "source": "https://en.wikipedia.org/wiki/Liberal_internationalism",
       "inferred": true
     }
+  },
+  "authoritarian": {
+    "police": {
+      "text": "Authoritarian rule relies heavily on policing, harsh punishment and security forces to maintain order and deter opposition. Strong crime crackdowns are often used to justify broader repression.",
+      "source": "https://en.wikipedia.org/wiki/Authoritarianism"
+    },
+    "nation": {
+      "text": "Authoritarian governments often appeal to national unity, pride or external threats to legitimize concentrated power. The lean toward nationalism is common but not universal, since some regimes rule in the name of class or religion.",
+      "source": "https://en.wikipedia.org/wiki/Authoritarianism",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Limiting individual freedom is central: surveillance, censorship, detention without trial and restrictions on assembly are tools for keeping power. The state’s claims override protections for individuals.",
+      "source": "https://en.wikipedia.org/wiki/Authoritarianism"
+    },
+    "central": {
+      "text": "Power is concentrated in a central executive or ruling party, with regional and local authorities subordinated. Federal structures, where they exist, are usually hollowed out to prevent independent power bases.",
+      "source": "https://en.wikipedia.org/wiki/Authoritarianism"
+    },
+    "demo": {
+      "text": "Authoritarianism by definition rejects or undermines competitive elections, independent courts, a free press and checks on executive power. Regimes may hold elections, but opposition is suppressed and outcomes controlled.",
+      "source": "https://en.wikipedia.org/wiki/Authoritarianism"
+    },
+    "speech": {
+      "text": "Free expression is tightly restricted through censorship, state-controlled media, criminal penalties for criticism and pressure on journalists. Control of information is treated as essential to maintaining power.",
+      "source": "https://en.wikipedia.org/wiki/Authoritarianism"
+    }
+  },
+  "constitutionalist": {
+    "abort": {
+      "text": "Many originalists argue the Constitution says nothing about abortion and that Roe v. Wade invented a right; Dobbs (2022) returned the issue to states. Most in the movement personally lean pro-life, but the legal argument is about who decides.",
+      "source": "https://en.wikipedia.org/wiki/Dobbs_v._Jackson_Women%27s_Health_Organization"
+    },
+    "guns": {
+      "text": "Constitutionalists read the Second Amendment as protecting an individual right to keep and bear arms, as affirmed in Heller (2008) and Bruen (2022). Gun restrictions are judged against the text and historical tradition.",
+      "source": "https://en.wikipedia.org/wiki/District_of_Columbia_v._Heller"
+    },
+    "civlib": {
+      "text": "The Bill of Rights is read as a firm limit on government, so originalists often defend free speech, religious liberty and property rights against state overreach. Some are more deferential on policing and national security, keeping this a lean.",
+      "source": "https://en.wikipedia.org/wiki/Originalism",
+      "inferred": true
+    },
+    "central": {
+      "text": "Keeping Washington within its enumerated powers is the defining aim, with the Tenth Amendment reserving other powers to the states and people. Expansive readings of the Commerce Clause and the administrative state are core targets.",
+      "source": "https://en.wikipedia.org/wiki/Tenth_Amendment_to_the_United_States_Constitution"
+    },
+    "trad": {
+      "text": "Respect for the founders’ original meaning tends to align with cultural conservatism and suspicion of rapid social change through courts. The movement is legal in focus, so the cultural tie is a lean.",
+      "source": "https://en.wikipedia.org/wiki/Originalism",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Constitutionalists seek to restore an older constitutional order rather than overturn institutions. Change is pursued through courts, judicial appointments and amendment procedures, valuing stability and rule of law.",
+      "source": "https://en.wikipedia.org/wiki/Originalism",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Checks and balances, separation of powers and written limits on government are central to the outlook. Some emphasize the Founders’ republic over majoritarian democracy, but the commitment to constitutional rule is clear.",
+      "source": "https://en.wikipedia.org/wiki/Originalism"
+    },
+    "speech": {
+      "text": "Originalists generally give the First Amendment broad protection, as in Citizens United and decisions against compelled speech. They view government restrictions on expression with strong suspicion.",
+      "source": "https://en.wikipedia.org/wiki/Citizens_United_v._FEC"
+    },
+    "ethno": {
+      "text": "American identity is grounded in allegiance to the Constitution and its principles rather than ancestry or religion. The creedal view of citizenship follows naturally from a nation defined by a founding document.",
+      "source": "https://en.wikipedia.org/wiki/Originalism",
+      "inferred": true
+    }
+  },
+  "rino": {
+    "protect": {
+      "text": "Republicans tagged as RINOs often hold the party’s pre-Trump free-trade views, backing agreements like NAFTA and the TPP and opposing broad tariffs. Their critics see that stance as evidence of loyalty to corporate donors over workers.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Many targets of the label are traditional national-security conservatives who support a strong military presence abroad and aid to allies like Ukraine. That posture clashes with the restraint wing of the modern Republican Party.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "multi": {
+      "text": "So-called RINOs tend to back NATO and US alliances as pillars of postwar American leadership. They are usually less hostile to international institutions than the America First wing.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "popul": {
+      "text": "The epithet is aimed at Republicans seen as part of the party establishment, comfortable with donors, leadership and Washington norms. Being called a RINO usually signals insufficient anti-establishment zeal or loyalty to Trump.",
+      "source": "https://en.wikipedia.org/wiki/Republican_in_name_only"
+    },
+    "radical": {
+      "text": "Those labeled RINOs generally prefer compromise, bipartisan deals and incremental policy over disruption. Their critics view that caution as capitulation to Democrats and the status quo.",
+      "source": "https://en.wikipedia.org/wiki/Republican_in_name_only",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Many accused RINOs defend institutional norms, such as certifying the 2020 election results or voting to impeach. That respect for procedural checks often triggers the label in the first place.",
+      "source": "https://en.wikipedia.org/wiki/Republican_in_name_only"
+    },
+    "expert": {
+      "text": "Establishment Republicans are generally more willing to defer to mainstream economists, military leaders and public-health bodies. That relative trust in institutions contrasts with the populist right’s skepticism.",
+      "source": "https://en.wikipedia.org/wiki/Republican_in_name_only",
+      "inferred": true
+    }
+  },
+  "nevertrump": {
+    "redist": {
+      "text": "Most Never Trumpers hold the Reagan-era preference for lower taxes and limited transfers, backing tax cuts and fiscal restraint. A few have drifted toward accepting some redistribution after leaving the party.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Never Trump conservatives generally favor lighter regulation and market solutions, in line with pre-2016 Republican orthodoxy. They tend to criticize Trump-era industrial policy as unprincipled intervention.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Private enterprise and property rights are a standard commitment carried over from Reaganite conservatism. Public ownership of industry is rarely on the table for this group.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "The group traditionally favored entitlement reform, such as Paul Ryan’s Medicare and Social Security proposals, to control spending. That lean has softened somewhat as many moved toward the center.",
+      "source": "https://en.wikipedia.org/wiki/The_Path_to_Prosperity",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Never Trumpers typically held the GOP’s traditional skepticism of union power and support for right-to-work laws. Labor is a secondary issue for most of them.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Free trade is a strong commitment, and Trump’s tariffs were a central complaint. Never Trumpers see tariffs as taxes on consumers and argue that open trade strengthens the economy and American alliances.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Views on immigration are mixed: many favor legal immigration and once supported comprehensive reform, as in the 2013 Gang of Eight bill, while also backing border enforcement. They mostly reject Trump’s rhetoric rather than enforcement itself.",
+      "source": "https://en.wikipedia.org/wiki/Gang_of_Eight_(immigration)",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "The group is divided on LGBTQ issues, with social conservatives opposing expansions of trans rights while libertarian-leaning members accept same-sex marriage. These questions are secondary to their focus on democracy and character.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Many Never Trumpers come from the pro-life conservative movement and support restrictions on abortion. Some have softened their emphasis on the issue or broken with the party in other ways, keeping this a lean.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "race": {
+      "text": "Never Trumpers generally favor colorblind approaches and are skeptical of race-conscious remedies like affirmative action, while sharply criticizing Trump’s racial rhetoric. The stance reflects classical conservative views on equal treatment.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Religious conservatives such as evangelical writers and Catholic intellectuals form part of the group, and many see faith as important to public morality. Their objections to Trump were often framed in moral and religious terms.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Most hold the traditional conservative view supporting Second Amendment rights. Gun policy is rarely a focus of their break with Trump.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "police": {
+      "text": "Never Trumpers generally support law enforcement and public order in the conservative tradition. They tend to combine this with criticism of Trump’s attacks on the FBI and Justice Department.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Many Never Trumpers are neoconservatives or national-security conservatives who backed the Iraq war and strong deterrence. They support aid to Ukraine and oppose what they see as Trump’s softness toward Russia.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Support for NATO and America’s postwar alliances is strong, and many saw Trump’s threats to leave NATO as a serious danger. They treat alliances as central to US security and influence.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "nation": {
+      "text": "The group mixes patriotism with an outward-looking internationalism, rejecting Trump’s nationalist framing without embracing cosmopolitanism. National pride is real but channeled through alliances and shared values.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Views are mixed: neoconservatives tend to accept surveillance powers for national security, while libertarian-leaning Never Trumpers stress limits on state power. Concerns about executive abuse under Trump pull some toward civil-liberties arguments.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "central": {
+      "text": "The group is divided on federalism, with traditional states’-rights conservatives alongside those comfortable with strong national institutions. Recent concern about executive power has added nuance rather than a clear direction.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Never Trumpers strongly defend established institutions, norms and expertise against populist attacks on the “deep state” and media. They see populism as a threat to constitutional government.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement"
+    },
+    "climate": {
+      "text": "Positions on climate vary, from skepticism of aggressive regulation to support for market tools like a carbon tax among some members. It is not a defining issue for the group.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Many members are cultural conservatives who value family, faith and civic virtue, and they objected to Trump partly on grounds of personal character. Their traditionalism is moderate rather than combative.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Never Trumpers favor stability, institutional continuity and incremental change, and they view Trumpism as reckless disruption. Defending the existing constitutional order is central to their identity.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement"
+    },
+    "demo": {
+      "text": "Defending liberal democracy is the defining commitment, from opposing Trump’s attempts to overturn the 2020 election to supporting the January 6 investigation. Many left the party or backed Democrats on these grounds.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement"
+    },
+    "corp": {
+      "text": "The group leans pro-business in the Chamber of Commerce tradition, valuing free markets and corporate investment. It criticizes populist attacks on business from both left and right.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Never Trumpers are split: some are vocal critics of campus speech codes and “cancel culture,” while others accept platform moderation of disinformation. The issue is not central to their identity.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Never Trumpers generally defend expertise in the intelligence community, the military, economics and public health against populist attacks. They see institutional knowledge as a safeguard of good governance.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "American identity is defined in civic, creedal terms, open to anyone who embraces its founding ideals. Never Trumpers often criticize Trump-era nationalism for drifting toward ethnic or nativist definitions of the nation.",
+      "source": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "inferred": true
+    }
+  },
+  "maha": {
+    "reg": {
+      "text": "MAHA favors tougher regulation of food additives, dyes, pesticides and pharmaceutical marketing, viewing agencies as captured by the industries they oversee. It pairs this with a desire to deregulate alternative health products.",
+      "source": "https://en.wikipedia.org/wiki/Make_America_Healthy_Again"
+    },
+    "civlib": {
+      "text": "Opposition to vaccine mandates, lockdowns and pandemic-era restrictions gives MAHA a civil-libertarian streak. Individual medical choice and bodily autonomy are central themes.",
+      "source": "https://en.wikipedia.org/wiki/Robert_F._Kennedy_Jr.",
+      "inferred": true
+    },
+    "central": {
+      "text": "The movement tends to favor state and local control over health decisions, such as school vaccine requirements, and distrusts federal health bureaucracy. At the same time, it seeks to use federal agencies like HHS to advance its goals.",
+      "source": "https://en.wikipedia.org/wiki/Make_America_Healthy_Again",
+      "inferred": true
+    },
+    "popul": {
+      "text": "MAHA casts public-health officials, pharmaceutical companies and food conglomerates as a corrupt elite harming ordinary Americans. That anti-establishment narrative is the glue that binds its left and right supporters.",
+      "source": "https://en.wikipedia.org/wiki/Make_America_Healthy_Again"
+    },
+    "radical": {
+      "text": "Supporters call for sweeping overhauls of the FDA, CDC and NIH, not modest reforms. RFK Jr.’s pledges to clean house reflect a desire to break up entrenched institutional cultures.",
+      "source": "https://en.wikipedia.org/wiki/Make_America_Healthy_Again"
+    },
+    "corp": {
+      "text": "Hostility to Big Pharma, Big Food and agribusiness is central, with corporations blamed for chronic disease, addiction to processed foods and regulatory capture. Campaigns target seed oils, artificial dyes and drug-industry advertising.",
+      "source": "https://en.wikipedia.org/wiki/Make_America_Healthy_Again"
+    },
+    "expert": {
+      "text": "Deep distrust of scientific and medical authority defines the movement, especially around vaccines, COVID policy and nutrition guidelines. Supporters argue that experts have been bought by industry and that alternative views have been suppressed.",
+      "source": "https://en.wikipedia.org/wiki/Make_America_Healthy_Again"
+    }
   }
 }
