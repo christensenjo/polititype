@@ -10,7 +10,7 @@ const render = (node: ReactNode) => renderToString(<DatasetContext value={DATASE
 const out = {
   app: renderToString(<Home {...RAW} operator_key={false} />).length,
   compare: render(<CompareView aId="obama" bId="neoliberal" setA={noop} setB={noop} />),
-  glossary: render(<Glossary onShow={noop} />),
+  glossary: render(<Glossary onShow={noop} focus={null} />),
   electorate: render(<Electorate onShow={noop} />),
   method: render(<Method />),
   profileTrump: render(<Profile e={BY_ID.get('trump')!} onSelect={noop} onCompare={noop} />),

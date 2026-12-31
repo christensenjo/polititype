@@ -1,6 +1,7 @@
 import type { InputHTMLAttributes, ReactNode } from 'react';
 import { Checkbox as SdkCheckbox } from '@ui-sdk/react/checkbox';
 import { Input } from '@ui-sdk/react/input';
+import { NumberInput, NumberInputControl, NumberInputDecrement, NumberInputGroup, NumberInputIncrement } from '@ui-sdk/react/number-input';
 import { PasswordInput, PasswordInputControl, PasswordInputToggle } from '@ui-sdk/react/password-input';
 import { Textarea as SdkTextarea } from '@ui-sdk/react/textarea';
 import {
@@ -124,5 +125,29 @@ export function KeyInput({ label, value, onChange, onSubmit, placeholder, disabl
         <Icon name="eye" size="sm" />
       </PasswordInputToggle>
     </PasswordInput>
+  );
+}
+
+/**
+ * A whole number in a steel well between previous and next buttons. Built on @ui-sdk/react/number-input: the
+ * field takes typing and arrow keys, each button steps once and repeats while held, and the value stays within
+ * `min` and `max`. `label` is the accessible name; the buttons are named from it.
+ */
+export function NumberField({ label, value, onChange, min, max, disabled, className }: {
+  label: string; value: number; onChange: (value: number) => void; min?: number; max?: number; disabled?: boolean; className?: string;
+}) {
+  return (
+    <NumberInput className={['ds-number', className].filter(Boolean).join(' ')} value={value} min={min} max={max} step={1} disabled={disabled}
+      format={{ useGrouping: false, maximumFractionDigits: 0 }} onValueChange={(v) => { if (v !== null) onChange(v); }}>
+      <NumberInputGroup className="ds-number-group">
+        <NumberInputDecrement className="ds-btn ds-btn--ghost ds-btn--sm ds-btn--icon" aria-label={`Previous ${label.toLowerCase()}`}>
+          <Icon name="chevron-left" size="sm" />
+        </NumberInputDecrement>
+        <NumberInputControl className="ds-number-input" aria-label={label} />
+        <NumberInputIncrement className="ds-btn ds-btn--ghost ds-btn--sm ds-btn--icon" aria-label={`Next ${label.toLowerCase()}`}>
+          <Icon name="chevron-right" size="sm" />
+        </NumberInputIncrement>
+      </NumberInputGroup>
+    </NumberInput>
   );
 }

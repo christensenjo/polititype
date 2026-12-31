@@ -1,8 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useDataset } from '../data';
 import { FAMILY_COLOR } from '../lib/colors';
-import { CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match, type Placement } from '../lib/explore';
+import { confidence, CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match } from '../lib/explore';
 import { KEY_PATTERN } from '../lib/providerKey';
+import { EXPLORE_LAYOUT } from '../lib/layout';
+import { YouMarker } from './MapView';
+import { SiteFooter } from './SiteFooter';
 import { DEMOS, type ExploreSession } from './useExplore';
 import { Badge, Button, Card, Checkbox, Dot, Icon, KeyInput, Meta, Num, ScoreSlider, SectionLabel, SegmentedControl, TextArea } from './ui';
 
@@ -11,49 +14,198 @@ const CONSOLE_URL = 'https://platform.claude.com';
 const BILLING_URL = 'https://platform.claude.com/spending/billing';
 const KEYS_URL = 'https://platform.claude.com/keys/api-keys';
 
-/** Tradeoffs and map questions to start from. Each is phrased as a question, so the reply stays an explanation. */
-const STARTERS = [
-  'What separates a social democrat from a democratic socialist?',
-  'Should trade policy protect domestic jobs even if prices rise?',
-  'How do people weigh immigration levels against labor shortages?',
-  'When should the US intervene militarily abroad, if ever?',
-  'How much should platforms be required to moderate speech?',
-  'Is it better to build more housing or to protect existing neighborhoods?',
+/** The repository, for anyone who wants to check what happens to their key. */
+const REPO_URL = 'https://github.com/christensenjo/polititype';
+
+/** Example questions to start from, one per axis. Only inspiration: the visitor answers in their own words. */
+const EXAMPLES: { axis: string; q: string }[] = [
+  { axis: 'redist', q: 'Should people with very high incomes pay a larger share in taxes?' },
+  { axis: 'welfare', q: 'Should the government guarantee health care for everyone?' },
+  { axis: 'protect', q: 'Should trade policy protect jobs at home even if prices rise?' },
+  { axis: 'immig', q: 'Should the US admit more immigrants, fewer, or about the same number?' },
+  { axis: 'hawk', q: 'When, if ever, should the US use military force abroad?' },
+  { axis: 'climate', q: 'How much should the country give up to slow climate change?' },
+  { axis: 'speech', q: 'Should online platforms remove more harmful content, or less?' },
+  { axis: 'guns', q: 'Do stricter gun laws make people safer, or take away a basic right?' },
+  { axis: 'expert', q: 'How much should policy follow what scientists and other experts recommend?' },
+  { axis: 'radical', q: 'Should political institutions change step by step, or be replaced entirely?' },
 ];
 
-export function ExploreView({ session, anchorPos, youPos, onShowOnMap, onShow }: {
+const AI_NOTE = 'AI responses are not affiliated with or endorsed by Polititype or the sources cited here. We’ve tried to build the Guide to be agnostic to ideologies and simply help you explore and understand your own political ideas. Like all AI, it can be biased and make mistakes. Take its answers with a grain of salt, and if you need to, you can';
+
+type Tab = 'guided' | 'manual';
+
+/**
+ * Explore: the visitor's panels float over a full-bleed map that shows their rough area in the part the panels
+ * leave uncovered. EXPLORE_LAYOUT picks how:
+ * - guided: one wide panel with a Guided / Manual switch. Guided shows the conversation until every axis has a
+ *   score, then the results in the same panel; Manual shows the axis sliders with the results and needs no key.
+ * - columns: scores and write-up on the far left, the conversation beside them.
+ * Narrower screens stack the panels above the map instead.
+ */
+export function ExploreView({ session, map, onShowOnMap, onShow }: {
   session: ExploreSession;
-  /** Current map positions of the anchors, for the preview. */
-  anchorPos: number[][];
-  youPos: number[] | null;
+  /** The map, with the rough area drawn on it; it updates as the conversation scores axes. */
+  map: ReactNode;
   onShowOnMap: () => void;
   onShow: (id: string) => void;
 }) {
   const s = session;
+  const [tab, setTab] = useState<Tab>('guided');
+  const panel = useRef<HTMLElement>(null);
+  // A finished conversation opens at the top of the panel, where its summary is.
+  useEffect(() => {
+    const el = panel.current;
+    if (!s.finished || !el) return;
+    el.scrollTop = 0;
+    if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' });
+  }, [s.finished]);
+  const intro = (
+    <>
+      <h2>Find yourself on the map</h2>
+      <p className="lede">Talk through the questions you care about, and see roughly where your views land among the ideologies, figures and voter groups on the map.</p>
+    </>
+  );
+  const canvas = <section className="canvas explore-map" aria-label="Your rough placement on the map">{map}</section>;
+  if (EXPLORE_LAYOUT === 'columns') {
+    return (
+      <div className="explore" data-layout="columns">
+        <aside className="explore-panel explore-profile" aria-label="Your profile" data-float="left">
+          <Placement session={s} onShowOnMap={onShowOnMap} />
+          <Writeup session={s} />
+          <Matches session={s} onShow={onShow} />
+          <ScoredAxes session={s} />
+        </aside>
+        <section className="explore-panel explore-chat" aria-label="Conversation" data-float="left">
+          <div className="explore-chat-body">
+            {intro}
+            <Conversation session={s} onShowOnMap={onShowOnMap} />
+            <SiteFooter />
+          </div>
+        </section>
+        {canvas}
+      </div>
+    );
+  }
   return (
-    <div className="explore-grid">
-      <section className="explore-chat" aria-label="Conversation">
-        <h2>Find yourself on the map</h2>
-        <p className="lede">Talk through the questions you care about, and see roughly where your views land among the ideologies, figures and voter groups on the map.</p>
-        <Card className="explore-banner">
-          <b>Approximate and exploratory.</b> A few answers cannot pin down a worldview, so the map shows a rough area, not a point.
-          This session lives only in this browser tab: <b>nothing is saved or logged</b>, and reloading clears it.
-        </Card>
-
-        <SegmentedControl label="Explore mode" value={s.mode} onChange={s.setMode}
-          options={[{ value: 'live', label: 'Live conversation' }, { value: 'demo', label: 'Sample conversations' }]} />
-
-        {s.mode === 'demo' ? <DemoControls session={s} /> : s.liveReady ? (
-          <>
-            {!s.operatorKey && <KeyBar session={s} />}
-            <LiveIntro session={s} />
-          </>
-        ) : s.keyLoaded && <KeySetup session={s} />}
-        <Thread session={s} />
-        {s.mode === 'live' && s.liveReady && (s.finished ? <Finished session={s} onShowOnMap={onShowOnMap} /> : <Composer session={s} />)}
+    <div className="explore" data-layout="guided">
+      <section ref={panel} className="explore-panel explore-chat explore-main" aria-label="Find yourself" data-float="left">
+        <div className="explore-main-head">
+          <SegmentedControl<Tab> label="How to place yourself" value={tab} onChange={setTab}
+            options={[{ value: 'guided', label: 'Guided' }, { value: 'manual', label: 'Manual' }]} />
+          <div className="explore-head-tools">
+            {tab === 'guided' && <Confidence session={s} />}
+            <StartOver session={s} />
+          </div>
+        </div>
+        <div className={`explore-chat-body${tab === 'guided' && !s.finished ? ' explore-guided' : ''}`}>
+          {tab === 'manual' ? (
+            <>
+              <h2>Place yourself by hand</h2>
+              <p className="lede">Set your view on the axes you care about. The map, your closest matches and the write-up follow as you go. No API key needed.</p>
+              <div className="explore-results">
+                <Placement session={s} onShowOnMap={onShowOnMap} />
+                <Matches session={s} onShow={onShow} />
+              </div>
+              <ManualAxes session={s} />
+              <Writeup session={s} />
+            </>
+          ) : s.finished ? (
+            <>
+              <Finished session={s} onShowOnMap={onShowOnMap} />
+              <div className="explore-results">
+                <Placement session={s} />
+                <Writeup session={s} />
+                <Matches session={s} onShow={onShow} />
+                <ScoredAxes session={s} />
+              </div>
+            </>
+          ) : (
+            <>
+              <h2>Find yourself on the map</h2>
+              <Conversation session={s} onShowOnMap={onShowOnMap} onManual={() => setTab('manual')} />
+            </>
+          )}
+          {(tab === 'manual' || s.finished) && <SiteFooter />}
+        </div>
       </section>
-      <ProfilePanel session={s} anchorPos={anchorPos} youPos={youPos} onShowOnMap={onShowOnMap} onShow={onShow} />
+      {canvas}
     </div>
+  );
+}
+
+/**
+ * The guided conversation: live with a key, or a scripted sample. Before anything is said it is mostly white space:
+ * the key setup, or example questions above the message box, with the key in use named at the bottom.
+ */
+function Conversation({ session: s, onShowOnMap, onManual }: { session: ExploreSession; onShowOnMap: () => void; onManual?: () => void }) {
+  if (s.mode === 'demo') return <><DemoControls session={s} /><Thread session={s} /></>;
+  if (!s.liveReady) return s.keyLoaded ? <><div className="explore-gap" aria-hidden="true" /><KeySetup session={s} onManual={onManual} /></> : null;
+  return (
+    <>
+      {s.messages.length || s.pending || s.error ? <Thread session={s} /> : <div className="explore-gap" aria-hidden="true" />}
+      {s.messages.length === 0 && !s.pending && <ChatStart session={s} />}
+      {s.finished ? <Finished session={s} onShowOnMap={onShowOnMap} /> : <Composer session={s} />}
+      {!s.operatorKey && <KeyBar session={s} />}
+    </>
+  );
+}
+
+/** Where to begin: one example question at a time, flipped with the arrows. Only inspiration; nothing is sent. */
+function ChatStart({ session: s }: { session: ExploreSession }) {
+  const [i, setI] = useState(0);
+  const flip = (by: number) => setI((n) => (n + by + EXAMPLES.length) % EXAMPLES.length);
+  return (
+    <div className="explore-start">
+      <p>Start by describing your core beliefs, or answer a question such as</p>
+      <div className="explore-carousel" role="group" aria-roledescription="carousel" aria-label="Example questions">
+        <Button variant="ghost" size="sm" icon="chevron-left" label="Previous example" onClick={() => flip(-1)} />
+        <p aria-live="polite" aria-atomic="true">“{EXAMPLES[i].q}”</p>
+        <Button variant="ghost" size="sm" icon="chevron-right" label="Next example" onClick={() => flip(1)} />
+      </div>
+      <Meta>Prefer to see how it works first? <Button variant="link" onClick={() => s.setMode('demo')}>Watch a sample conversation</Button></Meta>
+    </div>
+  );
+}
+
+/**
+ * How sure the guide can be of the visitor's place, as a slim bar and a percentage. See `confidence` in
+ * lib/explore.ts for the formula.
+ */
+function Confidence({ session: s }: { session: ExploreSession }) {
+  const { dimensions } = useDataset();
+  if (!s.messages.length && !Object.keys(s.stances).length) return null;
+  const pct = Math.round(confidence(s.stances, dimensions.map((d) => d.key)) * 100);
+  return (
+    <div className="explore-confidence" role="meter" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}
+      aria-label="Confidence in your placement" title="How much of your profile is pinned down. Top priorities count double.">
+      <span className="explore-confidence-bar"><span style={{ width: `${pct}%` }} /></span>
+      <Meta as="span"><Num>{pct}%</Num> confidence</Meta>
+    </div>
+  );
+}
+
+/** Every axis with its slider: the visitor places themselves by hand, with no conversation and no key. */
+function ManualAxes({ session: s }: { session: ExploreSession }) {
+  const { dimensions } = useDataset();
+  return (
+    <>
+      <SectionLabel as="h3">Your axes</SectionLabel>
+      <Meta>Each axis starts unset. Set one to place it on the map, then move the slider. Your scores carry over to the guided conversation.</Meta>
+      <ul className="explore-axes">
+        {dimensions.map((d) => (s.stances[d.key]
+          ? <AxisItem key={d.key} session={s} axis={d.key} />
+          : (
+            <li key={d.key} className="explore-axis explore-axis--unset">
+              <div className="explore-axis-head">
+                <b>{d.label}</b>
+                <Button size="sm" onClick={() => s.editStance(d.key, { score: 0 })}>Set</Button>
+              </div>
+              <div className="explore-poles"><Meta as="span">{d.neg}</Meta><Meta as="span">{d.pos}</Meta></div>
+            </li>
+          )))}
+      </ul>
+    </>
   );
 }
 
@@ -67,7 +219,8 @@ function OutLink({ href, children }: { href: string; children: string }) {
 }
 
 /** Setup for a visitor's own Anthropic API key: what it is, how to get one, and a checked paste field. */
-function KeySetup({ session: s }: { session: ExploreSession }) {
+/** `onManual` switches to placing yourself by hand, where the layout has that mode. */
+function KeySetup({ session: s, onManual }: { session: ExploreSession; onManual?: () => void }) {
   const [draft, setDraft] = useState('');
   const [remember, setRemember] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -94,10 +247,10 @@ function KeySetup({ session: s }: { session: ExploreSession }) {
   };
 
   return (
-    <Card className="explore-setup">
-      <h3>Use your own Anthropic API key</h3>
+    <div className="explore-setup">
+      <h3>Use your own Anthropic API key{onManual && <>, or <Button variant="link" onClick={onManual}>place yourself by hand</Button></>}</h3>
       <p>
-        Live conversations run on Claude, an AI model made by Anthropic. To use it here, you need an <b>API key</b>: a
+        Guided conversations run on Claude, an AI model by Anthropic. To use it here, you need an <b>API key</b>: a
         private code that lets this page use your own Anthropic account. Anthropic bills the usage to your account,
         typically a few cents per conversation.
       </p>
@@ -107,10 +260,10 @@ function KeySetup({ session: s }: { session: ExploreSession }) {
         <li>On the <OutLink href={KEYS_URL}>API keys page</OutLink>, choose <b>Create Key</b> and give it any name. If asked where your code runs, choose <b>Somewhere else</b> (use an API key). Copy the key right away; Anthropic shows it only once.</li>
         <li>Paste it here. When you check it, we’ll make one tiny test request (a fraction of a cent) to make sure the key works and your account has credit.</li>
       </ol>
-      <div className="explore-setup-field">
-        <KeyInput label="Anthropic API key" value={draft} placeholder="sk-ant-…" disabled={checking}
-          onChange={(v) => { setDraft(v); setProblem(null); }} onSubmit={submit}
-          invalid={!!message} describedBy={message ? 'explore-key-problem' : undefined} />
+      <KeyInput label="Anthropic API key" value={draft} placeholder="sk-ant-…" disabled={checking}
+        onChange={(v) => { setDraft(v); setProblem(null); }} onSubmit={submit}
+        invalid={!!message} describedBy={message ? 'explore-key-problem' : undefined} />
+      <div className="explore-remember">
         <Checkbox size="sm" checked={remember} onChange={setRemember}>Remember on this device</Checkbox>
         <Meta>{remember
           ? 'Anyone who uses this browser could use your key. Leave this off on a shared or public computer.'
@@ -121,35 +274,20 @@ function KeySetup({ session: s }: { session: ExploreSession }) {
         <Button variant="primary" onClick={submit} disabled={checking}>Check and save key</Button>
         <Button variant="ghost" onClick={() => s.setMode('demo')}>Try a sample conversation first</Button>
       </div>
-      <p className="explore-privacy"><b>Your key stays in this browser. We never save it on our servers.</b></p>
-    </Card>
-  );
-}
-
-/** Shown while the visitor's own key is in use, with the way to remove it. */
-function KeyBar({ session: s }: { session: ExploreSession }) {
-  return (
-    <div className="explore-keybar" role="status">
-      <Badge tone="ok">Using your Anthropic key</Badge>
-      <Meta as="span">{s.visitorKey?.remember ? 'Remembered on this device.' : 'Kept in this tab only.'}</Meta>
-      <span className="explore-spacer" />
-      <Button size="sm" variant="ghost" icon="close" onClick={() => s.forget()}>Forget my key</Button>
+      <p className="explore-privacy"><b>Your key stays in this browser. We never save it on our servers. Inspect our <OutLink href={REPO_URL}>GitHub repo</OutLink> for confidence.</b></p>
     </div>
   );
 }
 
-function LiveIntro({ session: s }: { session: ExploreSession }) {
-  if (s.messages.length) return null;
+/** At the bottom of the conversation while the visitor's own key is in use, with the way to remove it. */
+function KeyBar({ session: s }: { session: ExploreSession }) {
   return (
-    <>
-      <SectionLabel>Start with a question or a tradeoff</SectionLabel>
-      <ul className="explore-starters">
-        {STARTERS.map((t) => (
-          <li key={t}><Button variant="link" disabled={s.pending} onClick={() => s.send(t)}>{t}</Button></li>
-        ))}
-      </ul>
-      <Meta>Or ask anything below. The guide answers neutrally, lays out the tradeoffs, and asks follow-up questions. It scores an axis only when you state a view on it, and quotes your words as evidence.</Meta>
-    </>
+    <div className="explore-keybar" role="status">
+      <Badge tone="ok">Using your Anthropic key</Badge>
+      <Meta as="span">{s.visitorKey?.remember ? 'Remembered on this device' : 'Kept in this tab only'}</Meta>
+      <span className="explore-spacer" />
+      <Button size="sm" variant="ghost" icon="close" onClick={() => s.forget()}>Forget my key</Button>
+    </div>
   );
 }
 
@@ -157,7 +295,11 @@ function DemoControls({ session: s }: { session: ExploreSession }) {
   const d = s.demo;
   return (
     <>
-      <Badge dashed>Sample conversations: scripted, with no live AI</Badge>
+      <div className="row explore-demo-head">
+        <Badge dashed>Sample conversations: scripted, with no live AI</Badge>
+        <span className="explore-spacer" />
+        <Button variant="link" onClick={() => s.setMode('live')}>Back to your own conversation</Button>
+      </div>
       {!d ? (
         <>
           <Meta>Each sample is a scripted conversation. Step through it to watch the scores, quotes, rough area and matches tighten turn by turn. You can still edit any score.</Meta>
@@ -196,23 +338,79 @@ function Thread({ session: s }: { session: ExploreSession }) {
     <div className="explore-thread">
       <ol className="explore-msgs" aria-live="polite">
         {s.messages.map((m, i) => (
-          <li key={i} className={`explore-msg explore-msg--${m.role}${m.wrapUp ? ' explore-msg--wrapup' : ''}`}>
-            <Meta as="span">{m.role === 'user' ? (s.mode === 'demo' ? 'Sample visitor' : 'You') : m.wrapUp ? 'Wrap-up' : 'Guide'}</Meta>
-            <p>{m.content}</p>
+          <li key={i} className={`explore-msg explore-msg--${m.role}${m.wrapUp || m.note ? ' explore-msg--wrapup' : ''}`}>
+            <Meta as="span">{m.role === 'user' ? (s.mode === 'demo' ? 'Sample visitor' : 'You') : m.wrapUp ? 'Wrap-up' : m.note ? 'Polititype' : 'Guide'}</Meta>
+            {m.content && <p>{m.content}</p>}
+            {m.next && <p className="explore-next"><b>Next:</b> {m.next}</p>}
           </li>
         ))}
         {s.pending && <li className="explore-msg explore-msg--assistant"><Meta as="span">Guide</Meta><Meta>Thinking…</Meta></li>}
       </ol>
       {s.error && <p className="explore-error" role="alert">{s.error}</p>}
-      {s.suggested.length > 0 && !s.pending && (s.mode === 'live' ? (
-        <div className="explore-suggested">
-          <Meta as="span">Try next</Meta>
-          {s.suggested.map((p) => <Button key={p} size="sm" onClick={() => s.send(p)}>{p}</Button>)}
-        </div>
-      ) : (
-        <Meta>Suggested next questions: {s.suggested.map((p) => `“${p}”`).join(' · ')}</Meta>
-      ))}
+      {s.proposal && !s.pending && <ProposedReset session={s} />}
     </div>
+  );
+}
+
+/** Reset copy shared by the visitor's own Start over and the guide's proposal. The API key is never touched. */
+const RESET_SCORES = 'This clears your scores and write-up and takes you off the map. Your API key stays where it is.';
+
+/** A reset waiting for the visitor's yes or no. Escape cancels. */
+function ConfirmReset({ title, children, actions, onCancel }: { title: string; children: ReactNode; actions: ReactNode; onCancel: () => void }) {
+  return (
+    <Card className="explore-confirm" role="alertdialog" aria-label={title}
+      onKeyDown={(e) => { if (e.key === 'Escape') onCancel(); }}>
+      <h3>{title}</h3>
+      <p>{children}</p>
+      <div className="row">
+        {actions}
+        <Button variant="ghost" onClick={onCancel}>Cancel</Button>
+      </div>
+    </Card>
+  );
+}
+
+/** Whether there is anything to start over from. */
+const canReset = (s: ExploreSession) => (s.mode === 'live' && s.messages.length > 0) || Object.keys(s.stances).length > 0 || !!s.writeup;
+
+/** Start over, in Guided and Manual alike: asks first, and offers to keep the conversation when there is one. */
+function StartOver({ session: s }: { session: ExploreSession }) {
+  const open = s.askReset, setOpen = s.setAskReset;
+  const chat = s.mode === 'live' && s.messages.length > 0;
+  if (!canReset(s)) return null;
+  const done = (scope: 'all' | 'scores') => { setOpen(false); s.applyReset({ scope }); };
+  return open ? (
+    <ConfirmReset title={chat ? 'Start over?' : 'Reset your scores?'} onCancel={() => setOpen(false)}
+      actions={chat ? (
+        <>
+          <Button autoFocus onClick={() => done('scores')}>Reset scores only</Button>
+          <Button variant="primary" onClick={() => done('all')}>Reset everything</Button>
+        </>
+      ) : <Button autoFocus variant="primary" onClick={() => done('all')}>Yes, reset</Button>}>
+      {chat
+        ? 'Reset scores only clears your scores and write-up and keeps the conversation going. Reset everything also clears the conversation. Your API key stays where it is.'
+        : RESET_SCORES}
+    </ConfirmReset>
+  ) : <Button size="sm" variant="ghost" className="explore-start-over" onClick={() => setOpen(true)}>Start over</Button>;
+}
+
+/** The guide proposed a reset because the visitor asked; nothing is cleared until they say yes. */
+function ProposedReset({ session: s }: { session: ExploreSession }) {
+  const { dimensions } = useDataset();
+  const p = s.proposal;
+  if (!p) return null;
+  const labels = p.scope === 'axes' ? p.axes.map((a) => dimensions.find((d) => d.key === a)?.label ?? a) : [];
+  const title = p.scope === 'all' ? 'Start over?' : p.scope === 'scores' ? 'Reset your scores?' : `Forget your score on ${labels.join(' and ')}?`;
+  const body = p.scope === 'all'
+    ? 'This clears your scores, write-up and this conversation. Your API key stays where it is.'
+    : p.scope === 'scores'
+      ? `${RESET_SCORES} The conversation goes on, and the guide asks about the axes again.`
+      : 'Only this score goes; the rest of your profile and the conversation stay.';
+  return (
+    <ConfirmReset title={title} onCancel={s.dismissProposal}
+      actions={<Button autoFocus variant="primary" onClick={() => s.applyReset(p)}>Yes</Button>}>
+      {body}
+    </ConfirmReset>
   );
 }
 
@@ -220,12 +418,12 @@ function Thread({ session: s }: { session: ExploreSession }) {
 function Finished({ session: s, onShowOnMap }: { session: ExploreSession; onShowOnMap: () => void }) {
   return (
     <Card className="explore-finished" role="status">
-      <h3>Every axis has a score</h3>
-      <p>This conversation is complete. Review your scores in the profile, change any that feel off, or see your rough area on the map.</p>
+      <h3>This conversation is complete.</h3>
+      <p>Every axis has a score. Review your scores, change any that feel off, or see your rough area on the map.</p>
       <div className="row">
         <Button variant="primary" onClick={s.keepRefining}>Keep talking to refine my results</Button>
         <Button icon="recenter" onClick={onShowOnMap}>View on Map</Button>
-        <Button variant="ghost" onClick={s.reset}>Start over</Button>
+        {EXPLORE_LAYOUT === 'columns' && <StartOver session={s} />}
       </div>
     </Card>
   );
@@ -248,71 +446,68 @@ function Composer({ session: s }: { session: ExploreSession }) {
       <div className="row explore-composer-foot">
         <Meta as="span"><Num>{text.length}/{MAX_MESSAGE_CHARS}</Num></Meta>
         <span className="explore-spacer" />
-        {s.messages.length > 0 && <Button size="sm" variant="ghost" onClick={s.reset}>Start over</Button>}
+        {EXPLORE_LAYOUT === 'columns' && <StartOver session={s} />}
         <Button variant="primary" size="sm" disabled={s.pending || full || !text.trim()} onClick={() => submit(text)}>Send</Button>
       </div>
+      <Meta className="explore-ai-note">{AI_NOTE} {canReset(s)
+        ? <Button variant="link" onClick={() => s.setAskReset(true)}>Start over</Button>
+        : 'Start over'}.</Meta>
     </div>
   );
 }
 
-function ProfilePanel({ session: s, anchorPos, youPos, onShowOnMap, onShow }: {
-  session: ExploreSession; anchorPos: number[][]; youPos: number[] | null; onShowOnMap: () => void; onShow: (id: string) => void;
-}) {
-  const { dimensions } = useDataset();
+/** How much of the visitor is placed, with the way to the map. `compact` leaves out the heading, for the conversation. */
+function Placement({ session: s, onShowOnMap, compact }: { session: ExploreSession; onShowOnMap?: () => void; compact?: boolean }) {
   const p = s.placement;
-  const scored = dimensions.filter((d) => s.stances[d.key]);
-  const uncovered = dimensions.filter((d) => !s.stances[d.key]);
   return (
-    <aside className="explore-profile" aria-label="Your profile">
-      <SectionLabel as="h3">Your rough placement</SectionLabel>
-      {p ? (
-        <>
-          <Meta>Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes · rough area radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units</Meta>
-          <MiniMap anchorPos={anchorPos} youPos={youPos} placement={p} />
-          <Button icon="recenter" onClick={onShowOnMap}>View on Map</Button>
-        </>
-      ) : (
-        <Meta>No axes scored yet. Your rough area appears here, and on the map, once you share a view or score an axis yourself.</Meta>
-      )}
+    <>
+      {!compact && <SectionLabel as="h3">Your rough placement</SectionLabel>}
+      <div className="explore-place" role="status">
+        <span className="layer-key"><YouMarker /></span>
+        {p
+          ? <Meta as="span">Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes. The map shows your rough area (radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units) and its closest matches.</Meta>
+          : <Meta as="span">Your rough area appears on the map once you share a view or score an axis yourself.</Meta>}
+      </div>
+      {p && onShowOnMap && <Button size="sm" icon="recenter" onClick={onShowOnMap}>View on Map</Button>}
+    </>
+  );
+}
 
+function Writeup({ session: s }: { session: ExploreSession }) {
+  return (
+    <>
       <SectionLabel as="h3">Write-up</SectionLabel>
       <TextArea label="Write-up of your agreements and differences" value={s.writeup} onChange={s.setWriteup} rows={3}
         placeholder="A short summary of where you agree and differ with your closest matches appears here. Edit it freely." />
       <Meta>Approximate. Edit it to say it your way; live turns refine from your version.</Meta>
+    </>
+  );
+}
 
-      {p && (
-        <>
-          <MatchList title="Closest ideologies" items={p.closest_ideologies} onShow={onShow} />
-          <MatchList title="Closest figures" items={p.closest_figures} onShow={onShow} />
-          <MatchList title="Closest electorate groups" items={p.closest_groups} onShow={onShow} />
-        </>
-      )}
+function Matches({ session: s, onShow }: { session: ExploreSession; onShow: (id: string) => void }) {
+  const p = s.placement;
+  if (!p) return null;
+  return (
+    <>
+      <MatchList title="Closest ideologies" items={p.closest_ideologies} onShow={onShow} />
+      <MatchList title="Closest figures" items={p.closest_figures} onShow={onShow} />
+      <MatchList title="Closest electorate groups" items={p.closest_groups} onShow={onShow} />
+    </>
+  );
+}
 
+/** The scored axes to edit, and the ones not yet covered, to add. */
+function ScoredAxes({ session: s }: { session: ExploreSession }) {
+  const { dimensions } = useDataset();
+  const scored = dimensions.filter((d) => s.stances[d.key]);
+  const uncovered = dimensions.filter((d) => !s.stances[d.key]);
+  return (
+    <>
       <SectionLabel as="h3">Scored axes</SectionLabel>
       {scored.length === 0 && <Meta>None yet.</Meta>}
       <ul className="explore-axes">
-        {scored.map((d) => {
-          const st = s.stances[d.key];
-          return (
-            <li key={d.key} className="explore-axis">
-              <div className="explore-axis-head">
-                <b>{d.label}</b>
-                <Num>{formatScore(st.score)}</Num>
-                {st.edited && <Badge>Edited by you</Badge>}
-              </div>
-              <ScoreSlider label={`${d.label} score`} value={st.score} onChange={(v) => s.editStance(d.key, { score: v })} />
-              <div className="explore-poles"><Meta as="span">{d.neg}</Meta><Meta as="span">{d.pos}</Meta></div>
-              {st.quote && <blockquote className="explore-quote">“{st.quote}”</blockquote>}
-              {st.rationale && <Meta>{st.rationale}</Meta>}
-              <div className="row">
-                <Checkbox size="sm" checked={st.core} onChange={(on) => s.editStance(d.key, { core: on })}>Core priority</Checkbox>
-                <Button size="sm" variant="ghost" icon="close" onClick={() => s.clearStance(d.key)}>Clear</Button>
-              </div>
-            </li>
-          );
-        })}
+        {scored.map((d) => <AxisItem key={d.key} session={s} axis={d.key} />)}
       </ul>
-
       {uncovered.length > 0 && (
         <>
           <SectionLabel as="h3">Not yet covered</SectionLabel>
@@ -324,7 +519,49 @@ function ProfilePanel({ session: s, anchorPos, youPos, onShowOnMap, onShow }: {
           </ul>
         </>
       )}
-    </aside>
+    </>
+  );
+}
+
+/**
+ * The visitor's rough placement as the map's detail panel shows it when "You (approximate)" is selected: the same
+ * placement, write-up, matches and scores as Explore, from the same session.
+ */
+export function YouDetails({ session: s, onShow, onOpenExplore }: { session: ExploreSession; onShow: (id: string) => void; onOpenExplore: ReactNode }) {
+  return (
+    <div className="profile explore-you">
+      <h2>You (approximate)</h2>
+      <div className="role">From your Explore session</div>
+      <Placement session={s} compact />
+      {onOpenExplore}
+      <Writeup session={s} />
+      <Matches session={s} onShow={onShow} />
+      <ScoredAxes session={s} />
+    </div>
+  );
+}
+
+/** One scored axis: its score, slider, poles, the visitor's quote and the guide's reason, with core and clear. */
+function AxisItem({ session: s, axis }: { session: ExploreSession; axis: string }) {
+  const { dimensions } = useDataset();
+  const d = dimensions.find((x) => x.key === axis)!;
+  const st = s.stances[axis];
+  return (
+    <li className="explore-axis">
+      <div className="explore-axis-head">
+        <b>{d.label}</b>
+        <Num>{formatScore(st.score)}</Num>
+        {st.edited && <Badge>Edited by you</Badge>}
+      </div>
+      <ScoreSlider label={`${d.label} score`} value={st.score} onChange={(v) => s.editStance(d.key, { score: v })} />
+      <div className="explore-poles"><Meta as="span">{d.neg}</Meta><Meta as="span">{d.pos}</Meta></div>
+      {st.quote && <blockquote className="explore-quote">“{st.quote}”</blockquote>}
+      {st.rationale && <Meta>{st.rationale}</Meta>}
+      <div className="row">
+        <Checkbox size="sm" checked={st.core} onChange={(on) => s.editStance(d.key, { core: on })}>Core priority</Checkbox>
+        <Button size="sm" variant="ghost" icon="close" onClick={() => s.clearStance(d.key)}>Clear</Button>
+      </div>
+    </li>
   );
 }
 
@@ -354,38 +591,5 @@ function MatchList({ title, items, onShow }: { title: string; items: Match[]; on
         ))}
       </ul>
     </>
-  );
-}
-
-/** The anchor map in miniature, with the rough area and links to the closest ideologies. Not interactive: "View on Map" is. */
-function MiniMap({ anchorPos, youPos, placement }: { anchorPos: number[][]; youPos: number[] | null; placement: Placement }) {
-  const { anchors } = useDataset();
-  const S = 120;
-  const box = useMemo(() => {
-    const xs = anchorPos.map((p) => p[0]), ys = anchorPos.map((p) => p[1]);
-    return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
-  }, [anchorPos]);
-  const span = Math.max(box.x1 - box.x0, box.y1 - box.y0) || 1;
-  const sx = (v: number) => ((v - (box.x0 + box.x1) / 2) / span) * 2 * (S - 10);
-  const sy = (v: number) => ((v - (box.y0 + box.y1) / 2) / span) * 2 * (S - 10);
-  const close = new Set(placement.closest_ideologies.map((m) => m.id));
-  const at = new Map(anchors.map((a, i) => [a.id, anchorPos[i]]));
-  return (
-    <svg className="explore-mini" viewBox={`${-S} ${-S} ${2 * S} ${2 * S}`} role="img" aria-label="Preview of your rough area on the ideology map">
-      {youPos && [...close].map((id) => {
-        const q = at.get(id);
-        return q ? <line key={id} x1={sx(youPos[0])} y1={sy(youPos[1])} x2={sx(q[0])} y2={sy(q[1])} className="you-link" /> : null;
-      })}
-      {anchors.map((a, i) => (
-        <circle key={a.id} cx={sx(anchorPos[i][0])} cy={sy(anchorPos[i][1])} r={close.has(a.id) ? 3.5 : 2.2}
-          fill={FAMILY_COLOR[a.family]} className={close.has(a.id) ? 'you-near' : 'explore-mini-pt'} />
-      ))}
-      {youPos && (
-        <>
-          <circle cx={sx(youPos[0])} cy={sy(youPos[1])} r={(placement.uncertainty_radius / span) * 2 * (S - 10)} className="you-halo" />
-          <circle cx={sx(youPos[0])} cy={sy(youPos[1])} r={4} className="you-dot" />
-        </>
-      )}
-    </svg>
   );
 }

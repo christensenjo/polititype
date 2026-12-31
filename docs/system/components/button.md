@@ -20,7 +20,7 @@ Built on: `@ui-sdk/react/button` (Button), which supplies press handling, disabl
 - `default`: steel control, edge border, top bevel.
 - `primary`: ink fill with `--on-ink` text. One per view at most.
 - `ghost`: no fill or border until hover. Icon buttons in toolbars.
-- `link`: underlined ink text inside prose and lists.
+- `link`: underlined ink text inside prose and lists. At `size="sm"` it is muted until hovered, for a secondary action such as the map's select all.
 - `row`: a whole list row as one press target, no chrome, full width, brushed on hover. Lay out its children with a `className` that sets only grid or flex placement.
 - `mark`: a data mark filled with `color` (a family colour, through `--mark`) with `--on-color` text and an on-colour inset focus ring, like a segment of the electorate stacked bar. Position it with a `className` and `style` that set only placement and size.
 

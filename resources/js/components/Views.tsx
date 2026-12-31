@@ -1,10 +1,11 @@
-import { useMemo, useState, type CSSProperties } from 'react';
-import * as d3 from 'd3';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { useDataset } from '../data';
 import type { Electorate as ElectorateData, Entity, Family, Layer } from '../data/types';
 import { affinity, dimDiffs, distance, rankAgainst, CORE_WEIGHT, coreMatch } from '../lib/vectors';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER, LAYER_LABEL } from '../lib/colors';
 import { Badges, ProfileChart } from './Profile';
+import { groupDimensions } from '../lib/axes';
+import { GLOSSARY_TERMS, useVocabNav, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Card, Dot, Meta, Num, SearchInput, Select, Text } from './ui';
 
 // ───────────────────────────────────────── Entity picker
@@ -57,6 +58,7 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
   const differ = diffs.filter((d) => d.diff >= 0.75).reverse().slice(0, 8);
   const cmA = coreMatch(b, a), cmB = coreMatch(a, b);
   const fmt = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 2).toFixed(v * 2 % 1 ? 1 : 0);
+  const nav = useVocabNav();
   return (
     <div className="compare">
       <div className="cmp-head">
@@ -115,7 +117,7 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
           {[a, b].map((e, i) => (
             <div key={e.id} className="mini">
               <div className="mini-name"><Dot color={i === 0 ? 'var(--a)' : 'var(--b)'} size="sm" /><b>{e.label}</b></div>
-              <Badges e={e} /><p>{e.summary}</p>
+              <Badges e={e} /><p>{vocabLinker(nav, e.id)(e.summary)}</p>
             </div>
           ))}
         </Card>
@@ -126,43 +128,66 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
 }
 
 // ───────────────────────────────────────── Glossary
-const KIND_OPTIONS: { value: Layer | 'terms'; label: string }[] = [
-  { value: 'terms', label: 'Ideologies & terms' }, { value: 'person', label: 'People' }, { value: 'policy', label: 'Policies' }, { value: 'group', label: 'Electorate groups' },
+type Kind = Layer | 'terms' | 'vocab';
+const KIND_OPTIONS: { value: Kind; label: string }[] = [
+  { value: 'terms', label: 'Ideologies & terms' }, { value: 'person', label: 'People' }, { value: 'policy', label: 'Policies' },
+  { value: 'group', label: 'Electorate groups' }, { value: 'vocab', label: 'Other political terms' },
 ];
+const kindOf = (e: Entity): Kind => (e.layer === 'ideology' || e.layer === 'descriptor' ? 'terms' : e.layer);
 const FAMILY_OPTIONS: { value: Family | 'all'; label: string }[] = [{ value: 'all', label: 'All families' }, ...FAMILY_ORDER.map((f) => ({ value: f, label: FAMILY_LABEL[f] }))];
-export function Glossary({ onShow }: { onShow: (id: string) => void }) {
+const matchesQuery = (q: string, ...texts: (string | undefined)[]) => !q || texts.join(' ').toLowerCase().includes(q.toLowerCase());
+
+/**
+ * Every entry, filtered by kind, family and a search. `focus` is an entry opened from a link elsewhere
+ * (/glossary?term=…): the page starts on its kind with no other filter, scrolls to it and outlines it.
+ * Give the component a new key when `focus` changes, so the filters start over.
+ */
+export function Glossary({ onShow, focus }: { onShow: (id: string) => void; focus: string | null }) {
+  const { all, byId, ideologies } = useDataset();
+  const focused = focus ? byId.get(focus) : undefined;
   const [q, setQ] = useState('');
   const [fam, setFam] = useState<Family | 'all'>('all');
-  const [layer, setLayer] = useState<Layer | 'terms'>('terms');
-  const { all, ideologies } = useDataset();
-  const items = all.filter((e) =>
+  const [layer, setLayer] = useState<Kind>(focused ? kindOf(focused) : focus ? 'vocab' : 'terms');
+  const nav = useVocabNav();
+  useEffect(() => {
+    if (focus) document.getElementById(`gloss-${focus}`)?.scrollIntoView({ block: 'center' });
+  }, [focus]);
+  const items = layer === 'vocab' ? [] : all.filter((e) =>
     (layer === 'terms' ? e.layer === 'ideology' || e.layer === 'descriptor' : e.layer === layer) &&
-    (fam === 'all' || e.family === fam) &&
-    (!q || (e.label + ' ' + e.summary + ' ' + (e.usage ?? '') + ' ' + (e.aka ?? []).join(' ')).toLowerCase().includes(q.toLowerCase())),
+    (fam === 'all' || e.family === fam) && matchesQuery(q, e.label, e.summary, e.usage, ...(e.aka ?? [])),
   ).sort((a, b) => FAMILY_ORDER.indexOf(a.family) - FAMILY_ORDER.indexOf(b.family) || a.label.localeCompare(b.label));
+  const terms = layer === 'vocab' && fam === 'all' ? GLOSSARY_TERMS.filter((t) => matchesQuery(q, t.label, t.summary)) : [];
   return (
     <div>
       <div className="toolbar">
         <SearchInput className="toolbar-search" label="Search the glossary" placeholder="Search terms, definitions, usage…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <Select<Layer | 'terms'> className="toolbar-select" label="Kind of entry" value={layer} onChange={setLayer} options={KIND_OPTIONS} />
+        <Select<Kind> className="toolbar-select" label="Kind of entry" value={layer} onChange={setLayer} options={KIND_OPTIONS} />
         <Select<Family | 'all'> className="toolbar-select" label="Ideological family" value={fam} onChange={setFam} options={FAMILY_OPTIONS} />
-        <Meta as="span"><Num>{items.length}</Num> entries</Meta>
+        <Meta as="span"><Num>{items.length + terms.length}</Num> entries</Meta>
       </div>
       <div className="gloss-grid">
         {items.map((e) => {
           const near = rankAgainst(e, ideologies).slice(0, 3);
+          const link = vocabLinker(nav, e.id);
           return (
-            <Card as="article" key={e.id} className="gcard">
+            <Card as="article" key={e.id} id={`gloss-${e.id}`} className="gcard" selected={e.id === focus}>
               <h3>{e.label}</h3>
               {e.role && <div className="role">{e.role}</div>}
               <Badges e={e} />
-              <p>{e.summary}</p>
-              {e.usage && <p className="usage"><b>Usage:</b> {e.usage}</p>}
+              <p>{link(e.summary)}</p>
+              {e.usage && <p className="usage"><b>Usage:</b> {link(e.usage)}</p>}
               <Meta>Nearest: {near.map((n) => `${n.a.label} ${Math.round(n.s * 100)}%`).join(' · ')}</Meta>
               <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>
             </Card>
           );
         })}
+        {terms.map((t) => (
+          <Card as="article" key={t.id} id={`gloss-${t.id}`} className="gcard" selected={t.id === focus}>
+            <h3>{t.label}</h3>
+            <p>{vocabLinker(nav, t.id)(t.summary)}</p>
+            <Meta>Background term. It has no point on the map.</Meta>
+          </Card>
+        ))}
       </div>
     </div>
   );
@@ -199,20 +224,12 @@ export function Electorate({ onShow }: { onShow: (id: string) => void }) {
       </div>
       <Meta>Source: <a href={electorate.source} target="_blank" rel="noreferrer">“Beyond Red vs. Blue: The Political Typology.” Pew Research Center, Washington, D.C. (June 10, 2026)</a>. Group names and shares are Pew’s; shares are rounded by Pew and sum to 101%. The placement of each group on the map is our own translation of Pew’s reported attitudes onto the {dimensions.length} axes. Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here.</Meta>
 
-      <div className="two-col">
-        <Card>
-          <h3>What Americans call themselves</h3>
-          <Meta>Gallup annual average, U.S. adults, 2025</Meta>
-          <GallupBars gallup={electorate.gallup} />
-          <Meta>In 2025 the conservative–liberal gap was the smallest in Gallup’s series, which goes back to 1992. Self-labels are sticky. Many self-described “conservatives” hold left-of-center economic views. Source: <a href={electorate.gallup.source} target="_blank" rel="noreferrer">Jeffrey M. Jones, “New High of 45% in U.S. Identify as Political Independents,” Gallup (Jan 12, 2026)</a>.</Meta>
-        </Card>
-        <Card>
-          <h3>DSA membership</h3>
-          <Meta>Democratic Socialists of America, national dues-paying members</Meta>
-          <DsaChart members={electorate.dsa.members} />
-          <Meta>Growth followed Sanders 2016 and Trump’s first term, fell after 2021, and then roughly doubled during Zohran Mamdani’s 2024–25 NYC mayoral campaign. <a href={electorate.dsa.source} target="_blank" rel="noreferrer">City & State</a>, InfluenceWatch</Meta>
-        </Card>
-      </div>
+      <Card className="gallup-card">
+        <h3>What Americans call themselves</h3>
+        <Meta>Gallup annual average, U.S. adults, 2025</Meta>
+        <GallupBars gallup={electorate.gallup} />
+        <Meta>In 2025 the conservative–liberal gap was the smallest in Gallup’s series, which goes back to 1992. Self-labels are sticky. Many self-described “conservatives” hold left-of-center economic views. Source: <a href={electorate.gallup.source} target="_blank" rel="noreferrer">Jeffrey M. Jones, “New High of 45% in U.S. Identify as Political Independents,” Gallup (Jan 12, 2026)</a>.</Meta>
+      </Card>
     </div>
   );
 }
@@ -236,12 +253,13 @@ function GroupCard({ g, slices, on, onHover, onShow }: {
   g: Entity; slices: { g: Entity; left: number; width: number }[]; on: boolean; onHover: (id: string | null) => void; onShow: (id: string) => void;
 }) {
   const near = rankAgainst(g, useDataset().ideologies).slice(0, 4);
+  const nav = useVocabNav();
   return (
     <Card as="article" className="gcard" selected={on} onMouseEnter={() => onHover(g.id)} onMouseLeave={() => onHover(null)}>
       <Locator g={g} slices={slices} />
       <h3 className="gcard-title"><span>{g.label}</span><Num className="gcard-share">{g.share}%</Num></h3>
       <Text as="div" size="sm"><b>{g.extra}</b></Text>
-      <p>{g.summary}</p>
+      <p>{vocabLinker(nav, g.id)(g.summary)}</p>
       <Meta>Closest ideologies: {near.map((n) => `${n.a.label} ${Math.round(n.s * 100)}%`).join(' · ')}</Meta>
       <Button size="sm" onClick={() => onShow(g.id)}>Show on map</Button>
     </Card>
@@ -268,52 +286,66 @@ function GallupBars({ gallup }: { gallup: ElectorateData['gallup'] }) {
   );
 }
 
-function DsaChart({ members }: { members: ElectorateData['dsa']['members'] }) {
-  const w = 420, h = 170, m = { l: 44, r: 12, t: 12, b: 26 };
-  const x = d3.scaleLinear().domain([2017.5, 2026.2]).range([m.l, w - m.r]);
-  const y = d3.scaleLinear().domain([0, 100000]).range([h - m.b, m.t]);
-  const line = d3.line<(typeof members)[number]>().x((d) => x(d.date)).y((d) => y(d.members)).curve(d3.curveMonotoneX);
-  return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="dsa">
-      {y.ticks(4).map((t) => <g key={t}><line x1={m.l} x2={w - m.r} y1={y(t)} y2={y(t)} className="grid" /><text x={m.l - 6} y={y(t) + 4} textAnchor="end">{t / 1000}k</text></g>)}
-      {[2018, 2020, 2022, 2024, 2026].map((t) => <text key={t} x={x(t)} y={h - 6} textAnchor="middle">{t}</text>)}
-      <path d={line(members) ?? ''} className="dsa-line" />
-      {members.map((d) => <g key={d.label}><circle cx={x(d.date)} cy={y(d.members)} r={3.5} className="dsa-pt" /><text x={x(d.date)} y={y(d.members) - 8} textAnchor="middle" className="dsa-lbl">{(d.members / 1000).toFixed(0)}k</text></g>)}
-    </svg>
-  );
+// ───────────────────────────────────────── Method
+/** Outside pages the method cites, each checked to load on December 31, 2026. */
+const WIKI = {
+  rms: 'https://en.wikipedia.org/wiki/Root_mean_square',
+  weighted: 'https://en.wikipedia.org/wiki/Weighted_arithmetic_mean',
+  umap: 'https://en.wikipedia.org/wiki/Uniform_Manifold_Approximation_and_Projection',
+  tsne: 'https://en.wikipedia.org/wiki/T-distributed_stochastic_neighbor_embedding',
+  mds: 'https://en.wikipedia.org/wiki/Multidimensional_scaling#Classical_multidimensional_scaling',
+};
+const VOTEVIEW_URL = 'https://voteview.com/';
+const DSA_URL = 'https://www.dsausa.org/';
+
+/** A link to an outside page, in a new tab. */
+function Ext({ href, children }: { href: string; children: ReactNode }) {
+  return <a href={href} target="_blank" rel="noreferrer">{children}</a>;
 }
 
-// ───────────────────────────────────────── Method
 export function Method() {
-  const { dimensions } = useDataset();
+  const { dimensions, electorate } = useDataset();
+  const groups = useMemo(() => groupDimensions(dimensions), [dimensions]);
   return (
     <div className="prose">
       <h2>How this map is built</h2>
       <p>Every ideology, descriptor, politician, policy, and electorate group is a point in a <b>{dimensions.length}-dimensional stance space</b>. Each axis runs from −2 to +2. A score can be marked <b>“no stance”</b>: “hawk” says nothing about taxes, and the math respects that. A score can also be marked a <b>defining tenet</b> (weighted {CORE_WEIGHT}×). For example, public ownership is what makes socialism socialism.</p>
       <h3>1. The axes</h3>
       <table className="dims">
-        <thead><tr><th>Axis</th><th>−2 pole</th><th>+2 pole</th></tr></thead>
-        <tbody>{dimensions.map((d) => <tr key={d.key}><td><b>{d.label}</b><Meta as="div">{d.group}</Meta></td><td>{d.neg}</td><td>{d.pos}</td></tr>)}</tbody>
+        <thead><tr><th scope="col">Axis</th><th scope="col">−2 pole</th><th scope="col">+2 pole</th></tr></thead>
+        {groups.map(({ group, dims }) => (
+          <tbody key={group}>
+            <tr className="dims-group"><th colSpan={3} scope="colgroup">{group}</th></tr>
+            {dims.map(({ d }) => <tr key={d.key}><td><b>{d.label}</b></td><td>{d.neg}</td><td>{d.pos}</td></tr>)}
+          </tbody>
+        ))}
       </table>
       <h3>2. Distance</h3>
-      <p>The distance between two points is a <b>masked, weighted RMS difference</b>. Axes where both have a stance count fully, with defining tenets weighted more. Axes where only one has a stance are compared against neutral at about a third of the weight. Axes where neither has a stance are ignored. Without this, single-issue words like “hawk” would collapse to the center. <b>Affinity</b> is <code>exp(−d²/0.5)</code>: 100% means an identical profile, and about 50% means substantial but partial overlap.</p>
+      <p>How far apart two entries sit is a <b>masked, weighted RMS difference</b>. In plain terms: go axis by axis, take the gap between the two scores and square it, take a <Ext href={WIKI.weighted}>weighted average</Ext> of those squares, then the square root. That is a <Ext href={WIKI.rms}>root mean square</Ext> (RMS). Squaring makes one wide disagreement count for more than several small ones. The weights decide how much each axis counts:</p>
+      <ul>
+        <li><b>Both have a stance:</b> the axis counts fully. A normal axis weighs 1 and a defining tenet {CORE_WEIGHT}; the axis takes the average of the two sides’ weights, so a tenet for one side and a normal axis for the other weighs 2.</li>
+        <li><b>Only one has a stance:</b> the other side counts as neutral, and the axis weighs 0.35 of that side’s weight, about a third.</li>
+        <li><b>Neither has a stance:</b> the axis is left out. This is the “masked” part: a missing stance is skipped, not read as neutral.</li>
+      </ul>
+      <p>Without the mask, single-issue words like “hawk” would collapse to the center. Distances run from 0 (identical) to 2 (opposite poles on every axis compared). <b>Affinity</b> turns a distance into a percentage, <code>exp(−d²/0.5)</code>: 100% means an identical profile, and about 50% (a distance of about 0.6) means substantial but partial overlap.</p>
       <h3>3. Projection</h3>
       <ul>
-        <li><b>UMAP</b> (default) keeps local neighborhoods. Clusters are meaningful, but distances between far-apart clusters are only roughly to scale.</li>
-        <li><b>t-SNE</b> separates clusters even more aggressively. Use it to see families, not global geometry.</li>
-        <li><b>Classical MDS</b> is deterministic and preserves global distances as well as a flat projection can. It is the most “honest” view of the overall layout, and the first axis usually lines up with left–right.</li>
+        <li><b><Ext href={WIKI.umap}>UMAP</Ext></b> (default) keeps local neighborhoods. Clusters are meaningful, but distances between far-apart clusters are only roughly to scale.</li>
+        <li><b><Ext href={WIKI.tsne}>t-SNE</Ext></b> separates clusters even more aggressively. Use it to see families, not global geometry.</li>
+        <li><b><Ext href={WIKI.mds}>Classical MDS</Ext></b> (multidimensional scaling) is deterministic and preserves global distances as well as a flat projection can. It is the most “honest” view of the overall layout, and the first axis usually lines up with left–right.</li>
       </ul>
       <p>Only <b>ideologies and descriptor terms</b> define the map. In <i>anchored</i> mode (the default), politicians, policies, and Pew groups are placed at the weighted average position of their 4 nearest ideologies in the full space, so adding a layer never warps the ideology map. <i>Joint</i> mode embeds everything together instead. Change the seed to check which structure is stable: real clusters survive re-seeding.</p>
+      <p>Colors show conventional family labels. <b>Position</b> comes only from stance similarity across {dimensions.length} axes. When a point sits far from others of its color, that is the interesting part.</p>
       <h3>4. Where the numbers come from, and what to distrust</h3>
       <ul>
         <li>Ideology scores are an <b>editorial synthesis</b> of standard political-science definitions, party platforms, and how each word is used in current US discourse. They are not survey data. Each entry carries a confidence rating.</li>
-        <li>People are scored from voting records, platforms, and public statements, weighted toward their recent stances. For members of Congress, Voteview’s DW-NOMINATE gives an empirical one- or two-dimensional benchmark, and a future version could calibrate against it.</li>
-        <li>Pew groups translate Pew’s reported attitude percentages onto the axes. The group shares come directly from Pew.</li>
+        <li>People are scored from voting records, platforms, and public statements, weighted toward their recent stances. For members of Congress, <Ext href={VOTEVIEW_URL}>Voteview</Ext>’s DW-NOMINATE scores, built from every roll-call vote, are a useful outside benchmark: they place each member on one or two dimensions, so you can check our placements against them.</li>
+        <li>Pew groups translate <Ext href={electorate.source}>Pew’s reported attitude percentages</Ext> onto the axes. The group shares come directly from Pew.</li>
+        <li>In Explore, <b>confidence</b> is the weighted share of axes you have scored. Every axis counts 1, and an axis you call a top priority counts 2. A score counts in full when it rests on your own words or you set it yourself, and half otherwise. It says how much of your profile is pinned down, not how right the placement is.</li>
         <li>Affinity is <b>not</b> a label. Two profiles can overlap on many policy positions and still differ on the tenet that defines an ideology. That is why rankings show defining-tenet matches next to affinity.</li>
-        <li>Edit any score in <code>data/*.json</code>. Every vector is a single readable line.</li>
       </ul>
       <h3>5. Sources and independence</h3>
-      <p>Polititype is an independent project. It is not affiliated with, sponsored by or endorsed by Pew Research Center, Gallup, Democratic Socialists of America, Voteview or any other organization or person it cites or maps. Pew’s typology groups and shares are cited from “Beyond Red vs. Blue: The Political Typology,” Pew Research Center, Washington, D.C. (June 10, 2026); Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Gallup figures are cited from Gallup’s published article and linked to it. DSA membership counts come from <a href="https://www.cityandstateny.com/politics/2026/01/dsas-membership-nearly-doubled-start-mamdani-campaign/410966/" target="_blank" rel="noreferrer">City & State</a> and InfluenceWatch.</p>
+      <p>Polititype is an independent project. It is not affiliated with, sponsored by or endorsed by Pew Research Center, Gallup, <Ext href={DSA_URL}>Democratic Socialists of America</Ext>, <Ext href={VOTEVIEW_URL}>Voteview</Ext> or any other organization or person it cites or maps. Pew’s typology groups and shares are cited from <Ext href={electorate.source}>“Beyond Red vs. Blue: The Political Typology,” Pew Research Center, Washington, D.C. (June 10, 2026)</Ext>; Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Gallup figures are cited from <Ext href={electorate.gallup.source}>Gallup’s published article</Ext>.</p>
     </div>
   );
 }

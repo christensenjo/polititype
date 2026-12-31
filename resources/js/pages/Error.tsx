@@ -9,15 +9,15 @@ interface Props {
 
 export default function Error({ error }: Props) {
   return (
-    <div className="app">
-      <header className="app-header">
-        <Logo tagline="a map of American political vocabulary" />
+    <div className="error-page">
+      <header>
+        <Logo />
       </header>
       <main className="page">
-        <div className="prose">
+        <div className="page-body prose">
           <h2>{error.status}</h2>
           <p>{error.message}</p>
-          <p><a href="/">Back to the map</a></p>
+          <p><a href="/map">Back to the map</a></p>
         </div>
       </main>
     </div>

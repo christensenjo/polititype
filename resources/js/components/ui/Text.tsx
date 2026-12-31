@@ -20,7 +20,18 @@ export function Num({ children, className }: { children?: ReactNode; className?:
   return <span className={['ds-num', className].filter(Boolean).join(' ')}>{children}</span>;
 }
 
-/** Section tag: sentence-case mono label with a short rule before it ("Layers", "Projection"). */
+/**
+ * How every section heading looks: SectionLabel in pages and panels, and the group titles in the sidebar.
+ * The app root carries it as `data-headings`, and ui.css styles each option; change it here to swap them all.
+ * - muted: a small muted mono label, no rule
+ * - divider: a sentence-case semibold heading under a hairline rule
+ * - group: a small muted sans label, like a sidebar group label, with groups set apart by space instead of rules
+ * - minimal: headings at body size, sections set apart by space and, in the sidebar, by enamel cards
+ */
+export type HeadingStyle = 'muted' | 'divider' | 'group' | 'minimal';
+export const HEADINGS: HeadingStyle = 'divider';
+
+/** A section heading ("Layers", "Closest ideologies"), in sentence case. Its look follows HEADINGS. */
 export function SectionLabel({ as: As = 'h3', children, className }: { as?: ElementType; children?: ReactNode; className?: string }) {
   return <As className={['ds-section', className].filter(Boolean).join(' ')}>{children}</As>;
 }

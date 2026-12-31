@@ -20,23 +20,35 @@ export interface Placement {
   uncovered_axes: { key: string; label: string; group: string }[];
 }
 
-/** `wrapUp` marks the site's wrap-up, shown as its own guide message. */
-export interface ChatMessage { role: 'user' | 'assistant'; content: string; wrapUp?: boolean }
+/**
+ * `wrapUp` marks the site's wrap-up and `note` a site notice, such as cleared scores; each shows as its own message.
+ * A guide message keeps its reaction in `content` and the question it asks next in `next`, shown under "Next:".
+ */
+export interface ChatMessage { role: 'user' | 'assistant'; content: string; next?: string; wrapUp?: boolean; note?: boolean }
+/** A reset the guide proposed because the visitor asked. Nothing is cleared until the visitor confirms. */
+export type ResetProposal = { scope: 'all' } | { scope: 'scores' } | { scope: 'axes'; axes: string[] };
 /** The results at the last wrap-up, so a new one is offered only after a meaningful change. */
 export interface WrapUpSnapshot { matches: string[]; scores: Record<string, number> }
 export interface AxisScoreUpdate { axis_id: string; score: number; core: boolean; quote: string; rationale: string }
 export interface ChatResult {
-  reply: string; stances: Stances; writeup: string; suggested_prompts: string[]; placement: Placement;
+  reply: string;
+  /** The question the guide asks next; null once the conversation is complete. */
+  next_question: string | null;
+  stances: Stances; writeup: string; placement: Placement;
   /** Every axis has a score. */
   complete: boolean;
   /** The conversation just ended with a wrap-up; the input closes until the visitor chooses to keep going. */
   finished: boolean;
   wrap_up: string | null;
   wrapped: WrapUpSnapshot | null;
+  reset: ResetProposal | null;
 }
 
-export interface DemoTurn { user: string; reply: string; updates: AxisScoreUpdate[]; writeup: string; suggested_prompts: string[] }
+export interface DemoTurn { user: string; reply: string; next: string; updates: AxisScoreUpdate[]; writeup: string }
 export interface Demo { id: string; title: string; summary: string; turns: DemoTurn[] }
+
+/** How a guide message and its next question go back to the server, as one message (`explore::NEXT_PREFIX`). */
+const NEXT_PREFIX = '\n\nNext: ';
 
 /** Server limits, mirrored here (the server enforces them). */
 export const MAX_MESSAGE_CHARS = 2000;
@@ -68,7 +80,7 @@ export function recentMessages(messages: ChatMessage[]): ChatMessage[] {
   // A wrap-up follows the guide's reply; send the two as one guide message.
   const merged: ChatMessage[] = [];
   for (const m of messages) {
-    const content = m.content.trim();
+    const content = (m.next ? `${m.content.trim()}${NEXT_PREFIX}${m.next}` : m.content).trim();
     if (!content) continue;
     const prev = merged[merged.length - 1];
     if (prev && prev.role === 'assistant' && m.role === 'assistant') prev.content += `\n\n${content}`;
@@ -111,6 +123,8 @@ export const placeStances = (stances: Stances) => post<Placement>('/api/explore/
 export const chatTurn = (
   messages: ChatMessage[], stances: Stances, writeup: string, key: string | null,
   refining: boolean, wrapped: WrapUpSnapshot | null,
+  /** After a scores reset, how many of the visitor's latest messages came after it: only those back new scores. */
+  quotable: number | null,
 ) =>
   post<ChatResult>('/api/explore/chat', {
     messages: recentMessages(messages),
@@ -118,6 +132,7 @@ export const chatTurn = (
     stances,
     writeup: writeup.slice(0, MAX_MESSAGE_CHARS) || null,
     ...(refining ? { refining: true, wrapped } : {}),
+    ...(quotable !== null ? { quotable } : {}),
   }, key);
 
 /** Asks Anthropic, through this site, whether the key works. Costs nothing. */
@@ -135,3 +150,24 @@ export function applyDemoUpdates(stances: Stances, updates: AxisScoreUpdate[]): 
 
 /** "+1.5", "−2", "0": a -2..2 score as the rest of the app prints scores. */
 export const formatScore = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(Number.isInteger(v) ? 0 : 1);
+
+/**
+ * How confident the guide can be about the visitor's placement, 0..1: the weighted share of axes scored.
+ *
+ *   confidence = Σ over scored axes (weight × evidence) / Σ over all axes (weight)
+ *
+ * Every axis weighs 1, and an axis the visitor called a top priority ("core") weighs 2, so pinning down what
+ * matters most to them counts double. Evidence is 1 for a score backed by the visitor's own words (a quote) or set
+ * by the visitor, and 0.5 otherwise. Unscored axes add their weight to the total only, so the share starts at 0
+ * and reaches 1 once every axis has a backed score.
+ */
+export function confidence(stances: Stances, axes: readonly string[]): number {
+  let earned = 0, total = 0;
+  for (const axis of axes) {
+    const s = stances[axis];
+    const weight = s?.core ? 2 : 1;
+    total += weight;
+    if (s) earned += weight * (s.quote || s.edited ? 1 : 0.5);
+  }
+  return total ? earned / total : 0;
+}

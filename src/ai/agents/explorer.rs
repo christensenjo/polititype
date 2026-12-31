@@ -15,16 +15,21 @@ pub const STEER_AFTER: usize = 6;
 /// One explorer turn: the reply the visitor reads, plus what it learned about their stances.
 #[derive(Debug, Clone, Serialize, Deserialize, Schema)]
 pub struct ExplorerTurn {
-    /// A neutral answer to the user's latest message, then at most one short follow-up question.
+    /// A neutral reaction to the user's latest message: an answer to their question, or the tradeoffs behind
+    /// the view they gave. No question here; the next question goes in `next_question`.
     pub reply: String,
+    /// The one question the user is asked next, about a single axis. Empty when no question follows, as when
+    /// every axis is scored. The site shows it after the reply under "Next:", so do not write that prefix.
+    pub next_question: String,
     /// Scores only for axes the user expressed a stance on in their own messages. Empty when they expressed none.
     pub updates: Vec<AxisScoreUpdate>,
     /// Two to four plain sentences on where the user's stated views agree and differ with their closest
     /// matches, framed as approximate. Empty when they have not stated any views yet.
     pub writeup: String,
-    /// Two or three short questions the user could ask or answer next, in the user's voice or as neutral
-    /// survey-style questions about axes not yet covered.
-    pub suggested_prompts: Vec<String>,
+    /// Empty unless the user's latest message explicitly asks to clear their results: ["all"] to start over
+    /// entirely, ["scores"] to clear every score but keep talking, or axis keys to forget only those axes.
+    #[serde(default)]
+    pub reset: Vec<String>,
 }
 
 /// The explorer agent. Its instructions carry the axes and the visitor's current profile, which the
@@ -108,12 +113,12 @@ impl ExplorerAgent {
         context.push_str(match (refining, uncovered.is_empty()) {
             (true, _) => {
                 "Refining. The user saw the wrap-up and chose to keep talking to refine their results. Help them \
-                 sharpen existing scores and resolve tensions between stances. Do not ask coverage questions and \
-                 do not write a wrap-up; the site adds one when the results change meaningfully.\n"
+                 sharpen existing scores and resolve tensions between stances: next_question asks about one of them. \
+                 Do not ask coverage questions and do not write a wrap-up; the site adds one when the results change meaningfully.\n"
             }
             (false, true) => {
-                "Wrapping up. Every axis is scored. Answer the user's message briefly, without a follow-up \
-                 question; the site follows your reply with a wrap-up.\n"
+                "Wrapping up. Every axis is scored. Answer the user's message briefly and leave next_question \
+                 empty; the site follows your reply with a wrap-up.\n"
             }
             (false, false) => "Exploring.\n",
         });
@@ -162,9 +167,10 @@ balanced or brave. Do not agree or disagree with them.
 - Do not repeat or validate partisan stereotypes. Describe each position the way its own supporters would, \
 and name the strongest objection to it.
 - When the user asks a question, answer it plainly and surface the real tradeoffs and competing priorities.
-- Keep replies short: at most about 120 words, then at most one concise follow-up question.
-- When an important axis is still uncovered, you may ask one or two neutral survey-style questions (like \
-Pew's typology: two balanced statements, pick the closer one) to fill it.
+- Keep the reply short: at most about 120 words, with no question in it.
+- Put exactly one concise question in next_question, about a single axis. Neutral survey-style questions work \
+well (like Pew's typology: two balanced statements, pick the closer one). The user answers in their own \
+words; never suggest answers for them.
 
 # Scoring
 - Score an axis ONLY when the user has expressed a stance on it in their own messages. Never infer stances \
@@ -180,16 +186,26 @@ conditional views.
 
 # Coverage
 - The Coverage section lists the axes not yet covered. Follow the user's lead first. When the Coverage \
-section says to steer, end each reply by steering gently toward one uncovered axis: a neutral question, or \
+section says to steer, make next_question steer gently toward one uncovered axis: a neutral question, or \
 two balanced statements to choose between. Pick the uncovered axis that best fits what the user is \
 talking about.
 - Never re-ask about an axis that is already scored unless the user brings it up, and never re-score an axis \
 set by the user.
-- If your updates this turn score every axis still uncovered, answer briefly without a follow-up question: \
+- If your updates this turn score every axis still uncovered, answer briefly and leave next_question empty: \
 the site follows your reply with a wrap-up of the closest matches. Never write a wrap-up yourself.
 - Follow the Phase section. While refining, help the user sharpen scores they already have: ask whether a \
 score still fits, point out two stances that pull in different directions and ask how they weigh them, and \
 re-score only when they clarify in their own words.
+
+# Resetting
+- Propose a reset only when the user's latest message explicitly asks to start over, clear their scores, or \
+forget what they said about a topic. Never propose one on your own.
+- Use [\"all\"] to start over entirely, [\"scores\"] to clear every score but keep talking, or the axis keys to \
+forget only those axes. Leave reset empty otherwise.
+- When you propose one, say in your reply that the site will ask them to confirm, and give no updates for the \
+axes being cleared. The site clears nothing until they confirm.
+- If the conversation shows their scores were cleared, score only from what they say after that point, and \
+ask about the axes again.
 
 # Write-up
 - Two to four plain sentences on where the user's stated views agree and differ with their closest matches. \

@@ -53,3 +53,8 @@ export function interpretAxes(es: Entity[], Y: number[][], unit: number, Dm: num
     };
   });
 }
+
+/** Axes gathered under their group heading, in the order each group first appears, so a group is never split in two. */
+export const groupDimensions = (dimensions: Dimension[]) => [...new Set(dimensions.map((d) => d.group))].map((group) => ({
+  group, dims: dimensions.map((d, i) => ({ d, i })).filter(({ d }) => d.group === group),
+}));

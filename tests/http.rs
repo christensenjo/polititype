@@ -1,11 +1,20 @@
 use app::domain::dataset::dataset;
 use laravel::testing::prelude::*;
 
+const PAGES: [(&str, &str); 6] = [
+    ("/map", "Map"),
+    ("/explore", "Explore"),
+    ("/compare", "Compare"),
+    ("/glossary", "Glossary"),
+    ("/electorate", "Electorate"),
+    ("/method", "Method"),
+];
+
 #[laravel::test]
-async fn the_home_page_renders_the_map_with_the_whole_dataset(app: Application) {
+async fn the_map_page_renders_the_app_with_the_whole_dataset(app: Application) {
     let ds = dataset();
-    let response = app.get("/").await;
-    response.assert_ok().assert_head().title("Polititype");
+    let response = app.get("/map").await;
+    response.assert_ok().assert_head().title("Map · Polititype");
     response
         .assert_inertia()
         .component("home")
@@ -15,6 +24,40 @@ async fn the_home_page_renders_the_map_with_the_whole_dataset(app: Application) 
         .equals("entities.0.id", "left")
         .has("electorate.gallup.ideology")
         .has("electorate.dsa.members");
+}
+
+#[laravel::test]
+async fn every_page_loads_the_app_from_a_deep_link(app: Application) {
+    for (page, title) in PAGES {
+        let response = app.get(page).await;
+        response
+            .assert_ok()
+            .assert_head()
+            .title(&format!("{title} · Polititype"));
+        response.assert_inertia().component("home").has("entities");
+    }
+}
+
+#[laravel::test]
+async fn the_root_opens_the_map(app: Application) {
+    app.get("/").await.assert_redirect_to("/map");
+    app.get("/?seed=3").await.assert_redirect_to("/map?seed=3");
+}
+
+#[laravel::test]
+async fn old_tab_links_open_their_page(app: Application) {
+    app.get("/?tab=explore").await.assert_redirect_to("/explore");
+    app.get("/?tab=method").await.assert_redirect_to("/method");
+    app.get("/?seed=3&tab=compare&x=1")
+        .await
+        .assert_redirect_to("/compare?seed=3&x=1");
+    app.get("/map?tab=glossary").await.assert_redirect_to("/glossary");
+    app.get("/anything?tab=electorate")
+        .await
+        .assert_redirect_to("/electorate");
+    // An unknown tab falls back to the map, as it always did.
+    app.get("/?tab=nope").await.assert_redirect_to("/map?tab=nope");
+    app.get("/map?tab=nope").await.assert_ok();
 }
 
 #[laravel::test]
@@ -34,4 +77,6 @@ async fn the_health_check_responds(app: Application) {
 #[laravel::test]
 async fn unknown_pages_are_not_found(app: Application) {
     app.get("/nope").await.assert_status(404);
+    app.get("/nope?tab=nope").await.assert_status(404);
+    app.get("/map/extra").await.assert_status(404);
 }

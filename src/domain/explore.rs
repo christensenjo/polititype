@@ -21,6 +21,13 @@ pub const RECENT_MESSAGES: usize = 16;
 pub const MAX_VISITOR_MESSAGES: usize = 100;
 /// Most messages one request may carry. The browser sends only the recent window; anything past it is trimmed.
 pub const MAX_SENT_MESSAGES: usize = 2 * MAX_VISITOR_MESSAGES;
+/// Longest next question the guide may ask, in characters.
+pub const MAX_NEXT_CHARS: usize = 400;
+/// How the browser joins a guide reply and its next question when it sends the conversation back, so the guide
+/// sees what it asked. A reply is bounded to leave room for both inside [`MAX_MESSAGE_CHARS`].
+pub const NEXT_PREFIX: &str = "\n\nNext: ";
+/// Longest guide reply, in characters: what is left of a message after the next question and its prefix.
+pub const MAX_REPLY_CHARS: usize = MAX_MESSAGE_CHARS - MAX_NEXT_CHARS - NEXT_PREFIX.len();
 /// Longest quote or rationale kept on a stance, in characters.
 pub const MAX_NOTE_CHARS: usize = 400;
 /// Largest request body the explorer routes accept.
@@ -442,4 +449,53 @@ pub fn wrap_up_text(placement: &Placement, refining: bool) -> String {
         "{opening}{differ} This is approximate and based only on what you said. Review your scores in the profile, \
          change any that feel off, or see your rough area on the map."
     )
+}
+
+/// A reset the guide proposed because the visitor asked for one. The browser asks the visitor to confirm before
+/// anything is cleared, and it never touches the visitor's API key.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(tag = "scope", rename_all = "lowercase")]
+pub enum ResetProposal {
+    /// Clear the scores, write-up and conversation.
+    All,
+    /// Clear the scores and write-up; the conversation goes on.
+    Scores,
+    /// Forget these axes only.
+    Axes { axes: Vec<String> },
+}
+
+/// Check the guide's proposed reset: "all", "scores", or axis keys the visitor has a score on. "all" wins over
+/// "scores", which wins over axes; unknown words and axes are dropped. `None` when nothing is left to clear.
+pub fn check_reset(ds: &Dataset, stances: &Stances, requested: &[String]) -> Option<ResetProposal> {
+    let words: Vec<String> = requested.iter().map(|w| w.trim().to_lowercase()).collect();
+    if words.iter().any(|w| w == "all") {
+        return Some(ResetProposal::All);
+    }
+    if stances.is_empty() {
+        return None;
+    }
+    if words.iter().any(|w| w == "scores") {
+        return Some(ResetProposal::Scores);
+    }
+    let axes: Vec<String> = ds
+        .dimensions
+        .iter()
+        .filter(|d| stances.contains_key(&d.key) && words.contains(&d.key.to_lowercase()))
+        .map(|d| d.key.clone())
+        .collect();
+    (!axes.is_empty()).then_some(ResetProposal::Axes { axes })
+}
+
+/// The guide's next question, checked: trimmed, without a "Next:" label the model may have added (the site adds
+/// its own), within [`MAX_NEXT_CHARS`]. `None` when it is empty.
+pub fn next_question(raw: &str) -> Option<String> {
+    let mut q = raw.trim();
+    while let Some(rest) = q
+        .get(..5)
+        .filter(|p| p.eq_ignore_ascii_case("next:"))
+        .map(|_| q[5..].trim_start())
+    {
+        q = rest;
+    }
+    Some(truncate(q.trim(), MAX_NEXT_CHARS)).filter(|q| !q.is_empty())
 }

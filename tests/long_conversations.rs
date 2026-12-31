@@ -4,8 +4,8 @@
 use app::ai::agents::{ExplorerAgent, ExplorerTurn};
 use app::domain::dataset::dataset;
 use app::domain::explore::{
-    AxisScoreUpdate, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, RECENT_MESSAGES, Stance, Stances, WRAP_UP_MATCHES,
-    all_axes_scored, apply_updates, place, recent_window,
+    AxisScoreUpdate, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, NEXT_PREFIX, RECENT_MESSAGES, Stance, Stances,
+    WRAP_UP_MATCHES, all_axes_scored, apply_updates, place, recent_window,
 };
 use laravel::ai::{Agent, Role};
 use laravel::testing::prelude::*;
@@ -41,10 +41,11 @@ fn update(axis: &str, quote: &str) -> AxisScoreUpdate {
 
 fn turn(updates: Vec<AxisScoreUpdate>) -> ExplorerTurn {
     ExplorerTurn {
-        reply: "Supporters say one thing, critics another. Where do you land?".into(),
+        reply: "Supporters say one thing, critics another.".into(),
+        next_question: "Where do you land?".into(),
         updates,
         writeup: "Approximate, based only on what you said.".into(),
-        suggested_prompts: vec!["What do critics say?".into()],
+        reset: vec![],
     }
 }
 
@@ -252,8 +253,10 @@ async fn empty_or_overlong_replies_cannot_block_the_next_turn(app: Application) 
     let mut long = turn(vec![]);
     long.reply = "word ".repeat(1000);
     long.writeup = "x".repeat(MAX_MESSAGE_CHARS * 2);
+    long.next_question = "why ".repeat(500);
     let mut empty = turn(vec![]);
     empty.reply = "   ".into();
+    empty.next_question = String::new();
     let _fake = ExplorerAgent::fake().reply(long).reply(empty).reply(turn(vec![]));
 
     let mut messages = conversation(1);
@@ -264,9 +267,13 @@ async fn empty_or_overlong_replies_cannot_block_the_next_turn(app: Application) 
             .await;
         response.assert_ok();
         let body: Value = serde_json::from_str(&response.text()).unwrap();
-        let reply = body["reply"].as_str().unwrap().to_owned();
+        // The browser sends the reply and its next question back as one guide message.
+        let mut reply = body["reply"].as_str().unwrap().to_owned();
+        if let Some(next) = body["next_question"].as_str() {
+            reply = format!("{reply}{NEXT_PREFIX}{next}");
+        }
         assert!(
-            !reply.is_empty() && reply.chars().count() <= MAX_MESSAGE_CHARS,
+            !reply.trim().is_empty() && reply.chars().count() <= MAX_MESSAGE_CHARS,
             "{reply:?}"
         );
         assert!(body["writeup"].as_str().unwrap().chars().count() <= MAX_MESSAGE_CHARS);
@@ -369,7 +376,7 @@ async fn scoring_the_last_axis_ends_the_conversation_with_a_wrap_up(app: Applica
         .assert_json_path("complete", true)
         .assert_json_path("finished", true)
         .assert_json_count_at("wrapped.matches", WRAP_UP_MATCHES)
-        .assert_json_count_at("suggested_prompts", 0);
+        .assert_json_path("next_question", Value::Null);
     let body: Value = serde_json::from_str(&response.text()).unwrap();
     let wrap_up = body["wrap_up"].as_str().unwrap();
     let closest = body["placement"]["closest_ideologies"][0]["label"].as_str().unwrap();

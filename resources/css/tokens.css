@@ -50,7 +50,6 @@
   --hue-blue-light: #6ea0ff;
   --hue-orange: #e0592a;
   --hue-orange-light: #ff8a5c;
-  --hue-red: #c0392b;
 
   /* ── Semantic: surfaces and ink (light) ─────────────────── */
   --bg: var(--steel-150);          /* bench: app background, map stage */
@@ -75,7 +74,6 @@
   /* ── Semantic: data colours (the only hue on screen) ────── */
   --a: var(--hue-blue);            /* compare: entity A */
   --b: var(--hue-orange);          /* compare: entity B */
-  --series-1: var(--hue-red);      /* single-series charts (DSA line) */
 
   /* Ideological families (map dots, chips, bars) */
   --fam-far-left: #6d3fc9;
@@ -100,7 +98,7 @@
   /* ── Typography ─────────────────────────────────────────── */
   --font-sans: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-sans);
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* every number, ruler, tag */
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* every number, scale label, tag */
   --stretch-normal: 100%;
   --stretch-display: 112%;
   --stretch-wordmark: 115%;
@@ -152,6 +150,7 @@
   /* ── Shape ──────────────────────────────────────────────── */
   --radius: 0;            /* every UI corner. Data marks stay round */
   --radius-mark: 50%;     /* map dots, legend dots, compare swatches */
+  --panel-gap: 12px;      /* space between a floating panel and the viewport edge */
   --border-hairline: 1px;
   --border-strong: 2px;
   --focus-width: 2px;
@@ -169,12 +168,11 @@
   --logo-mark: 28px;      /* header logo mark; the column is about 60% of this box */
   --bar-h: 6px;           /* ranking bar */
   --bar-h-scale: 8px;     /* colour scale legend */
-  --size-controls: 250px;
-  --size-controls-narrow: 220px;
+  --size-sidebar: 272px;        /* the left sidebar beside the page */
+  --size-sidebar-sheet: 320px;  /* the sidebar as a sheet on phones */
   --size-detail: 380px;
-  --size-legend: 280px;
   --size-tooltip: 320px;
-  --size-axis-key: 460px;
+  --size-dialog: 840px;          /* widest a dialog grows; it shrinks to fit the screen */
   --size-search: 360px;
   --size-picker: 260px;
   --size-listbox: 360px;  /* tallest a Select list grows before it scrolls */
@@ -189,21 +187,47 @@
   --size-rank-bar: 56px;
   --size-rank-val: 34px;
   --size-rank-core: 64px;
-  --size-explore-profile: 420px; /* the Explore profile panel beside the conversation */
-  --size-explore-mini: 240px;    /* the map preview in that panel */
-  --size-ruler: 22px;     /* matches RULER in MapView.tsx */
+  --size-explore-chat: 460px;    /* the Explore conversation column */
+  --size-explore-profile: 380px; /* the Explore profile panel beside the map */
+  --size-explore-main: 600px;    /* Explore's one wide panel (EXPLORE_LAYOUT guided) */
+  --size-explore-main-max: 960px; /* widest it grows: a third of the screen from about 1800px wide, so the map never takes more than two thirds up to about 2900px */
+  --size-page: 1280px;           /* widest a Compare, Glossary or Electorate page grows */
 
   /* ── Motion ─────────────────────────────────────────────── */
   --motion-micro: 150ms ease-out; /* hover tint on data bars */
+  --opacity-faded: .3;           /* what steps back while two entries are compared: other map marks, and both panels in a pick */
+  --duration-panel: 200ms;
+  --motion-panel: var(--duration-panel) cubic-bezier(0.2, 0, 0, 1); /* a floating panel sliding away and back */
   --motion-press: 120ms cubic-bezier(0.2, 0, 0, 1); /* button press scale */
   --press-scale: 0.96;
 
   color-scheme: light;
 }
 
-/* ── Dark theme: gunmetal ───────────────────────────────────── */
+/* ── Dark theme: gunmetal ───────────────────────────────────
+   Follows the system setting unless the visitor picked light; a picked dark theme applies everywhere
+   (data-theme on <html>, see lib/theme.ts). Keep the two blocks identical. */
+:root[data-theme="dark"] {
+  --bg: var(--gunmetal-950);
+  --panel: var(--gunmetal-900);
+  --raised: var(--gunmetal-850);
+  --thumb: var(--gunmetal-750);
+  --chip: var(--gunmetal-800);
+  --line: var(--gunmetal-750);
+  --line-strong: var(--gunmetal-600);
+  --ink: var(--gunmetal-100);
+  --muted: var(--gunmetal-300);
+  --faint: var(--gunmetal-700);
+  --on-ink: var(--gunmetal-950);
+  --a: var(--hue-blue-light);
+  --b: var(--hue-orange-light);
+  --shadow-bevel: inset 0 1px 0 var(--white-05);
+  --shadow-pop: 0 10px 28px var(--black-45);
+  --scrim: var(--black-70); /* a dark page needs a deeper scrim to read as dimmed */
+  color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: var(--gunmetal-950);
     --panel: var(--gunmetal-900);
     --raised: var(--gunmetal-850);

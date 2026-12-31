@@ -28,7 +28,7 @@ Closed (the trigger reads as plain muted text: no box, border, background or ico
 
 ## Props
 
-`trigger` (the trigger's text, which is also its accessible name), `title` (names the dialog), `description` (optional; describes it), `children` (the body; the panel scrolls when it is taller than the screen).
+`trigger` (the trigger's text, which is also its accessible name), `title` (names the dialog), `description` (optional; describes it), `children` (the body). The panel grows to `--size-dialog` (840px), shrinks to fit narrower screens and fills nearly the whole screen on phones; when it is taller than the screen its body scrolls under the sticky title.
 
 ## Keyboard
 
@@ -46,4 +46,4 @@ The trigger is a `<button>` with `aria-haspopup="dialog"`; its text is its name.
 
 ## Tokens
 
-`--scrim`, `--panel`, `--line`, `--ink`, `--muted`, `--shadow-pop`, `--radius`, `--size-axis-key`, `--space-*`, `--text-sm`, `--text-md`, `--weight-semibold`, `--focus`, `--focus-width`, `--space-0-5`.
+`--scrim`, `--panel`, `--line`, `--ink`, `--muted`, `--shadow-pop`, `--radius`, `--size-dialog`, `--space-*`, `--text-base`, `--text-lg`, `--text-xl`, `--leading-relaxed`, `--leading-snug`, `--weight-semibold`, `--focus`, `--focus-width`, `--space-0-5`.

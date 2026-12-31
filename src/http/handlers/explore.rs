@@ -77,6 +77,9 @@ pub struct ChatRequest {
     pub refining: Option<bool>,
     /// The results at the last wrap-up, kept in the browser, so a new one is offered only after a real change.
     pub wrapped: Option<WrappedInput>,
+    /// After the visitor cleared their scores, how many of their latest messages came after that. Only those
+    /// may back new scores, so the guide cannot restore what the visitor just cleared.
+    pub quotable: Option<u32>,
 }
 
 /// The browser's copy of the results at the last wrap-up.
@@ -216,26 +219,31 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
     };
     let turn = response.output;
 
+    // A reset is only proposed here; the browser clears nothing until the visitor confirms.
+    let reset = explore::check_reset(ds, &stances, &turn.reset);
     // Quotes must come from the visitor's messages the model saw, or from quotes already on the profile.
-    let said: Vec<&str> = window
+    let mut said: Vec<&str> = window
         .iter()
         .filter(|m| m.role == "user")
         .map(|m| m.content.as_str())
         .collect();
+    if let Some(n) = input.quotable {
+        said.drain(..said.len().saturating_sub(n as usize));
+    }
     let rejected = explore::apply_updates(ds, &mut stances, turn.updates, &said);
-    let suggested_prompts: Vec<String> = turn
-        .suggested_prompts
-        .iter()
-        .map(|p| p.trim().chars().take(200).collect::<String>())
-        .filter(|p| !p.is_empty())
-        .take(3)
-        .collect();
-
-    // The reply and write-up come back in the next request, so they must pass its limits.
-    let bounded = |t: &str| t.trim().chars().take(explore::MAX_MESSAGE_CHARS).collect::<String>();
-    let reply = Some(bounded(&turn.reply))
+    // The reply, its next question and the write-up come back in the next request, so they must pass its limits:
+    // the browser sends the reply and question as one guide message.
+    let bounded = |t: &str, max: usize| t.trim().chars().take(max).collect::<String>();
+    let mut next = explore::next_question(&turn.next_question);
+    let reply = Some(bounded(&turn.reply, explore::MAX_REPLY_CHARS))
         .filter(|r| !r.is_empty())
-        .unwrap_or_else(|| EMPTY_REPLY.to_owned());
+        .unwrap_or_else(|| {
+            if next.is_some() {
+                String::new()
+            } else {
+                EMPTY_REPLY.to_owned()
+            }
+        });
 
     // Once every axis is scored, the conversation ends with a wrap-up. After the visitor chooses to keep
     // refining, a new wrap-up comes only when the results changed meaningfully since the last one, and the
@@ -247,18 +255,23 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
         scores: w.scores,
     });
     let wrap_up = complete && (!refining || last.is_none_or(|w| w.changed_meaningfully(&stances, &placement)));
+    // A finished conversation asks nothing more; the wrap-up follows the reply instead.
+    if wrap_up && !refining {
+        next = None;
+    }
 
     Ok(Json(json!({
         "reply": reply,
         "stances": stances,
-        "writeup": bounded(&turn.writeup),
-        "suggested_prompts": if wrap_up && !refining { Vec::new() } else { suggested_prompts },
+        "next_question": next,
+        "writeup": bounded(&turn.writeup, explore::MAX_MESSAGE_CHARS),
         "rejected_updates": rejected,
         "complete": complete,
         "finished": wrap_up && !refining,
         "wrap_up": wrap_up.then(|| explore::wrap_up_text(&placement, refining)),
         "wrapped": wrap_up.then(|| WrapUpSnapshot::of(&stances, &placement)),
         "placement": placement,
+        "reset": reset,
     }))
     .into_response())
 }

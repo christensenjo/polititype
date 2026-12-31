@@ -4,8 +4,8 @@
 use app::ai::agents::{ExplorerAgent, ExplorerTurn};
 use app::domain::dataset::dataset;
 use app::domain::explore::{
-    AxisScoreUpdate, MAX_BODY_BYTES, MAX_MESSAGE_CHARS, MAX_SENT_MESSAGES, Stance, Stances, apply_updates, place,
-    uncertainty_radius,
+    AxisScoreUpdate, MAX_BODY_BYTES, MAX_MESSAGE_CHARS, MAX_REPLY_CHARS, MAX_SENT_MESSAGES, ResetProposal, Stance,
+    Stances, apply_updates, check_reset, next_question, place, uncertainty_radius,
 };
 use app::domain::vectors::distance;
 use laravel::ai::Agent;
@@ -418,7 +418,7 @@ async fn chat_input_limits_are_enforced(app: Application) {
 
 #[laravel::test]
 async fn without_an_api_key_everything_but_live_chat_works(app: Application) {
-    let home = app.get("/").await;
+    let home = app.get("/explore").await;
     home.assert_ok();
     home.assert_inertia().component("home").equals("operator_key", false);
 
@@ -443,7 +443,7 @@ async fn without_an_api_key_everything_but_live_chat_works(app: Application) {
 
 #[laravel::test(app = app_with_key)]
 async fn the_api_key_is_never_sent_to_the_browser(app: Application) {
-    let home = app.get("/").await;
+    let home = app.get("/explore").await;
     home.assert_ok().assert_dont_see(SECRET);
     home.assert_inertia().equals("operator_key", true);
     app.get("/api/explore/status")
@@ -454,14 +454,15 @@ async fn the_api_key_is_never_sent_to_the_browser(app: Application) {
 
 fn scripted_turn() -> ExplorerTurn {
     ExplorerTurn {
-        reply: "Supporters of that view stress... What matters more to you: lower prices or local control?".into(),
+        reply: "Supporters of that view stress cost; critics stress local control.".into(),
+        next_question: "  Next: What matters more to you: lower prices or local control?".into(),
         updates: vec![
             update("redist", 1.5, "taxes on the very rich should go up"),
             update("guns", 2.0, "I love my guns"),
             update("hawk", -9.0, "stay out of foreign wars"),
         ],
         writeup: "Based only on what you said so far, you agree with social democrats on taxes.".into(),
-        suggested_prompts: vec!["What do critics of a wealth tax say?".into(), "  ".into()],
+        reset: vec![],
     }
 }
 
@@ -489,11 +490,92 @@ async fn a_chat_turn_merges_only_checked_scores_and_places_the_profile(app: Appl
         .assert_json_path("stances.multi.score", 2.0)
         .assert_json_missing_path("stances.guns")
         .assert_json_path("rejected_updates.0.axis_id", "guns")
-        .assert_json_count_at("suggested_prompts", 1)
+        .assert_json_path(
+            "reply",
+            "Supporters of that view stress cost; critics stress local control.",
+        )
+        // The site shows its own "Next:" label, so a label the model wrote is dropped.
+        .assert_json_path(
+            "next_question",
+            "What matters more to you: lower prices or local control?",
+        )
+        .assert_json_missing_path("suggested_prompts")
         .assert_json_path("placement.scored_axes", 3);
 
     fake.assert_prompted(|prompt| prompt.text().contains("stay out of foreign wars"));
     fake.assert_prompted_times(1);
+}
+
+#[test]
+fn a_proposed_reset_is_checked_against_the_profile() {
+    let ds = dataset();
+    let scored = profile(&[("redist", 1.0), ("protect", -1.0)], &[]);
+    let check = |stances: &Stances, words: &[&str]| {
+        let words: Vec<String> = words.iter().map(|w| (*w).to_owned()).collect();
+        check_reset(ds, stances, &words)
+    };
+    assert_eq!(check(&scored, &[]), None);
+    assert_eq!(check(&scored, &["protect", " ALL "]), Some(ResetProposal::All));
+    assert_eq!(check(&scored, &["protect", "scores"]), Some(ResetProposal::Scores));
+    // Only axes that exist and have a score can be forgotten, in the dataset's order.
+    assert_eq!(
+        check(&scored, &["protect", "hawk", "nonsense", "redist"]),
+        Some(ResetProposal::Axes {
+            axes: vec!["redist".into(), "protect".into()]
+        })
+    );
+    assert_eq!(check(&scored, &["hawk", "nonsense"]), None);
+    // With nothing scored, only starting over entirely is left.
+    assert_eq!(check(&Stances::new(), &["scores", "protect"]), None);
+    assert_eq!(check(&Stances::new(), &["all"]), Some(ResetProposal::All));
+}
+
+#[laravel::test(app = app_with_key)]
+async fn a_reset_is_proposed_not_applied(app: Application) {
+    let turn = ExplorerTurn {
+        reset: vec!["protect".into(), "bogus".into()],
+        updates: vec![],
+        ..scripted_turn()
+    };
+    let _fake = ExplorerAgent::fake().reply(turn);
+    app.post("/api/explore/chat")
+        .json(json!({
+            "messages": [user("Forget what I said about trade.")],
+            "stances": { "protect": { "score": -1 }, "redist": { "score": 1 } },
+        }))
+        .await
+        .assert_ok()
+        .assert_json_path("reset.scope", "axes")
+        .assert_json_path("reset.axes", json!(["protect"]))
+        .assert_json_path("stances.protect.score", -1.0)
+        .assert_json_path("placement.scored_axes", 2);
+
+    let _fake = ExplorerAgent::fake().reply(scripted_turn());
+    app.post("/api/explore/chat")
+        .json(chat_body(vec![user("hi")]))
+        .await
+        .assert_ok()
+        .assert_json_path("reset", Value::Null);
+}
+
+#[laravel::test(app = app_with_key)]
+async fn after_a_reset_only_later_messages_back_new_scores(app: Application) {
+    let _fake = ExplorerAgent::fake().reply(scripted_turn());
+    app.post("/api/explore/chat")
+        .json(json!({
+            "messages": [
+                user("Taxes on the very rich should go up."),
+                { "role": "assistant", "content": "Your scores are cleared." },
+                user("And we should stay out of foreign wars."),
+            ],
+            "stances": {},
+            "quotable": 1,
+        }))
+        .await
+        .assert_ok()
+        .assert_json_missing_path("stances.redist")
+        .assert_json_path("stances.hawk.score", -2.0)
+        .assert_json_path("rejected_updates.0.axis_id", "redist");
 }
 
 #[laravel::test(app = app_with_key)]
@@ -545,11 +627,18 @@ fn demo_conversations_pass_the_same_checks_as_live_ai_output() {
             let said: Vec<&str> = said.iter().map(String::as_str).collect();
             let rejected = apply_updates(dataset(), &mut stances, updates, &said);
             assert!(rejected.is_empty(), "{}: {rejected:?}", demo["id"]);
+            // Each guide turn reacts, then asks one question of its own, which the site shows under "Next:".
+            let reply = turn["reply"].as_str().unwrap();
+            let next = turn["next"].as_str().unwrap();
             assert!(
-                turn["suggested_prompts"]
-                    .as_array()
-                    .is_some_and(|p| (1..=3).contains(&p.len()))
+                !reply.trim_end().ends_with('?'),
+                "{}: the reply asks the question: {reply}",
+                demo["id"]
             );
+            assert_eq!(next_question(next).as_deref(), Some(next), "{}: {next}", demo["id"]);
+            assert!(next.ends_with('?'), "{}: {next}", demo["id"]);
+            assert!(reply.chars().count() <= MAX_REPLY_CHARS);
+            assert!(turn.get("suggested_prompts").is_none());
         }
         assert!(stances.len() >= 6, "{} covers too few axes", demo["id"]);
     }

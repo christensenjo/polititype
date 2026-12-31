@@ -23,12 +23,11 @@ export function LogoMark({ size = 28, title }: { size?: number; title?: string }
   );
 }
 
-export function Logo({ tagline }: { tagline?: string }) {
+export function Logo() {
   return (
     <div className="logo">
       <LogoMark />
       <span className="logo-word">polititype</span>
-      {tagline && <span className="logo-tagline">{tagline}</span>}
     </div>
   );
 }

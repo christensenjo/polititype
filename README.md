@@ -17,7 +17,7 @@ npx esbuild scripts/check.ts --bundle --platform=node | node   # print nearest n
 For production, run `npm run build`, then `cargo run --release`.
 
 ## Explore: find yourself on the map
-The Explore tab is a conversation about political questions that places the visitor on the map as a rough area, with their closest ideologies, figures and electorate groups.
+The Explore page is a conversation about political questions that places the visitor on the map as a rough area, with their closest ideologies, figures and electorate groups.
 
 - `POST /api/explore/place` takes the visitor's axis stances and returns the placement: coverage, the rough area's radius (wide with few axes, tight with many), stance distances to every anchor so the browser can place them without moving the map, the closest matches with agreements and differences, and the axes not yet covered. It needs no API key.
 - `POST /api/explore/chat` sends the conversation, which the browser holds, to a Laravel Rust AI SDK agent (`src/ai/agents/explorer.rs`) with structured output. The server checks every proposed score: the axis must exist, the score must be finite and is clamped to −2..+2, and a quote from the visitor's own words must support it. Axes the visitor edited are never overwritten. It allows 20 requests per IP per 10 minutes, messages of up to 2,000 characters each, and 128 KB per request.
@@ -50,7 +50,7 @@ Demo mode replays the sample conversations in `data/explore-demos.json` with no 
 - `data/dimensions.json`: the stance axes (−2..+2 poles). The number of axes comes from this file alone: add one here and a score to every entity.
 - `data/ideologies.json`, `people.json`, `policies.json`, `electorate.json`: one object per entity. Each `v` line has one score per axis; `.` means no stance and `*` marks a defining tenet.
 - `src/domain/dataset.rs`: loads and validates `data/*.json` (compiled into the binary). `src/domain/vectors.rs`: masked weighted distance, affinity, and defining-tenet matching
-- `src/app.rs`, `src/routes/`, `src/http/`: routes. `GET /` renders the Inertia page `home` with the dataset as props, `GET /api/dataset` returns it as JSON, `/api/explore/*` serves the Explore tab, and `/up` is the health check
+- `src/app.rs`, `src/routes/`, `src/http/`: routes. Each page (`/map`, `/explore`, `/compare`, `/glossary`, `/electorate`, `/method`) renders the Inertia page `home` with the dataset as props, and the browser moves between them without reloading. `GET /` and old `?tab=` links redirect to a page. `GET /api/dataset` returns the dataset as JSON, `/api/explore/*` serves the Explore page, and `/up` is the health check
 - `src/domain/explore.rs`: stance validation, merging AI score updates, and deterministic placement
 - `resources/js/lib/vectors.ts`: the same math in TypeScript. `tests/fixtures/parity.json` (from `scripts/parity-snapshot.ts`) holds its reference numbers, and `cargo test` checks the Rust port against them
 - `resources/js/lib/embed.ts`: UMAP (umap-js), exact t-SNE, classical MDS, and anchored overlay placement

@@ -1,9 +1,16 @@
+use laravel::head::Head;
 use laravel::prelude::*;
 
-use crate::http::handlers::home;
+use crate::http::handlers::home::{self, PAGES};
 
 pub fn routes(route: &mut Router) {
-    route.get("/", home::show);
+    route.get("/", home::root);
+    // Every page is the same Inertia page, so a deep link or a refresh on any of them loads the app.
+    for (path, title) in PAGES {
+        route
+            .get(&format!("/{path}"), home::show)
+            .with_head(Head::new().title(title));
+    }
 
-    route.fallback(async || laravel::abort(404));
+    route.fallback(home::fallback);
 }

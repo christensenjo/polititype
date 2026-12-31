@@ -32,21 +32,36 @@
       ]
     },
     {
-      "id": "tab-bar",
-      "name": "TabBar",
-      "source": "resources/js/components/ui/Tabs.tsx",
+      "id": "sidebar",
+      "name": "Sidebar",
+      "source": "resources/js/components/ui/Sidebar.tsx",
       "status": "stable",
-      "builtOn": "@ui-sdk/react/tabs: Tabs, TabsList, TabsTab, TabsPanel (tabs pattern, roving focus, aria-selected, aria-controls)",
-      "doc": "docs/system/components/segmented-control.md",
+      "builtOn": "@ui-sdk/react/collapsible: Collapsible, CollapsibleTrigger, CollapsiblePanel (each SidebarSection; trigger with aria-expanded). @ui-sdk/react/dialog: Dialog, DialogBackdrop, DialogContent (the sheet on phones; focus trap, Escape and backdrop dismissal, focus return)",
+      "doc": "docs/system/components/sidebar.md",
       "replacesLegacy": [
-        "header nav buttons",
-        "hand-rolled tablist (roving tabindex, arrow keys)",
-        "role=\"tabpanel\" <main> in App"
+        "TabBar header navigation (Tabs, TabBar, TabPanel)",
+        "app header with the logo and tagline",
+        ".controls sidebar with SectionLabel headings"
       ],
       "exports": [
-        "Tabs",
-        "TabBar",
-        "TabPanel"
+        "Sidebar",
+        "SidebarTrigger",
+        "SidebarSection",
+        "useSidebar"
+      ]
+    },
+    {
+      "id": "page-nav",
+      "name": "PageNav",
+      "source": "resources/js/components/ui/PageNav.tsx",
+      "status": "stable",
+      "builtOn": "Native links with aria-current for the tabs; @ui-sdk/react/select through Select for the phone menu",
+      "doc": "docs/system/components/page-nav.md",
+      "replacesLegacy": [
+        "SidebarNav page links in a Pages sidebar group"
+      ],
+      "exports": [
+        "PageNav"
       ]
     },
     {
@@ -106,6 +121,17 @@
       "doc": "docs/system/components/key-input.md",
       "replacesLegacy": [
         "raw <input type=\"password\">"
+      ]
+    },
+    {
+      "id": "number-field",
+      "name": "NumberField",
+      "source": "resources/js/components/ui/Field.tsx",
+      "status": "stable",
+      "builtOn": "@ui-sdk/react/number-input: NumberInput, NumberInputGroup, NumberInputControl, NumberInputDecrement, NumberInputIncrement (text field with spinbutton keys, step buttons that repeat while held, clamped to min and max)",
+      "doc": "docs/system/components/number-field.md",
+      "replacesLegacy": [
+        "raw <input type=\"number\">"
       ]
     },
     {
