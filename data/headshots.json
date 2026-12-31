@@ -111,6 +111,28 @@
       "wikidata": "Q26436159",
       "faceCrop": true
     },
+    "tlaib": {
+      "file": "/headshots/tlaib.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tlaib_Rashida_119th_Congress_(3x4_cropped).jpg",
+      "title": "Tlaib Rashida 119th Congress (3x4 cropped).jpg",
+      "author": "Brian Thorpe, House Creative Services",
+      "attribution": "Brian Thorpe, House Creative Services",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q7294939",
+      "faceCrop": true
+    },
+    "elsayed": {
+      "file": "/headshots/elsayed.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Abdul_El-Sayed_meet-and-greet_by_Conlan_Houston_5_(cropped).jpg",
+      "title": "Abdul El-Sayed meet-and-greet by Conlan Houston 5 (cropped).jpg",
+      "author": "Conlan Houston",
+      "attribution": "Conlan Houston",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "wikidata": "Q25752879",
+      "faceCrop": true
+    },
     "khanna": {
       "file": "/headshots/khanna.webp",
       "source": "https://commons.wikimedia.org/wiki/File:Ro_Khanna,_official_portrait,_115th_Congress.jpg",
@@ -120,6 +142,17 @@
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "wikidata": "Q7339221",
+      "faceCrop": true
+    },
+    "talarico": {
+      "file": "/headshots/talarico.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Senator-elect_James_Talarico_meets_Senator_John_Cornyn_(cropped).jpg",
+      "title": "Senator-elect James Talarico meets Senator John Cornyn (cropped).jpg",
+      "author": "John Shinkle/Sen. John Cornyn's office",
+      "attribution": "John Shinkle/Sen. John Cornyn's office",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q100742942",
       "faceCrop": true
     },
     "newsom": {
@@ -197,6 +230,17 @@
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "wikidata": "Q538868",
+      "faceCrop": true
+    },
+    "golden": {
+      "file": "/headshots/golden.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Jared_Golden_117th_Congress_portrait.jpeg",
+      "title": "Jared Golden 117th Congress portrait.jpeg",
+      "author": "House Creative Services",
+      "attribution": "House Creative Services",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q41694157",
       "faceCrop": true
     },
     "sinema": {
@@ -285,6 +329,17 @@
       "license": "Public domain",
       "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
       "wikidata": "Q324546",
+      "faceCrop": true
+    },
+    "colby": {
+      "file": "/headshots/colby.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Elbridge_A._Colby_(2).jpg",
+      "title": "Elbridge A. Colby (2).jpg",
+      "author": "U.S. Department of Defense",
+      "attribution": "U.S. Department of Defense",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q118696370",
       "faceCrop": true
     },
     "romney": {
@@ -606,6 +661,105 @@
       "wikidata": "Q9049",
       "faceCrop": true
     },
+    "rufo": {
+      "file": "/headshots/rufo.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Rufo_2022.jpg",
+      "title": "Chris Rufo 2022.jpg",
+      "author": "ReasonTV",
+      "attribution": "ReasonTV",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "wikidata": "Q104783603",
+      "faceCrop": true
+    },
+    "yarvin": {
+      "file": "/headshots/yarvin.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Curtis_Yarvin_portrait.jpg",
+      "title": "Curtis Yarvin portrait.jpg",
+      "author": "David Merfield",
+      "attribution": "David Merfield",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "wikidata": "Q21062238",
+      "faceCrop": true
+    },
+    "vermeule": {
+      "file": "/headshots/vermeule.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Adrian_Vermeule_2018_Chorley_Lecture.jpg",
+      "title": "Adrian Vermeule 2018 Chorley Lecture.jpg",
+      "author": "LSE Law",
+      "attribution": "LSE Law",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "wikidata": "Q4685407",
+      "faceCrop": true
+    },
+    "ahmari": {
+      "file": "/headshots/ahmari.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sohrab_Ahmari_(51325987012)_(cropped).jpg",
+      "title": "Sohrab Ahmari (51325987012) (cropped).jpg",
+      "author": "Gage Skidmore from Surprise, AZ, United States of America",
+      "attribution": "Gage Skidmore from Surprise, AZ, United States of America",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "wikidata": "Q16981066",
+      "faceCrop": true
+    },
+    "hazony": {
+      "file": "/headshots/hazony.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoram_Hazony_wearing_a_kippa.jpg",
+      "title": "Yoram Hazony wearing a kippa.jpg",
+      "author": "National Conservatism",
+      "attribution": "National Conservatism",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q8055257",
+      "faceCrop": true
+    },
+    "mearsheimer": {
+      "file": "/headshots/mearsheimer.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Mearsheimer.jpg",
+      "title": "John Mearsheimer.jpg",
+      "author": "John Mearsheimer",
+      "attribution": "John Mearsheimer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "wikidata": "Q461830",
+      "faceCrop": true
+    },
+    "andreessen": {
+      "file": "/headshots/andreessen.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Marc_Andreessen-9_(cropped).jpg",
+      "title": "Marc Andreessen-9 (cropped).jpg",
+      "author": "JD Lasica",
+      "attribution": "JD Lasica",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "wikidata": "Q62882",
+      "faceCrop": true
+    },
+    "kristol": {
+      "file": "/headshots/kristol.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bill_Kristol_by_Gage_Skidmore.jpg",
+      "title": "Bill Kristol by Gage Skidmore.jpg",
+      "author": "Gage Skidmore",
+      "attribution": "Gage Skidmore",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "wikidata": "Q714646",
+      "faceCrop": true
+    },
+    "dthompson": {
+      "file": "/headshots/dthompson.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Derek_Thompson_in_2017.png",
+      "title": "Derek Thompson in 2017.png",
+      "author": "Mercatus Center",
+      "attribution": "Mercatus Center",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "wikidata": "Q45099198",
+      "faceCrop": true
+    },
     "fdr": {
       "file": "/headshots/fdr.webp",
       "source": "https://commons.wikimedia.org/wiki/File:FDR_1944_Color_Portrait.jpg",
@@ -714,6 +868,28 @@
       "license": "CC BY 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
       "wikidata": "Q1932603",
+      "faceCrop": true
+    },
+    "merkel": {
+      "file": "/headshots/merkel.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Angela_Merkel._Tallinn_Digital_Summit.jpg",
+      "title": "Angela Merkel. Tallinn Digital Summit.jpg",
+      "author": "EU2017EE Estonian Presidency",
+      "attribution": "EU2017EE Estonian Presidency",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "wikidata": "Q567",
+      "faceCrop": true
+    },
+    "blair": {
+      "file": "/headshots/blair.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Tony_Blair_2010_(cropped).jpg",
+      "title": "Tony Blair 2010 (cropped).jpg",
+      "author": "Pavel Golovkin",
+      "attribution": "© European Union , 2010",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "wikidata": "Q9545",
       "faceCrop": true
     },
     "batista": {

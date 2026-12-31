@@ -321,9 +321,21 @@
       "url": "https://en.wikipedia.org/wiki/Ilhan_Omar",
       "label": "Ilhan Omar"
     },
+    "tlaib": {
+      "url": "https://en.wikipedia.org/wiki/Rashida_Tlaib",
+      "label": "Rashida Tlaib"
+    },
+    "elsayed": {
+      "url": "https://en.wikipedia.org/wiki/Abdul_El-Sayed",
+      "label": "Abdul El-Sayed"
+    },
     "khanna": {
       "url": "https://en.wikipedia.org/wiki/Ro_Khanna",
       "label": "Ro Khanna"
+    },
+    "talarico": {
+      "url": "https://en.wikipedia.org/wiki/James_Talarico",
+      "label": "James Talarico"
     },
     "newsom": {
       "url": "https://en.wikipedia.org/wiki/Gavin_Newsom",
@@ -352,6 +364,10 @@
     "manchin": {
       "url": "https://en.wikipedia.org/wiki/Joe_Manchin",
       "label": "Joe Manchin"
+    },
+    "golden": {
+      "url": "https://en.wikipedia.org/wiki/Jared_Golden",
+      "label": "Jared Golden"
     },
     "sinema": {
       "url": "https://en.wikipedia.org/wiki/Kyrsten_Sinema",
@@ -385,6 +401,7 @@
       "url": "https://en.wikipedia.org/wiki/Marco_Rubio",
       "label": "Marco Rubio"
     },
+    "colby": {
     "romney": {
       "url": "https://en.wikipedia.org/wiki/Mitt_Romney",
       "label": "Mitt Romney"
@@ -541,6 +558,15 @@
       "url": "https://en.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel",
       "label": "Miguel Díaz-Canel"
     },
+    "milei": {
+      "url": "https://en.wikipedia.org/wiki/Javier_Milei",
+      "label": "Javier Milei"
+    },
+    "merkel": {
+      "url": "https://en.wikipedia.org/wiki/Angela_Merkel",
+      "label": "Angela Merkel"
+    },
+    "blair": {
     "batista": {
       "url": "https://en.wikipedia.org/wiki/Fulgencio_Batista",
       "label": "Fulgencio Batista"
@@ -905,7 +931,7 @@
       "url": "https://en.wikipedia.org/wiki/Civil_Rights_Act_of_1964",
       "label": "Civil Rights Act of 1964"
     },
-    "term-adrian-vermeule": {
+    "vermeule": {
       "url": "https://en.wikipedia.org/wiki/Adrian_Vermeule",
       "label": "Adrian Vermeule"
     },
@@ -917,15 +943,11 @@
       "url": "https://en.wikipedia.org/wiki/American_Anti-Imperialist_League",
       "label": "American Anti-Imperialist League"
     },
-    "term-angela-merkel": {
-      "url": "https://en.wikipedia.org/wiki/Angela_Merkel",
-      "label": "Angela Merkel"
-    },
     "term-antonin-scalia": {
       "url": "https://en.wikipedia.org/wiki/Antonin_Scalia",
       "label": "Antonin Scalia"
     },
-    "term-bill-kristol": {
+    "kristol": {
       "url": "https://en.wikipedia.org/wiki/Bill_Kristol",
       "label": "Bill Kristol"
     },
@@ -933,7 +955,7 @@
       "url": "https://en.wikipedia.org/wiki/Communist_Party_USA",
       "label": "Communist Party USA"
     },
-    "term-christopher-rufo": {
+    "rufo": {
       "url": "https://en.wikipedia.org/wiki/Christopher_Rufo",
       "label": "Christopher Rufo"
     },
@@ -941,15 +963,14 @@
       "url": "https://en.wikipedia.org/wiki/Congressional_Progressive_Caucus",
       "label": "Congressional Progressive Caucus"
     },
-    "term-curtis-yarvin": {
+    "yarvin": {
       "url": "https://en.wikipedia.org/wiki/Curtis_Yarvin",
       "label": "Curtis Yarvin"
     },
-    "term-derek-thompson": {
+    "dthompson": {
       "url": "https://en.wikipedia.org/wiki/Derek_Thompson_(journalist)",
       "label": "Derek Thompson (journalist)"
     },
-    "term-elbridge-colby": {
       "url": "https://en.wikipedia.org/wiki/Elbridge_Colby",
       "label": "Elbridge Colby"
     },
@@ -969,14 +990,6 @@
       "url": "https://en.wikipedia.org/wiki/Frantz_Fanon",
       "label": "Frantz Fanon"
     },
-    "term-jared-golden": {
-      "url": "https://en.wikipedia.org/wiki/Jared_Golden",
-      "label": "Jared Golden"
-    },
-    "term-javier-milei": {
-      "url": "https://en.wikipedia.org/wiki/Javier_Milei",
-      "label": "Javier Milei"
-    },
     "term-jerry-falwell": {
       "url": "https://en.wikipedia.org/wiki/Jerry_Falwell",
       "label": "Jerry Falwell"
@@ -985,7 +998,7 @@
       "url": "https://en.wikipedia.org/wiki/Joe_Lieberman",
       "label": "Joe Lieberman"
     },
-    "term-john-mearsheimer": {
+    "mearsheimer": {
       "url": "https://en.wikipedia.org/wiki/John_Mearsheimer",
       "label": "John Mearsheimer"
     },
@@ -1005,7 +1018,7 @@
       "url": "https://en.wikipedia.org/wiki/Madeleine_Albright",
       "label": "Madeleine Albright"
     },
-    "term-marc-andreessen": {
+    "andreessen": {
       "url": "https://en.wikipedia.org/wiki/Marc_Andreessen",
       "label": "Marc Andreessen"
     },
@@ -1037,7 +1050,7 @@
       "url": "https://en.wikipedia.org/wiki/Pat_Buchanan",
       "label": "Pat Buchanan"
     },
-    "term-patrick-deneen": {
+    "deneen": {
       "url": "https://en.wikipedia.org/wiki/Patrick_Deneen",
       "label": "Patrick Deneen"
     },
@@ -1048,10 +1061,6 @@
     "term-quincy-institute-for-responsible-statecraft": {
       "url": "https://en.wikipedia.org/wiki/Quincy_Institute_for_Responsible_Statecraft",
       "label": "Quincy Institute for Responsible Statecraft"
-    },
-    "term-rashida-tlaib": {
-      "url": "https://en.wikipedia.org/wiki/Rashida_Tlaib",
-      "label": "Rashida Tlaib"
     },
     "term-richard-spencer": {
       "url": "https://en.wikipedia.org/wiki/Richard_B._Spencer",
@@ -1073,7 +1082,7 @@
       "url": "https://en.wikipedia.org/wiki/Shining_Path",
       "label": "Shining Path"
     },
-    "term-sohrab-ahmari": {
+    "ahmari": {
       "url": "https://en.wikipedia.org/wiki/Sohrab_Ahmari",
       "label": "Sohrab Ahmari"
     },
@@ -1085,7 +1094,6 @@
       "url": "https://en.wikipedia.org/wiki/The_Bulwark_(website)",
       "label": "The Bulwark (website)"
     },
-    "term-tony-blair": {
       "url": "https://en.wikipedia.org/wiki/Tony_Blair",
       "label": "Tony Blair"
     },
@@ -1105,7 +1113,7 @@
       "url": "https://en.wikipedia.org/wiki/William_Jennings_Bryan",
       "label": "William Jennings Bryan"
     },
-    "term-yoram-hazony": {
+    "hazony": {
       "url": "https://en.wikipedia.org/wiki/Yoram_Hazony",
       "label": "Yoram Hazony"
     },
