@@ -1,0 +1,1949 @@
+{
+  "marx": {
+    "redist": {
+      "text": "Marx and Engels proposed a steeply graduated income tax and the abolition of inheritance rights.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "reg": {
+      "text": "The Manifesto called for a common plan to bring more land into cultivation and improve the soil.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "owner": {
+      "text": "Marx and Engels distinguished personal possessions from the capital they wanted to turn into common property.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "welfare": {
+      "text": "Marx set aside part of the social product for schools, health services and people unable to work.",
+      "source": "https://www.marxists.org/archive/marx/works/1875/gotha/ch01.htm"
+    },
+    "labor": {
+      "text": "Marx and Engels described workers forming unions over wages as a step toward organizing as a class.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch01.htm"
+    },
+    "protect": {
+      "text": "Marx favored free trade because he thought it would sharpen class conflict and hasten revolution.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/01/09ft.htm"
+    },
+    "relig": {
+      "text": "Marx saw religion as both an expression of suffering and a consolation for it. He called for changing the conditions that made that consolation necessary.",
+      "source": "https://www.marxists.org/archive/marx/works/1843/critique-hpr/intro.htm"
+    },
+    "guns": {
+      "text": "In 1850 Marx and Engels urged workers to keep their arms and resist attempts to disarm them.",
+      "source": "https://www.marxists.org/archive/marx/works/1847/communist-league/1850-ad1.htm"
+    },
+    "nation": {
+      "text": "The Manifesto denied that workers had a country of their own, while acknowledging that they first had to win power nationally.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "civlib": {
+      "text": "His distinction between personal freedom and the freedom to trade suggests that he would protect some individual choices while curtailing others.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm",
+      "inferred": true
+    },
+    "central": {
+      "text": "The Manifesto proposed concentrating credit in a national bank and transport in state hands.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "popul": {
+      "text": "Marx and Engels contrasted the movement of the vast majority with earlier movements serving minorities.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch01.htm"
+    },
+    "trad": {
+      "text": "Marx and Engels challenged the family arrangements they saw as resting on capital and inheritance.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "radical": {
+      "text": "Marx and Engels called for a revolutionary break with existing property relations.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "demo": {
+      "text": "Marx and Engels wanted workers to win political supremacy and use it to suppress the old class order. They described the first step as winning the battle of democracy.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm"
+    },
+    "corp": {
+      "text": "Marx and Engels argued that industrial competition concentrated capital in fewer hands and made workers dependent on factory owners.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch01.htm"
+    },
+    "speech": {
+      "text": "Marx challenged Prussian censorship in his articles on the provincial assembly’s press debates.",
+      "source": "https://www.marxists.org/archive/marx/works/1842/free-press/index.htm"
+    }
+  },
+  "lenin": {
+    "redist": {
+      "text": "Lenin’s land decree took estates from landowners without compensation for redistribution to peasants.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "reg": {
+      "text": "Under War Communism the government requisitioned grain and tried to eliminate private trade.",
+      "source": "https://en.wikipedia.org/wiki/War_communism"
+    },
+    "owner": {
+      "text": "Lenin’s government nationalized industry, then allowed some private enterprise under the New Economic Policy.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "welfare": {
+      "text": "State responsibility for distributing food and necessities suggests a broad public role in provisioning, though wartime rationing offers limited evidence about peacetime benefits.",
+      "source": "https://en.wikipedia.org/wiki/War_communism",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Lenin decreed an eight-hour day and called for elected workers’ committees to monitor management.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "protect": {
+      "text": "Lenin opposed relaxing the state monopoly on foreign trade, arguing that tariffs alone would not suffice.",
+      "source": "https://www.marxists.org/archive/lenin/works/1922/dec/13.htm"
+    },
+    "abort": {
+      "text": "In 1913 Lenin called for repeal of all laws punishing abortion, even as he opposed campaigns to limit working-class births.",
+      "source": "https://www.marxists.org/archive/lenin/works/1913/jun/29.htm"
+    },
+    "relig": {
+      "text": "Lenin’s government separated church and state and sought to dismantle organized religion.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "police": {
+      "text": "Lenin’s government created the Cheka to combat counterrevolution and sabotage.",
+      "source": "https://en.wikipedia.org/wiki/Cheka"
+    },
+    "hawk": {
+      "text": "Lenin accepted large territorial losses to leave World War I but later backed the Red Army’s advance into Poland.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "nation": {
+      "text": "Lenin looked to revolutions abroad to sustain the Russian Revolution and helped found the Communist International.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "civlib": {
+      "text": "Lenin backed the Red Terror, including the use of hostages and executions against perceived class enemies.",
+      "source": "https://en.wikipedia.org/wiki/Red_Terror"
+    },
+    "central": {
+      "text": "Lenin’s resolution on party unity ordered the dissolution of factions and gave the central leadership power to enforce the ban.",
+      "source": "https://www.marxists.org/archive/lenin/works/1921/10thcong/ch04.htm"
+    },
+    "popul": {
+      "text": "Lenin appealed to workers and peasants to take power from the landowners and capitalists he identified with the Provisional Government.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "trad": {
+      "text": "The Bolsheviks eased divorce restrictions and expanded women’s economic independence.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "radical": {
+      "text": "Lenin pressed his party to overthrow the Provisional Government by armed insurrection in 1917.",
+      "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+    },
+    "demo": {
+      "text": "The Bolsheviks dispersed the elected Constituent Assembly after its first sitting, rejecting its claim to govern over the soviets.",
+      "source": "https://en.wikipedia.org/wiki/Russian_Constituent_Assembly"
+    },
+    "corp": {
+      "text": "Lenin proposed investigating newspaper financing to break the influence of wealthy owners over the press.",
+      "source": "https://www.marxists.org/archive/lenin/works/1917/nov/04.htm"
+    },
+    "speech": {
+      "text": "Lenin proposed public ownership of printing presses and an allocation of newsprint to groups meeting a membership threshold.",
+      "source": "https://www.marxists.org/archive/lenin/works/1917/nov/04.htm"
+    }
+  },
+  "luxemburg": {
+    "redist": {
+      "text": "Luxemburg argued that workers should share the wealth they produced rather than depend on charity from the rich.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm"
+    },
+    "reg": {
+      "text": "Her proposal for communal production suggests collective decisions about investment and output rather than leaving them to individual employers.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Luxemburg wanted land, factories and other means of production to become communal property.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm"
+    },
+    "welfare": {
+      "text": "Her insistence that society guarantee more than occasional alms suggests support for collective provision against poverty.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Luxemburg saw mass strikes as a way for workers to develop their own political capacity through action.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "relig": {
+      "text": "Luxemburg defended freedom of conscience and opposed clergy using their authority to turn workers against socialism.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm"
+    },
+    "hawk": {
+      "text": "Luxemburg helped organize opposition to World War I after her party voted for war credits.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "nation": {
+      "text": "She rejected a separate Polish nationalist program in favor of organizing workers across borders.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "civlib": {
+      "text": "Luxemburg argued that political freedom had to extend to opponents of the government.",
+      "source": "https://www.marxists.org/archive/luxemburg/1918/russian-revolution/ch06.htm"
+    },
+    "central": {
+      "text": "Luxemburg criticized Lenin’s organizational centralism for leaving too little initiative to ordinary party members.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "popul": {
+      "text": "Luxemburg argued that a handful of party leaders could not substitute for the political activity of the masses.",
+      "source": "https://www.marxists.org/archive/luxemburg/1918/russian-revolution/ch06.htm"
+    },
+    "trad": {
+      "text": "Her challenge to clerical authority suggests a willingness to question inherited social hierarchies.",
+      "source": "https://www.marxists.org/archive/luxemburg/1905/misc/socialism-churches.htm",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Luxemburg defended the struggle for reforms but rejected reform as a substitute for revolution.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "demo": {
+      "text": "She warned that without general elections and public debate even workers’ councils would lose their political life.",
+      "source": "https://www.marxists.org/archive/luxemburg/1918/russian-revolution/ch06.htm"
+    },
+    "corp": {
+      "text": "Luxemburg traced imperial expansion to the pressure on capital to find markets outside the capitalist economy.",
+      "source": "https://en.wikipedia.org/wiki/Rosa_Luxemburg"
+    },
+    "speech": {
+      "text": "She called for unrestricted freedom of the press and assembly in revolutionary Russia.",
+      "source": "https://www.marxists.org/archive/luxemburg/1918/russian-revolution/ch06.htm"
+    }
+  },
+  "debs": {
+    "redist": {
+      "text": "Debs argued that the millions who produced industrial wealth should share its benefits rather than live in poverty.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm"
+    },
+    "reg": {
+      "text": "His preference for cooperation over competition suggests he wanted collective control over business decisions, beyond regulating private trusts.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Debs made social ownership of industry the dividing line between his party and its rivals.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm"
+    },
+    "welfare": {
+      "text": "His argument that industrial abundance could end mass poverty suggests support for assuring everyone a livelihood.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Debs led the American Railway Union in its boycott of Pullman cars in support of striking workers.",
+      "source": "https://en.wikipedia.org/wiki/Eugene_V._Debs"
+    },
+    "immig": {
+      "text": "Debs opposed excluding immigrants even if taking that stand cost the Socialist Party votes.",
+      "source": "https://www.marxists.org/archive/debs/works/1910/immigration.htm"
+    },
+    "race": {
+      "text": "Debs acknowledged the particular oppression of Black workers but rejected a separate party appeal based on race.",
+      "source": "https://www.marxists.org/archive/debs/works/1903/negro.htm"
+    },
+    "police": {
+      "text": "Debs described prison as a school for crime and challenged the use of prisoners as a source of cheap labor.",
+      "source": "https://www.marxists.org/archive/debs/works/1899/prison.htm"
+    },
+    "hawk": {
+      "text": "In Canton, Debs argued that the people who fought wars had little say in the decision to start them.",
+      "source": "https://www.marxists.org/archive/debs/works/1918/canton.htm"
+    },
+    "nation": {
+      "text": "Debs identified with socialists across national lines, including German opponents of the war.",
+      "source": "https://www.marxists.org/archive/debs/works/1918/canton.htm"
+    },
+    "civlib": {
+      "text": "Debs defended imprisoned antiwar activists and questioned the freedom Americans had to criticize the war.",
+      "source": "https://www.marxists.org/archive/debs/works/1918/canton.htm"
+    },
+    "popul": {
+      "text": "He portrayed the two major parties as political instruments of the same ruling class.",
+      "source": "https://www.marxists.org/archive/debs/works/1918/canton.htm"
+    },
+    "radical": {
+      "text": "Debs wanted socialism to replace capitalism and dismissed tariff adjustments as a remedy for poverty.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm"
+    },
+    "demo": {
+      "text": "Debs repeatedly sought power through elections, running for president five times, once from prison.",
+      "source": "https://en.wikipedia.org/wiki/Eugene_V._Debs"
+    },
+    "corp": {
+      "text": "He criticized industrial trusts for extracting profits from workers and extending their influence into public life.",
+      "source": "https://www.marxists.org/archive/debs/works/1912/1912-capsoc.htm"
+    },
+    "speech": {
+      "text": "Debs invoked his constitutional right to speak against the war at the start of his Canton address.",
+      "source": "https://www.marxists.org/archive/debs/works/1918/canton.htm"
+    }
+  },
+  "goldman": {
+    "redist": {
+      "text": "Goldman argued that those who produced wealth should enjoy it directly instead of surrendering it to property owners.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "owner": {
+      "text": "She favored voluntary associations of producers with access to the means of production.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "labor": {
+      "text": "Goldman credited direct action by workers with securing gains such as shorter hours.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "lgbt": {
+      "text": "Goldman publicly defended same-sex love and challenged prejudice against gay people.",
+      "source": "https://en.wikipedia.org/wiki/Emma_Goldman"
+    },
+    "relig": {
+      "text": "She argued that atheism returned responsibility for human affairs to people themselves.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-the-philosophy-of-atheism"
+    },
+    "police": {
+      "text": "Goldman argued that prisons reproduced crime and failed to address its social causes.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "hawk": {
+      "text": "Goldman helped organize the No-Conscription League to oppose the wartime draft.",
+      "source": "https://en.wikipedia.org/wiki/No-Conscription_League"
+    },
+    "nation": {
+      "text": "She argued that patriotic education encouraged people to see those born elsewhere as enemies.",
+      "source": "https://www.marxists.org/reference/archive/goldman/works/1911/patriotism.htm"
+    },
+    "civlib": {
+      "text": "Goldman saw freedom from coercive authority as a condition for individual development.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "central": {
+      "text": "Her anarchism called for voluntary cooperation in place of government at any level.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "popul": {
+      "text": "She accused a small minority of monopolizing wealth while the people who produced it went without.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "trad": {
+      "text": "Goldman separated love from legal marriage, which she viewed as an economic arrangement that made women dependent.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-marriage-and-love"
+    },
+    "radical": {
+      "text": "She wanted to abolish coercive government and the property system that sustained it.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "demo": {
+      "text": "Goldman opposed majority rule as a source of authority over dissenters and doubted that voting alone could emancipate women.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "corp": {
+      "text": "She blamed the concentration of property for giving employers power over workers’ livelihoods.",
+      "source": "https://theanarchistlibrary.org/library/emma-goldman-anarchism-and-other-essays"
+    },
+    "speech": {
+      "text": "Goldman campaigned for the right to hold public meetings and speak on controversial subjects, including birth control.",
+      "source": "https://en.wikipedia.org/wiki/Emma_Goldman"
+    }
+  },
+  "rothbard": {
+    "redist": {
+      "text": "Rothbard treated taxation as a compulsory taking of property and wanted services financed voluntarily.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "reg": {
+      "text": "He argued for unrestricted exchange between consenting owners, with force reserved for violations of rights.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "owner": {
+      "text": "He proposed private providers even for policing, courts and national defense.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "welfare": {
+      "text": "His later populist program called for deep cuts to the welfare system.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "labor": {
+      "text": "He criticized unions that joined government and favored businesses in arrangements that protected insiders.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "protect": {
+      "text": "Rothbard held up peace and free trade with all countries as principles of classical liberalism.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "immig": {
+      "text": "In his later work Rothbard rejected open borders, arguing that landowners in a fully private society would decide whom to admit.",
+      "source": "https://www.rothbard.it/teoria/libertarianism.pdf"
+    },
+    "abort": {
+      "text": "Rothbard defended a woman’s right to end a pregnancy on grounds of individual liberty.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "race": {
+      "text": "He called for ending affirmative action and racial set-asides.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "police": {
+      "text": "His 1990s populist program called for police to punish street offenders on the spot, with officers liable for mistakes.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "hawk": {
+      "text": "Rothbard opposed American participation in wars throughout his lifetime and worked with antiwar groups on the left.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "multi": {
+      "text": "His opposition to military intervention and foreign aid suggests little support for international commitments that oblige states to intervene.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Rothbard defended the freedom to engage in consensual conduct that the state classified as vice.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "central": {
+      "text": "He proposed dispensing with the state itself, including its monopoly on law enforcement.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "popul": {
+      "text": "Rothbard urged a right-wing populist movement against an alliance of government, media elites and politically connected business.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "trad": {
+      "text": "Late in life he aligned with paleoconservatives in reaction to the cultural liberalism of other libertarians.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "radical": {
+      "text": "Rothbard proposed replacing government institutions with voluntary arrangements rather than stopping at a smaller state.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "demo": {
+      "text": "He objected to majority rule where it overrode an individual’s freedom to choose institutions.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "corp": {
+      "text": "He defended private enterprise while criticizing businesses that secured privileges through government.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "speech": {
+      "text": "Rothbard defended the freedom to publish and assemble while insisting that owners could decide how their premises were used.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "expert": {
+      "text": "His portrayal of media elites as beneficiaries of political privilege suggests skepticism toward their claims to impartial authority.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard",
+      "inferred": true
+    }
+  },
+  "buckley": {
+    "redist": {
+      "text": "The narrow peacetime duties Buckley assigned government suggest little room for taxation to redistribute income.",
+      "source": "https://www.nationalreview.com/ourmission-1955",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Buckley’s founding statement for National Review defended competitive prices against both government control and monopolies.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "owner": {
+      "text": "He argued for capitalism over socialism and made protecting property a central duty of government.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "welfare": {
+      "text": "His argument that government activity beyond protecting life, liberty and property diminished freedom suggests opposition to expanding federal benefits.",
+      "source": "https://www.nationalreview.com/ourmission-1955",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Buckley opposed same-sex marriage but supported legalizing consensual same-sex relations.",
+      "source": "https://en.wikipedia.org/wiki/William_F._Buckley_Jr."
+    },
+    "abort": {
+      "text": "He generally opposed abortion rights and supported overturning Roe v. Wade.",
+      "source": "https://en.wikipedia.org/wiki/William_F._Buckley_Jr."
+    },
+    "race": {
+      "text": "Buckley initially resisted federal action against segregation. By 2004 he said he had been wrong and that federal intervention was necessary.",
+      "source": "https://en.wikipedia.org/wiki/William_F._Buckley_Jr."
+    },
+    "relig": {
+      "text": "In God and Man at Yale he accused professors of undermining students’ religious beliefs.",
+      "source": "https://en.wikipedia.org/wiki/God_and_Man_at_Yale"
+    },
+    "police": {
+      "text": "Buckley argued that the costs of drug prohibition justified abandoning the war on drugs.",
+      "source": "https://www.nationalreview.com/articles/war-drugs-lost-nro-staff"
+    },
+    "hawk": {
+      "text": "National Review’s founding statement rejected coexistence with communism and called for victory in the Cold War.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "multi": {
+      "text": "He questioned reliance on the United Nations and rejected proposals for world government.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "nation": {
+      "text": "Buckley made the defense of American sovereignty a principle of his magazine.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "civlib": {
+      "text": "In 1986 he proposed compulsory identifying tattoos for people with HIV to warn others of infection risks.",
+      "source": "https://en.wikipedia.org/wiki/William_F._Buckley_Jr."
+    },
+    "central": {
+      "text": "He wanted central government in peacetime confined to protecting life, liberty and property.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "popul": {
+      "text": "His attacks on the liberal establishment came through a journal of intellectual debate, suggesting an effort to change elite opinion as well as challenge it.",
+      "source": "https://www.nationalreview.com/ourmission-1955",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Buckley wanted Yale to pass on the religious and economic convictions he believed its alumni valued.",
+      "source": "https://en.wikipedia.org/wiki/God_and_Man_at_Yale"
+    },
+    "radical": {
+      "text": "His call to resist prevailing trends suggests a defensive approach to social change, though he wanted to reverse the growth of government.",
+      "source": "https://www.nationalreview.com/ourmission-1955",
+      "inferred": true
+    },
+    "demo": {
+      "text": "His preference for republican government and limits on central power suggests support for constitutional restraints.",
+      "source": "https://www.nationalreview.com/ourmission-1955",
+      "inferred": true
+    },
+    "corp": {
+      "text": "He defended the competitive market while warning that private monopolies could undermine it.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    }
+  },
+  "buchanan": {
+    "protect": {
+      "text": "Buchanan called for tariffs on Chinese goods and opposed NAFTA.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "immig": {
+      "text": "He described unauthorized immigration as a threat to the country’s economy and culture in State of Emergency.",
+      "source": "https://en.wikipedia.org/wiki/State_of_Emergency:_The_Third_World_Invasion_and_Conquest_of_America"
+    },
+    "lgbt": {
+      "text": "His 1992 convention speech opposed the gay rights movement’s place in the Democratic platform.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "abort": {
+      "text": "Buchanan criticized the Democrats for backing abortion rights and excluding an anti-abortion governor from the convention podium.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "race": {
+      "text": "He proposed abolishing racial quotas.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "relig": {
+      "text": "He argued that religious convictions belonged in national politics, including debates over schools and family life.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "police": {
+      "text": "Buchanan praised the use of troops to restore order during the Los Angeles riots.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "hawk": {
+      "text": "In A Republic, Not an Empire he argued for avoiding military and diplomatic intervention in other countries’ affairs.",
+      "source": "https://en.wikipedia.org/wiki/A_Republic,_Not_an_Empire"
+    },
+    "multi": {
+      "text": "He opposed the WTO on sovereignty grounds and questioned extending American defense guarantees through NATO.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "nation": {
+      "text": "Buchanan put American economic independence at the center of his America First trade program.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "popul": {
+      "text": "He appealed to workers he said political leaders had overlooked, including people facing the loss of industrial jobs.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "climate": {
+      "text": "He opposed the Kyoto climate agreement and higher vehicle fuel economy standards.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "trad": {
+      "text": "He described the 1992 election as a contest over the place of traditional family and religious values in American life.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "radical": {
+      "text": "His challenges to incumbent party leaders and eventual Reform Party run suggest a willingness to break with the two-party establishment.",
+      "source": "https://en.wikipedia.org/wiki/Pat_Buchanan",
+      "inferred": true
+    },
+    "corp": {
+      "text": "He called for limits on corporate and political action committee contributions to campaigns.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "ethno": {
+      "text": "His concern about the declining white share of the population suggests he saw demographic continuity as part of national identity.",
+      "source": "https://en.wikipedia.org/wiki/Pat_Buchanan",
+      "inferred": true
+    }
+  },
+  "bryan": {
+    "redist": {
+      "text": "Bryan championed a progressive federal income tax.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "reg": {
+      "text": "He favored government regulation of railroads and action to curb the power of trusts.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "owner": {
+      "text": "In 1906 he proposed public ownership of railroads but later retreated from the proposal.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "labor": {
+      "text": "In his Cross of Gold speech Bryan included wage earners among the business interests he wanted monetary policy to serve.",
+      "source": "https://en.wikipedia.org/wiki/Cross_of_Gold_speech"
+    },
+    "relig": {
+      "text": "He brought his Christian beliefs into public campaigns for Prohibition and against teaching evolution.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "hawk": {
+      "text": "Bryan opposed annexing the Philippines and later resigned as secretary of state over Wilson’s response to German submarine warfare.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "multi": {
+      "text": "He negotiated treaties requiring countries to submit disputes to an investigative commission before going to war.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "central": {
+      "text": "His railroad proposal divided ownership between the federal government and the states. He also favored local ownership of utilities.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "popul": {
+      "text": "Bryan contrasted farmers and wage earners with the financial interests he saw as dictating the country’s monetary policy.",
+      "source": "https://en.wikipedia.org/wiki/Cross_of_Gold_speech"
+    },
+    "trad": {
+      "text": "He campaigned to prohibit alcohol and helped prosecute John Scopes for teaching evolution.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "radical": {
+      "text": "His effort to overturn the gold standard through a presidential campaign suggests sweeping economic change through existing institutions.",
+      "source": "https://en.wikipedia.org/wiki/Cross_of_Gold_speech",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Bryan supported direct election of senators and state initiatives and referendums.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "corp": {
+      "text": "He made the power of large corporations and trusts a recurring campaign issue.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "expert": {
+      "text": "His challenge to the teaching of evolution suggests he placed limits on scientific authority over the school curriculum.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan",
+      "inferred": true
+    }
+  },
+  "dubois": {
+    "redist": {
+      "text": "In 1961 Du Bois called for eliminating poverty and capping personal income.",
+      "source": "https://www.peoplesworld.org/article/from-the-peoples-world-archives-w-e-b-dubois-joins-the-communist-party"
+    },
+    "owner": {
+      "text": "He advocated public ownership of natural resources, capital, transportation and communications.",
+      "source": "https://www.peoplesworld.org/article/from-the-peoples-world-archives-w-e-b-dubois-joins-the-communist-party"
+    },
+    "race": {
+      "text": "Du Bois helped found the NAACP and documented racial discrimination in a petition for international redress.",
+      "source": "https://en.wikipedia.org/wiki/W._E._B._Du_Bois"
+    },
+    "hawk": {
+      "text": "He chaired the Peace Information Center, which circulated the Stockholm Appeal against nuclear weapons.",
+      "source": "https://en.wikipedia.org/wiki/W._E._B._Du_Bois"
+    },
+    "multi": {
+      "text": "Du Bois helped bring the NAACP’s 1947 petition on racial discrimination in the United States before the United Nations.",
+      "source": "https://en.wikipedia.org/wiki/W._E._B._Du_Bois"
+    },
+    "civlib": {
+      "text": "He condemned the disenfranchisement of Black citizens and called for greater freedom of thought.",
+      "source": "https://www.peoplesworld.org/article/from-the-peoples-world-archives-w-e-b-dubois-joins-the-communist-party"
+    },
+    "popul": {
+      "text": "In Black Reconstruction he argued that racial divisions prevented poor white and Black workers from uniting against the planter elite.",
+      "source": "https://en.wikipedia.org/wiki/Black_Reconstruction_in_America"
+    },
+    "radical": {
+      "text": "By the time he sought Communist Party membership, Du Bois had concluded that capitalism could not reform itself.",
+      "source": "https://www.peoplesworld.org/article/from-the-peoples-world-archives-w-e-b-dubois-joins-the-communist-party"
+    },
+    "demo": {
+      "text": "He fought for Black political rights in the United States while later praising Stalin’s leadership in the Soviet Union.",
+      "source": "https://en.wikipedia.org/wiki/W._E._B._Du_Bois"
+    },
+    "corp": {
+      "text": "Du Bois accused both major parties of serving monopoly interests and called for ending the exploitation of labor.",
+      "source": "https://www.peoplesworld.org/article/from-the-peoples-world-archives-w-e-b-dubois-joins-the-communist-party"
+    },
+    "expert": {
+      "text": "In The Philadelphia Negro he used household research and statistical evidence to study the conditions facing Black residents.",
+      "source": "https://en.wikipedia.org/wiki/The_Philadelphia_Negro"
+    }
+  },
+  "tlaib": {
+    "redist": {
+      "text": "Tlaib favors higher taxes on the wealthy and ending corporate tax breaks, and backed large federal spending packages such as the American Rescue Plan.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "reg": {
+      "text": "She supports restoring net neutrality, tightening EPA greenhouse-gas and Clean Water Act rules, and maintaining permitting rules for data centers and energy transmission.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "owner": {
+      "text": "As a member of the Democratic Socialists of America who favors replacing private health insurance with Medicare for All, her platform suggests support for a larger public role in key sectors.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Tlaib advocates Medicare for All, tuition-free higher education, and protecting Social Security and Medicare from cuts. She voted against the 2021 bipartisan infrastructure bill when it was decoupled from the Build Back Better social spending package.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "labor": {
+      "text": "She backs an $18 to $20 minimum wage, sponsored legislation to strengthen union organizing, and has supported allowing college athletes to unionize.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "immig": {
+      "text": "Tlaib was an early backer of abolishing ICE, opposed border-funding and detention measures including the Laken Riley Act, and supports a pathway to citizenship for all undocumented residents.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "lgbt": {
+      "text": "She belongs to the Congressional Equality Caucus and has backed civil rights legislation expanding protections against gender and sexual-orientation discrimination.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "abort": {
+      "text": "Tlaib supports unrestricted abortion access, opposed criminalizing late-term procedures in the Michigan legislature, and has been endorsed by NARAL Pro-Choice America.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "race": {
+      "text": "She has described American policing as \"inherently and intentionally racist,\" supported private lawsuits over racial discrimination in schools, and campaigned against voting restrictions affecting minority communities.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "relig": {
+      "text": "A Muslim member of the Congressional Freethought Caucus, her advocacy against religious immigration bans and Islamophobia suggests support for religious freedom alongside a secular state.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib",
+      "inferred": true
+    },
+    "police": {
+      "text": "Following the killing of Daunte Wright, Tlaib called American policing \"inherently and intentionally racist\" and said, \"No more policing, incarceration, and militarization.\" She was one of two House members to vote against a 2023 National Police Week resolution.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "hawk": {
+      "text": "Tlaib opposes U.S. military intervention in the Middle East, voted to withdraw U.S. troops from Syria and repeal the 2002 Iraq war authorization, and backed measures to halt U.S. military aid to Israel and end U.S. hostilities in the 2026 Iran war.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "multi": {
+      "text": "While she cites international law and human-rights findings in criticizing Israeli policy, her opposition to unconditional U.S. defense aid and security partnerships suggests skepticism toward traditional U.S.-led military alignments.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib",
+      "inferred": true
+    },
+    "nation": {
+      "text": "She aligns with international socialist and human-rights movements and has said her advocacy centers on justice and dignity for all people regardless of faith or ethnicity, opposing unconditional U.S. backing for allied governments.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "civlib": {
+      "text": "Tlaib supports descheduling cannabis and expunging convictions under the MORE Act, opposes the federal death penalty, and has defended boycotts as protected free speech.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "central": {
+      "text": "She favors national standards and federal programs including Medicare for All, federal education standards, and nationwide voting-access legislation.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "popul": {
+      "text": "Tlaib frequently criticizes both major-party establishments and \"corporate-backed Democratic obstructionists,\" breaking with House Democratic leadership on major bills and challenging both the Trump and Biden administrations.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "climate": {
+      "text": "She backs the Green New Deal, phasing out fossil fuels, expanding wind and solar power, and maintaining EPA greenhouse-gas and methane regulations.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "trad": {
+      "text": "Her backing for the Equal Rights Amendment, abortion rights, cannabis legalization, and overhauling policing and immigration enforcement points to a sharp break with traditional social institutions.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Tlaib supports abolishing ICE, replacing private health insurance with Medicare for All, and dismantling rather than reforming policing, favoring sweeping structural change over incremental legislation.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    },
+    "demo": {
+      "text": "She sponsored legislation to expand voter registration and ballot access, make Election Day a federal holiday, grant Washington, D.C. statehood, overturn Citizens United, and curb presidential power.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "corp": {
+      "text": "Tlaib opposes corporate tax breaks and corporate campaign donations, supports corporate transparency mandates, and blames corporate-backed lawmakers for blocking social legislation.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm"
+    },
+    "expert": {
+      "text": "Her anti-establishment challenges to bipartisan economic and foreign-policy consensus suggest skepticism toward policy elites, though her voting record backs EPA environmental standards.",
+      "source": "https://www.ontheissues.org/MI/Rashida_Tlaib.htm",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "She sponsored legislation banning religion-based immigration restrictions, opposed the Laken Riley Act, and framed her work around equal rights and dignity for people of every faith and ethnicity.",
+      "source": "https://en.wikipedia.org/wiki/Rashida_Tlaib"
+    }
+  },
+  "elsayed": {
+    "redist": {
+      "text": "El-Sayed supports eliminating corporate tax breaks, regulating and taxing billionaires to fund public infrastructure, and scrapping the Social Security payroll tax cap so high earners pay more.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "reg": {
+      "text": "In 2026 he proposed federal regulation of artificial intelligence and pausing new data centers until safeguards are in place, alongside tougher environmental enforcement and stronger anti-monopoly rules.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "owner": {
+      "text": "El-Sayed has described himself as \"a capitalist who understands how capitalism works\" rather than a socialist, while advocating a government-run single-payer health insurance system and removing profit motives from public education.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "welfare": {
+      "text": "Medicare for All is a centerpiece of his platform, and he co-authored a book on single-payer health care. As Wayne County health director, he launched a program to buy and erase residents' medical debt.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "labor": {
+      "text": "A former member of SEIU, AFT, UAW and the National Writers Union, El-Sayed backs the Protecting the Right to Organize Act and argues stronger unions are needed to protect workers as artificial intelligence expands.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "protect": {
+      "text": "He has criticized free-trade agreements as favoring elites over workers, though in 2026 he also argued that broad tariffs had hurt American manufacturers and workers.",
+      "source": "https://www.ontheissues.org/Senate/Abdul_El-Sayed.htm"
+    },
+    "immig": {
+      "text": "El-Sayed favors abolishing ICE, calling the agency \"corrupted at its soul,\" while supporting border law enforcement alongside a clear pathway to citizenship for undocumented immigrants.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "lgbt": {
+      "text": "He expressed comprehensive support for LGBTQ+ rights in both his 2018 gubernatorial and 2026 Senate campaigns, including affirming transgender rights in a November 2026 interview.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "abort": {
+      "text": "El-Sayed supports abortion rights and Planned Parenthood as part of his reproductive health care platform.",
+      "source": "https://www.ontheissues.org/Senate/Abdul_El-Sayed.htm"
+    },
+    "race": {
+      "text": "He has championed environmental justice on lead exposure, argued that diverse families should inspire a more representative government, and campaigned on equal rights regardless of skin color or faith.",
+      "source": "https://www.ontheissues.org/Senate/Abdul_El-Sayed.htm"
+    },
+    "relig": {
+      "text": "El-Sayed supports strict separation of church and state alongside First Amendment religious freedom protections for Jewish, Muslim, Christian and other Americans.",
+      "source": "https://www.ontheissues.org/Senate/Abdul_El-Sayed.htm"
+    },
+    "hawk": {
+      "text": "He generally opposes U.S. military aid abroad, called the 2026 Iran war illegal, opposed U.S. intervention to overthrow Iran's government, and urged halting unilateral military funding to Israel.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "multi": {
+      "text": "El-Sayed defended U.S. military aid to Ukraine as \"enforcing the rules of the rules-based international order in accordance with our allies\" through multinational organizations, contrasting it with unilateral U.S. military aid to Israel.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "nation": {
+      "text": "He emphasizes international human rights, rules-based cooperation with allies, and speaking out against abuses such as China's persecution of Uyghurs, while arguing U.S. tax dollars should be invested at home rather than in foreign wars.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "civlib": {
+      "text": "El-Sayed defends First Amendment constitutional protections, backs ending marijuana prohibition, and argues immigration enforcement must remain consistent with constitutional rights.",
+      "source": "https://www.ontheissues.org/Senate/Abdul_El-Sayed.htm"
+    },
+    "central": {
+      "text": "He favors national programs such as Medicare for All and federal safeguards on artificial intelligence, while in 2018 also supporting repeal of state laws preempting local rent control and municipal taxes.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "popul": {
+      "text": "Running as an economic populist backed by Bernie Sanders, he refuses corporate PAC money and defeated an establishment-backed opponent in the 2026 Michigan Democratic Senate primary.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "climate": {
+      "text": "El-Sayed called for 100% renewable energy in Michigan by 2030, opposed higher refinery sulfur dioxide emissions as Detroit's health director, and installed air-quality monitors across Wayne County.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "trad": {
+      "text": "His backing for LGBTQ+ and transgender rights, abortion access, and cannabis legalization reflects a progressive outlook on social norms rather than traditionalism.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed",
+      "inferred": true
+    },
+    "radical": {
+      "text": "He campaigns on ambitious reforms such as Medicare for All and abolishing ICE, while working inside the Democratic Party and proposing to rebrand single-payer coverage as \"TrumpCare for All\" to win bipartisan backing.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "demo": {
+      "text": "El-Sayed calls voting a fundamental right, condemns authoritarian rule in Russia, Egypt and Iran, and argues democratic principles must take precedence over ethno-national identity.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "corp": {
+      "text": "He pledges to reject PAC donations, campaigns on getting corporate and special-interest money out of politics, and calls for stronger anti-monopoly enforcement and ending corporate tax breaks.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "expert": {
+      "text": "A physician and Oxford-trained epidemiologist who taught at Columbia University and led the Detroit and Wayne County health departments, El-Sayed anchors his platform in public health research and regulatory expertise.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    },
+    "ethno": {
+      "text": "He has stated \"I don't believe in ethnostates\" and rejected attacks on his own Muslim background, arguing equal American rights apply regardless of race, heritage or faith.",
+      "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
+    }
+  },
+  "talarico": {
+    "redist": {
+      "text": "Talarico proposes repealing tax cuts for the top 1%, raising the corporate tax rate, closing carried-interest and billionaire tax loopholes, and lifting the Social Security payroll tax cap above $400,000.",
+      "source": "https://www.texastribune.org/2026/02/04/on-the-issues-a-qa-with-the-texas-democrats-running-for-u-s-senate"
+    },
+    "reg": {
+      "text": "He favors aggressive antitrust enforcement, AI safeguards, and rules requiring data centers to cover their own grid costs, while also proposing to cut regulations on home building and reduce fees for new small businesses.",
+      "source": "https://en.wikipedia.org/wiki/James_Talarico"
+    },
+    "owner": {
+      "text": "Talarico emphasizes expanding credit and support for small businesses, lowering barriers for new competitors, and offering a public health-insurance buy-in alongside private insurers rather than nationalizing industry.",
+      "source": "https://jamestalarico.com/issue/labor-business"
+    },
+    "welfare": {
+      "text": "Talarico calls universal health care a human right and has proposed \"Medicare for Y'all,\" which would allow every American to join Medicare as an affordable, not-for-profit option.",
+      "source": "https://www.texastribune.org/2026/02/04/on-the-issues-a-qa-with-the-texas-democrats-running-for-u-s-senate"
+    },
+    "labor": {
+      "text": "Talarico supports the PRO Act, a $15 federal minimum wage, and expanded overtime protections, and has joined picket lines with striking workers in Texas.",
+      "source": "https://jamestalarico.com/issue/labor-business"
+    },
+    "immig": {
+      "text": "Describing the border as a \"front porch\" needing both a welcome mat and a lock on the door, he backs the bipartisan Dignity Act, pairing border barriers and targeted deportation of violent offenders with legal pathways for Dreamers and long-term residents.",
+      "source": "https://jamestalarico.com/issue/immigration-border-security"
+    },
+    "lgbt": {
+      "text": "In the Texas House, Talarico opposed Republican bills barring transgender student-athletes from teams aligned with their gender identity, though during his 2026 Senate campaign he shifted to saying he opposed transgender athletes competing in girls' sports if it endangers safety or fairness.",
+      "source": "https://www.texastribune.org/2026/09/22/james-talarico-trans-climate-policy-changes-election-2026"
+    },
+    "abort": {
+      "text": "He supports codifying Roe v. Wade into federal law and introduced Texas constitutional amendments to bar legislative restrictions on abortion and related health care.",
+      "source": "https://en.wikipedia.org/wiki/James_Talarico"
+    },
+    "relig": {
+      "text": "A Presbyterian seminarian, Talarico says Christian social teaching motivates his politics and economic views, while fiercely opposing Christian nationalism and state laws placing the Ten Commandments or chaplains in public schools.",
+      "source": "https://en.wikipedia.org/wiki/James_Talarico"
+    },
+    "guns": {
+      "text": "He opposed permitless carry in Texas and backs universal background checks, safe-storage laws, and raising the purchase age for certain semiautomatic rifles, while framing those steps as compatible with the Second Amendment.",
+      "source": "https://jamestalarico.com/issue/public-safety-justice"
+    },
+    "hawk": {
+      "text": "Talarico criticized the 2026 Iran war with the slogan \"No more forever wars\" and wants to halt offensive weapons sales to Israel, while supporting defensive Iron Dome aid and continued U.S. assistance to Ukraine.",
+      "source": "https://jamestalarico.com/issue/foreign-policy"
+    },
+    "multi": {
+      "text": "He calls for deepening cooperation with NATO, the European Union and other allies, restoring State Department and USAID funding, and working with European partners to defend Ukraine.",
+      "source": "https://jamestalarico.com/issue/foreign-policy"
+    },
+    "popul": {
+      "text": "Talarico describes America's core divide as \"not left versus right, but top versus bottom,\" campaigning against billionaire mega-donors while touting bipartisan dealmaking in the Texas House.",
+      "source": "https://www.texastribune.org/2026/09/22/james-talarico-trans-climate-policy-changes-election-2026"
+    },
+    "climate": {
+      "text": "He introduced the 2021 Texas Climate Action Act to cut carbon emissions and backs federal clean-energy tax credits, while campaigning in 2026 on an \"all-of-the-above\" strategy that protects Texas oil and gas alongside renewables.",
+      "source": "https://www.texastribune.org/2026/09/22/james-talarico-trans-climate-policy-changes-election-2026"
+    },
+    "trad": {
+      "text": "He invokes Christian scripture and family-support policies such as paid leave and childcare while backing abortion rights, marriage equality, and adult marijuana legalization.",
+      "source": "https://jamestalarico.com/issue/freedom-family-faith"
+    },
+    "radical": {
+      "text": "Talarico's voting record placed him near the middle of Texas House Democrats, and he highlights passing 60 bipartisan bills and working across the aisle rather than pursuing radical upheaval.",
+      "source": "https://www.texastribune.org/2026/09/22/james-talarico-trans-climate-policy-changes-election-2026"
+    },
+    "demo": {
+      "text": "He supports banning partisan gerrymandering, overturning Citizens United, setting congressional and Supreme Court term limits, and replacing the current Senate filibuster with a talking filibuster to pass voting-rights legislation.",
+      "source": "https://en.wikipedia.org/wiki/James_Talarico"
+    },
+    "corp": {
+      "text": "Talarico refuses corporate PAC contributions, favors breaking up vertically integrated health care firms, and backs higher corporate taxes and ending tax exemptions for large data centers.",
+      "source": "https://en.wikipedia.org/wiki/James_Talarico"
+    },
+    "ethno": {
+      "text": "He denounces Christian nationalism as \"a cancer on our religion\" and calls for a pluralistic democracy in which every person is free regardless of race, religion, gender or sexual orientation.",
+      "source": "https://jamestalarico.com/issue/freedom-family-faith"
+    }
+  },
+  "golden": {
+    "redist": {
+      "text": "Golden opposed eliminating the $10,000 SALT deduction cap as a \"tax break for millionaires\" and voted against Biden's student loan cancellation plan as a regressive transfer, while voting for the Inflation Reduction Act.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "welfare": {
+      "text": "He was the only House Democrat to vote against the Build Back Better Act and opposed the 2021 American Rescue Plan, while supporting the Affordable Care Act, Social Security, and Medicare drug-price negotiation.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "labor": {
+      "text": "Golden champions the PRO Act, authored the bipartisan Protect America's Workforce Act to restore collective bargaining for federal employees, and backed legislation helping unions secure first contracts.",
+      "source": "https://golden.house.gov/issues/workers-unions"
+    },
+    "protect": {
+      "text": "He introduced legislation for a 10% universal tariff on all imports, voted against the USMCA trade deal, and defended tariffs against House Democrats to shift the U.S. economy toward domestic production.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "immig": {
+      "text": "Golden broke with most Democrats to vote for the Laken Riley Act, DHS and ICE funding, and against the Farm Workforce Modernization Act, while supporting DACA protections through the American Dream and Promise Act.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "lgbt": {
+      "text": "A member of the Congressional Equality Caucus, he voted for the Respect for Marriage Act and the Equality Act, while also backing a defense policy bill barring Pentagon funding for gender-affirming surgeries.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "abort": {
+      "text": "Golden has maintained a consistent pro-choice voting record in the House, earning a 100% rating from Reproductive Freedom for All and an F grade from the anti-abortion Susan B. Anthony List.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "guns": {
+      "text": "After long opposing expanded background checks and voting against a 2022 assault weapons ban, Golden reversed course following the 2023 Lewiston shootings in his hometown and called for a federal assault weapons ban.",
+      "source": "https://www.cnn.com/2023/10/26/politics/jared-golden-assault-weapons-ban-lewiston"
+    },
+    "popul": {
+      "text": "Describing himself as an independent \"progressive conservative,\" he skipped Democratic caucus meetings for years and criticized a \"neoliberal economic agenda\" he said favored large corporations and Wall Street over working families.",
+      "source": "https://golden.house.gov/issues/workers-unions"
+    },
+    "radical": {
+      "text": "A member of the Blue Dog Coalition and Problem Solvers Caucus, Golden opposed Build Back Better and voted in 2026 for a resolution denouncing socialism, favoring bipartisan, incremental legislation.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden"
+    },
+    "corp": {
+      "text": "He argues that decades of neoliberal policy benefited large corporations over local communities, backed Medicare drug-price negotiation, and co-sponsored legislation restricting corporate delays in union bargaining.",
+      "source": "https://golden.house.gov/issues/workers-unions"
+    }
+  },
+  "colby": {
+    "hawk": {
+      "text": "Colby advocates a \"strategy of denial\" shifting U.S. military resources toward Asia to deter or defeat a Chinese takeover of Taiwan, while favoring reduced U.S. military involvement in Europe and the Middle East.",
+      "source": "https://en.wikipedia.org/wiki/Elbridge_Colby"
+    },
+    "multi": {
+      "text": "He opposes Ukrainian membership in NATO, argues European allies should bear primary responsibility for deterring Russia, and pressed for a Pentagon review of the AUKUS pact while urging allies to raise defense spending.",
+      "source": "https://en.wikipedia.org/wiki/Elbridge_Colby"
+    },
+    "nation": {
+      "text": "Identifying as a realist, Colby prioritizes core American national interests—above all preventing Chinese hegemony in Asia—over open-ended ideological commitments or policing secondary regions.",
+      "source": "https://en.wikipedia.org/wiki/Elbridge_Colby"
+    }
+  },
+  "rufo": {
+    "redist": {
+      "text": "In 2017 Rufo joined a successful lawsuit blocking Seattle from imposing a 2.25% local income tax on high earners, and he praises the Reagan-era free-market revolution against \"socialist economics.\"",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
+    },
+    "reg": {
+      "text": "A senior fellow at the free-market Manhattan Institute, Rufo praises Reagan-era market economics and opposes progressive municipal mandates, though he backs using state authority to reshape public universities and schools.",
+      "source": "https://christopherrufo.com/about",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Rufo favors privatizing education through \"universal school choice\" and defends free-market capitalism against what he calls socialist economics.",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
+    },
+    "welfare": {
+      "text": "Drawing on his urban reporting and his paper on Seattle's homelessness policy, Rufo argues that poverty stems largely from social and familial dynamics rather than insufficient public programs and criticizes the \"homeless-industrial complex.\"",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
+    },
+    "immig": {
+      "text": "Rufo argues that the scale and speed of recent migration strain local housing, medical care, schools and assimilation, calling for tighter limits and selecting newcomers based on educational attainment, employment history, language skills and cultural values.",
+      "source": "https://www.city-journal.org/article/the-real-questions-of-the-immigration-debate"
+    },
+    "lgbt": {
+      "text": "He campaigned against \"gender ideology\" in schools, supported Florida's Parental Rights in Education Act restricting classroom discussion of LGBTQ topics, and backed state retaliation against Disney over the law.",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
+    },
+    "race": {
+      "text": "Rufo led the conservative campaign against critical race theory and DEI programs in government and universities, arguing for \"colorblind equality\" in place of race-conscious remedies.",
+      "source": "https://www.pbs.org/newshour/show/conservative-activist-christopher-rufo-on-his-push-to-scrutinize-higher-education"
+    },
+    "police": {
+      "text": "He characterizes progressive urban policies as enabling crime, addiction and street disorder, advocating tougher public-order enforcement in American cities.",
+      "source": "https://christopherrufo.com/about"
+    },
+    "hawk": {
+      "text": "Rufo's public work focuses primarily on domestic cultural and urban policy, though his alignment with conservative nationalism suggests a pragmatic, interest-based view of American power abroad.",
+      "source": "https://christopherrufo.com/about",
+      "inferred": true
+    },
+    "nation": {
+      "text": "A speaker at the National Conservatism Conference, Rufo defends national cultural assimilation against multiculturalism and argues that immigration policy should protect American traditions and native-born citizens' quality of life.",
+      "source": "https://www.city-journal.org/article/the-real-questions-of-the-immigration-debate"
+    },
+    "popul": {
+      "text": "He frames his activism as pitting ordinary citizens against an entrenched \"bureaucratic class\" and left-wing elite in universities, government agencies and legacy media.",
+      "source": "https://christopherrufo.com/about"
+    },
+    "trad": {
+      "text": "Rufo advocates a \"family-oriented society\" and restoring the classical liberal arts in higher education, opposing progressive shifts in gender norms and public-school pedagogy.",
+      "source": "https://christopherrufo.com/about"
+    },
+    "radical": {
+      "text": "Rather than seeking incremental accommodation, Rufo states his mission is to \"overthrow the left-wing ideological regime\" through aggressive institutional takeovers such as the overhaul of New College of Florida.",
+      "source": "https://christopherrufo.com/about"
+    },
+    "demo": {
+      "text": "He backs aggressive use of executive power—such as threatening federal funding cuts to compel changes at elite universities—while working through state legislatures, school boards and presidential orders.",
+      "source": "https://www.pbs.org/newshour/show/conservative-activist-christopher-rufo-on-his-push-to-scrutinize-higher-education"
+    },
+    "speech": {
+      "text": "Rufo argues that dismantling DEI policies expands viewpoint diversity on campuses, while also backing state laws and executive actions restricting how public schools and universities teach race and gender.",
+      "source": "https://www.pbs.org/newshour/show/conservative-activist-christopher-rufo-on-his-push-to-scrutinize-higher-education"
+    },
+    "expert": {
+      "text": "He routinely challenges universities, education specialists and legacy media as ideologically captured, stating that achieving universal school choice requires building \"universal public school distrust.\"",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
+    },
+    "ethno": {
+      "text": "Rufo endorses \"colorblind equality\" in a \"complex and multiracial society\" grounded in founding principles, though he also emphasizes cultural compatibility in immigration and drew criticism in 2026 for a podcast titled \"The Indian Question.\"",
+      "source": "https://www.pbs.org/newshour/show/conservative-activist-christopher-rufo-on-his-push-to-scrutinize-higher-education"
+    }
+  },
+  "yarvin": {
+    "redist": {
+      "text": "Influenced by Ludwig von Mises, Murray Rothbard and Silicon Valley libertarianism, Yarvin's market-oriented neocameralist model favors low state intervention in private economic life over progressive redistribution.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Yarvin has cited Peter Thiel's critique of expanding welfare constituencies as incompatible with freedom and has proposed replacing public welfare programs with private alternatives.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin"
+    },
+    "immig": {
+      "text": "In a 2025 Stimson Center interview, Yarvin spoke approvingly of European governments reversing mass migration and pursuing mass deportation once freed from U.S. liberal pressure.",
+      "source": "https://www.stimson.org/2025/curtis-yarvin-part-2-the-empire-of-love/"
+    },
+    "race": {
+      "text": "Yarvin rejects \"blank slate\" theories of human equality, has argued that racial groups differ in average skill sets and intelligence, and has harshly criticized U.S. civil rights programs.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "police": {
+      "text": "He considers the United States soft on crime and praises El Salvador's President Nayib Bukele, arguing that mass arrests and curtailing due process are worthwhile if they restore street order.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "hawk": {
+      "text": "Yarvin opposes American military interventions abroad, praising the U.S. withdrawal from Afghanistan, urging Washington to stay out of foreign conflicts such as Israel–Iran, and calling to close overseas bases.",
+      "source": "https://www.stimson.org/2025/curtis-yarvin-part-2-the-empire-of-love/"
+    },
+    "multi": {
+      "text": "He advocates withdrawing from the United Nations, shuttering U.S. embassies, and immediately dismantling NATO and the transatlantic alliance to end what he calls the \"Empire of Love.\"",
+      "source": "https://www.stimson.org/2025/curtis-yarvin-part-2-the-empire-of-love/"
+    },
+    "civlib": {
+      "text": "While socially permissive on some private matters, Yarvin rejects constitutional rights and due process as constraints on sovereign power, defending Bukele-style mass detentions and calling to shut down institutions like Harvard and The New York Times.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "central": {
+      "text": "Yarvin argues that sovereignty should be concentrated in a single accountable executive—a \"CEO-monarch\" with total authority—rather than divided across checks, balances and state governments.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "popul": {
+      "text": "He fiercely attacks established academic and media elites (\"the Cathedral\"), yet explicitly favors aristocratic hierarchy over popular rule and has scorned measures that chase \"populist wins\" at the expense of elite competence.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "climate": {
+      "text": "Yarvin has embraced heterodox, skeptical positions on global warming alongside his broader rejection of mainstream academic and media consensus.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin"
+    },
+    "radical": {
+      "text": "He rejects gradual reform in favor of a complete \"reboot\" of the U.S. government, coining \"RAGE\" (Retire All Government Employees) and urging a president to seize absolute power and replace the constitutional system.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "demo": {
+      "text": "Yarvin argues that democracy cannot solve major problems and advocates replacing American representative government with an all-powerful monarchy led by a \"CEO,\" contending that concentrated authority is necessary to run an integrated system efficiently.",
+      "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
+    },
+    "expert": {
+      "text": "He coins the term \"the Cathedral\" to dismiss universities, the civil service and mainstream journalism as an ideological priesthood enforcing progressive orthodoxy rather than neutral expertise.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin"
+    }
+  },
+  "deneen": {
+    "redist": {
+      "text": "Deneen criticizes rising economic inequality under liberalism and supports tax benefits and subsidies for families, especially larger families, alongside public investments aimed at working-class stability.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "reg": {
+      "text": "In Regime Change and debates with libertarians, he argues that corporations have civic, consumer and environmental obligations and supports state intervention to curb market forces that erode local communities.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "welfare": {
+      "text": "He supports pro-family economic policies including family subsidies, tax credits for households with children, and expanded vocational training to bolster working-class households.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "labor": {
+      "text": "Deneen advocates giving workers greater economic voice, including putting wage earners on corporate boards and shifting public support toward vocational trades and domestic manufacturing jobs.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "protect": {
+      "text": "In Regime Change he endorses tariffs and industrial subsidies to rebuild domestic manufacturing and protect working-class communities from globalized markets.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "immig": {
+      "text": "Deneen favors stricter immigration enforcement, proposing to prosecute employers who hire undocumented immigrants in order to protect domestic workers and local communities.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "lgbt": {
+      "text": "He calls for a return to traditional views of marriage, family and sexual identity, arguing that liberal individualism and sexual autonomy have undermined social stability.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "abort": {
+      "text": "A Catholic communitarian who joined the advisory board of the pro-life American Solidarity Party, Deneen's postliberal Catholic framework strongly opposes abortion rights.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen",
+      "inferred": true
+    },
+    "race": {
+      "text": "Deneen criticizes progressive discourses centered on race and gender as insular fixations of the managerial class and complains of ethnic studies eclipsing theology in higher education.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "relig": {
+      "text": "He calls for renewing Christianity in American public life, proposing measures such as public prayer and closing businesses on Christian holidays to restore a shared moral order.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "nation": {
+      "text": "While warning against overly centralized nationalism, Deneen has spoken at the National Conservatism Conference and argues the nation should defend its constitutive local communities against globalizing forces.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "central": {
+      "text": "A co-founder of the localist journal Front Porch Republic, he advocates decentralizing federal agencies out of Washington and strengthening local communities, even while proposing national policies to reshape elite institutions.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "popul": {
+      "text": "Deneen frames modern politics as a conflict between a culturally conservative working-class \"many\" and a corrupt, rootless liberal managerial \"few,\" calling for \"aristopopulism\" to replace the ruling class.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "trad": {
+      "text": "In Why Liberalism Failed and Regime Change, Deneen argues that liberalism hollowed out family, church, place and inherited custom, making the restoration of traditional Christian and communal norms his central goal.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "radical": {
+      "text": "He calls for peaceful \"regime change\" to overthrow the liberal ruling class through the \"raw assertion of political power,\" though critics note many of his concrete proposals work within existing constitutional forms.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "demo": {
+      "text": "Deneen explicitly rejects liberal democratic pluralism in favor of a postliberal \"mixed regime\" guided by a self-conscious conservative elite (\"aristoi\") that promotes a substantive common good.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "corp": {
+      "text": "He is suspicious of concentrated corporate power and wealth, arguing that unchecked capitalism erodes tight-knit communities and that corporations owe greater civic and social obligations.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen"
+    },
+    "speech": {
+      "text": "In Regime Change he supports banning pornography, shaming media outlets that promote \"transgression and libertinism,\" and conditioning public university funding on respect for traditional social norms.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    },
+    "expert": {
+      "text": "Deneen portrays modern universities and the credentialed \"managerial class\" as architects of a \"tyrannical liberalism,\" urging sharply reduced university enrollment and redirecting funding toward vocational training.",
+      "source": "https://www.vox.com/2023/6/15/23734340/patrick-deneen-regime-change-review"
+    }
+  },
+  "vermeule": {
+    "reg": {
+      "text": "An administrative law scholar who co-authored Law & Leviathan defending the regulatory state, Vermeule argues for a robust administrative apparatus exercising broad discretion to secure public health, safety and the common good.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "immig": {
+      "text": "As a Catholic integralist oriented toward a universal Church rather than secular ethno-nationalism, his framework differs from nativist restrictionism, though he treats state borders and thick civic integration as subject to the common good.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Vermeule's Catholic integralism and common-good constitutionalism reject liberal sexual-autonomy jurisprudence in favor of a legal order enforcing traditional Christian morality on marriage and family.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "abort": {
+      "text": "Under common-good constitutionalism, Vermeule rejects liberal individual-autonomy rights and calls for courts and lawmakers to read natural-law moral principles protecting unborn life into the constitutional order.",
+      "source": "https://en.wikipedia.org/wiki/Common_Good_Constitutionalism",
+      "inferred": true
+    },
+    "relig": {
+      "text": "A convert to Catholicism and leading theorist of integralism, Vermeule advocates a political and legal order oriented toward the primacy of the Catholic faith and natural law, with a candid willingness to \"legislate morality.\"",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "nation": {
+      "text": "Vermeule's integralism subordinates temporal political authority to the universal spiritual authority of the Catholic Church rather than treating the secular nation-state as an ultimate end.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "civlib": {
+      "text": "He argues that the aim of constitutionalism is \"certainly not to maximize individual autonomy or to minimize the abuse of power\" but to ensure rulers have strong authority to direct subjects toward the common good, even coercively.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "central": {
+      "text": "Rejecting localist retreat, Vermeule calls on postliberal actors to occupy the \"commanding heights of the administrative state\" and wield the powerful national bureaucracy created by liberalism for substantive moral ends.",
+      "source": "https://americanaffairsjournal.org/2018/02/integration-from-within/"
+    },
+    "trad": {
+      "text": "He seeks to recover the classical natural-law tradition of Thomas Aquinas, emphasizing respect for hierarchy, authority, family solidarity and inherited moral truth over modern liberal individualism.",
+      "source": "https://en.wikipedia.org/wiki/Common_Good_Constitutionalism"
+    },
+    "radical": {
+      "text": "Vermeule urges abandoning conservative originalism and transforming the liberal state \"from within\" into a nonliberal integralist regime rather than preserving the postwar constitutional consensus.",
+      "source": "https://americanaffairsjournal.org/2018/02/integration-from-within/"
+    },
+    "demo": {
+      "text": "He is skeptical of liberal democratic pluralism and judicial checks on executive authority, contending that rulers may exercise paternalistic authority for subjects' good even against subjects' own stated preferences.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "speech": {
+      "text": "Vermeule rejects libertarian free-speech absolutism as incompatible with the common good and has argued that postliberal institutions should root out liberal orthodoxy through rhetoric, norm-shaping and legal strictures.",
+      "source": "https://americanaffairsjournal.org/2018/02/integration-from-within/"
+    },
+    "expert": {
+      "text": "Unlike many conservatives hostile to bureaucracy, Vermeule has long defended agency expertise, judicial deference to administrators, and institutional competence in governance.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    }
+  },
+  "ahmari": {
+    "redist": {
+      "text": "In Tyranny, Inc. and interviews, Ahmari criticizes \"obscene disparities\" of wealth and praises the New Deal and European social democracy for rebalancing power between the asset-rich and working people.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "reg": {
+      "text": "He advocates strong workplace regulations, limits on forced corporate arbitration, curbs on private equity abuses, and government intervention to regulate social media platforms.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "owner": {
+      "text": "Ahmari rejects Marxist socialism and acknowledges capitalism's productivity, while arguing for a regulated \"political-exchange capitalism\" modeled on the New Deal and social democracy rather than laissez-faire.",
+      "source": "https://www.wbur.org/onpoint/2024/12/11/ahmari-conservative-labor-union-workers-politics"
+    },
+    "welfare": {
+      "text": "Calling himself a \"pro-life New Dealer,\" he praises protecting Social Security and social entitlements against libertarian cuts and argues a decent society should provide essential services without predatory fees.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "labor": {
+      "text": "Ahmari urges conservatives to embrace labor unions, a higher minimum wage and a heavily unionized labor market, calling organized labor \"a profoundly decent, humane force\" that counterbalances corporate power.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "protect": {
+      "text": "He broke with Wall Street Journal free-trade orthodoxy after 2016, blaming neoliberal globalization and the \"China shock\" for hollowing out American manufacturing and fueling working-class decline.",
+      "source": "https://www.wbur.org/onpoint/2024/12/11/ahmari-conservative-labor-union-workers-politics"
+    },
+    "immig": {
+      "text": "Aligned with the post-2016 populist right, Ahmari supports using state sovereignty and border enforcement to shield domestic workers and social cohesion from transnational flows.",
+      "source": "https://firstthings.com/against-david-french-ism",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "In \"Against David French-ism,\" Ahmari denounced children's drag-queen library events and progressive gender norms, rejecting accommodation with what he called \"libertine\" sexual autonomy.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    },
+    "abort": {
+      "text": "A convert to Roman Catholicism, Ahmari is staunchly pro-life and co-drafted a 2019 First Things manifesto rebuking conservatives willing to compromise on \"the dignity of every unborn life.\"",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "race": {
+      "text": "He criticized identity politics in The New Philistines, mocked progressive diversity workshops as condescending, and has also attacked \"the weird racial right\" and online white-identitarian figures.",
+      "source": "https://www.wbur.org/onpoint/2024/12/11/ahmari-conservative-labor-union-workers-politics"
+    },
+    "relig": {
+      "text": "Ahmari argues that conservatives should use public power to reorder the public square toward traditional Christian morality and the \"Highest Good\" rather than accepting secular neutrality.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    },
+    "hawk": {
+      "text": "After abandoning his earlier neoconservatism, Ahmari became a vocal critic of U.S. military interventionism, attacking the 2026 Iran war and Defense Secretary Pete Hegseth as a betrayal of MAGA's antiwar promise.",
+      "source": "https://unherd.com/newsroom/pete-hegseth-embodies-magas-foreign-policy-betrayal/"
+    },
+    "nation": {
+      "text": "He defends the sovereign political community as a necessary shield against transnational market and cultural forces, praising Trump's instinct to protect citizens from globalized disruption.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    },
+    "central": {
+      "text": "Ahmari rejects conservative libertarian \"horror of the state,\" arguing that national public power must be used actively to regulate markets, curb corporate coercion and uphold moral order.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    },
+    "popul": {
+      "text": "He backs working-class populism against \"failed elites\" in both parties, co-founded Compact to bridge anti-establishment left and right voices, and argued Trump alone offered a chance to chasten ruling elites.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "trad": {
+      "text": "Ahmari defines the conservative impulse as a commitment to \"ordered continuity,\" a disposition that generally resists chaotic change without ruling out change altogether.",
+      "source": "https://www.wbur.org/onpoint/2024/12/11/ahmari-conservative-labor-union-workers-politics"
+    },
+    "radical": {
+      "text": "While rejecting revolutionary \"year zero\" disruption, he calls for breaking decisively with the pre-2016 conservative consensus and fighting the culture war to defeat opponents' institutions.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    },
+    "demo": {
+      "text": "He has supported Viktor Orbán's illiberal conservatism and argued that politics is a realm of \"war and enmity\" where conservatives should use state power to enforce their moral order rather than defer to liberal neutrality.",
+      "source": "https://en.wikipedia.org/wiki/Sohrab_Ahmari"
+    },
+    "corp": {
+      "text": "In Tyranny, Inc., Ahmari indicts private equity firms, giant employers and corporate bankruptcy tactics for exercising \"private tyranny\" that strips working Americans of liberty and dignity.",
+      "source": "https://newrepublic.com/article/175354/sohrab-ahmari-conservative-against-corporate-america"
+    },
+    "speech": {
+      "text": "He rejects David French's classical-liberal commitment to neutral free-speech norms, backing government regulation of social-media speech policies and public restrictions on pornography and drag events.",
+      "source": "https://firstthings.com/against-david-french-ism"
+    }
+  },
+  "hazony": {
+    "reg": {
+      "text": "Hazony defends private enterprise as the driver of prosperity while breaking with pure libertarianism, arguing that the public sphere and state policy may curb market excesses when national cohesion or family life is threatened.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "owner": {
+      "text": "He praises Ronald Reagan and Margaret Thatcher for defeating socialism and favors private property and market-driven economic growth within traditional religious and national guardrails.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "welfare": {
+      "text": "Hazony's national-conservative framework emphasizes strengthening families and social cohesion over purely libertarian individualism, suggesting openness to targeted pro-family public support.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Breaking with postwar free-market fusionism, Hazony and the national-conservative movement he chairs argue that trade and industrial policy should prioritize domestic resilience and strategic independence, especially against China.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "immig": {
+      "text": "Hazony argues that a sovereign nation must strictly control its borders and keep immigration small and selective enough for newcomers to assimilate into the country's inherited language, culture and traditions.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "lgbt": {
+      "text": "He attributes modern confusion over sex and gender to the removal of God and scripture from public life and calls for restoring traditional biblical family norms in the public square.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "abort": {
+      "text": "His advocacy for restoring traditional biblical morality as the basis of public life and his leadership in national conservatism point to strong opposition to abortion rights.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism",
+      "inferred": true
+    },
+    "race": {
+      "text": "Hazony characterizes \"woke neo-Marxism\" and progressive identity politics as a rival public religion that divides citizens and detaches nations from their shared historical inheritance.",
+      "source": "https://en.wikipedia.org/wiki/Yoram_Hazony"
+    },
+    "relig": {
+      "text": "In Conservatism: A Rediscovery, Hazony argues that \"a conservative approach to politics and morals cannot be made to work without the God of scripture,\" calling to discard the post-1945 doctrine of strict church-state separation so states may restore Christianity and scripture in public life.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "police": {
+      "text": "He stresses social order, authority, national defense and public decency—including calling for the return of mandatory military service in Britain—reflecting a strong emphasis on law and public order.",
+      "source": "https://en.wikipedia.org/wiki/Yoram_Hazony",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Hazony criticizes post-Cold War U.S. \"world's policeman\" interventions in Iraq, Afghanistan and Somalia, while viewing China as a major strategic rival and praising Reagan-era strength and Benjamin Netanyahu's leadership.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "multi": {
+      "text": "In The Virtue of Nationalism he opposes supranational governance such as the European Union and UN courts as modern empires, and he argues European states must handle their own security rather than relying on the United States.",
+      "source": "https://en.wikipedia.org/wiki/The_Virtue_of_Nationalism"
+    },
+    "nation": {
+      "text": "Chairman of the Edmund Burke Foundation and author of The Virtue of Nationalism, Hazony contends that the independent nation-state is the best political order for securing collective self-rule and ordered liberty.",
+      "source": "https://en.wikipedia.org/wiki/The_Virtue_of_Nationalism"
+    },
+    "central": {
+      "text": "Hazony calls for reviving American federalism so individual states can reflect their own religious and cultural traditions rather than being governed by federal courts and national bureaucracy, while defending a strong national constitutional framework.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "popul": {
+      "text": "He challenges postwar globalist, academic and bureaucratic elites and has influenced nationalist-populist leaders including Viktor Orbán, Giorgia Meloni and JD Vance.",
+      "source": "https://en.wikipedia.org/wiki/Yoram_Hazony"
+    },
+    "trad": {
+      "text": "Drawing on Edmund Burke, John Selden and Hebrew scripture, Hazony defines conservatism as conserving and transmitting a nation's inherited religious, familial and constitutional traditions.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "radical": {
+      "text": "Hazony distinguishes conservative \"restoration\" from revolution, arguing that while conservatives must fight vigorously to reverse cultural decay, their aim is to restore inherited institutions rather than start over from scratch.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "demo": {
+      "text": "He praises representative self-government and the U.S. Constitution, yet rejects postwar \"liberal democracy\" as an ideological imposition and has been embraced by illiberal nationalist leaders such as Viktor Orbán.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "corp": {
+      "text": "While valuing free enterprise, Hazony warns that pursuing economic growth without religious and national guardrails erodes social order and backs state limits on corporate and technological excesses.",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
+    },
+    "expert": {
+      "text": "He criticizes the rule of unelected bureaucracies, courts and academic orthodoxy, warning in both American politics and religious scholarship against credentialed echo chambers detached from inherited tradition.",
+      "source": "https://en.wikipedia.org/wiki/Yoram_Hazony"
+    },
+    "ethno": {
+      "text": "While saying national identity rests on shared culture, language and history rather than biology, Hazony rejects purely creedal liberalism, champions Israel as a Jewish nation-state, and argues Christian nations should ground public life in their Christian inheritance.",
+      "source": "https://en.wikipedia.org/wiki/The_Virtue_of_Nationalism"
+    }
+  },
+  "mearsheimer": {
+    "hawk": {
+      "text": "A realist critic of U.S. military interventionism, Mearsheimer opposed the 2003 Iraq War, argued against arming Ukraine to pull it into NATO, and called the 2026 war with Iran \"the greatest strategic blunder in US history.\"",
+      "source": "https://mearsheimer.substack.com/p/the-mother-of-all-strategic-blunders"
+    },
+    "multi": {
+      "text": "In \"The False Promise of International Institutions\" and The Great Delusion, he argues that international institutions cannot prevent great-power war and blames NATO and EU eastward enlargement for provoking the conflict in Ukraine.",
+      "source": "https://en.wikipedia.org/wiki/John_Mearsheimer"
+    },
+    "nation": {
+      "text": "Mearsheimer argues in The Great Delusion that nationalism is a far more powerful and enduring force in world politics than liberal internationalism, and that U.S. policy should prioritize strict national security interests over spreading liberal norms.",
+      "source": "https://en.wikipedia.org/wiki/John_Mearsheimer"
+    },
+    "popul": {
+      "text": "He frequently challenges the bipartisan Washington foreign-policy establishment, arguing in The Israel Lobby and later writings that entrenched elites and interest groups steer U.S. foreign policy away from the public interest.",
+      "source": "https://en.wikipedia.org/wiki/John_Mearsheimer"
+    },
+    "speech": {
+      "text": "Having faced intense backlash over The Israel Lobby and his Ukraine arguments, Mearsheimer has defended open academic debate and free inquiry on controversial foreign-policy questions.",
+      "source": "https://en.wikipedia.org/wiki/John_Mearsheimer",
+      "inferred": true
+    }
+  },
+  "andreessen": {
+    "redist": {
+      "text": "Andreessen opposed Joe Biden's reelection in part over fears of higher taxes on billionaires and argues in his Techno-Optimist Manifesto that technological productivity and falling prices—not redistribution—raise living standards.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "reg": {
+      "text": "In his Techno-Optimist Manifesto he denounces the \"Precautionary Principle\" and regulatory capture as enemies of progress, and he broke with Democrats over what he viewed as aggressive Biden-era regulation of AI and cryptocurrency.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "owner": {
+      "text": "He declares statism, collectivism, central planning and socialism enemies in his Techno-Optimist Manifesto, arguing that private free markets are the only effective system for organizing a technological economy.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "welfare": {
+      "text": "While writing that market wealth pays for social welfare programs, Andreessen rejects Universal Basic Income as turning people \"into zoo animals to be farmed by the state.\"",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "protect": {
+      "text": "His Techno-Optimist Manifesto endorses David Ricardo's principle of comparative advantage, specialization and open trade as drivers of lower prices and broad prosperity.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "immig": {
+      "text": "Andreessen long backed high-skilled immigration for the tech sector, but by 2025 said he was reconsidering that view and warned in leaked messages that \"the combination of DEI and immigration\" shut Trump voters' children out of elite institutions.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "race": {
+      "text": "He strongly opposes DEI mandates and corporate board diversity quotas, calling NASDAQ's diversity rules \"crazy\" and warning elite universities such as Stanford and MIT that they \"will pay the price\" for DEI policies.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "police": {
+      "text": "His public writings focus primarily on technology, markets and regulation, though his alignment with the Trump coalition and Silicon Valley critics of progressive urban governance suggests support for tougher public order.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Andreessen argues that liberal democracies need technological and military \"hard power\" to deter autocratic rivals and invests heavily in defense startups such as Anduril and Shield AI through his firm's American Dynamism fund.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "nation": {
+      "text": "He describes technology as \"universalist\" and built by a \"virtual United Nations of talent,\" while backing his firm's \"American Dynamism\" initiative to strengthen U.S. defense, manufacturing and national competitiveness.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "civlib": {
+      "text": "He champions individualism, agency, open-source software and free inquiry, and protested what he described as unfair \"debanking\" of cryptocurrency entrepreneurs.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "popul": {
+      "text": "Andreessen attacks legacy universities, bureaucracies and media as \"compromised and corroded,\" donated millions to pro-Trump super PACs, and helped recruit talent for Elon Musk's DOGE effort.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "climate": {
+      "text": "His Techno-Optimist Manifesto lists \"sustainability,\" \"ESG\" and \"de-growth\" among its enemies, advocating vast energy expansion—especially nuclear fission and fusion—over emissions-cutting restrictions.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "trad": {
+      "text": "He names \"blind deference to tradition\" and gerontocracy as enemies of progress, celebrating technological disruption and futuristic transformation over preserving inherited customs.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "radical": {
+      "text": "Andreessen embraces \"accelerationism,\" backs sweeping cuts to Washington bureaucracy via DOGE, and invests in experimental \"Network State\" special economic zones outside traditional jurisdictions.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen"
+    },
+    "demo": {
+      "text": "Andreessen has discussed Robert Michels's \"Iron Law of Oligarchy,\" which questions how often true democracies have existed, and compares democracy, oligarchy and monarchy as forms of government.",
+      "source": "https://lexfridman.com/marc-andreessen-2-transcript/"
+    },
+    "corp": {
+      "text": "A venture capitalist and Meta board member, Andreessen celebrates entrepreneurs and private firms as \"inherently philanthropic\" engines of innovation and social surplus.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "speech": {
+      "text": "He condemns \"speech control and thought control\" in his Techno-Optimist Manifesto, champions free speech and academic freedom, and praised Substack and X for breaking what he viewed as an institutional censorship complex.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "expert": {
+      "text": "Quoting Richard Feynman's line that \"science is the belief in the ignorance of experts,\" Andreessen attacks \"the know-it-all credentialed expert worldview\" and reportedly called for the National Science Foundation to receive \"the bureaucratic death penalty.\"",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    },
+    "ethno": {
+      "text": "He writes that technology \"doesn't care about your ethnicity, race, religion, national origin\" and is \"the ultimate open society,\" though he has also raised concerns about how DEI and immigration affect native-born students.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/"
+    }
+  },
+  "kristol": {
+    "redist": {
+      "text": "Kristol favors a market economy paired with a moderate safety net and says he prefers centrist, pro-market Democrats over progressive tax-and-spend agendas, while expressing greater openness to liberal critiques of capitalism than in the past.",
+      "source": "https://www.cmcforum.com/post/bill-kristol-on-friendship-neoconservatism-and-zohran-mamdani"
+    },
+    "reg": {
+      "text": "A longtime trustee of the free-market Manhattan Institute, he opposes excessive government planning and has endorsed dialing back overly burdensome environmental and housing regulations.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "owner": {
+      "text": "Kristol consistently favors private free-market enterprise over state-run industry, dismissing proposals for government-run grocery stores as \"silly\" and less effective than private businesses.",
+      "source": "https://www.cmcforum.com/post/bill-kristol-on-friendship-neoconservatism-and-zohran-mamdani"
+    },
+    "welfare": {
+      "text": "He led conservative opposition that defeated the 1993 Clinton health care plan and remains skeptical of expansive single-payer programs, while accepting \"a market system with a welfare state.\"",
+      "source": "https://www.cmcforum.com/post/bill-kristol-on-friendship-neoconservatism-and-zohran-mamdani"
+    },
+    "protect": {
+      "text": "Kristol defends the postwar free-trade order, fought paleoconservative protectionism in the 1990s, and calls Donald Trump's tariffs \"reprehensible\" and \"foolish economic policy.\"",
+      "source": "https://www.cmcforum.com/post/bill-kristol-on-friendship-neoconservatism-and-zohran-mamdani"
+    },
+    "immig": {
+      "text": "He advocates welcoming immigrants as part of a tolerant nation, calls Trump's immigration crackdowns \"reprehensible,\" and in 2026 argued ICE and CBP should be \"ripped up root and branch\" after killings during deportation raids.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "lgbt": {
+      "text": "Having previously opposed same-sex marriage, Kristol later reversed his position, backing marriage equality and defending transgender people's right to live as they choose against \"mean-spirited\" conservative rollbacks.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "abort": {
+      "text": "Kristol historically held pro-life positions and served on the board of the Susan B. Anthony List, though since leaving the Republican Party he has aligned with Democrats and prioritized defending democratic norms over abortion restrictions.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "race": {
+      "text": "He says he has become more respectful of liberal concerns about racism and condemned dismantling Black-majority congressional districts as \"appalling,\" while still preferring Democrats less focused on left-wing identity politics.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "police": {
+      "text": "Kristol describes himself as \"pro-law and order\" and praised protesters who thanked police officers at peaceful rallies, while sharply condemning federal immigration-enforcement abuses.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "hawk": {
+      "text": "A leading neoconservative co-founder of the Project for the New American Century, Kristol championed the 2003 Iraq War, the 2007 troop surge, the 2011 Libya intervention, military aid to Ukraine, and U.S. strikes against Iran's nuclear program.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "multi": {
+      "text": "He strongly defends NATO, the U.S.-EU partnership and the post-1945 American-led international order, warning that abandoning democratic allies risks a dangerous \"dog-eat-dog world.\"",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "nation": {
+      "text": "Kristol champions American global leadership and conservative internationalism while opposing \"America First\" nationalism and nativist isolationism.",
+      "source": "https://www.gmfus.org/news/populism-foreign-policy-and-party-politics-ahead-2020-elections"
+    },
+    "civlib": {
+      "text": "He once urged harsh action against WikiLeaks and backed post-9/11 national-security measures, while in the Trump era emphasizing constitutional rights, limits on executive power and the rule of law.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "popul": {
+      "text": "A quintessential Washington institutionalist who served in the Reagan and George H. W. Bush administrations, Kristol warns that populist demagoguery overrides constitutional processes and fuels authoritarianism.",
+      "source": "https://www.gmfus.org/news/populism-foreign-policy-and-party-politics-ahead-2020-elections"
+    },
+    "trad": {
+      "text": "Influenced by Edmund Burke and Alexis de Tocqueville, he values constitutional continuity and civic norms while describing himself as \"more American and less traditionalist\" and updating his views on social issues like marriage equality.",
+      "source": "https://www.cmcforum.com/post/bill-kristol-on-friendship-neoconservatism-and-zohran-mamdani"
+    },
+    "radical": {
+      "text": "Kristol favors incremental reform within established institutions, arguing that when dissatisfied with the status quo Americans should fix things steadily rather than \"kick over the card table.\"",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "demo": {
+      "text": "Founder of Defending Democracy Together and editor-at-large of The Bulwark, Kristol broke with the Republican Party over Donald Trump's challenges to elections, checks and balances, and the rule of law, eventually becoming a Democrat in 2026.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "corp": {
+      "text": "He generally supports free markets and business enterprise, though he has criticized major corporations and law firms for accommodating authoritarian political pressure to protect deals and mergers.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    },
+    "expert": {
+      "text": "A Harvard-trained political scientist who hosts longform interviews with academics and policy scholars, Kristol defends institutional expertise, constitutional norms and mainstream foreign-policy analysis against populist anti-elitism.",
+      "source": "https://en.wikipedia.org/wiki/Bill_Kristol"
+    },
+    "ethno": {
+      "text": "Kristol grounds American identity in the Declaration of Independence's creed that all people are created equal, consistently denouncing nativism, bigotry and ethnic scapegoating.",
+      "source": "https://kettering.org/what-does-conservatism-mean-in-a-changing-world/"
+    }
+  },
+  "dthompson": {
+    "redist": {
+      "text": "Thompson argues that sharply reducing American poverty requires redistributing income from the rich to the poor alongside expanding the Child Tax Credit and Earned Income Tax Credit.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript"
+    },
+    "reg": {
+      "text": "In Abundance, co-authored with Ezra Klein, he contends that restrictive zoning codes, lengthy environmental reviews like NEPA and CEQA, and procedural red tape in liberal cities obstruct housing, transit and clean energy.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    },
+    "owner": {
+      "text": "His abundance agenda relies primarily on private developers, entrepreneurs and market supply—supported by targeted public R&D—rather than state ownership of industry, distancing itself from the \"socialist left.\"",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    },
+    "welfare": {
+      "text": "Thompson backs expanding cash welfare, the Child Tax Credit and the Earned Income Tax Credit, praising high-trust Nordic social democracies while arguing transfers must be paired with supply-side abundance.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript"
+    },
+    "labor": {
+      "text": "While aiming to boost working-class affordability and upward mobility, Thompson has criticized attaching costly procedural and labor mandates to public infrastructure grants when they stall construction.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Thompson strongly criticizes broad tariffs—such as 25% duties on Canadian lumber and Mexican drywall—arguing they raise housing and consumer costs and undermine economic growth.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript"
+    },
+    "immig": {
+      "text": "As part of his abundance framework, he views immigration and easing licensing barriers as ways to expand the supply of skilled workers, health care providers and innovators.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript",
+      "inferred": true
+    },
+    "police": {
+      "text": "Thompson's main writing focuses on economics, housing and innovation rather than criminal justice, though his center-left liberal outlook points away from harsh policing while acknowledging voter frustration over urban disorder.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript",
+      "inferred": true
+    },
+    "climate": {
+      "text": "He prioritizes rapid decarbonization through building vast amounts of clean energy—including solar, wind, geothermal, nuclear and grid transmission—rather than energy austerity.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript"
+    },
+    "radical": {
+      "text": "In Abundance he frames supply-side liberalism as a pragmatic, reformist alternative intended to strengthen mainstream governance and reduce the appeal of both the socialist left and the populist right.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    },
+    "demo": {
+      "text": "Thompson warns against executive centralization that strips away checks and balances and describes the abundance agenda as a way to restore voter trust in democratic governance.",
+      "source": "https://lexfridman.com/ezra-klein-and-derek-thompson-transcript"
+    },
+    "corp": {
+      "text": "He welcomes private-sector innovation and housing development to drive down prices, while critics from the progressive left argue his abundance agenda places less emphasis on antitrust action against corporate monopolies.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    },
+    "expert": {
+      "text": "Thompson grounds his journalism in empirical economics, urban-planning studies and scientific R&D, arguing for reforming institutions like the NIH so experts and researchers can deliver faster results.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    }
+  },
+  "milei": {
+    "redist": {
+      "text": "Milei criticizes taxation as coercive. As a national deputy he pledged not to raise taxes, and as president he shut down Argentina's tax agency (AFIP) and replaced it with a smaller one.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "reg": {
+      "text": "Milei made sweeping deregulation a centerpiece of his presidency, issuing Decree 70/2023, repealing rent controls, and passing the Ley de Bases to cut red tape and open regulated sectors to private competition.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "owner": {
+      "text": "Milei advocates extensive privatization of state-owned enterprises, healthcare, and education alongside abolishing Argentina's Central Bank, viewing state ownership as an obstacle to economic freedom.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "welfare": {
+      "text": "Milei opposes Argentina's expansive welfare state as fiscally unsustainable, advocating deep cuts to public spending and subsidies, eliminating ministries, and describing Article 14 bis of the Constitution—which guarantees social security and pensions—as 'the country's cancer.'",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Javier_Milei"
+    },
+    "labor": {
+      "text": "Milei opposes Argentina's traditional trade unions and Peronist labor protections, pursuing labor-law deregulation through Decree 70/2023, his Ley de Bases omnibus bill, and 2026 legislation liberalizing the labor code.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "protect": {
+      "text": "Milei supports free trade and removing barriers to foreign capital, backing the EU-Mercosur free trade agreement and creating the RIGI regime to phase out export taxes and trade and capital controls for large investments.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "immig": {
+      "text": "Milei campaigned on restricting immigration for criminals and in May 2025 signed a decree tightening residency, income, and criminal-record requirements for citizenship while shifting immigration enforcement to a new security-focused National Immigration Agency.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "lgbt": {
+      "text": "Milei opposes the transgender rights movement and what he calls a 'cult of gender ideology,' repealing Argentina's decree establishing a public-sector job quota for transgender people.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "abort": {
+      "text": "Milei strongly opposes abortion as a violation of the fetus's right to life even in cases of rape, comparing it to theft and murder and favoring a repeal or plebiscite on Argentina's 2020 legalization law.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Javier_Milei"
+    },
+    "guns": {
+      "text": "Milei supports the right to keep and bear arms and deregulating civilian firearm ownership; in December 2024 his administration lowered the minimum age to obtain a lawful firearm user credential from 21 to 18.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_Javier_Milei"
+    },
+    "police": {
+      "text": "Milei exempted security forces from his spending cuts under Security Minister Patricia Bullrich, deploying federal forces to Rosario under Plan Bandera, proposing to lower the age of criminal responsibility from 16 to 13, and creating a new Federal Police investigative unit.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_Javier_Milei"
+    },
+    "multi": {
+      "text": "Milei declined Argentina's planned entry into BRICS, withdrew from the World Health Organization, studied exiting the Paris Climate Agreement, and broke with multilateral consensus at the UN while aligning closely with the United States and Israel.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "civlib": {
+      "text": "Milei enacted a nationwide Public Order Protocol authorizing federal forces to clear street protests and register participating groups, and reorganized the intelligence service (SIDE) with classified funds and expanded domestic counterintelligence powers that a congressional committee rejected.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_Javier_Milei"
+    },
+    "popul": {
+      "text": "Milei built a right-wing populist movement around attacks on Argentina's 'political caste,' raffling off his congressional salary and campaigning as an anti-establishment outsider against both Peronism and traditional center-right parties.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "climate": {
+      "text": "Milei dismisses anthropogenic climate change as 'a socialist lie' and 'deceptions promoted by the neo-Marxists,' and expressed his intention to study withdrawing Argentina from the Paris Climate Agreement.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "trad": {
+      "text": "Milei blends economic libertarianism with culturally conservative rhetoric, invoking Judeo-Christian Western values while condemning Cultural Marxism, 'radical feminism,' abortion, and gender-identity policies.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "radical": {
+      "text": "Milei campaigned with a chainsaw symbolizing 'chainsaw economics' and declared at his inauguration that 'there is no alternative to a shock adjustment,' pursuing rapid fiscal shock therapy and wholesale dismantling of Peronist state institutions.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "demo": {
+      "text": "Milei operates within Argentina's electoral democracy and won mandates in 2023 and 2025, yet drew criticism from lawmakers and Human Rights Watch for sweeping executive decrees, attempting Supreme Court appointments by decree after Senate stalls, and echoing electoral-fraud claims.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    },
+    "corp": {
+      "text": "Milei's Austrian-school views lead him to oppose state interference with private enterprise. He enacted the RIGI investment regime offering 30-year tax, dividend, and trade incentives to large corporate projects.",
+      "source": "https://en.wikipedia.org/wiki/Javier_Milei"
+    }
+  },
+  "merkel": {
+    "redist": {
+      "text": "Merkel's first grand coalition sought to cut public spending while raising VAT and the top rate of income tax.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "reg": {
+      "text": "Merkel pushed for more flexible labor rules and market competitiveness while in opposition, yet as chancellor maintained Germany's regulated social market framework, supported a global financial transaction tax in 2010, and oversaw state-mandated healthcare and energy rules.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "welfare": {
+      "text": "Merkel preserved Germany's welfare state—enacting universal health-insurance mandates and expanding the Kurzarbeit short-time work scheme during the 2008 financial crisis—while warning at Davos in 2013 that Europe's 50 percent share of global social spending threatened competitiveness.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "protect": {
+      "text": "Merkel championed international trade agreements and Germany's export-oriented economy, pursuing open Eurasian and transatlantic commercial ties under the 'change through trade' (Wandel durch Handel) approach.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "immig": {
+      "text": "Merkel suspended the Dublin Regulation in August 2015 to admit roughly 1.1 million asylum seekers under the motto 'Wir schaffen das' and backed EU refugee relocation, though she also stated multiculturalism had 'utterly failed' and later tightened asylum vetting and backed the EU-Turkey migration deal.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "lgbt": {
+      "text": "Merkel voted against legalizing same-sex marriage in the Bundestag in 2017 after allowing a free conscience vote that enabled the measure to pass, and later stated in 2026 that she supported same-sex marriage.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "relig": {
+      "text": "Merkel led the Christian Democratic Union as a practicing Lutheran and pastor's daughter, declaring religion her 'constant companion' and saying Germany suffered from 'too little Christianity' rather than too much Islam, while also stating in 2015 that 'Islam is part of Germany.'",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "hawk": {
+      "text": "Merkel supported the 2003 Iraq invasion while in opposition and backed NATO, yet as chancellor abolished military conscription, presided over an underfunded Bundeswehr, blocked Ukraine and Georgia's NATO membership paths in 2008, and favored diplomacy with Russia.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "multi": {
+      "text": "Merkel widely described as the de facto leader of the European Union during her sixteen-year chancellorship, helping broker the Treaty of Lisbon, eurozone crisis deals, and the Next Generation EU recovery fund while attending every G20 summit from 2008 to 2021.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "nation": {
+      "text": "Merkel consistently prioritized European integration and multilateral agreements over unilateral national action, resisting her interior minister's push for unilateral border turnbacks in 2018 out of concern it could destabilize the European Union.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "popul": {
+      "text": "Merkel governed through technocratic, establishment consensus across three grand coalitions, drew criticism from anti-establishment opponents for calling crisis policies 'alternativlos' (without alternative), and criticized her party successor in 2025 for passing a Bundestag motion with AfD support.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "climate": {
+      "text": "Merkel helped broker the first international greenhouse-gas reduction commitment at the 1995 Berlin Climate Conference, launched Germany's Energiewende renewable transition, backed the Paris Agreement and a 2038 coal phase-out, and passed a 54 billion euro climate package in 2019.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "trad": {
+      "text": "Merkel shifted the socially conservative CDU toward the center through expanded childcare, ending military conscription, and allowing a free vote on same-sex marriage, while retaining traditional Christian Democratic language on cultural integration and values.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "radical": {
+      "text": "Merkel defined her chancellorship by cautious, incremental pragmatism and 'Mass und Mitte' (moderation and the center), avoiding ideological ruptures in favor of coalition compromise and institutional continuity across four terms.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "demo": {
+      "text": "Merkel entered politics through East Germany's 1989-90 democracy movement and governed strictly within Germany's parliamentary coalition system and EU institutions for sixteen years, earning international praise as a defender of the liberal democratic West.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    "corp": {
+      "text": "Merkel maintained close alignment with Germany's export industry and banking sector—backing emergency bank bailouts in 2008, prioritizing commercial access in China and Russia, and pressing eurozone debtor states for fiscal consolidation and privatizations.",
+      "source": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    }
+  },
+  "blair": {
+    "redist": {
+      "text": "Blair kept direct taxes low while raising indirect taxes, and his government increased spending on the NHS and other public services. Poverty fell during his premiership, while inequality stalled under policies such as tax credits.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "reg": {
+      "text": "Blair pursued market-friendly Third Way governance by granting operational independence to the Bank of England and introducing market-based reforms in health and education, while pairing light-touch economic oversight with targeted regulators such as the Office of Rail Regulation.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "owner": {
+      "text": "Blair led the Labour Party to rewrite Clause IV to drop its commitment to common ownership, left Conservative railway privatizations intact, and expanded private-sector participation in public services through Private Finance Initiatives.",
+      "source": "https://en.wikipedia.org/wiki/New_Labour"
+    },
+    "welfare": {
+      "text": "Blair doubled real-terms NHS spending and introduced tax credits and the welfare-to-work New Deal to expand opportunity and reduce poverty, while attaching work conditions to some benefits and introducing university tuition fees.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "labor": {
+      "text": "Blair introduced Britain's National Minimum Wage and new workplace protections, yet retained Margaret Thatcher's trade-union restrictions and loosened Labour's historic institutional ties to organized labor.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "protect": {
+      "text": "Blair embraced economic globalization, free trade, and deeper participation in the European single market as central pillars of New Labour's Third Way economic strategy.",
+      "source": "https://en.wikipedia.org/wiki/New_Labour"
+    },
+    "immig": {
+      "text": "Blair abolished the 'primary purpose' rule for foreign spouses in 1997 and presided over substantially higher immigration to fill labor and skills shortages during Britain's economic expansion.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "lgbt": {
+      "text": "Blair enacted landmark LGBTQ reforms including the Civil Partnership Act 2004, the Gender Recognition Act 2004, repealing Section 28, equalizing the age of consent, lifting the military ban, and granting adoption rights to same-sex couples.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "police": {
+      "text": "Blair expanded police powers by increasing arrestable offences, introducing compulsory DNA recording and dispersal orders, and backing tough anti-terrorism and law-and-order legislation.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "hawk": {
+      "text": "Blair ordered British forces into combat five times in six years—more than any modern British prime minister—including Iraq in 1998 and the 2003 invasion, Kosovo, Sierra Leone, and Afghanistan, championing liberal military interventionism alongside the United States.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "multi": {
+      "text": "Blair supported close engagement with the European Union and NATO, later opposed Brexit and served as Middle East envoy for the Quartet (UN, EU, US, and Russia), though critics faulted his decision to join the 2003 Iraq invasion without explicit second UN authorization.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "nation": {
+      "text": "Blair advocated deeper European integration, internationalist cooperation, and strong transatlantic alliances, later founding the Tony Blair Institute to promote global outlooks and opposing Britain's exit from the EU.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "civlib": {
+      "text": "Blair promoted expansive anti-terrorism legislation—including extended pre-charge detention proposals defeated in the Commons in 2005—alongside national identity cards, compulsory DNA recording, and broader policing powers.",
+      "source": "https://en.wikipedia.org/wiki/Premiership_of_Tony_Blair"
+    },
+    "central": {
+      "text": "Blair implemented major constitutional devolution creating the Scottish Parliament, the National Assembly for Wales, the Northern Ireland Assembly, and the directly elected Mayor of London.",
+      "source": "https://en.wikipedia.org/wiki/Premiership_of_Tony_Blair"
+    },
+    "popul": {
+      "text": "Blair governed as an archetypal centrist establishment modernizer focused on occupying the political center ground and working through mainstream institutions, later strongly opposing both Brexit and Jeremy Corbyn's populist-left Labour leadership.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "trad": {
+      "text": "Blair campaigned on constitutional and social modernization—removing most hereditary peers from the House of Lords, enacting the Human Rights Act, and advancing LGBTQ equality—breaking with both Conservative traditionalism and Old Labour orthodoxy.",
+      "source": "https://en.wikipedia.org/wiki/Premiership_of_Tony_Blair"
+    },
+    "radical": {
+      "text": "Blair promised to govern from the 'radical centre' through pragmatic Third Way reforms within existing parliamentary and market institutions, rejecting socialist transformation and warning against Jeremy Corbyn's leftward shift.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    },
+    "demo": {
+      "text": "Blair led Labour to three consecutive parliamentary majorities and enacted the Human Rights Act, Freedom of Information Act, and devolved assemblies, though critics faulted his centralized 'presidential' cabinet style and handling of Iraq War intelligence.",
+      "source": "https://en.wikipedia.org/wiki/Premiership_of_Tony_Blair"
+    },
+    "corp": {
+      "text": "Blair cultivated close ties with business leaders and media proprietors such as Rupert Murdoch, expanded private-sector roles in public services, and after leaving office served as a senior adviser to JPMorgan Chase and global corporate boards.",
+      "source": "https://en.wikipedia.org/wiki/Tony_Blair"
+    }
+  }
+}

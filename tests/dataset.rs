@@ -306,6 +306,7 @@ fn load_notes(first: Value, second: Value) -> Result<StanceNotes, String> {
             policies: "{}",
             people_us_1: &a,
             people_us_2: "{}",
+            people_new: "{}",
             people_intl: &b,
             electorate: "{}",
         },
