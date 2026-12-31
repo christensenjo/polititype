@@ -1573,5 +1573,349 @@
       "source": "https://labour.org.uk/change/break-down-barriers-to-opportunity/",
       "inferred": true
     }
+  },
+  "communist": {
+    "redist": {
+      "text": "Communists seek not merely to tax the rich but to abolish the class distinction between owners and workers. Wealth would be distributed according to the principle 'from each according to ability, to each according to need.'",
+      "source": "https://en.wikipedia.org/wiki/From_each_according_to_his_ability,_to_each_according_to_his_needs"
+    },
+    "reg": {
+      "text": "Market regulation is pushed to its limit through central planning, where the state or collective sets production, prices and wages. Markets are seen as inherently exploitative and anarchic.",
+      "source": "https://en.wikipedia.org/wiki/Planned_economy"
+    },
+    "owner": {
+      "text": "Common ownership of the means of production is the defining aim: factories, land and resources held collectively rather than privately. Historical communist states nationalized industry and collectivized agriculture.",
+      "source": "https://en.wikipedia.org/wiki/Communism"
+    },
+    "welfare": {
+      "text": "Communism promises universal provision of housing, healthcare, education and employment as social rights. Soviet-bloc states guaranteed jobs and basic services, though quality and availability often fell short.",
+      "source": "https://en.wikipedia.org/wiki/Communist_state"
+    },
+    "labor": {
+      "text": "The working class is cast as the agent of history, and communists organize through unions and strikes in capitalist societies. In communist states, however, independent unions were typically suppressed, as with Poland's Solidarity.",
+      "source": "https://en.wikipedia.org/wiki/Solidarity_(Polish_trade_union)",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Communist economies were largely closed, trading within blocs like Comecon and relying on state monopolies over foreign trade. In capitalist countries, communists oppose free-trade deals as instruments of global capital.",
+      "source": "https://en.wikipedia.org/wiki/Comecon",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Communists generally stress international working-class unity and oppose anti-immigrant politics. Historical communist states, however, tightly controlled movement and emigration, so the record is mixed.",
+      "source": "https://en.wikipedia.org/wiki/Eastern_Bloc_emigration_and_defection",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "The record is divided. The early Soviet Union decriminalized homosexuality, but Stalin recriminalized it and many communist states repressed gay people, while modern Western communists generally support LGBTQ rights.",
+      "source": "https://en.wikipedia.org/wiki/Communism_and_LGBTQ_rights"
+    },
+    "race": {
+      "text": "Communists have long framed racism as a tool capitalism uses to divide workers, and the US Communist Party was active in civil-rights struggles such as the Scottsboro defense. Race is usually analyzed as secondary to class.",
+      "source": "https://en.wikipedia.org/wiki/Communist_Party_USA"
+    },
+    "relig": {
+      "text": "Marxism treats religion as 'the opium of the people,' and communist states promoted state atheism, often closing churches and persecuting clergy. Strict secularism is the norm.",
+      "source": "https://en.wikipedia.org/wiki/Marxism_and_religion"
+    },
+    "guns": {
+      "text": "Positions on guns are mixed. Marx urged workers to resist disarmament, yet communist states tightly restricted private firearms and maintained a state monopoly on force.",
+      "source": "https://www.marxists.org/archive/marx/works/1847/communist-league/1850-ad1.htm",
+      "inferred": true
+    },
+    "police": {
+      "text": "Communists in capitalist societies criticize police as defenders of property, but communist states built extensive security forces. The stance on policing depends on who holds power.",
+      "source": "https://en.wikipedia.org/wiki/Communist_state",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Communists typically oppose 'imperialist' wars by capitalist powers and support anti-colonial movements. Communist states themselves, though, used force abroad, as in Hungary in 1956 and Afghanistan in 1979.",
+      "source": "https://en.wikipedia.org/wiki/Anti-imperialism",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Western-led institutions like NATO and the IMF are seen as instruments of capitalist imperialism. Communists prefer alternative blocs or proletarian internationalism, though the Soviet Union did participate in the UN.",
+      "source": "https://en.wikipedia.org/wiki/Proletarian_internationalism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Classical communism is internationalist, holding that 'workers have no country.' In practice, many communist movements, from Vietnam to China, fused socialism with national liberation and patriotism.",
+      "source": "https://en.wikipedia.org/wiki/Proletarian_internationalism"
+    },
+    "civlib": {
+      "text": "The dictatorship of the proletariat justified curbs on 'bourgeois' rights, and communist states relied on surveillance, censorship and secret police. Western communists often defend civil liberties when targeted, as during McCarthyism.",
+      "source": "https://en.wikipedia.org/wiki/Human_rights_in_the_Soviet_Union"
+    },
+    "central": {
+      "text": "Central planning and a powerful central state are hallmarks of communist governance, embodied in the Soviet Gosplan and five-year plans. Decentralization is seen as a threat to coordinated economic development.",
+      "source": "https://en.wikipedia.org/wiki/Gosplan"
+    },
+    "popul": {
+      "text": "Communism frames society as a struggle between the working masses and a capitalist ruling class. Existing parties, media and elites in capitalist societies are viewed as serving the bourgeoisie.",
+      "source": "https://en.wikipedia.org/wiki/The_Communist_Manifesto",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Communists historically sought to overturn traditional institutions, promoting women's employment, secular education and divorce rights. Some communist states later embraced conservative family policies, softening the break.",
+      "source": "https://en.wikipedia.org/wiki/Women_in_the_Soviet_Union"
+    },
+    "radical": {
+      "text": "Revolution is the defining method: capitalism is to be overthrown, not reformed, through the seizure of power by the working class. The Russian, Chinese and Cuban revolutions serve as historical models.",
+      "source": "https://en.wikipedia.org/wiki/Communism"
+    },
+    "demo": {
+      "text": "Communist states were one-party regimes that banned opposition parties and free elections, justified as the vanguard's leadership of the working class. Liberal-democratic pluralism is dismissed as 'bourgeois democracy.'",
+      "source": "https://en.wikipedia.org/wiki/Communist_state"
+    },
+    "corp": {
+      "text": "Big corporations represent capitalism at its most concentrated, and communists seek to expropriate and collectivize them. Hostility to corporate power is foundational.",
+      "source": "https://en.wikipedia.org/wiki/Communism",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Communist states censored the press and punished dissent to protect the revolution. Free-speech maximalism is seen as a liberal ideal that shields reactionary propaganda.",
+      "source": "https://en.wikipedia.org/wiki/Censorship_in_the_Soviet_Union"
+    },
+    "expert": {
+      "text": "Communists distrust mainstream Western media, economists and institutions as ideological arms of capital. They do, however, claim a 'scientific socialism' and value technical expertise under party direction.",
+      "source": "https://en.wikipedia.org/wiki/Scientific_socialism",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Official communist doctrine rejects ethnic definitions of the nation in favor of class solidarity. The Soviet Union nevertheless organized republics along ethnic lines and at times deported entire nationalities, complicating the record.",
+      "source": "https://en.wikipedia.org/wiki/Population_transfer_in_the_Soviet_Union"
+    }
+  },
+  "ml": {
+    "redist": {
+      "text": "Marxist-Leninists aim to eliminate the capitalist class entirely, redistributing wealth through expropriation and state allocation rather than taxation. The Soviet model guaranteed employment and flattened private wealth.",
+      "source": "https://en.wikipedia.org/wiki/Marxism%E2%80%93Leninism"
+    },
+    "reg": {
+      "text": "Economic life is directed by the state through central planning, as with Soviet five-year plans. Where markets are tolerated, as in post-Deng China, they operate under tight party control.",
+      "source": "https://en.wikipedia.org/wiki/Marxism%E2%80%93Leninism"
+    },
+    "owner": {
+      "text": "State ownership of industry, land and finance is the defining economic program, carried out through nationalization and collectivization. Private enterprise is treated as a remnant of capitalism to be subordinated or eliminated.",
+      "source": "https://en.wikipedia.org/wiki/Marxism%E2%80%93Leninism"
+    },
+    "welfare": {
+      "text": "The model promises state-provided housing, healthcare, education, pensions and full employment as guarantees of socialism. Supporters point to Soviet and Cuban literacy and healthcare gains as evidence.",
+      "source": "https://en.wikipedia.org/wiki/Marxism%E2%80%93Leninism"
+    },
+    "labor": {
+      "text": "Workers are glorified as the ruling class in theory, but unions in Marxist-Leninist states are arms of the party rather than independent bargaining bodies. Strikes and independent unions were typically banned.",
+      "source": "https://en.wikipedia.org/wiki/Trade_unions_in_the_Soviet_Union"
+    },
+    "protect": {
+      "text": "Marxist-Leninist economies favored self-sufficiency and state monopolies over foreign trade, trading mostly within allied blocs. Western free-trade regimes are criticized as tools of imperialism.",
+      "source": "https://en.wikipedia.org/wiki/Comecon",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Immigration is a low priority. Some Western tankies oppose border enforcement as anti-worker, while the states they admire tightly controlled both emigration and immigration.",
+      "source": "https://en.wikipedia.org/wiki/Eastern_Bloc_emigration_and_defection",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Many Marxist-Leninist states repressed homosexuality and promoted traditional gender roles in the name of social order, and some contemporary adherents echo this 'anti-decadence' line. Western members are more divided.",
+      "source": "https://en.wikipedia.org/wiki/Communism_and_LGBTQ_rights"
+    },
+    "abort": {
+      "text": "The record varies widely. The Soviet Union was the first state to legalize abortion in 1920, Stalin banned it in 1936, and Ceausescu's Romania prohibited it to raise birth rates, while China mandated it under the one-child policy.",
+      "source": "https://en.wikipedia.org/wiki/Abortion_in_Russia",
+      "inferred": true
+    },
+    "race": {
+      "text": "Adherents denounce Western racism and colonialism and cite Soviet support for anti-colonial movements. They tend to analyze race through anti-imperialism and class rather than contemporary race-conscious remedies.",
+      "source": "https://en.wikipedia.org/wiki/Anti-imperialism",
+      "inferred": true
+    },
+    "relig": {
+      "text": "State atheism is standard, with religious institutions closed, controlled or persecuted, as in the Soviet anti-religious campaigns and Albania's 1967 ban on religion. Faith is seen as a rival to party authority.",
+      "source": "https://en.wikipedia.org/wiki/State_atheism"
+    },
+    "guns": {
+      "text": "Gun ownership is not a defining issue. Marxist-Leninist states restricted private arms, while some Western adherents defend an armed working class.",
+      "source": "https://en.wikipedia.org/wiki/Marxism%E2%80%93Leninism",
+      "inferred": true
+    },
+    "police": {
+      "text": "A strong security apparatus is defended as necessary to protect the revolution from counterrevolution and sabotage. Western adherents criticize capitalist policing while defending institutions like the Soviet NKVD and KGB.",
+      "source": "https://en.wikipedia.org/wiki/KGB"
+    },
+    "hawk": {
+      "text": "Adherents oppose US and NATO military action as imperialism, but often defend force used by states they support, such as Soviet tanks in Hungary in 1956 or Russia's invasion of Ukraine. Opposition to war is selective.",
+      "source": "https://en.wikipedia.org/wiki/Tankie"
+    },
+    "multi": {
+      "text": "NATO, the EU and Western-led institutions are treated as instruments of US hegemony, and adherents favor a 'multipolar' world led by countries such as China and Russia. The Western-led liberal order is rejected.",
+      "source": "https://en.wikipedia.org/wiki/Tankie",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Proletarian internationalism coexists with strong state patriotism, as in Stalin's 'socialism in one country' and Chinese national rejuvenation. The result is a mixed relationship to nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Socialism_in_one_country"
+    },
+    "civlib": {
+      "text": "Civil liberties are subordinated to the security of the socialist state, with mass surveillance, secret police and political prisons used against dissent. Purges and the gulag are often minimized or justified by defenders.",
+      "source": "https://en.wikipedia.org/wiki/Human_rights_in_the_Soviet_Union"
+    },
+    "central": {
+      "text": "Democratic centralism concentrates authority in a single party leadership, and the economy is run from the center. Regional autonomy exists largely on paper.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_centralism"
+    },
+    "popul": {
+      "text": "Western capitalist elites, media and parties are attacked as a ruling class, but the movement places great trust in its own vanguard party. Its anti-establishment stance is directed at the Western status quo.",
+      "source": "https://en.wikipedia.org/wiki/Vanguardism",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Climate is a secondary concern. Soviet-style industrialization was heavily polluting, and adherents often defend China's coal growth while also crediting its leadership in solar and electric vehicles.",
+      "source": "https://en.wikipedia.org/wiki/Environmental_issues_in_Russia",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Marxist-Leninists reject religious and aristocratic tradition, yet the states they admire often enforced conservative family norms and moral discipline. The result is a mix of revolutionary and socially conservative attitudes.",
+      "source": "https://en.wikipedia.org/wiki/Marxism%E2%80%93Leninism",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Capitalism is to be overthrown by a revolutionary vanguard party, following the Bolshevik Revolution of 1917. Reformism is dismissed as 'revisionism.'",
+      "source": "https://en.wikipedia.org/wiki/Vanguardism"
+    },
+    "demo": {
+      "text": "One-party rule by the vanguard is a defining feature, with competitive elections, opposition parties and independent courts rejected as bourgeois. Adherents defend regimes such as the USSR, the People's Republic of China and North Korea.",
+      "source": "https://en.wikipedia.org/wiki/Marxism%E2%80%93Leninism"
+    },
+    "corp": {
+      "text": "Private corporations are seen as engines of exploitation and imperialism to be nationalized. Adherents still sometimes defend state-backed giants in countries like China.",
+      "source": "https://en.wikipedia.org/wiki/Socialist_market_economy",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Censorship of 'counterrevolutionary' or 'imperialist' speech is defended as protecting the socialist state. Soviet and Chinese press controls are treated as legitimate.",
+      "source": "https://en.wikipedia.org/wiki/Censorship_in_the_Soviet_Union"
+    },
+    "expert": {
+      "text": "Western media, NGOs and academic experts are dismissed as imperialist propaganda, especially on human rights in China or Russia. Adherents tend to trust state media of allied governments instead.",
+      "source": "https://en.wikipedia.org/wiki/Tankie",
+      "inferred": true
+    }
+  },
+  "anarchist": {
+    "redist": {
+      "text": "Left-anarchists favor sharing wealth through mutual aid and common ownership rather than state taxation. They want an egalitarian distribution, but distrust a tax-and-transfer system run by a centralized state.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-communism"
+    },
+    "reg": {
+      "text": "Positions on regulation are mixed. Anarchists oppose capitalist markets but also reject state regulators, preferring self-management by workers and communities over rules imposed from above.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Many anarchists favor collective or communal ownership organized through federations and cooperatives, as in revolutionary Catalonia in 1936. They reject state ownership as just another form of hierarchy.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_Catalonia"
+    },
+    "welfare": {
+      "text": "Mutual aid networks, community kitchens and free clinics are preferred over state bureaucracy. Anarchists may defend existing benefits against cuts, but see the welfare state as a paternalistic substitute for solidarity.",
+      "source": "https://en.wikipedia.org/wiki/Mutual_aid_(organization_theory)"
+    },
+    "labor": {
+      "text": "The anarcho-syndicalist tradition, from Spain's CNT to the IWW, sees direct worker organizing and strikes as the path to liberation. Many anarchists distrust bureaucratic union leadership, favoring rank-and-file militancy.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-syndicalism"
+    },
+    "protect": {
+      "text": "Anarchists oppose national tariffs and borders as tools of state power, while also opposing corporate globalization, as seen at the 1999 Seattle WTO protests. Neither conventional free trade nor protectionism fits well.",
+      "source": "https://en.wikipedia.org/wiki/1999_Seattle_WTO_protests",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Abolishing borders is a defining commitment, captured in the slogan 'No Borders, No Nations.' Anarchists organize against deportations and detention and support migrant solidarity networks.",
+      "source": "https://en.wikipedia.org/wiki/No_Border_network"
+    },
+    "lgbt": {
+      "text": "Anarchists strongly champion queer and trans liberation, often going beyond legal equality to challenge marriage and the gender binary itself. Hierarchies of gender and sexuality are rejected like any other.",
+      "source": "https://en.wikipedia.org/wiki/Queer_anarchism"
+    },
+    "abort": {
+      "text": "Bodily autonomy is treated as absolute, so anarchists support unrestricted abortion access and sometimes organize informal networks to provide it outside the state. Feminist anarchists like Emma Goldman championed reproductive freedom early on.",
+      "source": "https://en.wikipedia.org/wiki/Emma_Goldman"
+    },
+    "race": {
+      "text": "Anarchists view white supremacy as a core hierarchy to dismantle and support Black liberation, Indigenous sovereignty and anti-fascist organizing. They favor community-led remedies over state-administered ones.",
+      "source": "https://en.wikipedia.org/wiki/Black_anarchism"
+    },
+    "relig": {
+      "text": "The slogan 'No Gods, No Masters' reflects strong opposition to organized religious authority, which anarchists see as hierarchy. Some Christian anarchists, inspired by Tolstoy, are an exception.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism_and_religion"
+    },
+    "guns": {
+      "text": "Many anarchists defend community armed self-defense against police and fascists, distrusting any state monopoly on force. Others are pacifist, so the support for gun rights is moderate.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism_and_violence"
+    },
+    "police": {
+      "text": "Police and prison abolition is a central demand, with community accountability and transformative justice proposed instead. Policing is seen as the state's front-line instrument for protecting property and hierarchy.",
+      "source": "https://en.wikipedia.org/wiki/Police_abolition_movement"
+    },
+    "hawk": {
+      "text": "Anarchists oppose war as the ultimate exercise of state power, as reflected in opposition to WWI conscription. They reject military interventions and national militaries entirely.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism"
+    },
+    "multi": {
+      "text": "International institutions like NATO, the UN and the IMF are seen as alliances of states and capital. Anarchists prefer grassroots international solidarity among peoples.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Nationalism is rejected as a myth that binds workers to their rulers and divides humanity. Anarchists identify as internationalist and cosmopolitan, opposing national identity as a basis for politics.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism_and_nationalism"
+    },
+    "civlib": {
+      "text": "Limiting, and ultimately abolishing, state power over individuals is the core of anarchism. Surveillance, policing, censorship and conscription are all opposed.",
+      "source": "https://plato.stanford.edu/entries/anarchism/"
+    },
+    "central": {
+      "text": "Radical decentralization defines the vision: power held by communes, councils and voluntary federations, as in Rojava or the Zapatista communities. Central government is rejected outright.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Bookchin"
+    },
+    "popul": {
+      "text": "Anarchists reject all ruling elites, parties and politicians, framing politics as ordinary people against concentrated power. Many refuse to vote or participate in electoral politics.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism"
+    },
+    "climate": {
+      "text": "Green anarchism and social ecology, associated with Murray Bookchin, link ecological destruction to hierarchy and capitalism. Climate action is favored but through direct action and local resilience rather than state policy.",
+      "source": "https://en.wikipedia.org/wiki/Green_anarchism"
+    },
+    "trad": {
+      "text": "Traditional authority in family, religion and gender is viewed as hierarchical and is openly challenged. Anarchists favor experimentation with new forms of community and relationship.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism_and_issues_related_to_love_and_sex"
+    },
+    "radical": {
+      "text": "Anarchism seeks to dismantle the state and capitalism entirely, through revolution or by building alternative institutions within the shell of the old. Reformism is generally rejected as legitimizing the state.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism"
+    },
+    "demo": {
+      "text": "Anarchists support direct, participatory democracy and pluralism, but reject representative government and the state that underpins elections. Their commitment is to democracy without hierarchy rather than the liberal-democratic system itself.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism"
+    },
+    "corp": {
+      "text": "Corporations are seen as private tyrannies, and anarchists target them through boycotts, protest and direct action. Abolishing capitalist ownership is central to left-anarchism.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism"
+    },
+    "speech": {
+      "text": "Anarchists oppose state censorship and have historically championed free expression. Many also support 'no-platforming' fascists, so the free-speech commitment is limited by anti-fascism.",
+      "source": "https://en.wikipedia.org/wiki/Deplatforming",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Anarchists distrust credentialed authorities, technocrats and mainstream media as part of the hierarchy they oppose. Knowledge is valued, but expert authority over others is rejected.",
+      "source": "https://plato.stanford.edu/entries/anarchism/",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Ethnic and religious definitions of nationhood are rejected as hierarchical and exclusionary. Anarchists oppose nation-states altogether and organize against ethnonationalist movements.",
+      "source": "https://en.wikipedia.org/wiki/Anarchism_and_nationalism"
+    }
   }
 }
