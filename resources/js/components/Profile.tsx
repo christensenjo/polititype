@@ -27,17 +27,6 @@ export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: 
   const top = ranked.slice(0, 8);
   const bottom = ranked.slice(-3).reverse();
   const link = vocabLinker(useVocabNav(), e.id);
-  // The axis open in Stance profile, for this entry only: picking another entry returns to the full list.
-  const [axis, setAxis] = useState<{ id: string; i: number } | null>(null);
-  const focused = axis?.id === e.id ? axis.i : null;
-  const backTo = useRef<number | null>(null);
-  const chartRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    // Back from an axis: return keyboard focus to the row that opened it.
-    if (focused !== null || backTo.current === null) return;
-    chartRef.current?.querySelector<HTMLElement>(`[data-axis="${backTo.current}"]`)?.focus();
-    backTo.current = null;
-  }, [focused]);
   return (
     <div className="profile">
       <div className="entity-head">
@@ -78,17 +67,42 @@ export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: 
       <Meta>Furthest: {bottom.map((b) => `${b.a.label} (${Math.round(b.s * 100)}%)`).join(', ')}</Meta>
       <Meta>Affinity measures how much two stance profiles overlap. It is not a label or membership claim. “Core” counts how many of that ideology’s defining tenets this entry shares. Hover a row to see which ones it misses.</Meta>
 
+      <Stance key={e.id} e={e} />
+    </div>
+  );
+}
+
+/**
+ * Stance profile for `e`. Clicking a row opens a focused view of that axis in place of the list. Keyed by `e.id` in
+ * Profile, so selecting another entry returns to the list.
+ */
+function Stance({ e }: { e: Entity }) {
+  const { dimensions } = useDataset();
+  const [focused, setFocused] = useState<number | null>(null);
+  const lastFocus = useRef<number | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+
+  // Move focus into the axis view on open, and back to the row it came from on return.
+  useEffect(() => {
+    const el = focused !== null
+      ? root.current?.querySelector<HTMLElement>('[data-axis-back]')
+      : lastFocus.current !== null ? root.current?.querySelector<HTMLElement>(`[data-axis="${lastFocus.current}"]`) : null;
+    el?.focus();
+  }, [focused]);
+
+  const open = (i: number) => { lastFocus.current = i; setFocused(i); };
+
+  return (
+    <div ref={root}>
       <div className="sec-head sec-head--start">
         <SectionLabel>Stance profile</SectionLabel>
         <Hint toggleable tip={<>Each row is one stance axis, scored from −2 to +2 between two poles. Larger ringed dots are defining tenets. The poles are not “left” and “right” in the partisan sense. Select a row to see what its poles mean.</>}>
           <Button variant="ghost" size="sm" icon="info" label="About the stance profile" className="sec-info" />
         </Hint>
       </div>
-      <div ref={chartRef}>
-        {focused === null
-          ? <ProfileChart a={e} onPick={(i) => setAxis({ id: e.id, i })} />
-          : <AxisFocus e={e} d={dimensions[focused]} i={focused} onBack={() => { backTo.current = focused; setAxis(null); }} />}
-      </div>
+      {focused === null
+        ? <ProfileChart a={e} onPick={open} />
+        : <AxisFocus e={e} d={dimensions[focused]} i={focused} onBack={() => setFocused(null)} />}
     </div>
   );
 }
@@ -182,8 +196,9 @@ function AxisFocus({ e, d, i, onBack }: { e: Entity; d: Dimension; i: number; on
       ? `Polititype’s editorial estimate places ${e.label} at ${fmtScore(v)} on ${d.label}: ${strength} toward “${toward}” and away from “${away}”.`
       : `Polititype’s editorial estimate places ${e.label} at 0 on ${d.label}, midway between “${d.neg}” and “${d.pos}”.`;
   return (
-    <div className="axis-focus">
-      <Button variant="ghost" size="sm" icon="chevron-left" onClick={onBack} autoFocus>All stances</Button>
+    <div className="axis-focus" role="group" aria-label={`${e.label} on ${d.label}`}
+      onKeyDown={(ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); onBack(); } }}>
+      <Button variant="ghost" size="sm" icon="chevron-left" data-axis-back onClick={onBack}>Back to all stances</Button>
       <div className="af-head">
         <div className="pc-group">{d.group}</div>
         <h3 className="af-title">{d.label}</h3>
