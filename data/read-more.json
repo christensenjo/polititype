@@ -1128,6 +1128,10 @@
     "studentdebt": {
       "url": "https://en.wikipedia.org/wiki/Student_loans_in_the_United_States#Reform_proposals",
       "label": "Student loans in the United States (Reform proposals)"
+    },
+    "gacban": {
+      "url": "https://en.wikipedia.org/wiki/Transgender_health_care#United_States",
+      "label": "Transgender health care (United States)"
     }
   }
 }
