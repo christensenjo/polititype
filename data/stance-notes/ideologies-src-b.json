@@ -2192,5 +2192,259 @@
       "text": "Fascism usually defines the nation by ethnicity and ancestry, most extremely in Nazi racial ideology. Italian fascism was initially less racial but adopted antisemitic race laws in 1938.",
       "source": "https://en.wikipedia.org/wiki/Italian_racial_laws"
     }
+  },
+  "woke": {
+    "immig": {
+      "text": "Woke politics tends to favor expansive immigration and protections for undocumented people, framing border enforcement and deportations through the lens of racial justice. Calls to abolish ICE emerged from this milieu.",
+      "source": "https://en.wikipedia.org/wiki/Abolish_ICE",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Expansive LGBTQ and trans rights are central: woke progressivism emphasizes gender self-identification, pronoun use, and access to gender-affirming care. Critics and supporters alike see trans inclusion as a defining issue.",
+      "source": "https://en.wikipedia.org/wiki/Woke"
+    },
+    "abort": {
+      "text": "Woke progressivism supports abortion access, often framing it in terms of reproductive justice for marginalized women and using inclusive language like “pregnant people.”",
+      "source": "https://en.wikipedia.org/wiki/Reproductive_justice",
+      "inferred": true
+    },
+    "race": {
+      "text": "Systemic racism is the foundational frame, drawing on critical race theory and works like Ibram X. Kendi’s How to Be an Antiracist. Race-conscious remedies such as DEI programs and reparations follow from it.",
+      "source": "https://en.wikipedia.org/wiki/Woke"
+    },
+    "relig": {
+      "text": "Woke progressivism tends to favor secular public life and is wary of religious influence on law, especially regarding LGBTQ rights and abortion. Some religious progressives share its goals, softening the stance.",
+      "source": "https://en.wikipedia.org/wiki/Woke",
+      "inferred": true
+    },
+    "police": {
+      "text": "Woke politics tends to see policing as a site of systemic racism, supporting reforms and, in some quarters, calls to defund the police after George Floyd’s 2020 murder.",
+      "source": "https://en.wikipedia.org/wiki/Defund_the_police",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Woke politics is wary of nationalism, often emphasizing historical injustices like slavery and colonialism, as in the 1619 Project. It favors a more critical, universalist view of national identity.",
+      "source": "https://en.wikipedia.org/wiki/The_1619_Project",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Woke progressivism generally supports climate action, often framing it as environmental justice for communities of color disproportionately harmed by pollution.",
+      "source": "https://en.wikipedia.org/wiki/Environmental_justice",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Questioning traditional norms is a defining trait: woke progressivism challenges inherited ideas about gender, family, race and language as structures of oppression.",
+      "source": "https://en.wikipedia.org/wiki/Woke"
+    },
+    "radical": {
+      "text": "Woke politics seeks deep cultural transformation of institutions, language and norms, rather than only incremental policy change, though it often works within existing institutions like universities and corporations.",
+      "source": "https://en.wikipedia.org/wiki/Woke",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Woke progressivism accepts speech norms and content moderation to protect marginalized groups from harm. Critics describe resulting firings and deplatformings as cancel culture.",
+      "source": "https://en.wikipedia.org/wiki/Woke"
+    },
+    "expert": {
+      "text": "Woke progressivism tends to trust academic, medical and public-health institutions, which have often adopted its frameworks, while also critiquing bias within them.",
+      "source": "https://en.wikipedia.org/wiki/Woke",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Woke progressivism rejects ethnic or racial definitions of the nation, embracing a pluralist, multicultural vision of belonging.",
+      "source": "https://en.wikipedia.org/wiki/Woke",
+      "inferred": true
+    }
+  },
+  "antiwoke": {
+    "immig": {
+      "text": "Anti-woke sentiment tends to align with more restrictive immigration, especially on the populist right, which frames open borders as a progressive elite cause. Free-speech liberals in the camp are less focused on the issue.",
+      "source": "https://en.wikipedia.org/wiki/Woke",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Opposition to gender ideology is a core front: anti-woke activists fight youth gender transition, trans participation in women’s sports and LGBTQ content in schools, as in Florida’s 2022 Parental Rights in Education law.",
+      "source": "https://en.wikipedia.org/wiki/Florida_Parental_Rights_in_Education_Act"
+    },
+    "race": {
+      "text": "Rejecting the systemic-racism frame is a defining tenet. Anti-woke campaigners like Christopher Rufo have fought critical race theory in schools and DEI programs, favoring colorblind policy.",
+      "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
+    },
+    "police": {
+      "text": "Anti-woke politics tends to oppose defund-the-police movements and progressive prosecutors, favoring a tougher approach to crime after the 2020 protests.",
+      "source": "https://en.wikipedia.org/wiki/Defund_the_police",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Anti-woke voices often defend patriotic narratives of national history against critiques like the 1619 Project, as with Trump’s 1776 Commission.",
+      "source": "https://en.wikipedia.org/wiki/1776_Commission"
+    },
+    "popul": {
+      "text": "Anti-woke politics often frames progressive values as imposed by elites in universities, corporations and media on ordinary people, giving it an anti-establishment edge.",
+      "source": "https://en.wikipedia.org/wiki/Woke",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Anti-woke sentiment generally defends traditional norms on gender and family against progressive change, though its liberal wing is more concerned with speech and merit than tradition.",
+      "source": "https://en.wikipedia.org/wiki/Woke",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Opposition to cancel culture and progressive speech norms is central. Anti-woke voices defend controversial speech and criticize campus codes, though some have also backed laws restricting classroom discussion of race and gender.",
+      "source": "https://en.wikipedia.org/wiki/Woke"
+    },
+    "expert": {
+      "text": "Anti-woke activists distrust universities, medical associations and media they see as captured by progressive ideology, though the liberal wing still values science and expertise.",
+      "source": "https://en.wikipedia.org/wiki/Woke",
+      "inferred": true
+    }
+  },
+  "antifa": {
+    "immig": {
+      "text": "Antifa activists generally support open borders and oppose deportations, often protesting at ICE facilities. They see immigration restriction as linked to far-right nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Antifa networks include LGBTQ and trans rights advocates and often pair trans-pride imagery with antifascist symbols while opposing far-right groups.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)"
+    },
+    "race": {
+      "text": "Antifa activists embrace a systemic-racism frame, seeing white supremacy as embedded in institutions and confronting white nationalist groups directly.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)"
+    },
+    "relig": {
+      "text": "Antifa milieus are largely secular and hostile to religious influence on politics, particularly Christian nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)",
+      "inferred": true
+    },
+    "police": {
+      "text": "Many antifa activists are anarchists or anti-capitalists who see police as protecting far-right groups and the state, and support abolishing or sharply shrinking policing.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)"
+    },
+    "nation": {
+      "text": "Antifa activists reject nationalism outright, viewing it as the root of fascism, and favor internationalist, anti-border politics.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Antifa activists reject mainstream political institutions, viewing liberal elites as complicit with fascism, and prefer direct action to electoral politics.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)"
+    },
+    "trad": {
+      "text": "Antifa activists challenge traditional norms on gender, family and hierarchy, which they associate with the far right.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Antifa activists, often anarchist or revolutionary socialist, favor direct action including confrontation and sometimes violence, rejecting incremental reform.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)"
+    },
+    "corp": {
+      "text": "Antifa activists are typically anti-capitalist, viewing corporations as part of the system that enables fascism, and sometimes target corporate property during protests.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)"
+    },
+    "expert": {
+      "text": "Antifa activists tend to distrust mainstream media, government and law-enforcement experts, relying on their own research to identify and expose far-right figures.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Antifa activists reject any ethnic or racial definition of nationhood, opposing white nationalism and championing a multiracial, borderless solidarity.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)"
+    }
+  },
+  "populist": {
+    "protect": {
+      "text": "Populists of both left and right tend to favor tariffs and skepticism of trade deals like NAFTA, framing globalization as a bargain struck by elites that shipped ordinary people’s jobs overseas. Support is common but varies with the economic program the style is attached to.",
+      "source": "https://en.wikipedia.org/wiki/Populism"
+    },
+    "popul": {
+      "text": "The core of populism is a moral split between a virtuous, ordinary people and a self-serving establishment of politicians, bureaucrats, donors and media. Leaders claim to speak directly for the people and cast existing parties and institutions as captured or corrupt.",
+      "source": "https://en.wikipedia.org/wiki/Populism"
+    },
+    "radical": {
+      "text": "Populists usually promise to shake up or “drain” a rigged system rather than tinker with it, though most work through elections rather than revolution. The appeal lies in sweeping change against entrenched interests, from Wall Street to Washington insiders.",
+      "source": "https://en.wikipedia.org/wiki/Populism",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Big business often appears among the elites populists attack, whether as Wall Street banks, Big Tech platforms or pharmaceutical companies. Right-wing variants may target “woke” corporations while staying friendly to small business, so the hostility is real but uneven.",
+      "source": "https://en.wikipedia.org/wiki/Populism"
+    },
+    "expert": {
+      "text": "Populism deeply distrusts credentialed authority, treating economists, public-health agencies, mainstream media and academic institutions as part of the elite that looks down on ordinary people. Common sense and lived experience are held up as more reliable than expert consensus.",
+      "source": "https://en.wikipedia.org/wiki/Populism"
+    }
+  },
+  "nationalist": {
+    "protect": {
+      "text": "Nationalists generally favor tariffs, industrial policy and domestic manufacturing as matters of national strength and self-sufficiency. Free-trade agreements are seen as surrendering economic sovereignty and hollowing out the industries a nation needs to stand on its own.",
+      "source": "https://en.wikipedia.org/wiki/Economic_nationalism"
+    },
+    "immig": {
+      "text": "Strong borders and lower immigration are a typical nationalist priority, justified as protecting national identity, social cohesion and the wages of citizens. Policies include border walls, stricter asylum rules, deportations and limits on overall numbers.",
+      "source": "https://en.wikipedia.org/wiki/Nationalism",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Supranational bodies such as the UN, EU, WTO and sometimes NATO are viewed with suspicion as constraints on national sovereignty. Nationalists prefer bilateral deals and freedom of action over binding commitments to international institutions or courts.",
+      "source": "https://en.wikipedia.org/wiki/Nationalism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "By definition, nationalists place the nation’s interests, identity and sovereignty above global or universal commitments. Whether the nation is understood through a shared civic creed or shared ancestry varies, but loyalty to it is the organizing principle.",
+      "source": "https://plato.stanford.edu/entries/nationalism/"
+    },
+    "trad": {
+      "text": "Nationalism tends to lean toward preserving inherited culture, language, holidays and customs as the substance of national identity. The tie is a lean rather than a rule, since some nationalisms have been secular and modernizing.",
+      "source": "https://en.wikipedia.org/wiki/Nationalism"
+    }
+  },
+  "globalist": {
+    "protect": {
+      "text": "Free trade sits at the heart of the pro-globalization outlook: lower tariffs, the WTO system and agreements like NAFTA or the TPP. The reasoning draws on comparative advantage, holding that open markets raise overall prosperity and lift poorer countries out of poverty.",
+      "source": "https://en.wikipedia.org/wiki/Globalism"
+    },
+    "immig": {
+      "text": "Pro-globalization thinking favors relatively open movement of people, viewing immigration as an economic engine and a natural part of an integrated world. Expansive visa programs, refugee resettlement and labor mobility, as in the EU’s free movement, are typical positions.",
+      "source": "https://en.wikipedia.org/wiki/Globalization",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Strong international institutions, including the UN, NATO, the IMF, World Bank and EU, are seen as essential for managing shared problems and keeping peace. Binding treaties and pooled sovereignty are treated as a feature rather than a threat.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_international_order"
+    },
+    "nation": {
+      "text": "A cosmopolitan, universalist outlook defines the position: people are seen as citizens of an interconnected world whose problems cross borders. National identity is treated as one loyalty among several rather than a supreme claim.",
+      "source": "https://plato.stanford.edu/entries/cosmopolitanism/"
+    },
+    "central": {
+      "text": "Coordinating policy at higher levels, national and supranational, is generally favored over localism, since trade rules, climate targets and financial regulation are thought to need common standards. It is a lean rather than a central concern.",
+      "source": "https://en.wikipedia.org/wiki/Globalism",
+      "inferred": true
+    },
+    "popul": {
+      "text": "The outlook is closely associated with established elites in government, finance, business and international bodies, and it trusts them to manage a complex world. Populist critics on left and right use the label precisely to attack that establishment.",
+      "source": "https://en.wikipedia.org/wiki/Globalism"
+    },
+    "climate": {
+      "text": "Climate change is typically framed as a global collective-action problem requiring agreements like the Paris accord and coordinated carbon reduction. Support is real but usually balanced against growth and trade priorities.",
+      "source": "https://en.wikipedia.org/wiki/Paris_Agreement",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Multinational corporations are generally seen as partners in global growth and investment rather than adversaries. Gatherings like the World Economic Forum in Davos symbolize the close ties between business and international policy elites.",
+      "source": "https://en.wikipedia.org/wiki/World_Economic_Forum"
+    },
+    "expert": {
+      "text": "Technocratic governance is central to this outlook, with trust placed in central banks, international agencies, scientific bodies and policy specialists. Complex global problems are thought to require expert management rather than popular passion.",
+      "source": "https://en.wikipedia.org/wiki/Technocracy",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Belonging is defined in open, civic and often post-national terms, rejecting any idea of the nation as a racial, ethnic or religious community. Diversity and mixing across borders are treated as normal and beneficial.",
+      "source": "https://en.wikipedia.org/wiki/Cosmopolitanism"
+    }
   }
 }
