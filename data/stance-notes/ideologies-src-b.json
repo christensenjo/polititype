@@ -889,5 +889,493 @@
       "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
       "inferred": true
     }
+  },
+  "teaparty": {
+    "redist": {
+      "text": "Cutting taxes and opposing redistribution were defining goals, embodied in the name “Taxed Enough Already.” Activists opposed the 2008 bailouts, the stimulus and new taxes in the Affordable Care Act, arguing that government spending was out of control.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement"
+    },
+    "reg": {
+      "text": "The Tea Party's Contract from America called for fewer barriers to energy production and a review of federal agencies to identify programs that exceeded constitutional limits.",
+      "source": "https://en.wikipedia.org/wiki/Contract_from_America"
+    },
+    "owner": {
+      "text": "Private property and free enterprise were treated as constitutional rights. The movement opposed government stakes in banks and automakers after the 2008 crisis as steps toward socialism.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Tea Party activists called for deep spending cuts, opposed Obamacare and pushed for entitlement reform, as in Paul Ryan's budget plans. Many older supporters nonetheless defended their own Medicare and Social Security benefits.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement"
+    },
+    "labor": {
+      "text": "The movement opposed public-sector unions and supported right-to-work laws, most visibly through Wisconsin's 2011 Act 10 under Scott Walker. Unions were seen as allies of big government and Democratic politicians.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement"
+    },
+    "protect": {
+      "text": "The movement's focus on lower taxes and smaller government gave it a free-market starting point, but trade was less central than domestic spending.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Many Tea Party supporters opposed amnesty and wanted stronger border enforcement, helping derail the 2013 Gang of Eight reform bill. Immigration was a secondary issue compared with spending and taxes.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement"
+    },
+    "lgbt": {
+      "text": "The movement largely avoided social issues, focusing on fiscal matters. Many supporters still held traditional views on marriage and gender, giving it a moderate conservative lean.",
+      "source": "https://www.pewresearch.org/religion/2011/02/23/tea-party-and-religion/"
+    },
+    "abort": {
+      "text": "Pew found that most Tea Party supporters wanted abortion to be illegal in all or most cases. The movement's organizing priorities were more often fiscal.",
+      "source": "https://www.pewresearch.org/religion/2011/02/23/tea-party-and-religion/"
+    },
+    "race": {
+      "text": "The movement firmly rejected race-conscious politics, emphasizing colorblind constitutionalism. Critics accused parts of it of racial resentment toward Obama, a charge supporters rejected as unfair.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Many Tea Party activists were religious conservatives, but the movement emphasized the Constitution and fiscal limits over faith. Religion was present but not central.",
+      "source": "https://www.pewresearch.org/religion/2011/02/23/tea-party-and-religion/"
+    },
+    "guns": {
+      "text": "Strong support for the Second Amendment was a staple, often linked to resisting federal overreach. Activists opposed Obama's gun-control push after the 2012 Sandy Hook shooting.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ted_Cruz",
+      "inferred": true
+    },
+    "police": {
+      "text": "Demands for stronger border enforcement point toward support for law enforcement, while distrust of federal power can limit that support.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Foreign policy split the movement. Some activists favored a strong military, while libertarian followers of Ron and Rand Paul pushed restraint, leaving no clear consensus.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement"
+    },
+    "multi": {
+      "text": "Tea Party activists tended to distrust the UN and international agreements, which they saw as threats to sovereignty. The UN's Agenda 21 sustainability plan became a common target of suspicion.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement"
+    },
+    "nation": {
+      "text": "Patriotism and constitutional nationalism were strong themes, with colonial-era symbols like the Gadsden flag. The focus was on restoring founding principles rather than ethnic nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement"
+    },
+    "civlib": {
+      "text": "The movement emphasized limiting federal power over individuals, opposing the Obamacare mandate and, in its libertarian wing, NSA surveillance. Some supporters still backed post-9/11 security measures, keeping this a lean.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement",
+      "inferred": true
+    },
+    "central": {
+      "text": "Returning power to the states is a defining principle, with activists invoking the Tenth Amendment and opposing federal programs like Obamacare and Common Core. They argued that centralized power violated the Constitution's design.",
+      "source": "https://en.wikipedia.org/wiki/Contract_from_America"
+    },
+    "popul": {
+      "text": "The movement was a grassroots revolt against both Democratic and Republican establishments, challenging GOP incumbents in primaries. Its activists cast themselves as ordinary citizens against a corrupt Washington.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement"
+    },
+    "climate": {
+      "text": "The Contract from America called for stopping cap-and-trade plans and opening more domestic energy reserves to exploration.",
+      "source": "https://en.wikipedia.org/wiki/Contract_from_America"
+    },
+    "trad": {
+      "text": "Traditional values were present among most supporters, but the movement deliberately focused on fiscal and constitutional issues. Its traditionalism was a background lean rather than a core message.",
+      "source": "https://www.pewresearch.org/religion/2011/02/23/tea-party-and-religion/"
+    },
+    "radical": {
+      "text": "The Tea Party sought sweeping cuts and a dramatic restoration of constitutional limits, pushing brinkmanship like the 2011 debt-ceiling standoff and the 2013 government shutdown. It worked through elections and primaries rather than revolution.",
+      "source": "https://en.wikipedia.org/wiki/Contract_from_America",
+      "inferred": true
+    },
+    "demo": {
+      "text": "The movement operated through elections, primaries and peaceful protest, and appealed to constitutional checks and balances. Its hostility to compromise and willingness to use shutdowns strained norms, leaving the overall stance in the middle.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Activists were broadly pro-free-enterprise but angry at Wall Street bailouts and crony capitalism. That combination left the movement neither clearly pro-corporate nor hostile to business.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement"
+    },
+    "speech": {
+      "text": "The IRS's scrutiny of groups with names like “Tea Party” raised concerns that the government could discourage political organizing by singling out particular views.",
+      "source": "https://en.wikipedia.org/wiki/IRS_targeting_controversy",
+      "inferred": true
+    },
+    "expert": {
+      "text": "The movement distrusted economists, climate scientists, mainstream media and Washington policy experts, seeing them as allies of big government. It preferred grassroots wisdom and constitutional texts.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "The movement framed American identity around the Constitution and founding principles rather than ethnicity. Critics argued that its rhetoric about “taking our country back” carried cultural undertones, leaving the stance in the middle.",
+      "source": "https://en.wikipedia.org/wiki/Tea_Party_movement",
+      "inferred": true
+    }
+  },
+  "maga": {
+    "redist": {
+      "text": "The 2025 budget law extended much of Trump's 2017 tax package. It also created temporary deductions for qualifying tips and overtime pay.",
+      "source": "https://en.wikipedia.org/wiki/One_Big_Beautiful_Bill_Act"
+    },
+    "reg": {
+      "text": "The movement favors cutting regulations on energy, finance and business, with executive orders to repeal rules and DOGE efforts to shrink agencies. It also uses state power against specific firms and sectors, so the deregulatory push is selective.",
+      "source": "https://en.wikipedia.org/wiki/Economic_policy_of_the_second_Trump_administration"
+    },
+    "owner": {
+      "text": "Private enterprise is the default, but Trump's second term has taken a government equity stake in Intel and a “golden share” in U.S. Steel after its sale to Nippon Steel. These moves are framed as national-interest deals rather than socialism.",
+      "source": "https://en.wikipedia.org/wiki/Economic_policy_of_the_second_Trump_administration",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "The 2025 budget law tightened eligibility for Medicaid and food assistance, including through work requirements. Those changes affected some parts of the safety net more than others.",
+      "source": "https://en.wikipedia.org/wiki/One_Big_Beautiful_Bill_Act",
+      "inferred": true
+    },
+    "labor": {
+      "text": "MAGA courts union members and blue-collar workers, and Teamsters president Sean O'Brien spoke at the 2024 convention. The administration has also curtailed federal-employee collective bargaining and appointed business-friendly regulators, producing a mixed stance.",
+      "source": "https://en.wikipedia.org/wiki/Second_presidency_of_Donald_Trump",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Tariffs are a defining tenet: Trump imposed universal baseline tariffs and steep duties on China, steel, aluminum and autos, calling “tariff” the most beautiful word in the dictionary. Supporters argue that protection restores manufacturing jobs and national strength.",
+      "source": "https://en.wikipedia.org/wiki/Tariffs_in_the_second_Trump_administration"
+    },
+    "immig": {
+      "text": "Strict immigration restriction is central, including border wall construction, a national mass-deportation campaign, limits on asylum and efforts to end birthright citizenship. The movement argues that illegal immigration threatens wages, safety and national identity.",
+      "source": "https://en.wikipedia.org/wiki/Second_presidency_of_Donald_Trump"
+    },
+    "lgbt": {
+      "text": "MAGA strongly opposes “gender ideology,” with executive orders recognizing only two sexes, barring transgender service members and restricting youth gender medicine. Trump has been less focused on reversing same-sex marriage than the religious right.",
+      "source": "https://en.wikipedia.org/wiki/Social_policy_of_the_second_Trump_administration"
+    },
+    "abort": {
+      "text": "Trump appointed the justices who overturned Roe and claims credit for Dobbs, but he has said abortion should be left to the states and opposed a national ban. That pragmatic stance places the movement on the pro-life side without its strongest positions.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Donald_Trump"
+    },
+    "race": {
+      "text": "The movement firmly rejects DEI, critical race theory and the systemic-racism frame, and the administration ended federal DEI programs and challenged race-conscious policies in universities and businesses. It presents this as restoring merit and colorblind equality.",
+      "source": "https://en.wikipedia.org/wiki/Social_policy_of_the_second_Trump_administration"
+    },
+    "relig": {
+      "text": "Evangelicals are a core constituency, and the administration created a White House Faith Office and a task force on anti-Christian bias. Trump's own religiosity is limited, and the movement's appeal is as much cultural as theological.",
+      "source": "https://en.wikipedia.org/wiki/White_House_Faith_Office"
+    },
+    "guns": {
+      "text": "Strong support for gun rights is a consistent theme, with Trump calling himself the NRA's best friend and pledging to roll back federal gun restrictions. Supporters see the Second Amendment as essential to liberty.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Donald_Trump"
+    },
+    "police": {
+      "text": "Tough-on-crime messaging is central, including federal deployments of the National Guard to cities like Washington, D.C., and calls for harsher penalties. The movement casts crime and disorder as products of Democratic leniency.",
+      "source": "https://en.wikipedia.org/wiki/Social_policy_of_the_second_Trump_administration"
+    },
+    "hawk": {
+      "text": "America First rhetoric opposes “forever wars” and foreign aid, and many supporters favor restraint over intervention in Ukraine. Yet Trump has also ordered strikes on Iran and threatened force elsewhere, reflecting an internal split between restrainers and hawks.",
+      "source": "https://en.wikipedia.org/wiki/Foreign_policy_of_the_second_Trump_administration"
+    },
+    "multi": {
+      "text": "MAGA is deeply skeptical of international institutions, withdrawing from the Paris Agreement, the WHO and UN bodies, and questioning NATO commitments. It prefers bilateral deals and leverage over multilateral obligations.",
+      "source": "https://en.wikipedia.org/wiki/Second_presidency_of_Donald_Trump"
+    },
+    "nation": {
+      "text": "America First nationalism is a defining tenet, putting national interests and sovereignty above global commitments. The movement frames politics as defending the nation against foreign competitors, migrants and globalist elites.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism"
+    },
+    "civlib": {
+      "text": "The movement opposes surveillance and censorship when directed at conservatives, but it supports expanded immigration enforcement, federal deployments and investigations of political opponents. On balance it accepts more state power over individuals.",
+      "source": "https://en.wikipedia.org/wiki/Social_policy_of_the_second_Trump_administration",
+      "inferred": true
+    },
+    "central": {
+      "text": "MAGA invokes states' rights on abortion and education yet has sought sweeping federal and presidential power, including over cities, elections and universities. The pattern is selective rather than consistently federalist or centralist.",
+      "source": "https://en.wikipedia.org/wiki/Social_policy_of_the_second_Trump_administration",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Anti-establishment populism is a defining trait: Trump frames politics as ordinary Americans against corrupt elites, the media and the deep state. Supporters see him as a fighter against an entrenched political class.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism"
+    },
+    "climate": {
+      "text": "MAGA rejects aggressive climate policy, calls climate change a hoax and champions “drill, baby, drill.” The administration withdrew from the Paris Agreement and rolled back emissions rules and clean-energy subsidies.",
+      "source": "https://en.wikipedia.org/wiki/Environmental_policy_of_the_second_Trump_administration"
+    },
+    "trad": {
+      "text": "The movement defends traditional culture, patriotism and family against “woke” ideology. Its traditionalism is more cultural than religious, coexisting with Trump's personal style and libertarian-leaning tech allies.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism"
+    },
+    "radical": {
+      "text": "MAGA presents itself as a revolution against the established order, promising to drain the swamp, dismantle the administrative state and purge disloyal civil servants. Its second term pursued rapid, sweeping changes through executive action.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism"
+    },
+    "demo": {
+      "text": "MAGA operates through elections, but Trump's refusal to accept the 2020 result, the January 6 attack and claims of expansive presidential power put it in tension with checks and balances. Supporters argue that they are restoring democracy against an unelected bureaucracy.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism"
+    },
+    "corp": {
+      "text": "Trumpism is pro-business on taxes and regulation and welcomes tech and finance donors, but it attacks “woke” corporations, Big Tech censorship and companies that offshore jobs. That combination leaves it in the middle.",
+      "source": "https://en.wikipedia.org/wiki/Economic_policy_of_the_second_Trump_administration",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Fighting “cancel culture” and Big Tech censorship is a major theme, with an executive order on ending federal censorship and pressure on platforms to loosen moderation. Critics point to lawsuits and pressure against media outlets as contradicting that commitment.",
+      "source": "https://en.wikipedia.org/wiki/Second_presidency_of_Donald_Trump",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Distrust of experts is a defining trait: MAGA attacks mainstream media, public-health agencies, universities and the intelligence community. The administration has cut science agency budgets and sidelined career officials in favor of loyalists.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism"
+    },
+    "ethno": {
+      "text": "MAGA describes itself as civic nationalism open to all who love America, and it has gained ground with Latino and Black voters. Its emphasis on restricting immigration from certain regions and preserving a traditional national identity tilts it toward an ethnocultural view.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism"
+    }
+  },
+  "natcon": {
+    "redist": {
+      "text": "National conservatives are open to using fiscal policy to support families and workers, such as larger child tax credits, while still resisting high taxes on enterprise. They reject both libertarian tax-cutting and progressive redistribution as ends in themselves.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "reg": {
+      "text": "National conservatives accept regulation when it serves national goals, such as industrial policy, Big Tech oversight and restrictions on harmful content. They criticize libertarian deregulation as indifferent to communities, leaving a balanced stance.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "owner": {
+      "text": "Private property is the default, but national conservatives support state direction of strategic industries through subsidies and industrial policy. They reject socialism while being comfortable with an active economic state.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "welfare": {
+      "text": "National conservatives favor pro-family welfare, such as child allowances and paid parental leave, while criticizing dependency-inducing programs. That mix places them in the middle on the safety net.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Some national conservatives have sided with organized labor in specific disputes. JD Vance backed striking auto workers in 2023, though union leaders have questioned his broader record.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Economic nationalism is a defining tenet: national conservatives back tariffs and industrial policy to rebuild manufacturing and reduce dependence on China. They argue that free trade has hollowed out communities and weakened the nation.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "immig": {
+      "text": "Sharp immigration restriction is central, with calls to reduce both illegal and legal immigration. National conservatives argue that high immigration undermines national cohesion, wages and cultural identity.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "lgbt": {
+      "text": "National conservatives firmly oppose same-sex marriage and gender ideology, which they see as eroding the traditional family. They favor restrictions on youth gender medicine and LGBTQ content in schools.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Abortion is opposed as a threat to family and national renewal, and national conservatives generally support strong restrictions. Many favor pro-natalist policies alongside abortion limits.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "race": {
+      "text": "The 2022 statement rejects judging people's loyalty by race and condemns racial discrimination. It presents a shared national culture as a way to bring different communities together.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "relig": {
+      "text": "Religion, especially Christianity and Judaism, is regarded as the foundation of national culture and morality. The 2022 NatCon statement of principles holds that public life should be rooted in religious tradition and that the Bible should be read as a shared source of national culture.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "guns": {
+      "text": "Gun rights are supported in line with the broader right, though they are not a central concern for this intellectual movement. The lean is moderate.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "police": {
+      "text": "National conservatives support strong policing and public order, framing disorder as a threat to national cohesion. The stance is a lean rather than a signature issue.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "hawk": {
+      "text": "The movement favors rearmament and defensive alliances to deter aggression while opposing attempts to remake other nations by force.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "multi": {
+      "text": "National conservatives are skeptical of international institutions and supranational bodies like the EU, which they see as threats to national sovereignty. They prefer alliances among sovereign nations to global governance.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "nation": {
+      "text": "The nation-state is the core value: Yoram Hazony's The Virtue of Nationalism argues that independent nations are the best basis for freedom and order. National conservatives put national interest and identity above universalist ideals.",
+      "source": "https://en.wikipedia.org/wiki/The_Virtue_of_Nationalism"
+    },
+    "civlib": {
+      "text": "National conservatives are willing to use state power to protect national culture, families and morality, such as regulating Big Tech and restricting pornography. They see unlimited individual liberty as corrosive to community.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/",
+      "inferred": true
+    },
+    "central": {
+      "text": "The 2022 statement favors giving states room to experiment. It also calls for forceful national intervention where local authorities fail to maintain order or uphold justice.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "popul": {
+      "text": "National conservatives draw on populist themes, criticizing cosmopolitan elites and technocrats. As an intellectual movement with conferences and think tanks, their populism is moderated.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/",
+      "inferred": true
+    },
+    "climate": {
+      "text": "National conservatives are generally skeptical of aggressive climate policy, which they see as a burden on industry and national sovereignty. Some favor energy independence and nuclear power, keeping the stance a lean.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Preserving tradition, family, faith and national culture is a defining tenet. National conservatives see liberal individualism as eroding the foundations of a cohesive society and seek to renew them through public policy.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "radical": {
+      "text": "National conservatives seek a substantial break with post-Cold War liberal consensus on trade, immigration and culture. They work through politics and policy rather than revolution, giving them a moderately radical edge.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/",
+      "inferred": true
+    },
+    "demo": {
+      "text": "The movement participates in democratic politics but expresses skepticism of liberal pluralism and admires leaders like Hungary's Viktor Orbán. Its willingness to use state power against cultural opponents strains liberal-democratic norms.",
+      "source": "https://en.wikipedia.org/wiki/National_conservatism",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Hostility to “woke” corporations and Big Tech is a defining tenet, with national conservatives arguing that large companies undermine national values and sovereignty. They support antitrust action and regulation to rein in corporate power.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "speech": {
+      "text": "National conservatives criticize Big Tech censorship and cancel culture but also support limits on obscenity and harmful content. That balance leaves them in the middle on free speech.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "expert": {
+      "text": "The movement calls for major public investment in science and engineering while questioning whether universities it sees as partisan should receive public money.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    },
+    "ethno": {
+      "text": "National conservatives tend to define the nation by shared culture, religion and history rather than creed alone. They generally reject explicitly racial definitions, but they emphasize a common heritage that limits a purely civic view.",
+      "source": "https://www.theamericanconservative.com/national-conservatism-a-statement-of-principles/"
+    }
+  },
+  "postliberal": {
+    "redist": {
+      "text": "Postliberals favor some redistribution as a duty owed to the common good, drawing on Catholic social teaching’s preferential option for the poor. They back measures like generous family allowances and wage support while distrusting market outcomes left to themselves.",
+      "source": "https://en.wikipedia.org/wiki/Catholic_social_teaching",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Markets, in this view, should serve families and communities rather than shareholder value, so postliberals accept regulation to curb finance, Big Tech and practices that erode family life. Writers like Patrick Deneen and Sohrab Ahmari attack laissez-faire as a pillar of failed liberalism.",
+      "source": "https://en.wikipedia.org/wiki/Postliberalism"
+    },
+    "owner": {
+      "text": "Ownership is not a central concern. Many postliberals echo distributism’s ideal of widely held small property and cooperatives, yet they reject socialist collectivization, leaving them between private enterprise and public control.",
+      "source": "https://en.wikipedia.org/wiki/Distributism",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "A strong safety net is seen as part of ordering society to the common good. Postliberals tend to favor pro-family benefits such as child allowances, paid leave and support for single-earner households over individualized entitlements.",
+      "source": "https://en.wikipedia.org/wiki/Catholic_social_teaching",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Following papal encyclicals like Rerum Novarum, postliberals generally support unions and worker associations as mediating institutions that protect family wages. Some have courted labor explicitly as part of a working-class conservative coalition.",
+      "source": "https://en.wikipedia.org/wiki/Rerum_novarum",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Postliberals tend to favor tariffs and industrial policy to rebuild domestic manufacturing and the communities it sustained. They see free trade as an expression of liberal individualism that hollowed out towns and families.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Most postliberals favor lower immigration, arguing that mass migration serves employers’ demand for cheap labor and weakens social cohesion. Some Catholic integralists temper this with church teaching on welcoming migrants, so the stance is a lean rather than a crusade.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Postliberals firmly uphold traditional sexual morality and sex-based gender roles grounded in natural law. They see same-sex marriage and gender self-identification as products of liberal autonomy and would use law to reinforce the traditional family.",
+      "source": "https://en.wikipedia.org/wiki/Postliberalism"
+    },
+    "abort": {
+      "text": "Opposition to abortion is a core commitment rooted in Catholic and natural-law teaching on the sanctity of life. Postliberals favor legal prohibition and criticize mainstream conservatism for treating the issue as a matter of individual choice or states’ rights alone.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "race": {
+      "text": "The emphasis on social solidarity points toward judging policies by what they do for the whole community. It offers less guidance on particular remedies for racial inequality.",
+      "source": "https://en.wikipedia.org/wiki/Postliberalism",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Religion is central: integralists like Adrian Vermeule argue the state should recognize and be guided by Catholic truth, with temporal power subordinate to spiritual authority. Broader postliberals want faith, not neutral secularism, to shape law and public culture.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule"
+    },
+    "guns": {
+      "text": "The common-good approach asks whether a right serves the wider community. Applied to guns, that leaves room to weigh individual ownership against public safety.",
+      "source": "https://en.wikipedia.org/wiki/Common_good_constitutionalism",
+      "inferred": true
+    },
+    "police": {
+      "text": "A well-ordered society, in this view, requires firm enforcement of law and public morality. Postliberals generally support robust policing and see disorder as a symptom of liberalism’s erosion of authority.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Postliberals tend to be skeptical of liberal interventionism and wars to spread democracy abroad, which they see as the global export of a failed creed. They favor restraint and attention to domestic renewal.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Many postliberals distrust the liberal international order, viewing institutions like the UN and EU as vehicles for progressive cosmopolitanism. Some sympathize with Hungary’s Viktor Orbán and favor national sovereignty over multilateral commitments.",
+      "source": "https://en.wikipedia.org/wiki/Postliberalism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Postliberals favor a strong sense of national community and solidarity over cosmopolitan universalism. Yet integralists ultimately place the Church’s universal authority above the nation, so their nationalism is real but bounded.",
+      "source": "https://en.wikipedia.org/wiki/Postliberalism"
+    },
+    "civlib": {
+      "text": "Rejecting liberal neutrality, postliberals are willing to use state power to promote virtue and restrict what they see as harmful liberties. Vermeule’s “common good constitutionalism” openly argues that rights should yield to substantive moral ends.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule",
+      "inferred": true
+    },
+    "central": {
+      "text": "Postliberals want to capture and use a strong central state to order society toward the common good, rather than retreat into federalism. Many explicitly reject the libertarian-conservative goal of limited government.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Postliberals cast liberal elites in academia, media and business as a ruling class that should be replaced, an argument Deneen develops in Regime Change. Their critique is elite-driven, however, seeking a new aristocracy rather than mass rule.",
+      "source": "https://en.wikipedia.org/wiki/Postliberalism"
+    },
+    "climate": {
+      "text": "Catholic teaching provides one argument for action: Pope Francis's Laudato Si’ calls for protecting the environment as a shared responsibility. That does not prescribe a single postliberal climate policy.",
+      "source": "https://en.wikipedia.org/wiki/Laudato_si%27",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Preserving and restoring tradition, family and faith is the heart of the project. Postliberals argue liberalism dissolved inherited communities and moral norms, and they want law and culture to reinforce marriage, religion and settled ways of life.",
+      "source": "https://en.wikipedia.org/wiki/Postliberalism"
+    },
+    "radical": {
+      "text": "Postliberals call for fundamental regime change, not incremental reform, because they see liberalism itself as the root problem. Integralists envision a wholesale reordering of the state toward religious ends.",
+      "source": "https://en.wikipedia.org/wiki/Postliberalism"
+    },
+    "demo": {
+      "text": "Postliberals reject liberal pluralism and neutral proceduralism as ultimate values. Integralists in particular are open to non-democratic arrangements and an executive empowered to impose a substantive moral vision, prompting critics to call the movement illiberal.",
+      "source": "https://en.wikipedia.org/wiki/Postliberalism"
+    },
+    "corp": {
+      "text": "Postliberals are wary of big corporations, especially Big Tech and finance, which they see as agents of both economic dislocation and progressive cultural values. Some support antitrust enforcement against these firms.",
+      "source": "https://en.wikipedia.org/wiki/Sohrab_Ahmari",
+      "inferred": true
+    },
+    "speech": {
+      "text": "For postliberals who put public morality ahead of individual autonomy, protecting expression need not rule out restrictions on material they see as harmful.",
+      "source": "https://en.wikipedia.org/wiki/Adrian_Vermeule",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Postliberals distrust the credentialed managerial class and its claims of neutral expertise, seeing it as a liberal priesthood. Some, like Vermeule, nonetheless favor a powerful administrative state if guided by the right ends.",
+      "source": "https://en.wikipedia.org/wiki/Patrick_Deneen",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Postliberalism defines community by shared moral and religious commitments rather than race. It rejects both creedal liberal nationhood and ethnic definitions, though integralists emphasize a common faith over civic creed.",
+      "source": "https://en.wikipedia.org/wiki/Postliberalism",
+      "inferred": true
+    }
   }
 }
