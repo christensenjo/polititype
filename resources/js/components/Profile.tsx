@@ -6,6 +6,7 @@ import { groupDimensions } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
 import { useVocabNav, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Checkbox, Dot, Hint, Meta, Num, SectionLabel } from './ui';
+import { EntityVisual, PhotoCredit } from './EntityVisual';
 
 export function Badges({ e }: { e: Entity }) {
   return (
@@ -39,8 +40,14 @@ export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: 
   }, [focused]);
   return (
     <div className="profile">
-      <h2>{e.label}</h2>
-      {(e.role || e.years) && <div className="role">{[e.role, e.years].filter(Boolean).join(' · ')}</div>}
+      <div className="entity-head">
+        <EntityVisual subject={e} size="lg" />
+        <div>
+          <h2>{e.label}</h2>
+          {(e.role || e.years) && <div className="role">{[e.role, e.years].filter(Boolean).join(' · ')}</div>}
+        </div>
+      </div>
+      <PhotoCredit id={e.id} />
       <Badges e={e} />
       {e.share != null && <div className="share"><b><Num>{e.share}%</Num></b> of U.S. adults · {e.extra}</div>}
       <p className="summary">{link(e.summary)}</p>

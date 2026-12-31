@@ -7,6 +7,9 @@ import { Badges, ProfileChart } from './Profile';
 import { groupDimensions } from '../lib/axes';
 import { GLOSSARY_TERMS, useVocabNav, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Card, Dot, Meta, Num, SearchInput, Select, Text } from './ui';
+import { EntityVisual, PhotoCredit } from './EntityVisual';
+import { HEADSHOTS } from '../lib/headshots';
+import { GLYPH_HOW, GLYPH_STYLE } from '../lib/glyph';
 
 // ───────────────────────────────────────── Entity picker
 const pickerGroups = (all: Entity[]) => (['ideology', 'descriptor', 'person', 'policy', 'group'] as Layer[]).map((l) => ({
@@ -74,7 +77,7 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
           </div>
           {cmA.total > 0 && <Text size="sm"><b>{b.label}</b> shares <Num>{cmA.hit}/{cmA.total}</Num> of <b>{a.label}</b>’s defining tenets.</Text>}
           {cmB.total > 0 && <Text size="sm"><b>{a.label}</b> shares <Num>{cmB.hit}/{cmB.total}</Num> of <b>{b.label}</b>’s defining tenets.</Text>}
-          <div className="legend-row"><Dot color="var(--a)" size="lg" /> {a.label} <Dot color="var(--b)" size="lg" /> {b.label}</div>
+          <div className="legend-row"><EntityVisual subject={a} /><Dot color="var(--a)" size="lg" /> {a.label} <EntityVisual subject={b} /><Dot color="var(--b)" size="lg" /> {b.label}</div>
           <ProfileChart a={a} b={b} />
         </Card>
         <div className="cmp-side">
@@ -116,7 +119,7 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
           <h3 className="card-title">About them</h3>
           {[a, b].map((e, i) => (
             <div key={e.id} className="mini">
-              <div className="mini-name"><Dot color={i === 0 ? 'var(--a)' : 'var(--b)'} size="sm" /><b>{e.label}</b></div>
+              <div className="mini-name"><EntityVisual subject={e} size="md" /><Dot color={i === 0 ? 'var(--a)' : 'var(--b)'} size="sm" /><b>{e.label}</b></div>
               <Badges e={e} /><p>{vocabLinker(nav, e.id)(e.summary)}</p>
             </div>
           ))}
@@ -171,19 +174,25 @@ export function Glossary({ onShow, focus }: { onShow: (id: string) => void; focu
           const link = vocabLinker(nav, e.id);
           return (
             <Card as="article" key={e.id} id={`gloss-${e.id}`} className="gcard" selected={e.id === focus}>
-              <h3>{e.label}</h3>
-              {e.role && <div className="role">{e.role}</div>}
+              <div className="gcard-head">
+                <EntityVisual subject={e} />
+                <div>
+                  <h3>{e.label}</h3>
+                  {e.role && <div className="role">{e.role}</div>}
+                </div>
+              </div>
               <Badges e={e} />
               <p>{link(e.summary)}</p>
               {e.usage && <p className="usage"><b>Usage:</b> {link(e.usage)}</p>}
               <Meta>Nearest: {near.map((n) => `${n.a.label} ${Math.round(n.s * 100)}%`).join(' · ')}</Meta>
+              <PhotoCredit id={e.id} />
               <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>
             </Card>
           );
         })}
         {terms.map((t) => (
           <Card as="article" key={t.id} id={`gloss-${t.id}`} className="gcard" selected={t.id === focus}>
-            <h3>{t.label}</h3>
+            <div className="gcard-head"><EntityVisual subject={t} /><div><h3>{t.label}</h3></div></div>
             <p>{vocabLinker(nav, t.id)(t.summary)}</p>
             <Meta>Background term. It has no point on the map.</Meta>
           </Card>
@@ -304,8 +313,9 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
 }
 
 export function Method() {
-  const { dimensions, electorate } = useDataset();
+  const { all, dimensions, electorate } = useDataset();
   const groups = useMemo(() => groupDimensions(dimensions), [dimensions]);
+  const people = all.filter((e) => e.layer === 'person');
   return (
     <div className="prose">
       <h2>How this map is built</h2>
@@ -346,6 +356,19 @@ export function Method() {
       </ul>
       <h3>5. Sources and independence</h3>
       <p>Polititype is an independent project. It is not affiliated with, sponsored by or endorsed by Pew Research Center, Gallup, <Ext href={DSA_URL}>Democratic Socialists of America</Ext>, <Ext href={VOTEVIEW_URL}>Voteview</Ext> or any other organization or person it cites or maps. Pew’s typology groups and shares are cited from <Ext href={electorate.source}>“Beyond Red vs. Blue: The Political Typology,” Pew Research Center, Washington, D.C. (June 10, 2026)</Ext>; Pew Research Center bears no responsibility for the analyses or interpretations of the data presented here. Gallup figures are cited from <Ext href={electorate.gallup.source}>Gallup’s published article</Ext>.</p>
+      <h3>6. Pictures</h3>
+      <p>Every entry other than a person has a <b>stance fingerprint</b>: a small drawing made from its {dimensions.length} scores, grouped by axis group: {GLYPH_HOW[GLYPH_STYLE]}. Entries with similar stances draw alike, and no two draw the same. The mark in the middle is the entry’s layer, as on the map. A background term has no scores, so its fingerprint averages the entries its definition links to and has a dashed rim.</p>
+      <p>Photos of people come from <Ext href="https://commons.wikimedia.org/">Wikimedia Commons</Ext>, only under licenses that allow reuse: public domain, CC0, CC BY and CC BY-SA. They are cropped to the face and resized. A person with no such photo shows initials.</p>
+      <h4 id="photo-credits">Photo credits</h4>
+      <ul className="credits">
+        {people.flatMap((e) => {
+          const photo = HEADSHOTS.get(e.id);
+          return photo ? [
+            <li key={e.id}><b>{e.label}</b>: {photo.attribution}, <Ext href={photo.licenseUrl}>{photo.license}</Ext>, <Ext href={photo.source}>source</Ext></li>,
+          ] : [];
+        })}
+      </ul>
+      {people.some((e) => !HEADSHOTS.has(e.id)) && <p>No free photo: {people.filter((e) => !HEADSHOTS.has(e.id)).map((e) => e.label).join(', ')}.</p>}
     </div>
   );
 }

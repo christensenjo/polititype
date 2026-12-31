@@ -1,0 +1,10 @@
+{
+  "$comment": "People with no usable headshot, and why. Written by scripts/headshots.py. They show an initials avatar.",
+  "skipped": {
+    "degaulle": {
+      "label": "Charles de Gaulle",
+      "reason": "license not in the allowed set (public domain, CC0, CC BY, CC BY-SA): No restrictions",
+      "source": "https://commons.wikimedia.org/wiki/File:General_Charles_de_Gaulle_in_1945.jpg"
+    }
+  }
+}
