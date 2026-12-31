@@ -7,7 +7,7 @@
       {
         "user": "I want to understand where I fit. I think the government should make sure everyone has health care, but I don't think it needs to run the hospitals.",
         "reply": "That pairs two separate questions: who guarantees coverage and who delivers care. Some countries guarantee coverage through private insurers and providers; others run the hospitals publicly. Supporters of public delivery point to lower administrative costs; critics point to waiting lists and less choice.",
-        "next": "What matters most to you in daily life right now: costs, housing, safety, or something else?",
+        "next": "What matters most to you in daily life right now?",
         "updates": [
           {
             "axis_id": "welfare",
@@ -29,7 +29,7 @@
       {
         "user": "Housing costs are the thing I care about most. Cities should make it much easier to build apartments, even if neighbors object.",
         "reply": "Zoning reform is one of the few issues that splits both parties. Supporters argue more supply lowers rents; opponents worry about traffic, school crowding, and losing local control over how a neighborhood changes. A related tradeoff is who decides: city councils, or state governments that can override local rules.",
-        "next": "Where do you stand on taxes: should they go up, down, or stay roughly where they are?",
+        "next": "How do you think about taxes, and who should pay them?",
         "updates": [
           {
             "axis_id": "reg",
@@ -51,7 +51,7 @@
       {
         "user": "On taxes, I'd raise them on high earners to pay for child care. I also trust scientists on climate and want clean energy built fast.",
         "reply": "Raising top rates to fund child care is a common center-left proposal; critics argue it can discourage work and investment, and that tax credits target help more precisely. On energy, fast building often runs into the same permitting fights as housing.",
-        "next": "Which is closer to your view: immigrants mostly strengthen the country through their work and talents, or they mostly burden it by taking jobs, housing, and health care?",
+        "next": "How do you see immigration and its effect on the country?",
         "updates": [
           {
             "axis_id": "redist",
@@ -80,7 +80,7 @@
       {
         "user": "They mostly strengthen the country, though the border should be orderly.",
         "reply": "That is the view of a majority of Americans in recent surveys, though people who share it disagree about how much enforcement \"orderly\" requires. The remaining big gaps in your profile are foreign policy and social issues such as abortion and guns.",
-        "next": "On foreign policy: should the US take a more active role abroad, or focus on problems at home?",
+        "next": "What role do you think the US should play in the rest of the world?",
         "updates": [
           {
             "axis_id": "immig",
@@ -124,7 +124,7 @@
       {
         "user": "People should be free to live how they want. What two adults do is not the state's business, and neither are drugs.",
         "reply": "Decriminalization has supporters on the left and the right. Supporters cite lower incarceration and personal liberty; critics cite overdoses, public disorder, and effects on families. Some places that decriminalized have since partly reversed course.",
-        "next": "How do you feel about trade: should the US use tariffs to protect domestic industries?",
+        "next": "How do you think about trade with other countries, and tariffs in particular?",
         "updates": [
           {
             "axis_id": "civlib",
@@ -153,7 +153,7 @@
       {
         "user": "Free trade makes everyone richer. Tariffs are just a tax on consumers.",
         "reply": "Most economists agree that tariffs raise prices for buyers. Supporters of tariffs argue that the gains from trade are spread thin while job losses are concentrated in specific towns, and that some industries matter for national security.",
-        "next": "Which is closer to your view: the government should do more to solve problems, or it is doing too many things better left to businesses and individuals?",
+        "next": "How much do you think government should do, and what should it leave to businesses and individuals?",
         "updates": [
           {
             "axis_id": "protect",
@@ -168,7 +168,7 @@
       {
         "user": "I'd keep a basic safety net, but I'd cut a lot of spending and lower taxes.",
         "reply": "A minimal safety net with lower taxes is a common classical-liberal position. Critics argue that cuts tend to fall on programs that older and poorer people rely on; supporters argue that lower spending and taxes leave more room for growth. The remaining gaps are foreign policy, guns, and religion in public life.",
-        "next": "On foreign policy: should the US stay out of conflicts abroad, or take an active role in them?",
+        "next": "How do you think the US should approach conflicts abroad?",
         "updates": [
           {
             "axis_id": "welfare",
@@ -219,7 +219,7 @@
       {
         "user": "Family and church hold communities together, and schools should respect that.",
         "reply": "Debates over schools often turn on who decides: parents, elected boards, or professional educators. Supporters of more parental control see it as protecting family values; critics worry about curriculum gaps and about one group's values setting rules for everyone.",
-        "next": "How do you see big companies: mostly as job creators, or as having too much power?",
+        "next": "How do you see the part big companies play in American life?",
         "updates": [
           {
             "axis_id": "trad",
@@ -241,7 +241,7 @@
       {
         "user": "Big tech companies have too much power, and I'd support unions if they keep jobs here.",
         "reply": "Skepticism of big tech now appears on both the left and the right, though they often want different remedies: antitrust, content rules, or breaking companies up. Support for unions is less common on the right, but it is growing among some conservatives.",
-        "next": "Which is closer: immigrants strengthen the country, or the country should admit fewer people for now?",
+        "next": "What do you think about immigration as it stands today?",
         "updates": [
           {
             "axis_id": "corp",
@@ -263,7 +263,7 @@
       {
         "user": "We need a lot less immigration until wages recover. And we should stop fighting other countries' wars.",
         "reply": "Economists disagree about how much immigration affects wages; most find small average effects, with larger effects debated for some lower-wage jobs. Military restraint is another position that now draws support from parts of both the right and the left. The biggest remaining gaps are abortion, guns, and taxes.",
-        "next": "On taxes: should people with very high incomes pay a larger share, or should taxes stay roughly where they are?",
+        "next": "How do you think the tax burden should be shared between people with high and low incomes?",
         "updates": [
           {
             "axis_id": "immig",

@@ -37,6 +37,11 @@ interface Props {
 }
 export interface Frame { left: number; right: number; top: number; bottom: number }
 const NO_FRAME: Frame = { left: 0, right: 0, top: 0, bottom: 0 };
+/** 3D auto-rotation steps per second, and how often its labels are re-placed while it spins. */
+const SPIN_FPS = 30;
+const LABEL_EVERY_MS = 250;
+/** Fields the visitor types into: while one outside the map has focus, the rotation holds. */
+const TEXT_ENTRY = 'textarea, [contenteditable=""], [contenteditable="true"], input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit])';
 
 // Diverging "color by axis" scale, built from the --div-* tokens in tokens.css.
 let dimScale: (v: number) => string;
@@ -62,19 +67,22 @@ const LABEL_PX: Record<Entity['layer'], number> = { ideology: 12, group: 11, des
 const LABEL_RANK: Record<Entity['layer'], number> = { ideology: 2, group: 3, descriptor: 4, person: 5, policy: 6 };
 const widthCache = new Map<string, number>();
 let measureCtx: CanvasRenderingContext2D | null = null;
+/** Text width scales with font size, so each label is measured once, at MEASURE_PX, and scaled. In 3D the size
+ * follows each point's depth, and measuring at every size would miss the cache on every rotation step. */
+const MEASURE_PX = 100;
 function labelWidth(text: string, layer: Entity['layer'], px: number) {
   // Server rendering has no canvas; keep its estimate out of the browser's measurement cache.
   if (typeof document === 'undefined') return text.length * px * 0.55;
-  const font = `${layer === 'descriptor' ? 'italic ' : ''}${layer === 'ideology' || layer === 'group' ? 600 : 400} ${px}px "Mona Sans", sans-serif`;
+  const font = `${layer === 'descriptor' ? 'italic ' : ''}${layer === 'ideology' || layer === 'group' ? 600 : 400} ${MEASURE_PX}px "Mona Sans", sans-serif`;
   const key = font + text;
   let w = widthCache.get(key);
   if (w === undefined) {
     measureCtx ??= document.createElement('canvas').getContext('2d');
     if (measureCtx) measureCtx.font = font;
-    w = measureCtx ? measureCtx.measureText(text).width : text.length * px * 0.55;
+    w = measureCtx ? measureCtx.measureText(text).width : text.length * MEASURE_PX * 0.55;
     widthCache.set(key, w);
   }
-  return w;
+  return (w * px) / MEASURE_PX;
 }
 function glyphRadius(e: Entity, k: number) {
   switch (e.layer) {
@@ -119,10 +127,18 @@ function placeLabels(
       return [x0 - 1, p.y + t.y - asc, x0 + tw + 1, p.y + t.y + desc];
     };
     const outside = (b: Box) => b[0] < bx0 + 2 || b[2] > bx1 - 2 || b[1] < by0 + 2 || b[3] > by1 - 2;
-    const cost = (b: Box) => (outside(b) ? 3 : 0) + placed.filter((o) => hits(b, o)).length * 2 + dots.filter((d) => d.id !== p.e.id && hits(b, d.b)).length;
+    // Counts overlaps until the spot can no longer beat `limit`, the best so far: the same choice, without
+    // scanning every label and dot for spots that have already lost. This runs for every label, several times a
+    // second while the 3D cloud spins.
+    const cost = (b: Box, limit: number) => {
+      let c = outside(b) ? 3 : 0;
+      for (let i = 0; i < placed.length && c < limit; i++) if (hits(b, placed[i])) c += 2;
+      for (let i = 0; i < dots.length && c < limit; i++) if (dots[i].id !== p.e.id && hits(b, dots[i].b)) c++;
+      return c;
+    };
     let best: LabelSpot | null = null, bestCost = Infinity;
     for (const t of tries) {
-      const c = cost(boxOf(t));
+      const c = cost(boxOf(t), bestCost);
       if (c < bestCost) { best = t; bestCost = c; }
       if (c === 0) break;
     }
@@ -155,7 +171,13 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const [size, setSize] = useState({ w: 800, h: 600 });
   const [zt, setZt] = useState(d3.zoomIdentity);
   const [rot, setRot] = useState({ yaw: 0.6, pitch: -0.35 });
-  const [spin, setSpin] = useState(true);
+  // Auto-rotation starts on, unless the visitor asks their system for less motion.
+  const [spin, setSpin] = useState(() => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Rotation holds while the visitor types somewhere else on the page, or the tab is hidden: each step re-renders
+  // the whole map, and that work would otherwise compete with their keystrokes (and the browser's own menus).
+  const [held, setHeld] = useState(false);
+  // Bumped a few times a second while the cloud spins, so labels are re-placed on a slower clock than the points.
+  const [labelEpoch, setLabelEpoch] = useState(0);
   // `key` marks a readout opened by keyboard focus rather than the pointer.
   const [hover, setHover] = useState<{ id: string; x: number; y: number; key?: boolean } | null>(null);
   const [focusId, setFocusId] = useState<string | null>(null);
@@ -208,12 +230,41 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   // A new speed above zero starts the rotation again, even after a drag paused it.
   useEffect(() => { setSpin(spinSpeed > 0); }, [spinSpeed]);
   useEffect(() => {
-    if (dims !== 3 || !spin || spinSpeed <= 0) return;
-    let raf = 0;
-    const tick = () => { setRot((r) => ({ ...r, yaw: r.yaw + 0.0025 * spinSpeed })); raf = requestAnimationFrame(tick); };
+    const typingElsewhere = () => {
+      const a = document.activeElement;
+      return !!a && a.matches(TEXT_ENTRY) && !wrap.current?.contains(a);
+    };
+    const update = () => setHeld(document.hidden || typingElsewhere());
+    // Focus has not moved yet while focusout runs; check once it has.
+    const later = () => setTimeout(update);
+    document.addEventListener('focusin', update);
+    document.addEventListener('focusout', later);
+    document.addEventListener('visibilitychange', update);
+    update();
+    return () => {
+      document.removeEventListener('focusin', update);
+      document.removeEventListener('focusout', later);
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
+  const spinning = dims === 3 && spin && spinSpeed > 0 && !held;
+  // Steps at most SPIN_FPS times a second, by elapsed time so the speed holds whatever the frame rate.
+  useEffect(() => {
+    if (!spinning) return;
+    let raf = 0, last = 0, lastLabels = 0;
+    const tick = (t: number) => {
+      if (!last) last = lastLabels = t;
+      if (t - last >= 1000 / SPIN_FPS) {
+        const dt = Math.min(t - last, 100);
+        last = t;
+        setRot((r) => ({ ...r, yaw: r.yaw + 0.0025 * spinSpeed * (dt / (1000 / 60)) }));
+        if (t - lastLabels >= LABEL_EVERY_MS) { lastLabels = t; setLabelEpoch((n) => n + 1); }
+      }
+      raf = requestAnimationFrame(tick);
+    };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [dims, spin, spinSpeed]);
+  }, [spinning, spinSpeed]);
 
   // The visible plot: the svg less what floating panels cover. The points centre in it; the dot grid fills the whole svg.
   const x0 = Math.max(0, Math.min(frame.left, size.w - 320)), y0 = frame.top, x1 = Math.max(x0 + 1, size.w - frame.right), y1 = size.h - frame.bottom;
@@ -289,7 +340,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       e, x, y, k: depthScale(depth), forced: e.id === selectedId ? 0 : q && matches(e) ? 1 : null,
     })), [x0, y0, x1, y1], youAt ? [youLabelBox(youAt)] : []);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [projected, labelOverlays, selectedId, q, x0, y0, x1, y1, fontEpoch, youAt]);
+  }, [spinning ? labelEpoch : projected, labelOverlays, selectedId, q, x0, y0, x1, y1, fontEpoch, spinning ? labelEpoch : youAt]);
 
   // Keyboard: the points are a listbox with one tab stop. Arrows walk left-to-right across the map,
   // Enter or Space selects, Escape clears the selection.
