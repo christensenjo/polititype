@@ -2812,7 +2812,8 @@
     },
     "hawk": {
       "text": "The bipartisan foreign-policy establishment generally favors an active U.S. role abroad, including military commitments and interventions such as the Gulf and Iraq wars. Critics call this consensus “the Blob.”",
-      "source": "https://en.wikipedia.org/wiki/Ben_Rhodes_(speechwriter)"
+      "source": "https://en.wikipedia.org/wiki/Foreign_policy_of_the_United_States",
+      "inferred": true
     },
     "multi": {
       "text": "Support for NATO, the UN, the WTO and the postwar liberal international order is a hallmark of establishment politics. Its leaders see U.S. leadership of alliances as essential to stability and prosperity.",
@@ -2840,6 +2841,367 @@
     "expert": {
       "text": "Establishment politics leans heavily on experts, credentialed advisers, think tanks and mainstream media for policy direction. Trust in institutions like the Federal Reserve and the CDC is a defining feature.",
       "source": "https://en.wikipedia.org/wiki/The_Establishment",
+      "inferred": true
+    }
+  },
+  "libertarian": {
+    "redist": {
+      "text": "Libertarians see taxation for redistribution as coercive taking from individuals, and many favor abolishing the income tax or replacing it with a flat or consumption tax. Robert Nozick’s argument that just holdings arise from voluntary exchange underpins the view.",
+      "source": "https://en.wikipedia.org/wiki/Anarchy,_State,_and_Utopia"
+    },
+    "reg": {
+      "text": "Deregulation is a core aim: libertarians argue that licensing, rules and agencies protect incumbents and stifle innovation, and that markets, contracts and courts handle harms better. They point to airline and trucking deregulation as successes.",
+      "source": "https://en.wikipedia.org/wiki/Libertarianism_in_the_United_States"
+    },
+    "owner": {
+      "text": "Private property is seen as the foundation of freedom, and libertarians favor privatizing public enterprises from the postal service to roads. State ownership is rejected as both inefficient and coercive.",
+      "source": "https://plato.stanford.edu/entries/libertarianism/"
+    },
+    "welfare": {
+      "text": "Libertarians want to shrink or eliminate government welfare programs, arguing that private charity, mutual aid and families do better and that entitlements trap people in dependency. Some support privatizing Social Security or replacing programs with a simple negative income tax.",
+      "source": "https://en.wikipedia.org/wiki/Negative_income_tax",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Voluntary association is fine, but laws compelling union dues or exclusive bargaining are not, so the movement favors right-to-work rules. Labor markets are seen as free contracts between individuals, and many libertarians oppose minimum-wage laws on the same grounds.",
+      "source": "https://lp.org/platform-page/"
+    },
+    "protect": {
+      "text": "Free trade is a near-universal position, since tariffs are viewed as taxes on consumers and restrictions on voluntary exchange. Milton Friedman and the Cato Institute have long championed even unilateral free trade.",
+      "source": "https://en.wikipedia.org/wiki/Cato_Institute"
+    },
+    "immig": {
+      "text": "Many libertarians favor open or greatly expanded immigration as an extension of free markets and free movement, a view long associated with the Cato Institute. A minority wing worries about welfare costs and supports more limits.",
+      "source": "https://en.wikipedia.org/wiki/Libertarianism_in_the_United_States"
+    },
+    "lgbt": {
+      "text": "Libertarians support marriage equality and oppose state regulation of consensual relationships, consistent with personal freedom. They often frame this as getting government out of marriage, and oppose anti-discrimination mandates on private businesses.",
+      "source": "https://en.wikipedia.org/wiki/Libertarian_Party_(United_States)"
+    },
+    "abort": {
+      "text": "Most libertarians lean pro-choice on grounds of bodily autonomy, though a significant pro-life libertarian minority, including Ron Paul, sees abortion as violating the fetus’s rights. The Libertarian Party platform has generally left government out of the question.",
+      "source": "https://en.wikipedia.org/wiki/Libertarian_Party_(United_States)"
+    },
+    "race": {
+      "text": "Libertarians tend to favor colorblind law and reject race-conscious government policies such as affirmative action, viewing individuals rather than groups as the moral unit. Some do criticize the drug war and policing for racially disparate effects.",
+      "source": "https://en.wikipedia.org/wiki/Libertarianism_in_the_United_States",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Government should be neutral toward faith, neither sponsoring religion nor restricting its practice. Many in the movement are personally secular and resist religiously motivated laws on drugs, sex work or sexuality.",
+      "source": "https://lp.org/platform-page/"
+    },
+    "guns": {
+      "text": "Expansive gun rights are a strong commitment, rooted in self-defense and resistance to tyranny. The Libertarian Party opposes most gun-control measures, including registration, waiting periods and bans on types of weapons.",
+      "source": "https://lp.org/platform-page/"
+    },
+    "police": {
+      "text": "Ending the drug war, cutting mass incarceration and curbing police powers such as civil asset forfeiture and qualified immunity are common goals. Over-criminalization is seen as a direct threat to liberty.",
+      "source": "https://lp.org/platform-page/"
+    },
+    "hawk": {
+      "text": "Non-interventionism is central, as in Ron Paul’s opposition to the Iraq war and calls to close overseas bases. The reasoning is that foreign wars expand state power, cost lives and money, and provoke blowback.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ron_Paul"
+    },
+    "multi": {
+      "text": "Skepticism of entangling alliances and bodies like the UN runs deep, citing sovereignty and the costs of military commitments abroad. The preferred model is free trade and peaceful commerce without supranational governance.",
+      "source": "https://lp.org/platform-page/"
+    },
+    "nation": {
+      "text": "Libertarianism is individualist rather than nationalist, but its adherents are not cosmopolitan globalists either. National identity is simply not a central concern.",
+      "source": "https://en.wikipedia.org/wiki/Libertarianism",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Protecting individuals from state power is the defining libertarian commitment, from opposing NSA surveillance and the Patriot Act to defending privacy, due process and drug legalization. Government is seen as the primary threat to liberty.",
+      "source": "https://en.wikipedia.org/wiki/Libertarianism_in_the_United_States"
+    },
+    "central": {
+      "text": "Decentralization is strongly preferred: federalism, the Tenth Amendment and limits on Washington are seen as ways to keep government close enough to check and easy to escape by moving. Some activists, like the Free State Project, act on this directly.",
+      "source": "https://en.wikipedia.org/wiki/Free_State_Project"
+    },
+    "popul": {
+      "text": "Anti-establishment sentiment is common, aimed at both parties, the Federal Reserve and crony capitalism. It surfaced in Ron Paul’s “End the Fed” campaigns and the early Tea Party, though the movement is also rooted in elite think tanks.",
+      "source": "https://en.wikipedia.org/wiki/End_the_Fed"
+    },
+    "climate": {
+      "text": "Climate regulations and green subsidies are widely opposed as government overreach, and some in the movement question the urgency of warming. A minority backs a revenue-neutral carbon tax, but skepticism of mandates predominates.",
+      "source": "https://en.wikipedia.org/wiki/Libertarianism_in_the_United_States",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Traditional culture is neither defended nor attacked by the state in this view: people should be free to live traditionally or not. Fusionists in the Frank Meyer mold embrace traditional values personally, while left-leaning libertarians challenge them.",
+      "source": "https://en.wikipedia.org/wiki/Fusionism",
+      "inferred": true
+    },
+    "radical": {
+      "text": "The goals are often sweeping, such as abolishing agencies, the Federal Reserve or the income tax. Most adherents pursue them through elections, litigation and advocacy rather than revolution.",
+      "source": "https://en.wikipedia.org/wiki/Libertarian_Party_(United_States)",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Constitutional government and checks on power are supported, but majoritarian democracy is distrusted when it overrides individual rights. Constitutional limits on what any majority may do matter more than participation itself.",
+      "source": "https://plato.stanford.edu/entries/libertarianism/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Free enterprise is defended, but corporate welfare, bailouts like TARP and regulatory capture are opposed, distinguishing free markets from crony capitalism. The net result is neither pro- nor anti-corporate.",
+      "source": "https://en.wikipedia.org/wiki/Libertarianism_in_the_United_States",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Free speech maximalism is a core value: the movement opposes censorship, speech codes and government pressure on platforms. Groups like the Foundation for Individual Rights and Expression, with strong libertarian ties, are prominent critics of campus speech restrictions.",
+      "source": "https://en.wikipedia.org/wiki/Foundation_for_Individual_Rights_and_Expression"
+    },
+    "expert": {
+      "text": "Government experts and central planners draw suspicion, informed by Hayek’s knowledge problem and public choice theory’s view that regulators pursue their own interests. Official institutions such as the FDA and the Fed are frequent targets.",
+      "source": "https://en.wikipedia.org/wiki/Public_choice",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Rights belong to individuals regardless of ethnicity, and libertarians reject collective identities as the basis of political membership. Their outlook is strongly universalist.",
+      "source": "https://plato.stanford.edu/entries/libertarianism/",
+      "inferred": true
+    }
+  },
+  "ancap": {
+    "redist": {
+      "text": "Anarcho-capitalists regard all taxation as theft, following Murray Rothbard, so redistribution by the state is illegitimate by definition. Any help for the poor would come only from voluntary charity and private arrangements.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism"
+    },
+    "reg": {
+      "text": "With no state, there would be no regulators at all; quality and safety would be ensured by reputation, private certification, insurance and contract law. Ancaps see regulation as coercion that serves incumbents.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism"
+    },
+    "owner": {
+      "text": "Private property is the bedrock of the ancap vision, extending even to roads, courts, police and defense. Rothbard’s and Hans-Hermann Hoppe’s property-rights ethics treat any collective or state ownership as illegitimate.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism"
+    },
+    "welfare": {
+      "text": "Government welfare would be abolished entirely and replaced by voluntary charity, mutual aid societies, family and private insurance. Ancaps argue that state programs crowd out civil society and rest on coerced funding.",
+      "source": "https://en.wikipedia.org/wiki/For_a_New_Liberty"
+    },
+    "labor": {
+      "text": "Unions are acceptable only as voluntary associations with no legal privileges, and all labor law, including collective-bargaining mandates and minimum wages, would go. Employment is treated purely as private contract.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Without states there can be no tariffs, and ancaps see trade barriers as aggression against voluntary exchange. Complete free trade across all borders follows from their premises.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Ancaps are divided: some see state borders as illegitimate and support free movement, while Hoppe argued that in a fully private-property order owners could exclude outsiders, and that state-run open borders amount to forced integration. The movement has no single position.",
+      "source": "https://en.wikipedia.org/wiki/Hans-Hermann_Hoppe"
+    },
+    "lgbt": {
+      "text": "In principle the state should play no role in personal relationships, so ancaps oppose laws on sexuality and marriage. Yet they also oppose anti-discrimination rules, and personal views range from progressive to traditionalist, leaving no unified stance.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Many ancaps lean toward a pro-choice position grounded in self-ownership, drawing on Murray Rothbard’s bodily-property argument and Walter Block’s “evictionism,” while a pro-life minority sees the fetus as a rights-bearer. With no state, enforcement either way would fall to private actors.",
+      "source": "https://en.wikipedia.org/wiki/Evictionism"
+    },
+    "race": {
+      "text": "Ancaps reject race-conscious policy outright, holding that only individuals have rights and that state remedies like affirmative action are coercive. Systemic-racism frameworks are generally dismissed in favor of market and property explanations.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism",
+      "inferred": true
+    },
+    "relig": {
+      "text": "No state role in religion is permitted; faith communities would be purely voluntary associations. Many adherents are secular, though a Christian anarcho-capitalist strand roots its views in religion.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Unrestricted gun ownership follows from the right of self-defense and the absence of any state to regulate arms. Ancaps see an armed citizenry and private defense agencies as the guarantors of security.",
+      "source": "https://en.wikipedia.org/wiki/Private_defense_agency",
+      "inferred": true
+    },
+    "police": {
+      "text": "Public police and state prisons would be replaced by competing private defense agencies and arbitration, as outlined by David Friedman and Rothbard. Ancaps oppose victimless-crime laws such as drug prohibition.",
+      "source": "https://en.wikipedia.org/wiki/Private_defense_agency"
+    },
+    "hawk": {
+      "text": "Ancaps oppose war as the ultimate expression of state power, echoing Randolph Bourne’s line that “war is the health of the state.” They reject military intervention abroad and standing armies.",
+      "source": "https://en.wikipedia.org/wiki/Randolph_Bourne",
+      "inferred": true
+    },
+    "multi": {
+      "text": "International institutions like NATO and the UN are viewed as cartels of states and rejected entirely. Cooperation across borders would occur only through voluntary private agreements.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Ancaps generally reject the nation-state, but some, following Hoppe’s paleolibertarianism, favor culturally homogeneous private communities. Views range from cosmopolitan to culturally particularist.",
+      "source": "https://en.wikipedia.org/wiki/Paleolibertarianism"
+    },
+    "civlib": {
+      "text": "Abolishing the state is the logical endpoint of limiting state power over individuals; ancaps oppose surveillance, conscription and all coercive authority. Self-ownership and the non-aggression principle are their foundation.",
+      "source": "https://en.wikipedia.org/wiki/Non-aggression_principle"
+    },
+    "central": {
+      "text": "The aim is radical decentralization down to the individual and voluntary community, with support for secession at every level. Central government is the institution most to be eliminated.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism"
+    },
+    "popul": {
+      "text": "Ancaps are intensely anti-establishment, viewing politicians, central bankers and bureaucrats as a parasitic ruling class. Rothbard even advocated a right-populist strategy to mobilize ordinary people against elites.",
+      "source": "https://en.wikipedia.org/wiki/Paleolibertarianism"
+    },
+    "climate": {
+      "text": "Climate regulation, carbon taxes and international agreements are rejected as state coercion, and many in the movement are skeptical of climate science or its urgency. Pollution harms, they argue, should be handled through property-rights lawsuits.",
+      "source": "https://en.wikipedia.org/wiki/For_a_New_Liberty",
+      "inferred": true
+    },
+    "trad": {
+      "text": "The tradition divides between libertine ancaps and paleolibertarians like Hoppe who favor traditional family and culture within private communities. As a whole it takes no unified position on tradition.",
+      "source": "https://en.wikipedia.org/wiki/Paleolibertarianism"
+    },
+    "radical": {
+      "text": "Abolishing the state entirely is a revolutionary goal, even if most ancaps pursue it through education, counter-economics, crypto or secession rather than violence. They seek to dismantle, not reform, the current order.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism"
+    },
+    "demo": {
+      "text": "Ancaps reject democracy as majority coercion, as in Hoppe’s Democracy: The God That Failed, yet they also oppose dictatorship and value pluralism through voluntary communities. Their stance fits neither liberal democracy nor authoritarianism.",
+      "source": "https://en.wikipedia.org/wiki/Democracy:_The_God_That_Failed"
+    },
+    "corp": {
+      "text": "Free enterprise is fully supported, but big corporations are often criticized as beneficiaries of state privilege, limited liability and regulatory capture. The judgment of a business depends on whether it relies on government favor.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Speech is protected absolutely from state interference, though private property owners could set their own rules on their premises. The movement is vocal against censorship and government pressure on media.",
+      "source": "https://en.wikipedia.org/wiki/Anarcho-capitalism",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Deep distrust of credentialed experts, central banks and public-health authorities is common among ancaps, who view them as servants of the state. They prefer decentralized knowledge and market signals.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Most ancaps reject ethnic definitions of political community in favor of individual rights and voluntary association. A paleolibertarian minority has flirted with ethnically homogeneous covenant communities.",
+      "source": "https://en.wikipedia.org/wiki/Hans-Hermann_Hoppe",
+      "inferred": true
+    }
+  },
+  "conservative": {
+    "redist": {
+      "text": "Lower taxes and restrained transfers are the norm, on the view that work, growth, family and private charity do more for the poor than redistribution. The Reagan tax cuts of 1981 and the 2017 Tax Cuts and Jobs Act reflect the priority, though recent conservatives also favor family tax credits.",
+      "source": "https://en.wikipedia.org/wiki/Tax_Cuts_and_Jobs_Act"
+    },
+    "reg": {
+      "text": "Regulation is generally seen as a drag on enterprise, and conservative administrations have pursued deregulation and cost-benefit limits on agencies, as in the Supreme Court’s 2024 Loper Bright ruling ending Chevron deference. Newer factions accept tougher rules on big tech.",
+      "source": "https://en.wikipedia.org/wiki/Loper_Bright_Enterprises_v._Raimondo"
+    },
+    "owner": {
+      "text": "Private property and free enterprise are treated as pillars of a free society, linked to family independence and personal responsibility. Conservatives generally favor privatization or market competition over state-run industry.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "welfare": {
+      "text": "Means-tested programs draw the most scrutiny: conservatives favor work requirements, block grants and self-reliance, as in 1996 welfare reform and recent Medicaid work rules. Populist conservatives, by contrast, pledge not to cut Social Security or Medicare.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "labor": {
+      "text": "Right-to-work laws and limits on public-sector unions, such as Wisconsin’s 2011 Act 10, reflect skepticism of union power. A smaller populist wing has begun courting union members and workers.",
+      "source": "https://en.wikipedia.org/wiki/2011_Wisconsin_Act_10"
+    },
+    "protect": {
+      "text": "Trade divides the movement. Reagan-era conservatives championed free trade and NAFTA, while Trump-aligned nationalists back broad tariffs to rebuild domestic manufacturing, leaving conservatism as a whole between the two.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "immig": {
+      "text": "Border security, enforcement and reducing illegal immigration are mainstream conservative goals, often paired with support for legal immigration. The populist wing goes further, calling for mass deportations and lower overall admissions.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "lgbt": {
+      "text": "Traditional understandings of marriage and sex shape conservative positions, including opposition to gender-transition care for minors and transgender participation in women’s sports. Some conservatives have accepted same-sex marriage, but most resist broader gender-identity policies.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "abort": {
+      "text": "Protecting unborn life is a central cause, pursued for decades through judicial appointments and culminating in the 2022 Dobbs decision overturning Roe v. Wade. Conservatives now debate state bans, gestational limits and exceptions.",
+      "source": "https://en.wikipedia.org/wiki/Dobbs_v._Jackson_Women%27s_Health_Organization"
+    },
+    "race": {
+      "text": "Colorblind law is the prevailing ideal, and conservatives oppose affirmative action and systemic-racism frameworks, welcoming the Supreme Court’s 2023 SFFA ruling against race-conscious admissions. They stress equal treatment and individual responsibility.",
+      "source": "https://en.wikipedia.org/wiki/Students_for_Fair_Admissions_v._Harvard"
+    },
+    "relig": {
+      "text": "Religion is seen as a foundation of moral order and civic virtue, so conservatives favor robust religious-liberty protections, public funding options for religious schools and public expressions of faith. They resist strict church-state separation.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "guns": {
+      "text": "Expansive Second Amendment rights are a firm commitment, backed by groups like the NRA and decisions such as Heller (2008) and Bruen (2022). Most conservatives oppose assault-weapons bans and new restrictions.",
+      "source": "https://en.wikipedia.org/wiki/District_of_Columbia_v._Heller"
+    },
+    "police": {
+      "text": "Strong policing, firm sentencing and support for law enforcement are typical, and conservatives opposed the 2020 “defund the police” push. A reform-minded minority backed measures like the 2018 First Step Act.",
+      "source": "https://en.wikipedia.org/wiki/First_Step_Act",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "A strong military and readiness to use force have been traditional, from Reagan’s Cold War buildup to the Iraq war. The newer nationalist wing is more wary of foreign entanglements, so the lean is hawkish but contested.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "multi": {
+      "text": "The movement is split: Reagan-tradition conservatives prize NATO and alliances, while America First nationalists question foreign aid, the UN and alliance burdens. Taken together, conservatism is ambivalent about the multilateral order.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Patriotism, national sovereignty and American exceptionalism are valued, along with skepticism of global governance. Conservatives see a confident national identity as a source of cohesion.",
+      "source": "https://en.wikipedia.org/wiki/American_exceptionalism"
+    },
+    "civlib": {
+      "text": "The record is mixed: conservatives defend gun rights, religious freedom and resistance to government overreach, while generally supporting robust security, policing and surveillance powers like the Patriot Act. Limiting state power is selective.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "central": {
+      "text": "Federalism and local control are favored, as in returning abortion policy to the states and opposing federal education mandates. The Founders’ design of enumerated powers is invoked against an expansive Washington.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "popul": {
+      "text": "Establishment conservatives and anti-elite populists now coexist uneasily, so the movement is split on trust in existing institutions. The Trump era pushed much of it toward populist rhetoric while its institutional wing persists.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "climate": {
+      "text": "Many conservatives resist aggressive climate regulation, favoring domestic oil, gas and coal production and energy independence. Others accept that warming is real but prefer innovation, nuclear power and market solutions to mandates.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "trad": {
+      "text": "Preserving inherited institutions—family, faith, community and constitutional order—is the defining commitment, rooted in Edmund Burke’s view of tradition as accumulated wisdom. Change, in this view, should respect what earlier generations built.",
+      "source": "https://en.wikipedia.org/wiki/Edmund_Burke"
+    },
+    "radical": {
+      "text": "Gradual change and stability are preferred, following Burke’s warning against revolutionary upheaval. The populist wing is more open to disruptive challenges to institutions, but the instinct remains cautious.",
+      "source": "https://plato.stanford.edu/entries/conservatism/"
+    },
+    "demo": {
+      "text": "Constitutional government, checks and balances and the rule of law are mainstream conservative values, often framed as preserving the Founders’ republic. Some newer factions have challenged election outcomes and democratic norms, tempering the overall commitment.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Historically pro-business, conservatives favor low corporate taxes and deregulation and maintain close ties to the Chamber of Commerce. A growing populist wing attacks “woke” corporations and big tech, softening that alignment.",
+      "source": "https://en.wikipedia.org/wiki/United_States_Chamber_of_Commerce",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Free speech has become a rallying cause against campus speech codes, social-media moderation and cancel culture, which conservatives see as targeting their views. Some still support limits on obscenity or certain school materials.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Trust in expertise is divided: many conservatives respect the military, courts and law enforcement, while distrust of mainstream media, universities and public-health agencies has grown, especially after COVID-19.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Mainstream conservatism holds a civic, creedal view of American identity grounded in the Constitution and shared values, open to anyone who embraces them. A minority on the nationalist right puts more weight on cultural or religious heritage.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States",
       "inferred": true
     }
   }
