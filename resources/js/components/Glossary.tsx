@@ -7,6 +7,7 @@ import { formsOf, GLOSSARY_TERMS, TERM_BY_ID, useVocabNav, vocabLinker, type Glo
 import readMoreJson from '../../../data/read-more.json';
 import { clearNames, morph, vtName } from '../lib/morph';
 import { Badges, Figures, ProfileChart, Ranking } from './Profile';
+import { EntityVisual, PhotoCredit } from './EntityVisual';
 import { Badge, Button, Card, Checkbox, Icon, Meta, Num, SearchInput, SectionLabel, Select } from './ui';
 
 /** Verified "Read more" pages by entry id. data/read-more.json says how each was checked. */
@@ -79,27 +80,33 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
     morph(() => onOpen(id));
   };
 
-  const card = (id: string, label: string, children: ReactNode) => (
-    <Card as="article" key={id} id={`gloss-${id}`} className="gcard gcard--link">
-      <h3><a className="gcard-open" href={`/glossary/${slugOf.get(id)}`} onClick={(ev) => open(id, ev)}>{label}</a></h3>
+  const card = (subject: Entity | GlossaryTerm, children: ReactNode) => (
+    <Card as="article" key={subject.id} id={`gloss-${subject.id}`} className="gcard gcard--link">
+      <div className="gcard-head">
+        <EntityVisual subject={subject} />
+        <div>
+          <h3><a className="gcard-open" href={`/glossary/${slugOf.get(subject.id)}`} onClick={(ev) => open(subject.id, ev)}>{subject.label}</a></h3>
+          {'role' in subject && subject.role && <div className="role">{subject.role}</div>}
+        </div>
+      </div>
       {children}
     </Card>
   );
   const entityCard = (e: Entity) => {
     const link = vocabLinker(nav, e.id);
     const near = rankAgainst(e, ideologies).slice(0, 3).map((n) => `${n.a.label} ${Math.round(n.s * 100)}%`).join(' · ');
-    return card(e.id, e.label, (
+    return card(e, (
       <>
-        {e.role && <div className="role">{e.role}</div>}
         <Badges e={e} />
         <p>{link(e.summary)}</p>
         {e.usage && <p className="usage"><b>Usage:</b> {link(e.usage)}</p>}
         <Meta>Nearest: {near}</Meta>
+        <PhotoCredit id={e.id} />
         <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>
       </>
     ));
   };
-  const termCard = (t: GlossaryTerm) => card(t.id, t.label, (
+  const termCard = (t: GlossaryTerm) => card(t, (
     <>
       <p>{vocabLinker(nav, t.id)(t.summary)}</p>
       <Meta>Background term. It has no point on the map.</Meta>
@@ -133,7 +140,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
 /**
  * One entry in full: everything the data says about it, its stance profile and its closest ideologies and figures.
  * A glossary-only term has only its label, summary and forms, and no point on the map.
- * Two slots stay empty for later: a picture beside the title and a longer section after the summary.
+ * Its picture is the one the map's details show; a slot after the summary stays empty for a longer write-up.
  */
 export function GlossaryEntry({ id, onBack, onOpen, onShow, onCompare }: {
   id: string; onBack: () => void; onOpen: (id: string) => void; onShow: (id: string) => void; onCompare: (id: string) => void;
@@ -167,14 +174,14 @@ export function GlossaryEntry({ id, onBack, onOpen, onShow, onCompare }: {
       </div>
       <Card as="article" className="gentry" style={{ viewTransitionName: vtName(slugOf.get(id) ?? id) } as CSSProperties} aria-labelledby="gentry-title">
         <header className="gentry-head">
-          {/* Reserved for a picture of the entry. Empty, so it takes no room and shows nothing. */}
-          <div className="gentry-visual" />
+          {(e ?? term) && <EntityVisual subject={(e ?? term)!} size="lg" className="gentry-visual" />}
           <div className="gentry-heading">
             <h2 id="gentry-title">{label}</h2>
             {e && (e.role || e.years) && <div className="role">{[e.role, e.years].filter(Boolean).join(' · ')}</div>}
             {e ? <Badges e={e} /> : <div className="badges"><Badge>Other political term</Badge></div>}
           </div>
         </header>
+        <PhotoCredit id={id} />
         <div className={e ? 'gentry-body gentry-body--split' : 'gentry-body'}>
           <div className="gentry-main">
             {e?.share != null && <div className="share"><b><Num>{e.share}%</Num></b> of U.S. adults · {e.extra}</div>}
