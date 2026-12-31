@@ -1,4 +1,5 @@
 use app::domain::dataset::{Dataset, Sources, dataset};
+use app::domain::glossary::{Glossary, glossary};
 use app::domain::vectors::distance;
 use serde_json::{Value, json};
 
@@ -153,5 +154,82 @@ fn vocabulary_links_name_real_entries() {
     }
     for f in vocab["plain"].as_array().unwrap() {
         claim(f.as_str().unwrap(), "(plain)");
+    }
+}
+
+/// Every map entry and glossary-only term has one glossary page, at a slug made only of lowercase ASCII words.
+#[test]
+fn glossary_slugs_are_unique_and_well_formed() {
+    let vocab: Value = serde_json::from_str(include_str!("../data/vocabulary.json")).unwrap();
+    let terms = vocab["terms"].as_array().unwrap().len();
+    let g = glossary();
+    assert_eq!(g.entries().len(), dataset().entities.len() + terms);
+    let mut seen = std::collections::HashSet::new();
+    for e in g.entries() {
+        let words: Vec<&str> = e.slug.split('-').collect();
+        assert!(
+            words
+                .iter()
+                .all(|w| !w.is_empty() && w.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())),
+            "{}: malformed slug {:?}",
+            e.id,
+            e.slug
+        );
+        assert!(seen.insert(e.slug.as_str()), "{}: slug {:?} is taken", e.id, e.slug);
+        assert_eq!(g.by_slug(&e.slug).map(|x| x.id.as_str()), Some(e.id.as_str()));
+    }
+    for (id, slug) in [
+        ("rubio", "marco-rubio"),
+        ("m4a", "medicare-for-all"),
+        ("term-gang-of-eight", "gang-of-eight"),
+        ("raulcastro", "raul-castro"),
+        ("minwage", "15-federal-minimum-wage"),
+        ("ml", "marxist-leninist-tankie"),
+    ] {
+        assert_eq!(g.slug_of(id), Some(slug));
+    }
+}
+
+/// A later entry whose label is taken gets its kind, then a number; a label with no letters or digits uses its id.
+#[test]
+fn slug_collisions_resolve_in_a_fixed_order() {
+    let terms = [("t-one", "Marco Rubio"), ("t-two", "Marco Rubio!"), ("t-three", "“?”")];
+    let g = Glossary::new(dataset(), terms.map(|(id, label)| (id.to_owned(), label.to_owned())));
+    assert_eq!(g.slug_of("rubio"), Some("marco-rubio"));
+    assert_eq!(g.slug_of("t-one"), Some("marco-rubio-term"));
+    assert_eq!(g.slug_of("t-two"), Some("marco-rubio-term-2"));
+    assert_eq!(g.slug_of("t-three"), Some("t-three"));
+}
+
+/// Read more links name real entries and are plain https URLs.
+#[test]
+fn read_more_links_are_well_formed() {
+    let file: Value = serde_json::from_str(include_str!("../data/read-more.json")).unwrap();
+    let links = file["links"].as_object().unwrap();
+    assert!(!links.is_empty());
+    for (id, link) in links {
+        assert!(glossary().slug_of(id).is_some(), "read more for unknown entry {id}");
+        let url = link["url"].as_str().unwrap();
+        let rest = url
+            .strip_prefix("https://")
+            .unwrap_or_else(|| panic!("{id}: {url} is not https"));
+        let (host, path) = rest.split_once('/').unwrap_or((rest, ""));
+        assert!(
+            host.contains('.')
+                && host
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b == b'.' || b == b'-'),
+            "{id}: bad host in {url}"
+        );
+        assert!(!path.is_empty(), "{id}: {url} has no page");
+        assert!(
+            url.bytes()
+                .all(|b| b.is_ascii_graphic() && !b"\"<>\\^`{|}#".contains(&b)),
+            "{id}: {url} has characters a URL must escape"
+        );
+        assert!(
+            !link["label"].as_str().unwrap().trim().is_empty(),
+            "{id}: read more needs a label"
+        );
     }
 }

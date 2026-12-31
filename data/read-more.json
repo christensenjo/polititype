@@ -1,0 +1,865 @@
+{
+  "$comment": "Read more links, keyed by entry id. Each was checked against Wikipedia's REST summary endpoint on 2026-12-31: HTTP 200, a standard (not disambiguation) page, about this entry. Read by resources/js; checked by tests/dataset.rs.",
+  "links": {
+    "left": {
+      "url": "https://en.wikipedia.org/wiki/Left-wing_politics",
+      "label": "Left-wing politics"
+    },
+    "right": {
+      "url": "https://en.wikipedia.org/wiki/Right-wing_politics",
+      "label": "Right-wing politics"
+    },
+    "moderate": {
+      "url": "https://en.wikipedia.org/wiki/Political_moderate",
+      "label": "Political moderate"
+    },
+    "centrist": {
+      "url": "https://en.wikipedia.org/wiki/Centrism",
+      "label": "Centrism"
+    },
+    "far-left": {
+      "url": "https://en.wikipedia.org/wiki/Far-left_politics",
+      "label": "Far-left politics"
+    },
+    "far-right": {
+      "url": "https://en.wikipedia.org/wiki/Far-right_politics",
+      "label": "Far-right politics"
+    },
+    "progressive": {
+      "url": "https://en.wikipedia.org/wiki/Progressivism_in_the_United_States",
+      "label": "Progressivism in the United States"
+    },
+    "liberal": {
+      "url": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States",
+      "label": "Modern liberalism in the United States"
+    },
+    "socialist": {
+      "url": "https://en.wikipedia.org/wiki/Socialism",
+      "label": "Socialism"
+    },
+    "demsoc": {
+      "url": "https://en.wikipedia.org/wiki/Democratic_socialism",
+      "label": "Democratic socialism"
+    },
+    "dsa": {
+      "url": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
+      "label": "Democratic Socialists of America"
+    },
+    "socdem": {
+      "url": "https://en.wikipedia.org/wiki/Social_democracy",
+      "label": "Social democracy"
+    },
+    "communist": {
+      "url": "https://en.wikipedia.org/wiki/Communism",
+      "label": "Communism"
+    },
+    "ml": {
+      "url": "https://en.wikipedia.org/wiki/Marxism%E2%80%93Leninism",
+      "label": "Marxism–Leninism"
+    },
+    "anarchist": {
+      "url": "https://en.wikipedia.org/wiki/Anarchism",
+      "label": "Anarchism"
+    },
+    "green": {
+      "url": "https://en.wikipedia.org/wiki/Green_politics",
+      "label": "Green politics"
+    },
+    "leftpop": {
+      "url": "https://en.wikipedia.org/wiki/Left-wing_populism",
+      "label": "Left-wing populism"
+    },
+    "neoliberal": {
+      "url": "https://en.wikipedia.org/wiki/Neoliberalism",
+      "label": "Neoliberalism"
+    },
+    "thirdway": {
+      "url": "https://en.wikipedia.org/wiki/New_Democrats_(United_States)",
+      "label": "New Democrats (United States)"
+    },
+    "abundance": {
+      "url": "https://en.wikipedia.org/wiki/Supply-side_progressivism",
+      "label": "Supply-side progressivism"
+    },
+    "bluedog": {
+      "url": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "label": "Blue Dog Coalition"
+    },
+    "classlib": {
+      "url": "https://en.wikipedia.org/wiki/Classical_liberalism",
+      "label": "Classical liberalism"
+    },
+    "technocrat": {
+      "url": "https://en.wikipedia.org/wiki/Technocracy",
+      "label": "Technocracy"
+    },
+    "establishment": {
+      "url": "https://en.wikipedia.org/wiki/The_Establishment",
+      "label": "The Establishment"
+    },
+    "libertarian": {
+      "url": "https://en.wikipedia.org/wiki/Libertarianism_in_the_United_States",
+      "label": "Libertarianism in the United States"
+    },
+    "ancap": {
+      "url": "https://en.wikipedia.org/wiki/Anarcho-capitalism",
+      "label": "Anarcho-capitalism"
+    },
+    "conservative": {
+      "url": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States",
+      "label": "Conservatism in the United States"
+    },
+    "fiscalcon": {
+      "url": "https://en.wikipedia.org/wiki/Fiscal_conservatism",
+      "label": "Fiscal conservatism"
+    },
+    "socialcon": {
+      "url": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States",
+      "label": "Social conservatism in the United States"
+    },
+    "relright": {
+      "url": "https://en.wikipedia.org/wiki/Christian_right",
+      "label": "Christian right"
+    },
+    "christnat": {
+      "url": "https://en.wikipedia.org/wiki/Christian_nationalism",
+      "label": "Christian nationalism"
+    },
+    "compcon": {
+      "url": "https://en.wikipedia.org/wiki/Compassionate_conservatism",
+      "label": "Compassionate conservatism"
+    },
+    "reaganite": {
+      "url": "https://en.wikipedia.org/wiki/Fusionism",
+      "label": "Fusionism"
+    },
+    "neocon": {
+      "url": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "label": "Neoconservatism"
+    },
+    "paleocon": {
+      "url": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "label": "Paleoconservatism"
+    },
+    "teaparty": {
+      "url": "https://en.wikipedia.org/wiki/Tea_Party_movement",
+      "label": "Tea Party movement"
+    },
+    "maga": {
+      "url": "https://en.wikipedia.org/wiki/Trumpism",
+      "label": "Trumpism"
+    },
+    "natcon": {
+      "url": "https://en.wikipedia.org/wiki/National_conservatism",
+      "label": "National conservatism"
+    },
+    "postliberal": {
+      "url": "https://en.wikipedia.org/wiki/Postliberalism",
+      "label": "Postliberalism"
+    },
+    "nrx": {
+      "url": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "label": "Dark Enlightenment"
+    },
+    "reactionary": {
+      "url": "https://en.wikipedia.org/wiki/Reactionary",
+      "label": "Reactionary"
+    },
+    "rightpop": {
+      "url": "https://en.wikipedia.org/wiki/Right-wing_populism",
+      "label": "Right-wing populism"
+    },
+    "altright": {
+      "url": "https://en.wikipedia.org/wiki/Alt-right",
+      "label": "Alt-right"
+    },
+    "whitenat": {
+      "url": "https://en.wikipedia.org/wiki/White_nationalism",
+      "label": "White nationalism"
+    },
+    "fascist": {
+      "url": "https://en.wikipedia.org/wiki/Fascism",
+      "label": "Fascism"
+    },
+    "woke": {
+      "url": "https://en.wikipedia.org/wiki/Woke",
+      "label": "Woke"
+    },
+    "antifa": {
+      "url": "https://en.wikipedia.org/wiki/Antifa_(United_States)",
+      "label": "Antifa (United States)"
+    },
+    "populist": {
+      "url": "https://en.wikipedia.org/wiki/Populism",
+      "label": "Populism"
+    },
+    "nationalist": {
+      "url": "https://en.wikipedia.org/wiki/Nationalism",
+      "label": "Nationalism"
+    },
+    "globalist": {
+      "url": "https://en.wikipedia.org/wiki/Globalism",
+      "label": "Globalism"
+    },
+    "americafirst": {
+      "url": "https://en.wikipedia.org/wiki/America_First",
+      "label": "America First"
+    },
+    "hawk": {
+      "url": "https://en.wikipedia.org/wiki/War_hawk",
+      "label": "War hawk"
+    },
+    "isolationist": {
+      "url": "https://en.wikipedia.org/wiki/Isolationism",
+      "label": "Isolationism"
+    },
+    "interventionist": {
+      "url": "https://en.wikipedia.org/wiki/Liberal_internationalism",
+      "label": "Liberal internationalism"
+    },
+    "authoritarian": {
+      "url": "https://en.wikipedia.org/wiki/Authoritarianism",
+      "label": "Authoritarianism"
+    },
+    "constitutionalist": {
+      "url": "https://en.wikipedia.org/wiki/Originalism",
+      "label": "Originalism"
+    },
+    "rino": {
+      "url": "https://en.wikipedia.org/wiki/Republican_in_name_only",
+      "label": "Republican in name only"
+    },
+    "nevertrump": {
+      "url": "https://en.wikipedia.org/wiki/Never_Trump_movement",
+      "label": "Never Trump movement"
+    },
+    "maha": {
+      "url": "https://en.wikipedia.org/wiki/Make_America_Healthy_Again",
+      "label": "Make America Healthy Again"
+    },
+    "antiimperialist": {
+      "url": "https://en.wikipedia.org/wiki/Anti-imperialism",
+      "label": "Anti-imperialism"
+    },
+    "panafrican": {
+      "url": "https://en.wikipedia.org/wiki/Pan-Africanism",
+      "label": "Pan-Africanism"
+    },
+    "arabnat": {
+      "url": "https://en.wikipedia.org/wiki/Arab_nationalism",
+      "label": "Arab nationalism"
+    },
+    "gaddafism": {
+      "url": "https://en.wikipedia.org/wiki/Third_International_Theory",
+      "label": "Third International Theory"
+    },
+    "revsoc": {
+      "url": "https://en.wikipedia.org/wiki/Revolutionary_socialism",
+      "label": "Revolutionary socialism"
+    },
+    "maoist": {
+      "url": "https://en.wikipedia.org/wiki/Maoism",
+      "label": "Maoism"
+    },
+    "thirdworld": {
+      "url": "https://en.wikipedia.org/wiki/Third-worldism",
+      "label": "Third-worldism"
+    },
+    "campism": {
+      "url": "https://en.wikipedia.org/wiki/Campism",
+      "label": "Campism"
+    },
+    "christdem": {
+      "url": "https://en.wikipedia.org/wiki/Christian_democracy",
+      "label": "Christian democracy"
+    },
+    "obama": {
+      "url": "https://en.wikipedia.org/wiki/Barack_Obama",
+      "label": "Barack Obama"
+    },
+    "biden": {
+      "url": "https://en.wikipedia.org/wiki/Joe_Biden",
+      "label": "Joe Biden"
+    },
+    "harris": {
+      "url": "https://en.wikipedia.org/wiki/Kamala_Harris",
+      "label": "Kamala Harris"
+    },
+    "hclinton": {
+      "url": "https://en.wikipedia.org/wiki/Hillary_Clinton",
+      "label": "Hillary Clinton"
+    },
+    "bclinton": {
+      "url": "https://en.wikipedia.org/wiki/Bill_Clinton",
+      "label": "Bill Clinton"
+    },
+    "sanders": {
+      "url": "https://en.wikipedia.org/wiki/Bernie_Sanders",
+      "label": "Bernie Sanders"
+    },
+    "aoc": {
+      "url": "https://en.wikipedia.org/wiki/Alexandria_Ocasio-Cortez",
+      "label": "Alexandria Ocasio-Cortez"
+    },
+    "warren": {
+      "url": "https://en.wikipedia.org/wiki/Elizabeth_Warren",
+      "label": "Elizabeth Warren"
+    },
+    "mamdani": {
+      "url": "https://en.wikipedia.org/wiki/Zohran_Mamdani",
+      "label": "Zohran Mamdani"
+    },
+    "omar": {
+      "url": "https://en.wikipedia.org/wiki/Ilhan_Omar",
+      "label": "Ilhan Omar"
+    },
+    "khanna": {
+      "url": "https://en.wikipedia.org/wiki/Ro_Khanna",
+      "label": "Ro Khanna"
+    },
+    "newsom": {
+      "url": "https://en.wikipedia.org/wiki/Gavin_Newsom",
+      "label": "Gavin Newsom"
+    },
+    "buttigieg": {
+      "url": "https://en.wikipedia.org/wiki/Pete_Buttigieg",
+      "label": "Pete Buttigieg"
+    },
+    "pritzker": {
+      "url": "https://en.wikipedia.org/wiki/JB_Pritzker",
+      "label": "JB Pritzker"
+    },
+    "jshapiro": {
+      "url": "https://en.wikipedia.org/wiki/Josh_Shapiro",
+      "label": "Josh Shapiro"
+    },
+    "schumer": {
+      "url": "https://en.wikipedia.org/wiki/Chuck_Schumer",
+      "label": "Chuck Schumer"
+    },
+    "pelosi": {
+      "url": "https://en.wikipedia.org/wiki/Nancy_Pelosi",
+      "label": "Nancy Pelosi"
+    },
+    "manchin": {
+      "url": "https://en.wikipedia.org/wiki/Joe_Manchin",
+      "label": "Joe Manchin"
+    },
+    "sinema": {
+      "url": "https://en.wikipedia.org/wiki/Kyrsten_Sinema",
+      "label": "Kyrsten Sinema"
+    },
+    "fetterman": {
+      "url": "https://en.wikipedia.org/wiki/John_Fetterman",
+      "label": "John Fetterman"
+    },
+    "stein": {
+      "url": "https://en.wikipedia.org/wiki/Jill_Stein",
+      "label": "Jill Stein"
+    },
+    "cwest": {
+      "url": "https://en.wikipedia.org/wiki/Cornel_West",
+      "label": "Cornel West"
+    },
+    "trump": {
+      "url": "https://en.wikipedia.org/wiki/Donald_Trump",
+      "label": "Donald Trump"
+    },
+    "vance": {
+      "url": "https://en.wikipedia.org/wiki/JD_Vance",
+      "label": "JD Vance"
+    },
+    "desantis": {
+      "url": "https://en.wikipedia.org/wiki/Ron_DeSantis",
+      "label": "Ron DeSantis"
+    },
+    "rubio": {
+      "url": "https://en.wikipedia.org/wiki/Marco_Rubio",
+      "label": "Marco Rubio"
+    },
+    "romney": {
+      "url": "https://en.wikipedia.org/wiki/Mitt_Romney",
+      "label": "Mitt Romney"
+    },
+    "lcheney": {
+      "url": "https://en.wikipedia.org/wiki/Liz_Cheney",
+      "label": "Liz Cheney"
+    },
+    "dcheney": {
+      "url": "https://en.wikipedia.org/wiki/Dick_Cheney",
+      "label": "Dick Cheney"
+    },
+    "gwbush": {
+      "url": "https://en.wikipedia.org/wiki/George_W._Bush",
+      "label": "George W. Bush"
+    },
+    "reagan": {
+      "url": "https://en.wikipedia.org/wiki/Ronald_Reagan",
+      "label": "Ronald Reagan"
+    },
+    "pence": {
+      "url": "https://en.wikipedia.org/wiki/Mike_Pence",
+      "label": "Mike Pence"
+    },
+    "haley": {
+      "url": "https://en.wikipedia.org/wiki/Nikki_Haley",
+      "label": "Nikki Haley"
+    },
+    "graham": {
+      "url": "https://en.wikipedia.org/wiki/Lindsey_Graham",
+      "label": "Lindsey Graham"
+    },
+    "cruz": {
+      "url": "https://en.wikipedia.org/wiki/Ted_Cruz",
+      "label": "Ted Cruz"
+    },
+    "mjohnson": {
+      "url": "https://en.wikipedia.org/wiki/Mike_Johnson",
+      "label": "Mike Johnson"
+    },
+    "hawley": {
+      "url": "https://en.wikipedia.org/wiki/Josh_Hawley",
+      "label": "Josh Hawley"
+    },
+    "mtg": {
+      "url": "https://en.wikipedia.org/wiki/Marjorie_Taylor_Greene",
+      "label": "Marjorie Taylor Greene"
+    },
+    "massie": {
+      "url": "https://en.wikipedia.org/wiki/Thomas_Massie",
+      "label": "Thomas Massie"
+    },
+    "randpaul": {
+      "url": "https://en.wikipedia.org/wiki/Rand_Paul",
+      "label": "Rand Paul"
+    },
+    "ronpaul": {
+      "url": "https://en.wikipedia.org/wiki/Ron_Paul",
+      "label": "Ron Paul"
+    },
+    "ramaswamy": {
+      "url": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy",
+      "label": "Vivek Ramaswamy"
+    },
+    "rfk": {
+      "url": "https://en.wikipedia.org/wiki/Robert_F._Kennedy_Jr.",
+      "label": "Robert F. Kennedy Jr."
+    },
+    "gabbard": {
+      "url": "https://en.wikipedia.org/wiki/Tulsi_Gabbard",
+      "label": "Tulsi Gabbard"
+    },
+    "bannon": {
+      "url": "https://en.wikipedia.org/wiki/Steve_Bannon",
+      "label": "Steve Bannon"
+    },
+    "tucker": {
+      "url": "https://en.wikipedia.org/wiki/Tucker_Carlson",
+      "label": "Tucker Carlson"
+    },
+    "shapiro": {
+      "url": "https://en.wikipedia.org/wiki/Ben_Shapiro",
+      "label": "Ben Shapiro"
+    },
+    "kirk": {
+      "url": "https://en.wikipedia.org/wiki/Charlie_Kirk",
+      "label": "Charlie Kirk"
+    },
+    "fuentes": {
+      "url": "https://en.wikipedia.org/wiki/Nick_Fuentes",
+      "label": "Nick Fuentes"
+    },
+    "musk": {
+      "url": "https://en.wikipedia.org/wiki/Elon_Musk",
+      "label": "Elon Musk"
+    },
+    "thiel": {
+      "url": "https://en.wikipedia.org/wiki/Peter_Thiel",
+      "label": "Peter Thiel"
+    },
+    "rogan": {
+      "url": "https://en.wikipedia.org/wiki/Joe_Rogan",
+      "label": "Joe Rogan"
+    },
+    "piker": {
+      "url": "https://en.wikipedia.org/wiki/Hasan_Piker",
+      "label": "Hasan Piker"
+    },
+    "eklein": {
+      "url": "https://en.wikipedia.org/wiki/Ezra_Klein",
+      "label": "Ezra Klein"
+    },
+    "chomsky": {
+      "url": "https://en.wikipedia.org/wiki/Noam_Chomsky",
+      "label": "Noam Chomsky"
+    },
+    "fdr": {
+      "url": "https://en.wikipedia.org/wiki/Franklin_D._Roosevelt",
+      "label": "Franklin D. Roosevelt"
+    },
+    "goldwater": {
+      "url": "https://en.wikipedia.org/wiki/Barry_Goldwater",
+      "label": "Barry Goldwater"
+    },
+    "gaddafi": {
+      "url": "https://en.wikipedia.org/wiki/Muammar_Gaddafi",
+      "label": "Muammar Gaddafi"
+    },
+    "nasser": {
+      "url": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser",
+      "label": "Gamal Abdel Nasser"
+    },
+    "mao": {
+      "url": "https://en.wikipedia.org/wiki/Mao_Zedong",
+      "label": "Mao Zedong"
+    },
+    "deng": {
+      "url": "https://en.wikipedia.org/wiki/Deng_Xiaoping",
+      "label": "Deng Xiaoping"
+    },
+    "castro": {
+      "url": "https://en.wikipedia.org/wiki/Fidel_Castro",
+      "label": "Fidel Castro"
+    },
+    "guevara": {
+      "url": "https://en.wikipedia.org/wiki/Che_Guevara",
+      "label": "Che Guevara"
+    },
+    "raulcastro": {
+      "url": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Castro",
+      "label": "Raúl Castro"
+    },
+    "diazcanel": {
+      "url": "https://en.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel",
+      "label": "Miguel Díaz-Canel"
+    },
+    "batista": {
+      "url": "https://en.wikipedia.org/wiki/Fulgencio_Batista",
+      "label": "Fulgencio Batista"
+    },
+    "allende": {
+      "url": "https://en.wikipedia.org/wiki/Salvador_Allende",
+      "label": "Salvador Allende"
+    },
+    "pinochet": {
+      "url": "https://en.wikipedia.org/wiki/Augusto_Pinochet",
+      "label": "Augusto Pinochet"
+    },
+    "mosaddegh": {
+      "url": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh",
+      "label": "Mohammad Mosaddegh"
+    },
+    "arbenz": {
+      "url": "https://en.wikipedia.org/wiki/Jacobo_%C3%81rbenz",
+      "label": "Jacobo Árbenz"
+    },
+    "franco": {
+      "url": "https://en.wikipedia.org/wiki/Francisco_Franco",
+      "label": "Francisco Franco"
+    },
+    "suharto": {
+      "url": "https://en.wikipedia.org/wiki/Suharto",
+      "label": "Suharto"
+    },
+    "pahlavi": {
+      "url": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi",
+      "label": "Mohammad Reza Pahlavi"
+    },
+    "lky": {
+      "url": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew",
+      "label": "Lee Kuan Yew"
+    },
+    "adenauer": {
+      "url": "https://en.wikipedia.org/wiki/Konrad_Adenauer",
+      "label": "Konrad Adenauer"
+    },
+    "degaulle": {
+      "url": "https://en.wikipedia.org/wiki/Charles_de_Gaulle",
+      "label": "Charles de Gaulle"
+    },
+    "thatcher": {
+      "url": "https://en.wikipedia.org/wiki/Margaret_Thatcher",
+      "label": "Margaret Thatcher"
+    },
+    "nehru": {
+      "url": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru",
+      "label": "Jawaharlal Nehru"
+    },
+    "mandela": {
+      "url": "https://en.wikipedia.org/wiki/Nelson_Mandela",
+      "label": "Nelson Mandela"
+    },
+    "m4a": {
+      "url": "https://en.wikipedia.org/wiki/Medicare_for_All_Act",
+      "label": "Medicare for All Act"
+    },
+    "publicoption": {
+      "url": "https://en.wikipedia.org/wiki/Public_health_insurance_option",
+      "label": "Public health insurance option"
+    },
+    "aca": {
+      "url": "https://en.wikipedia.org/wiki/Affordable_Care_Act",
+      "label": "Affordable Care Act"
+    },
+    "drugneg": {
+      "url": "https://en.wikipedia.org/wiki/Medicare_Drug_Price_Negotiation_Program",
+      "label": "Medicare Drug Price Negotiation Program"
+    },
+    "minwage": {
+      "url": "https://en.wikipedia.org/wiki/Raise_the_Wage_Act",
+      "label": "Raise the Wage Act"
+    },
+    "wealthtax": {
+      "url": "https://en.wikipedia.org/wiki/Wealth_tax",
+      "label": "Wealth tax"
+    },
+    "ubi": {
+      "url": "https://en.wikipedia.org/wiki/Universal_basic_income",
+      "label": "Universal basic income"
+    },
+    "proact": {
+      "url": "https://en.wikipedia.org/wiki/Protecting_the_Right_to_Organize_Act",
+      "label": "Protecting the Right to Organize Act"
+    },
+    "obbba": {
+      "url": "https://en.wikipedia.org/wiki/One_Big_Beautiful_Bill_Act",
+      "label": "One Big Beautiful Bill Act"
+    },
+    "doge": {
+      "url": "https://en.wikipedia.org/wiki/2025_United_States_federal_mass_layoffs",
+      "label": "2025 United States federal mass layoffs"
+    },
+    "vouchers": {
+      "url": "https://en.wikipedia.org/wiki/School_voucher",
+      "label": "School voucher"
+    },
+    "gnd": {
+      "url": "https://en.wikipedia.org/wiki/Green_New_Deal",
+      "label": "Green New Deal"
+    },
+    "carbontax": {
+      "url": "https://en.wikipedia.org/wiki/Carbon_fee_and_dividend",
+      "label": "Carbon fee and dividend"
+    },
+    "tariffs": {
+      "url": "https://en.wikipedia.org/wiki/Liberation_Day_tariffs",
+      "label": "Liberation Day tariffs"
+    },
+    "freetrade": {
+      "url": "https://en.wikipedia.org/wiki/Free_trade_agreements_of_the_United_States",
+      "label": "Free trade agreements of the United States"
+    },
+    "wall": {
+      "url": "https://en.wikipedia.org/wiki/Mexico%E2%80%93United_States_border_wall",
+      "label": "Mexico–United States border wall"
+    },
+    "deport": {
+      "url": "https://en.wikipedia.org/wiki/Deportation_in_the_second_Trump_presidency",
+      "label": "Deportation in the second Trump presidency"
+    },
+    "abolishice": {
+      "url": "https://en.wikipedia.org/wiki/Abolish_ICE",
+      "label": "Abolish ICE"
+    },
+    "sanctuary": {
+      "url": "https://en.wikipedia.org/wiki/Sanctuary_city",
+      "label": "Sanctuary city"
+    },
+    "codifyroe": {
+      "url": "https://en.wikipedia.org/wiki/Women's_Health_Protection_Act",
+      "label": "Women's Health Protection Act"
+    },
+    "ssm": {
+      "url": "https://en.wikipedia.org/wiki/Same-sex_marriage_in_the_United_States",
+      "label": "Same-sex marriage in the United States"
+    },
+    "affaction": {
+      "url": "https://en.wikipedia.org/wiki/Affirmative_action_in_the_United_States",
+      "label": "Affirmative action in the United States"
+    },
+    "enddei": {
+      "url": "https://en.wikipedia.org/wiki/Diversity,_equity,_and_inclusion_policies_of_the_second_Trump_administration",
+      "label": "Diversity, equity, and inclusion policies of the second Trump administration"
+    },
+    "marijuana": {
+      "url": "https://en.wikipedia.org/wiki/Legalization_of_non-medical_cannabis_in_the_United_States",
+      "label": "Legalization of non-medical cannabis in the United States"
+    },
+    "awban": {
+      "url": "https://en.wikipedia.org/wiki/Assault_weapons_legislation_in_the_United_States",
+      "label": "Assault weapons legislation in the United States"
+    },
+    "concarry": {
+      "url": "https://en.wikipedia.org/wiki/Constitutional_carry",
+      "label": "Constitutional carry"
+    },
+    "defund": {
+      "url": "https://en.wikipedia.org/wiki/Defund_the_police",
+      "label": "Defund the police"
+    },
+    "surveil": {
+      "url": "https://en.wikipedia.org/wiki/Mass_surveillance_in_the_United_States",
+      "label": "Mass surveillance in the United States"
+    },
+    "iraq": {
+      "url": "https://en.wikipedia.org/wiki/Iraq_War",
+      "label": "Iraq War"
+    },
+    "voterid": {
+      "url": "https://en.wikipedia.org/wiki/Voter_identification_laws_in_the_United_States",
+      "label": "Voter identification laws in the United States"
+    },
+    "term-gang-of-eight": {
+      "url": "https://en.wikipedia.org/wiki/Gang_of_Eight_(immigration)",
+      "label": "Gang of Eight (immigration)"
+    },
+    "term-progressive-era": {
+      "url": "https://en.wikipedia.org/wiki/Progressive_Era",
+      "label": "Progressive Era"
+    },
+    "term-squad": {
+      "url": "https://en.wikipedia.org/wiki/Squad_(U.S._Congress)",
+      "label": "Squad (U.S. Congress)"
+    },
+    "term-dobbs": {
+      "url": "https://en.wikipedia.org/wiki/Dobbs_v._Jackson_Women's_Health_Organization",
+      "label": "Dobbs v. Jackson Women's Health Organization"
+    },
+    "term-new-deal": {
+      "url": "https://en.wikipedia.org/wiki/New_Deal",
+      "label": "New Deal"
+    },
+    "term-deep-state": {
+      "url": "https://en.wikipedia.org/wiki/Deep_state_conspiracy_theory_in_the_United_States",
+      "label": "Deep state conspiracy theory in the United States"
+    },
+    "term-administrative-state": {
+      "url": "https://en.wikipedia.org/wiki/Administrative_state",
+      "label": "Administrative state"
+    },
+    "term-jan-6": {
+      "url": "https://en.wikipedia.org/wiki/January_6_United_States_Capitol_attack",
+      "label": "January 6 United States Capitol attack"
+    },
+    "term-daca": {
+      "url": "https://en.wikipedia.org/wiki/Deferred_Action_for_Childhood_Arrivals",
+      "label": "Deferred Action for Childhood Arrivals"
+    },
+    "term-build-back-better": {
+      "url": "https://en.wikipedia.org/wiki/Build_Back_Better_Act",
+      "label": "Build Back Better Act"
+    },
+    "term-ira": {
+      "url": "https://en.wikipedia.org/wiki/Inflation_Reduction_Act",
+      "label": "Inflation Reduction Act"
+    },
+    "term-chips": {
+      "url": "https://en.wikipedia.org/wiki/CHIPS_and_Science_Act",
+      "label": "CHIPS and Science Act"
+    },
+    "term-filibuster": {
+      "url": "https://en.wikipedia.org/wiki/Filibuster_in_the_United_States_Senate",
+      "label": "Filibuster in the United States Senate"
+    },
+    "term-cold-war": {
+      "url": "https://en.wikipedia.org/wiki/Cold_War",
+      "label": "Cold War"
+    },
+    "term-mccarthyism": {
+      "url": "https://en.wikipedia.org/wiki/McCarthyism",
+      "label": "McCarthyism"
+    },
+    "term-non-aligned": {
+      "url": "https://en.wikipedia.org/wiki/Non-Aligned_Movement",
+      "label": "Non-Aligned Movement"
+    },
+    "term-cultural-revolution": {
+      "url": "https://en.wikipedia.org/wiki/Cultural_Revolution",
+      "label": "Cultural Revolution"
+    },
+    "term-great-leap-forward": {
+      "url": "https://en.wikipedia.org/wiki/Great_Leap_Forward",
+      "label": "Great Leap Forward"
+    },
+    "term-epstein-files": {
+      "url": "https://en.wikipedia.org/wiki/Epstein_files",
+      "label": "Epstein files"
+    },
+    "term-charlottesville": {
+      "url": "https://en.wikipedia.org/wiki/Unite_the_Right_rally",
+      "label": "Unite the Right rally"
+    },
+    "term-paris-agreement": {
+      "url": "https://en.wikipedia.org/wiki/Paris_Agreement",
+      "label": "Paris Agreement"
+    },
+    "term-dirtbag-left": {
+      "url": "https://en.wikipedia.org/wiki/Dirtbag_left",
+      "label": "Dirtbag left"
+    },
+    "term-manosphere": {
+      "url": "https://en.wikipedia.org/wiki/Manosphere",
+      "label": "Manosphere"
+    },
+    "term-chicago-boys": {
+      "url": "https://en.wikipedia.org/wiki/Chicago_Boys",
+      "label": "Chicago Boys"
+    },
+    "term-prop-50": {
+      "url": "https://en.wikipedia.org/wiki/2025_California_Proposition_50",
+      "label": "2025 California Proposition 50"
+    },
+    "term-nclb": {
+      "url": "https://en.wikipedia.org/wiki/No_Child_Left_Behind_Act",
+      "label": "No Child Left Behind Act"
+    },
+    "term-medicare-part-d": {
+      "url": "https://en.wikipedia.org/wiki/Medicare_Part_D",
+      "label": "Medicare Part D"
+    },
+    "term-doma": {
+      "url": "https://en.wikipedia.org/wiki/Defense_of_Marriage_Act",
+      "label": "Defense of Marriage Act"
+    },
+    "term-crime-bill": {
+      "url": "https://en.wikipedia.org/wiki/Violent_Crime_Control_and_Law_Enforcement_Act",
+      "label": "Violent Crime Control and Law Enforcement Act"
+    },
+    "term-welfare-reform": {
+      "url": "https://en.wikipedia.org/wiki/Personal_Responsibility_and_Work_Opportunity_Reconciliation_Act_of_1996",
+      "label": "Personal Responsibility and Work Opportunity Reconciliation Act of 1996"
+    },
+    "term-no-labels": {
+      "url": "https://en.wikipedia.org/wiki/No_Labels",
+      "label": "No Labels"
+    },
+    "term-industrial-policy": {
+      "url": "https://en.wikipedia.org/wiki/Industrial_policy",
+      "label": "Industrial policy"
+    },
+    "term-right-to-work": {
+      "url": "https://en.wikipedia.org/wiki/Right-to-work_law",
+      "label": "Right-to-work law"
+    },
+    "term-unitary-executive": {
+      "url": "https://en.wikipedia.org/wiki/Unitary_executive_theory",
+      "label": "Unitary executive theory"
+    },
+    "term-enhanced-interrogation": {
+      "url": "https://en.wikipedia.org/wiki/Enhanced_interrogation_techniques",
+      "label": "Enhanced interrogation techniques"
+    },
+    "term-crt": {
+      "url": "https://en.wikipedia.org/wiki/Critical_race_theory",
+      "label": "Critical race theory"
+    },
+    "term-jim-crow": {
+      "url": "https://en.wikipedia.org/wiki/Jim_Crow_laws",
+      "label": "Jim Crow laws"
+    },
+    "term-civil-rights-act": {
+      "url": "https://en.wikipedia.org/wiki/Civil_Rights_Act_of_1964",
+      "label": "Civil Rights Act of 1964"
+    }
+  }
+}
