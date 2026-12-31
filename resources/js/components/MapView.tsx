@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import * as d3 from 'd3';
 import type { Entity } from '../data/types';
 import { FAMILY_COLOR } from '../lib/colors';
@@ -34,9 +34,14 @@ interface Props {
   pickFrom?: string | null;
   /** Opens Compare with the pair: a right-click, or C, on a second point while one is selected. */
   onCompare?: (a: string, b: string) => void;
+  /** Each new value glides the view to the selected item and zooms in around it; 0 does nothing. */
+  focusKey?: number;
 }
 export interface Frame { left: number; right: number; top: number; bottom: number }
 const NO_FRAME: Frame = { left: 0, right: 0, top: 0, bottom: 0 };
+/** The zoom "Focus on map" settles at around the selected item. */
+const FOCUS_ZOOM = 2;
+const ORIGIN = [0, 0, 0];
 /** 3D auto-rotation steps per second, and how often its labels are re-placed while it spins. */
 const SPIN_FPS = 30;
 const LABEL_EVERY_MS = 250;
@@ -164,13 +169,17 @@ export function colorFor(e: Entity, colorBy: 'family' | number) {
   return v === null ? 'var(--faint)' : getDimScale()(v);
 }
 
-export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, you, onSelect, frame = NO_FRAME, spinSpeed = 1, pickFrom = null, onCompare }: Props) {
+export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, you, onSelect, frame = NO_FRAME, spinSpeed = 1, pickFrom = null, onCompare, focusKey = 0 }: Props) {
   const { ideologies } = useDataset();
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const [size, setSize] = useState({ w: 800, h: 600 });
   const [zt, setZt] = useState(d3.zoomIdentity);
   const [rot, setRot] = useState({ yaw: 0.6, pitch: -0.35 });
+  // 3D turns about this point: the origin, or the item "Focus on map" centred, so it stays put as the cloud turns.
+  const [pivot, setPivot] = useState(ORIGIN);
+  const pivotRef = useRef(pivot);
+  pivotRef.current = pivot;
   // Auto-rotation starts on, unless the visitor asks their system for less motion.
   const [spin, setSpin] = useState(() => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   // Rotation holds while the visitor types somewhere else on the page, or the tab is hidden: each step re-renders
@@ -192,8 +201,19 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     return () => ro.disconnect();
   }, []);
 
-  // Zoom/pan. 2D: drag pans. 3D: drag rotates; shift-drag or right-drag pans. Double-click resets.
   const zoomRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown> | null>(null);
+  /** Animates the pan and zoom to `to`, and the 3D pivot to `pivotTo` when given, together. */
+  const glide = useCallback((to: d3.ZoomTransform, pivotTo?: number[], ms = 600) => {
+    if (!zoomRef.current) return;
+    const t = d3.select(svgRef.current!).transition().duration(ms).ease(d3.easeCubicInOut);
+    t.call(zoomRef.current.transform, to);
+    if (pivotTo) {
+      const at = d3.interpolateArray(pivotRef.current, pivotTo);
+      t.tween('pivot', () => (u) => setPivot(at(u)));
+    }
+  }, []);
+
+  // Zoom/pan. 2D: drag pans. 3D: drag rotates; shift-drag or right-drag pans. Double-click resets.
   useEffect(() => {
     const el = svgRef.current!;
     const svg = d3.select(el);
@@ -210,7 +230,8 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     zoomRef.current = zoom;
     svg.call(zoom).on('dblclick.zoom', null);
     svg.call(zoom.transform, d3.zoomIdentity);
-    svg.on('dblclick.reset', (ev) => { if (ev.target === el) svg.transition().duration(450).call(zoom.transform, d3.zoomIdentity); });
+    setPivot(ORIGIN);
+    svg.on('dblclick.reset', (ev) => { if (ev.target === el) glide(d3.zoomIdentity, ORIGIN, 450); });
     svg.on('contextmenu.pan', (ev) => ev.preventDefault());
     if (dims === 3) {
       const drag = d3.drag<SVGSVGElement, unknown>()
@@ -221,11 +242,9 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       svg.call(drag);
     }
     return () => { svg.on('.zoom', null).on('.drag', null).on('dblclick.reset', null).on('contextmenu.pan', null); };
-  }, [dims]);
+  }, [dims, glide]);
 
-  const resetView = () => {
-    if (zoomRef.current) d3.select(svgRef.current!).transition().duration(450).call(zoomRef.current.transform, d3.zoomIdentity);
-  };
+  const resetView = () => glide(d3.zoomIdentity, ORIGIN, 450);
 
   // A new speed above zero starts the rotation again, even after a drag paused it.
   useEffect(() => { setSpin(spinSpeed > 0); }, [spinSpeed]);
@@ -277,14 +296,15 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     return (p: number[]) => {
       let x = p[0], y = p[1], depth = 0;
       if (dims === 3) {
-        const z = p[2] ?? 0;
+        x -= pivot[0]; y -= pivot[1];
+        const z = (p[2] ?? 0) - pivot[2];
         const x1 = x * cyw + z * syw, z1 = -x * syw + z * cyw;
         const y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
         x = x1; y = y1; depth = z2;
       }
       return { x: zt.applyX(cx + x * R), y: zt.applyY(cy + y * R), depth };
     };
-  }, [dims, rot, zt, R, cx, cy]);
+  }, [dims, rot, zt, R, cx, cy, pivot]);
 
   const projected = useMemo(
     () => points.map(({ e, p }) => ({ e, p, ...project(p) })).sort((a, b) => a.depth - b.depth),
@@ -316,6 +336,27 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     d3.select(svgRef.current!).transition().duration(500).call(zoomRef.current.transform, d3.zoomIdentity.translate(tx, ty).scale(zt.k));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedId, byId]);
+
+  // "Focus on map": centre the selected item in the visible plot at a set zoom. In 3D it also becomes the pivot, so
+  // it sits at the centre whatever the rotation; in 2D the pan alone moves it there.
+  // A map that mounts (a return to the page, or Explore's map) starts where it is, whatever the last press was.
+  const focusSeen = useRef(focusKey);
+  useEffect(() => {
+    if (focusKey === focusSeen.current || !selectedId) return;
+    focusSeen.current = focusKey;
+    const k = FOCUS_ZOOM;
+    if (dims === 3) {
+      const p = selectedId === YOU_ID ? you?.p : byId.get(selectedId)?.p;
+      if (p) glide(d3.zoomIdentity.translate(cx * (1 - k), cy * (1 - k)).scale(k), [p[0], p[1], p[2] ?? 0]);
+      return;
+    }
+    const at = selectedId === YOU_ID ? youAt : byId.get(selectedId);
+    if (!at) return;
+    // The item's place before zoom and pan, then the pan that puts it at the centre at zoom k.
+    const bx = (at.x - zt.x) / zt.k, by = (at.y - zt.y) / zt.k;
+    glide(d3.zoomIdentity.translate(cx - k * bx, cy - k * by).scale(k));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusKey]);
 
   // Keep the visitor's rough area in the visible plot as it moves, or when the panels around the map change.
   const youKey = you ? you.p.join(',') : '';
@@ -449,6 +490,16 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
             );
           })}
         </g>
+        {/* A hovered point without a label of its own (people and policies with their labels off, or a label crowded
+            out) shows its name while the pointer or keyboard is on it, beside its mark, without moving other labels. */}
+        {hovered && !spots.has(hovered.e.id) && (() => {
+          const { e, x, y, depth } = hovered, k = depthScale(depth), px = LABEL_PX[e.layer] * k, gap = glyphRadius(e, k) + 3 * k;
+          const right = x + gap + labelWidth(e.label, e.layer, px) < x1 - 2;
+          return (
+            <text className={`lbl lbl-${e.layer} lbl-hover`} aria-hidden="true" x={right ? x + gap : x - gap} y={y + px * 0.35}
+              textAnchor={right ? 'start' : 'end'} fontSize={px}>{e.label}</text>
+          );
+        })()}
         {/* The visitor's label sits above every other label, which keep clear of it. */}
         {youAt && <text x={youAt.x + 10} y={youAt.y + 4} className={`you-label${measuring ? ' faded' : ''}`} aria-hidden="true">{YOU_LABEL}</text>}
         {measuring && <Measure a={anchor!} b={measuring} pick={!!pickFrom} keyboard={!!hover?.key} bounds={[x0, x1]} />}

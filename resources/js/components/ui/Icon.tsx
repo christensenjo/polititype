@@ -12,6 +12,8 @@ const PATHS = {
   'chevron-down': <path d="M4 6l4 4 4-4" />,
   'chevron-left': <path d="M10 4 6 8l4 4" />,
   'chevron-right': <path d="M6 4l4 4-4 4" />,
+  'arrow-right': <path d="M2.5 8h11M9.5 4l4 4-4 4" />,
+  focus: <><path d="M2 5.5V2h3.5M10.5 2H14v3.5M14 10.5V14h-3.5M5.5 14H2v-3.5" /><circle cx="8" cy="8" r="2" /></>,
   check: <path d="M3.5 8.5l3 3 6-7" />,
   close: <path d="M4 4l8 8M12 4l-8 8" />,
   'arrows-h': <path d="M2 8h12M5 5 2 8l3 3M11 5l3 3-3 3" />,
