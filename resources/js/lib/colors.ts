@@ -17,7 +17,10 @@ export const FAMILY_COLOR: Record<Family, string> = Object.fromEntries(
 export const LAYER_LABEL: Record<Layer, string> = {
   ideology: 'Ideology / movement',
   descriptor: 'Descriptor term',
-  person: 'Politician / pundit',
+  'us-officeholder': 'US officeholder',
+  'us-commentator': 'US commentator / thinker',
+  'intl-leader': 'International leader',
+  historical: 'Historical figure',
   policy: 'Policy',
   group: 'Electorate group (Pew)',
 };

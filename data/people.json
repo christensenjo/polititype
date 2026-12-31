@@ -2,7 +2,7 @@
   {
     "id": "obama",
     "label": "Barack Obama",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-left",
     "role": "44th President (2009–17)",
     "v": "1 1 -1 1 1 | -1 0 2 2 1 | 0 -1 0 1 2 | 0 -1 1 -1 1 | 0 -1 2 0 -1 2 | -2",
@@ -12,7 +12,7 @@
   {
     "id": "biden",
     "label": "Joe Biden",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-left",
     "role": "46th President (2021–25)",
     "v": "1 1 -1 2 2 | 1 -1 2 2 1 | 0 -2 0 1 2 | 0 0 1 -1 2 | 0 -1 2 1 -1 2 | -2",
@@ -22,7 +22,7 @@
   {
     "id": "harris",
     "label": "Kamala Harris",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-left",
     "role": "VP (2021–25), 2024 nominee",
     "v": "1 1 -1 2 1 | 0 0 2 2 2 | -1 -1 1 0 2 | 0 0 1 -1 2 | -1 -1 2 1 -1 2 | -2",
@@ -32,7 +32,7 @@
   {
     "id": "hclinton",
     "label": "Hillary Clinton",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-left",
     "role": "Sec. of State, 2016 nominee",
     "v": "1 1 -1 1 1 | -1 0 2 2 1 | 0 -1 0 2 2 | 0 -1 1 -2 1 | 0 -2 2 0 -1 2 | -2",
@@ -42,7 +42,7 @@
   {
     "id": "bclinton",
     "label": "Bill Clinton",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-left",
     "role": "42nd President (1993–2001)",
     "v": "0 -1 -1 0 0 | -2 1 0 1 0 | 0 -1 2 1 2 | 0 0 0 -1 1 | 0 -1 2 -1 0 2 | -1",
@@ -52,7 +52,7 @@
   {
     "id": "sanders",
     "label": "Bernie Sanders",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "far-left",
     "role": "US Senator (VT)",
     "v": "2 2 1 2 2 | 2 0 2 2 1 | -1 0 -1 -2 0 | 0 1 1 2 2 | -1 2 2 2 0 0 | -2",
@@ -62,7 +62,7 @@
   {
     "id": "aoc",
     "label": "Alexandria Ocasio-Cortez",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "far-left",
     "role": "US Rep. (NY)",
     "v": "2 2 1 2 2 | 1 -2 2 2 2 | -1 -2 -2 -2 0 | -1 1 1 2 2 | -2 2 2 2 -1 0 | -2",
@@ -72,7 +72,7 @@
   {
     "id": "warren",
     "label": "Elizabeth Warren",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "left",
     "role": "US Senator (MA)",
     "v": "2 2 0 2 2 | 1 -1 2 2 2 | -1 -2 -1 -1 1 | 0 1 1 1 2 | -1 1 2 2 -1 1 | -2",
@@ -82,7 +82,7 @@
   {
     "id": "mamdani",
     "label": "Zohran Mamdani",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "far-left",
     "role": "Mayor of New York City (2026–)",
     "v": "2 2 1 2 2 | . -2 2 2 2 | -1 -1 -1 -2 -1 | -1 1 . 2 2 | -2 2 2 2 -1 0 | -2",
@@ -92,7 +92,7 @@
   {
     "id": "omar",
     "label": "Ilhan Omar",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "far-left",
     "role": "US Rep. (MN)",
     "v": "2 2 1 2 2 | 0 -2 2 2 2 | -1 -2 -2 -2 -1 | -2 1 1 2 2 | -2 2 2 2 -1 -1 | -2",
@@ -102,7 +102,7 @@
   {
     "id": "khanna",
     "label": "Ro Khanna",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "left",
     "role": "US Rep. (CA)",
     "v": "2 1 0 2 1 | 1 -1 2 2 1 | 0 -1 -1 -2 0 | 0 1 1 1 2 | -1 1 2 1 1 0 | -2",
@@ -112,7 +112,7 @@
   {
     "id": "newsom",
     "label": "Gavin Newsom",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-left",
     "role": "Governor of California",
     "v": "1 1 -1 2 1 | -1 -1 2 2 1 | -1 -2 0 0 2 | 0 0 1 -1 2 | -1 -1 2 0 -1 2 | -2",
@@ -122,7 +122,7 @@
   {
     "id": "buttigieg",
     "label": "Pete Buttigieg",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-left",
     "role": "Sec. of Transportation (2021–25)",
     "v": "1 0 -1 1 1 | -1 -1 2 2 1 | 0 -1 0 1 2 | 0 0 1 -1 2 | 0 -1 2 0 0 2 | -2",
@@ -132,7 +132,7 @@
   {
     "id": "pritzker",
     "label": "JB Pritzker",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "left",
     "role": "Governor of Illinois",
     "v": "2 1 -1 2 2 | 0 -1 2 2 2 | -1 -2 0 0 2 | -1 1 1 0 2 | -1 0 2 0 -1 2 | -2",
@@ -142,7 +142,7 @@
   {
     "id": "jshapiro",
     "label": "Josh Shapiro",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-left",
     "role": "Governor of Pennsylvania",
     "v": "1 0 -1 1 1 | 0 0 2 2 1 | 0 -1 1 1 2 | 0 0 1 -1 1 | 0 -1 2 0 0 2 | -2",
@@ -152,7 +152,7 @@
   {
     "id": "schumer",
     "label": "Chuck Schumer",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-left",
     "role": "Senate Democratic Leader",
     "v": "1 1 -1 1 1 | 0 0 2 2 1 | 0 -2 0 1 2 | 0 -1 1 -2 2 | 0 -2 2 0 -1 2 | -2",
@@ -162,7 +162,7 @@
   {
     "id": "pelosi",
     "label": "Nancy Pelosi",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-left",
     "role": "Former Speaker (retiring 2027)",
     "v": "1 1 -1 1 1 | 0 -1 2 2 1 | 0 -2 0 0 2 | 0 0 1 -2 2 | -1 -1 2 0 -1 2 | -2",
@@ -172,7 +172,7 @@
   {
     "id": "manchin",
     "label": "Joe Manchin",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center",
     "role": "Former US Senator (WV)",
     "v": "0 0 -1 -1 0 | 0 1 0 -1 0 | 1 2 1 1 1 | 1 0 -1 -1 -2 | 1 -2 1 0 0 1 | -1",
@@ -182,7 +182,7 @@
   {
     "id": "sinema",
     "label": "Kyrsten Sinema",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center",
     "role": "Former US Senator (AZ)",
     "v": "-1 -1 -1 0 -1 | -1 0 1 1 0 | 0 1 1 1 1 | 0 0 0 -1 0 | 0 -2 1 -1 0 1 | -1",
@@ -192,7 +192,7 @@
   {
     "id": "fetterman",
     "label": "John Fetterman",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-left",
     "role": "US Senator (PA)",
     "v": "1 1 0 1 2 | 1 1 2 2 1 | 0 -1 1 2 1 | 1 0 1 0 0 | 0 -1 1 1 1 1 | -1",
@@ -202,7 +202,7 @@
   {
     "id": "stein",
     "label": "Jill Stein",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "far-left",
     "role": "Green Party nominee (2012, ’16, ’24)",
     "v": "2 2 1 2 2 | 1 -2 2 2 2 | -1 -1 -2 -2 -1 | -1 1 1 2 2 | -2 2 1 2 0 -1 | -2",
@@ -212,7 +212,7 @@
   {
     "id": "cwest",
     "label": "Cornel West",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "far-left",
     "role": "Philosopher, 2024 independent",
     "v": "2 2 2 2 2 | 1 -2 1 1 2 | 1 -1 -2 -2 -1 | -2 1 0 2 2 | 0 2 1 2 1 -1 | -2",
@@ -222,7 +222,7 @@
   {
     "id": "trump",
     "label": "Donald Trump",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "right",
     "role": "45th & 47th President",
     "v": "0 -1 -1 0 0 | 2 2 -1 -1 -2 | 1 2 2 0 -2 | 2 -2 1 2 -2 | 1 2 -1.5 0 0 -2 | 0.5",
@@ -233,7 +233,7 @@
   {
     "id": "vance",
     "label": "JD Vance",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "right",
     "role": "Vice President (2025–)",
     "v": "0 0 -1 0 1 | 2 2 -2 -2 -2 | 2 2 2 -1 -2 | 2 -1 1 2 -2 | 2 2 -1 1 1 -2 | 0.5",
@@ -243,7 +243,7 @@
   {
     "id": "desantis",
     "label": "Ron DeSantis",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "right",
     "role": "Governor of Florida",
     "v": "-1 -1 -1 -1 -1 | 0 2 -2 -2 -2 | 1 2 2 0 0 | 1 -1 -1 1 -1 | 2 1 0 0 0 -2 | 0",
@@ -253,7 +253,7 @@
   {
     "id": "rubio",
     "label": "Marco Rubio",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "right",
     "role": "Secretary of State & NSA",
     "v": "-1 -1 -1 -1 0 | 0 1 -1 -2 -1 | 1 2 1 2 1 | 1 -1 -1 0 -1 | 1 -1 1 0 0 0 | -1",
@@ -263,7 +263,7 @@
   {
     "id": "romney",
     "label": "Mitt Romney",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-right",
     "role": "2012 nominee, former Senator",
     "v": "-1 -1 -1 -1 -1 | -1 0 0 -1 -1 | 1 1 1 2 2 | 0 0 -1 -2 0 | 1 -2 2 -1 0 1 | -1",
@@ -273,7 +273,7 @@
   {
     "id": "lcheney",
     "label": "Liz Cheney",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-right",
     "role": "Former US Rep. (WY)",
     "v": "-2 -1 -1 -1 -1 | -1 1 -1 -2 -1 | 1 2 1 2 2 | 1 -1 -1 -2 -1 | 1 -2 2 -1 0 1 | -1",
@@ -283,7 +283,7 @@
   {
     "id": "dcheney",
     "label": "Dick Cheney",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-right",
     "role": "Vice President (2001–09)",
     "v": "-2 -2 -2 -1 -2 | -1 1 -1 -1 -1 | 1 2 2 2 1 | 1 -2 1 -2 -2 | 1 -1 0 -2 0 1 | -1",
@@ -294,7 +294,7 @@
   {
     "id": "gwbush",
     "label": "George W. Bush",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-right",
     "role": "43rd President (2001–09)",
     "v": "-1 -1 -1 0 -1 | -1 -1 -1 -2 -1 | 2 1 1 2 1 | 1 -2 1 -1 -1 | 1 -1 1 -1 0 1 | -2",
@@ -304,7 +304,7 @@
   {
     "id": "reagan",
     "label": "Ronald Reagan",
-    "layer": "person",
+    "layer": "historical",
     "family": "right",
     "role": "40th President (1981–89)",
     "v": "-2 -2 -2 -1 -2 | -1 -1 -1 -1 -1 | 1 1 2 2 1 | 1 0 -2 1 -1 | 1 0 1 -1 0 0 | -1",
@@ -315,7 +315,7 @@
   {
     "id": "pence",
     "label": "Mike Pence",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-right",
     "role": "Vice President (2017–21)",
     "v": "-2 -2 -2 -1 -2 | -1 1 -2 -2 -1 | 2 2 1 2 2 | 1 0 -1 -2 -1 | 2 -1 2 -1 0 0 | -1",
@@ -325,7 +325,7 @@
   {
     "id": "haley",
     "label": "Nikki Haley",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-right",
     "role": "UN Ambassador, 2024 candidate",
     "v": "-2 -1 -1 -1 -2 | -1 1 -1 -1 -1 | 1 2 1 2 2 | 1 0 -1 -1 -1 | 1 -1 1 -1 0 0 | -1",
@@ -335,7 +335,7 @@
   {
     "id": "graham",
     "label": "Lindsey Graham",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "center-right",
     "role": "US Senator (SC, 2003–26)",
     "v": "-1 -1 -1 -1 -1 | 0 1 -1 -2 -1 | 1 2 1 2 1 | 1 -1 -1 -1 -1 | 1 -1 1 -1 0 0 | -1",
@@ -346,7 +346,7 @@
   {
     "id": "cruz",
     "label": "Ted Cruz",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "right",
     "role": "US Senator (TX)",
     "v": "-2 -2 -2 -2 -2 | 0 2 -2 -2 -2 | 2 2 2 1 0 | 1 0 -2 1 -2 | 2 1 0 -1 1 -2 | 0",
@@ -356,7 +356,7 @@
   {
     "id": "mjohnson",
     "label": "Mike Johnson",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "right",
     "role": "Speaker of the House",
     "v": "-2 -1 -1 -1 -1 | 0 2 -2 -2 -2 | 2 2 2 1 0 | 1 0 -1 1 -2 | 2 0 0 -1 0 -1 | 0",
@@ -366,7 +366,7 @@
   {
     "id": "hawley",
     "label": "Josh Hawley",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "right",
     "role": "US Senator (MO)",
     "v": "0 0 -1 0 1 | 2 2 -2 -2 -2 | 2 2 2 0 -1 | 2 -1 0 2 -2 | 2 1 -1 2 0 -1 | 0.5",
@@ -376,7 +376,7 @@
   {
     "id": "mtg",
     "label": "Marjorie Taylor Greene",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "right",
     "role": "Former US Rep. (GA)",
     "v": "-1 -1 -1 -1 0 | 2 2 -2 -2 -2 | 2 2 2 -2 -2 | 2 0 -1 2 -2 | 2 2 -1 1 2 -2 | 1",
@@ -386,7 +386,7 @@
   {
     "id": "massie",
     "label": "Thomas Massie",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "libertarian",
     "role": "US Rep. (KY)",
     "v": "-2 -2 -2 -2 -1 | 0 1 -1 -2 -1 | 1 2 0 -2 -2 | 1 2 -2 2 -2 | 1 1 1 0 2 -2 | 0",
@@ -396,7 +396,7 @@
   {
     "id": "randpaul",
     "label": "Rand Paul",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "libertarian",
     "role": "US Senator (KY)",
     "v": "-2 -2 -2 -2 -1 | -1 0 -1 -2 -1 | 1 2 0 -2 -1 | 0 2 -2 1 -2 | 1 1 1 0 2 -2 | -1",
@@ -406,7 +406,7 @@
   {
     "id": "ronpaul",
     "label": "Ron Paul",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "libertarian",
     "role": "Former US Rep., candidate 1988/2008/2012",
     "v": "-2 -2 -2 -2 -2 | -1 1 0 -2 -1 | 1 2 -1 -2 -2 | 0 2 -2 2 -2 | 1 1 1 0 2 -2 | 0",
@@ -416,7 +416,7 @@
   {
     "id": "ramaswamy",
     "label": "Vivek Ramaswamy",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "right",
     "role": "2026 Ohio gubernatorial nominee",
     "v": "-2 -2 -2 -2 -1 | 1 2 -1 -1 -2 | 1 2 1 -1 -2 | 2 0 -1 2 -2 | 1 2 0 0 2 -2 | -1",
@@ -426,7 +426,7 @@
   {
     "id": "rfk",
     "label": "Robert F. Kennedy Jr.",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "cross-cutting",
     "role": "Secretary of HHS (2025–)",
     "v": "1 1 0 1 1 | 1 1 0 1 0 | 0 0 1 -1 -1 | 1 1 0 2 1 | 0 2 0 2 2 -2 | 0",
@@ -436,7 +436,7 @@
   {
     "id": "gabbard",
     "label": "Tulsi Gabbard",
-    "layer": "person",
+    "layer": "us-officeholder",
     "family": "cross-cutting",
     "role": "Director of National Intelligence (2025–26)",
     "v": "0 0 -1 0 0 | 1 1 0 0 -1 | 1 1 1 -2 -2 | 1 1 0 2 0 | 1 1 0 1 2 -2 | 0",
@@ -446,7 +446,7 @@
   {
     "id": "bannon",
     "label": "Steve Bannon",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "right",
     "role": "War Room host, strategist",
     "v": "0 0 -1 0 1 | 2 2 -2 -2 -2 | 1 2 2 -2 -2 | 2 -1 0 2 -2 | 2 2 -2 2 1 -2 | 1",
@@ -456,7 +456,7 @@
   {
     "id": "tucker",
     "label": "Tucker Carlson",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "right",
     "role": "Commentator",
     "v": "0 0 -1 0 0 | 2 2 -2 -2 -2 | 1 2 2 -2 -2 | 2 0 -1 2 -2 | 2 2 -1 1 2 -2 | 1",
@@ -466,7 +466,7 @@
   {
     "id": "shapiro",
     "label": "Ben Shapiro",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "right",
     "role": "Daily Wire founder",
     "v": "-2 -2 -2 -2 -2 | -1 1 -2 -2 -2 | 2 2 2 1 0 | 1 0 -1 0 -1 | 2 0 1 -1 2 0 | -1",
@@ -476,7 +476,7 @@
   {
     "id": "kirk",
     "label": "Charlie Kirk",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "right",
     "role": "Turning Point USA founder",
     "v": "-2 -1 -1 -1 -1 | 1 2 -2 -2 -2 | 2 2 2 0 -1 | 2 0 -1 2 -2 | 2 1 0 0 2 -2 | 0.5",
@@ -487,7 +487,7 @@
   {
     "id": "fuentes",
     "label": "Nick Fuentes",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "far-right",
     "role": "Livestreamer, “groyper” leader",
     "v": "0 0 0 0 0 | 2 2 -2 -2 -2 | 2 2 2 -2 -2 | 2 -1 1 2 -2 | 2 2 -2 1 2 -2 | 2",
@@ -497,7 +497,7 @@
   {
     "id": "musk",
     "label": "Elon Musk",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "right",
     "role": "CEO of Tesla & SpaceX, ex-DOGE",
     "v": "-1 -2 -2 -2 -2 | 0 1 -2 0 -2 | 0 1 1 -1 -2 | 1 0 -1 2 0 | 0 2 -1 -1 2 -2 | 0.5",
@@ -507,7 +507,7 @@
   {
     "id": "thiel",
     "label": "Peter Thiel",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "right",
     "role": "Investor (PayPal, Palantir)",
     "v": "-2 -2 -2 -2 -2 | 1 1 0 0 -1 | 0 1 1 0 -2 | 1 -1 0 1 -2 | 1 2 -2 -1 1 -2 | 0",
@@ -517,7 +517,7 @@
   {
     "id": "rogan",
     "label": "Joe Rogan",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "cross-cutting",
     "role": "Podcaster",
     "v": "0 0 -1 0 0 | 0 1 0 1 0 | 0 2 1 -1 -1 | 1 1 -1 2 0 | 0 1 0 1 2 -2 | 0",
@@ -527,7 +527,7 @@
   {
     "id": "piker",
     "label": "Hasan Piker",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "far-left",
     "role": "Twitch streamer",
     "v": "2 2 2 2 2 | 1 -2 2 2 2 | -2 0 -2 -2 -1 | -2 1 1 2 2 | -2 2 1 2 0 -1 | -2",
@@ -537,7 +537,7 @@
   {
     "id": "eklein",
     "label": "Ezra Klein",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "center-left",
     "role": "NYT columnist, “Abundance” co-author",
     "v": "1 -1 -1 1 0 | -1 -1 2 2 1 | -1 -1 0 0 2 | -1 1 1 -1 2 | -1 0 2 0 0 2 | -2",
@@ -547,7 +547,7 @@
   {
     "id": "chomsky",
     "label": "Noam Chomsky",
-    "layer": "person",
+    "layer": "us-commentator",
     "family": "far-left",
     "role": "Linguist, libertarian socialist",
     "v": "2 2 2 2 2 | 0 -2 1 1 1 | -2 . -2 -2 -1 | -2 2 -1 2 1 | -1 2 1 2 2 -1 | -2",
@@ -557,7 +557,7 @@
   {
     "id": "fdr",
     "label": "Franklin D. Roosevelt",
-    "layer": "person",
+    "layer": "historical",
     "family": "left",
     "role": "32nd President (1933–45)",
     "v": "2 2 1 2 2 | 0 1 . . -1 | 1 . 1 2 2 | 1 -1 2 1 . | 1 1 1 2 . 2 | 0",
@@ -568,7 +568,7 @@
   {
     "id": "goldwater",
     "label": "Barry Goldwater",
-    "layer": "person",
+    "layer": "historical",
     "family": "libertarian",
     "role": "1964 nominee",
     "v": "-2 -2 -2 -2 -2 | -1 0 1 1 -2 | -1 2 1 2 1 | 1 1 -2 1 . | 0 1 1 -1 1 -1 | 0",
@@ -579,265 +579,243 @@
   {
     "id": "gaddafi",
     "label": "Muammar Gaddafi",
-    "layer": "person",
+    "layer": "historical",
     "family": "cross-cutting",
     "role": "Leader of Libya (1969–2011)",
     "v": "2 2 2 2 0 | 1 . -2 . . | 1 . 2 2 -1 | 1 -2 2 2 . | 1 2* -2* 2 -2 -1 | .",
     "summary": "Took power in a 1969 coup as an Arab nationalist and later championed Pan-Africanism; his Green Book’s “Third International Theory” rejected capitalism, communism, and representative democracy, and he ran a state-led oil economy with extensive welfare and free education and healthcare. He banned opposition parties, imprisoned and tortured dissidents (including the 1996 Abu Salim prison massacre), armed movements abroad such as the Provisional IRA, and was overthrown and killed in 2011 during a NATO-backed uprising.",
     "confidence": "low",
-    "years": "1942–2011",
-    "international": true
+    "years": "1942–2011"
   },
   {
     "id": "nasser",
     "label": "Gamal Abdel Nasser",
-    "layer": "person",
+    "layer": "historical",
     "family": "cross-cutting",
     "role": "President of Egypt (1956–70)",
     "v": "2 2 2 2 0 | 2 . . . . | -1 . 2 1 0 | 2* -2 2 1 . | 0 2 -2 2 -2 0 | 1",
     "summary": "Leader of Arab nationalism and Arab socialism. Nationalized the Suez Canal in 1956, carried out land reform and large-scale nationalizations, co-founded the Non-Aligned Movement, and ruled through a single party while suppressing the Muslim Brotherhood and communists.",
     "confidence": "low",
-    "years": "1918–1970",
-    "international": true
+    "years": "1918–1970"
   },
   {
     "id": "mao",
     "label": "Mao Zedong",
-    "layer": "person",
+    "layer": "historical",
     "family": "far-left",
     "role": "Chairman of the CCP, PRC leader (1949–76)",
     "v": "2 2 2* 1 0 | 2 . -1 . . | -2 . 2 1 -1 | 1 -2 2 2* . | -2 2* -2* 2 -2 -2 | .",
     "summary": "Led the Communist victory in China’s civil war and ruled the People’s Republic under one-party rule. His government carried out land reform and made large gains in literacy and public health; the Great Leap Forward caused a famine that killed tens of millions, and the Cultural Revolution persecuted millions as “class enemies.”",
     "confidence": "low",
-    "years": "1893–1976",
-    "international": true
+    "years": "1893–1976"
   },
   {
     "id": "deng",
     "label": "Deng Xiaoping",
-    "layer": "person",
+    "layer": "historical",
     "family": "cross-cutting",
     "role": "Paramount leader of China (1978–92)",
     "v": "0 0 0 0 -1 | -1 . -1 . . | -2 . 2 1 1 | 1 -2 1 -2 . | 0 -1 -2* -1 -2 2 | .",
     "summary": "Launched market-oriented “reform and opening up” under the banner of “socialism with Chinese characteristics”: decollectivized farming, special economic zones, and foreign trade and investment. Kept one-party rule and backed the 1989 military crackdown on the Tiananmen Square protests.",
     "confidence": "low",
-    "years": "1904–1997",
-    "international": true
+    "years": "1904–1997"
   },
   {
     "id": "castro",
     "label": "Fidel Castro",
-    "layer": "person",
+    "layer": "historical",
     "family": "far-left",
     "role": "Leader of Cuba (1959–2008)",
     "v": "2 2 2* 2 0 | 1 . -2 1 1 | -1 . 2 1 -1 | 2 -2 2 1 . | -1 2* -2* 2 -2 0 | -1",
     "summary": "Led the 1959 Cuban Revolution and governed until 2008, nationalizing industry and land, building universal healthcare, and running a mass literacy campaign. Built a one-party communist state aligned with the Soviet Union that imprisoned political opponents and, in the 1960s, sent gay men to UMAP labor camps.",
     "confidence": "low",
-    "years": "1926–2016",
-    "international": true
+    "years": "1926–2016"
   },
   {
     "id": "guevara",
     "label": "Che Guevara",
-    "layer": "person",
+    "layer": "historical",
     "family": "far-left",
     "role": "Revolutionary, Cuban Revolution leader",
     "v": "2 2 2* 2 0 | 1 . . . . | -2 . 2 2* -2 | -1 -2 2 2 . | -1 2* -2* 2 -2 -1 | .",
     "summary": "Argentine-born Marxist and a leader of the Cuban Revolution who oversaw revolutionary tribunals and executions and later served as industry minister. Advocated guerrilla warfare and spreading revolution abroad, and was killed in Bolivia trying to start one.",
     "confidence": "low",
-    "years": "1928–1967",
-    "international": true
+    "years": "1928–1967"
   },
   {
     "id": "raulcastro",
     "label": "Raúl Castro",
-    "layer": "person",
+    "layer": "intl-leader",
     "family": "far-left",
     "role": "Leader of Cuba (2006–18)",
     "v": "2 1 1 1 0 | 1 . 0 1 . | -1 . 2 0 0 | 2 -2 2 -1 . | 0 0 -2* 1 -2 0 | .",
     "summary": "Fidel’s brother and longtime defense minister. Took over in 2006 (formally president 2008–18), allowed limited private business and market reforms, and restored diplomatic relations with the US in 2015, while keeping one-party rule.",
     "confidence": "low",
-    "years": "1931–",
-    "international": true
+    "years": "1931–"
   },
   {
     "id": "diazcanel",
     "label": "Miguel Díaz-Canel",
-    "layer": "person",
+    "layer": "intl-leader",
     "family": "far-left",
     "role": "President of Cuba (2018–)",
     "v": "2 1 1 1 0 | 1 . 1 1 . | -1 . 2 0 0 | 2 -2 2 -1 . | -1 0 -2* 1 -2 0 | .",
     "summary": "President since 2018 (2019 under the new constitution) and Communist Party first secretary since 2021, the first Cuban leader born after the revolution. Continued one-party rule, answered the July 2021 protests with mass arrests, and oversaw the 2022 family code that legalized same-sex marriage.",
     "confidence": "low",
-    "years": "1960–",
-    "international": true
+    "years": "1960–"
   },
   {
     "id": "batista",
     "label": "Fulgencio Batista",
-    "layer": "person",
+    "layer": "historical",
     "family": "right",
     "role": "Cuban dictator (1952–59)",
     "v": "-1 -1 -2 0 0 | -1 . . . . | 0 . 2 . 1 | 0 -2 2 -1 . | 1 -1 -2* -2 -2 . | .",
     "summary": "Army officer who dominated Cuban politics from the 1930s and seized power in a 1952 coup. Ran an authoritarian, US-aligned government marked by corruption and repression, and fled when Castro’s forces won in 1959.",
     "confidence": "low",
-    "years": "1901–1973",
-    "international": true
+    "years": "1901–1973"
   },
   {
     "id": "allende",
     "label": "Salvador Allende",
-    "layer": "person",
+    "layer": "historical",
     "family": "far-left",
     "role": "President of Chile (1970–73)",
     "v": "2 2 2* 2 2 | 1 . . . . | -1 . 0 -1 0 | 1 1 2 1 . | -1 2 1 2* 0 0 | .",
     "summary": "Marxist elected president in 1970 who pursued a “Chilean road to socialism” through existing institutions: nationalized copper, accelerated land reform, and expanded social programs. Died during the 1973 military coup.",
     "confidence": "low",
-    "years": "1908–1973",
-    "international": true
+    "years": "1908–1973"
   },
   {
     "id": "pinochet",
     "label": "Augusto Pinochet",
-    "layer": "person",
+    "layer": "historical",
     "family": "far-right",
     "role": "Chilean dictator (1973–90)",
     "v": "-2 -2* -2 -2 -2 | -2 . . -2 . | 1 . 2 1 0 | 2 -2* 2 -2 . | 2 1 -2* -2 -2 1 | .",
     "summary": "Led the 1973 coup against Allende and ruled as military dictator until 1990, enacting free-market reforms designed by the “Chicago Boys.” Over 3,000 people were killed or disappeared and tens of thousands tortured under his rule, and in 1989 his government banned abortion in all cases.",
     "confidence": "low",
-    "years": "1915–2006",
-    "international": true
+    "years": "1915–2006"
   },
   {
     "id": "mosaddegh",
     "label": "Mohammad Mosaddegh",
-    "layer": "person",
+    "layer": "historical",
     "family": "center-left",
     "role": "Prime Minister of Iran (1951–53)",
     "v": "1 1 1 1 0 | 1 . . . . | -1 . 0 -1 1 | 2* 0 1 2 . | 0 0 1 1 . 0 | .",
     "summary": "Elected parliamentarian and secular nationalist who, as prime minister, nationalized the Anglo-Iranian Oil Company. Overthrown in a 1953 coup backed by the CIA and MI6, he was imprisoned for three years and then held under house arrest until his death.",
     "confidence": "low",
-    "years": "1882–1967",
-    "international": true
+    "years": "1882–1967"
   },
   {
     "id": "arbenz",
     "label": "Jacobo Árbenz",
-    "layer": "person",
+    "layer": "historical",
     "family": "left",
     "role": "President of Guatemala (1951–54)",
     "v": "1 1 1 1 2 | 1 . . . . | . . 0 -1 1 | 1 1 1 1 . | 0 1 2 1 1 0 | .",
     "summary": "Elected president who aimed to build a modern capitalist economy and carried out a land reform that redistributed uncultivated estates, including United Fruit Company holdings, to peasants. Overthrown in a 1954 CIA-backed coup.",
     "confidence": "low",
-    "years": "1913–1971",
-    "international": true
+    "years": "1913–1971"
   },
   {
     "id": "franco",
     "label": "Francisco Franco",
-    "layer": "person",
+    "layer": "historical",
     "family": "far-right",
     "role": "Dictator of Spain (1939–75)",
     "v": "0 1 0 0 -2 | 1 . -2 -2 . | 2* . 2 0 0 | 2 -2* 2 -1 . | 2 0 -2* -1 -2 . | 1",
     "summary": "Led the Nationalist side to victory in the Spanish Civil War after a failed 1936 military coup against the Republic, then ruled a one-party, National Catholic state until his death. His regime executed tens of thousands of opponents, banned independent unions, suppressed Catalan and Basque in public life, and presided over rapid economic growth after the 1959 liberalization.",
     "confidence": "low",
-    "years": "1892–1975",
-    "international": true
+    "years": "1892–1975"
   },
   {
     "id": "suharto",
     "label": "Suharto",
-    "layer": "person",
+    "layer": "historical",
     "family": "right",
     "role": "President of Indonesia (1967–98)",
     "v": "-1 0 -1 0 -2 | 0 . . . . | 1 . 2* 2 1 | 1 -2* 2 -2 . | 1 -1 -2* -2 -2 2 | .",
     "summary": "Army general who took power after the 1965 coup attempt; the army-led anti-communist killings of 1965–66 left an estimated 500,000 or more dead, and the 1975 invasion and occupation of East Timor caused at least 102,800 conflict-related deaths. His “New Order” delivered decades of growth and poverty reduction with technocratic planners, and was marked by extensive corruption until he resigned in 1998.",
     "confidence": "low",
-    "years": "1921–2008",
-    "international": true
+    "years": "1921–2008"
   },
   {
     "id": "pahlavi",
     "label": "Mohammad Reza Pahlavi",
-    "layer": "person",
+    "layer": "historical",
     "family": "right",
     "role": "Shah of Iran (1941–79)",
     "v": "0 1 0 1 -1 | 0 . . . . | -1 . 2 1 1 | 2 -2* 2 -2 . | -1 1 -2* -1 -2 1 | .",
     "summary": "The last Shah of Iran, restored to power by the 1953 coup against Mosaddegh and a close US ally. His “White Revolution” brought land reform, women’s suffrage, and a literacy corps, while the SAVAK secret police tortured political prisoners and a single-party system was imposed in 1975; he was overthrown in the 1979 revolution.",
     "confidence": "low",
-    "years": "1919–1980",
-    "international": true
+    "years": "1919–1980"
   },
   {
     "id": "lky",
     "label": "Lee Kuan Yew",
-    "layer": "person",
+    "layer": "historical",
     "family": "center-right",
     "role": "Prime Minister of Singapore (1959–90)",
     "v": "-1 0 0 -1 -1 | -2 . -1 1 . | 0 . 2* 0 1 | 1 -2 2 -2 . | 1 -1 -1 -1 -2 2* | -1",
     "summary": "Led Singapore from self-rule through independence, building a trade-oriented market economy, mass public housing, and a meritocratic civil service. His government detained opponents without trial under internal security laws, starting with Operation Coldstore in 1963, and used defamation suits and press controls against critics.",
     "confidence": "low",
-    "years": "1923–2015",
-    "international": true
+    "years": "1923–2015"
   },
   {
     "id": "adenauer",
     "label": "Konrad Adenauer",
-    "layer": "person",
+    "layer": "historical",
     "family": "center-right",
     "role": "Chancellor of West Germany (1949–63)",
     "v": "0 0 -1 1 0 | -1 . -1 . . | 1 . 1 1 2* | -1 0 0 -2 . | 1 -1 2 -1 0 1 | .",
     "summary": "Christian Democratic founder of West Germany’s postwar order: the social market economy, NATO membership, European integration, reconciliation with France, and reparations to Israel. Criticized for keeping former Nazi officials such as Hans Globke in government and for the 1962 Spiegel affair against the press.",
     "confidence": "low",
-    "years": "1876–1967",
-    "international": true
+    "years": "1876–1967"
   },
   {
     "id": "degaulle",
     "label": "Charles de Gaulle",
-    "layer": "person",
+    "layer": "historical",
     "family": "right",
     "role": "President of France (1959–69)",
     "v": "0 1 1 1 0 | 1 . . . . | 0 . 1 1 -1 | 2* 0 2* 1 . | 1 0 1 0 0 1 | .",
     "summary": "Led the Free French in World War II, then founded the Fifth Republic with a strong presidency, ended the Algerian War with independence in 1962, built an independent nuclear force, and pulled France out of NATO’s integrated command in 1966. His presidency relied on state-led economic planning; Paris police killed dozens of Algerian demonstrators in October 1961, and the May 1968 protests nearly brought down his government.",
     "confidence": "low",
-    "years": "1890–1970",
-    "international": true
+    "years": "1890–1970"
   },
   {
     "id": "thatcher",
     "label": "Margaret Thatcher",
-    "layer": "person",
+    "layer": "historical",
     "family": "right",
     "role": "Prime Minister of the UK (1979–90)",
     "v": "-2 -2 -2* -1 -2* | -1 1 -1 . -1 | 0 . 2 2 1 | 1 -1 1 0 0 | 1 1 2 -2 0 0 | .",
     "summary": "Conservative who privatized state industries, curbed trade union power after the 1984–85 miners’ strike, deregulated finance, and sold council houses to tenants. Fought the 1982 Falklands War, allied closely with Reagan, and her government enacted Section 28 (1988), which banned the “promotion” of homosexuality by local authorities.",
     "confidence": "low",
-    "years": "1925–2013",
-    "international": true
+    "years": "1925–2013"
   },
   {
     "id": "nehru",
     "label": "Jawaharlal Nehru",
-    "layer": "person",
+    "layer": "historical",
     "family": "center-left",
     "role": "Prime Minister of India (1947–64)",
     "v": "1 2 1 0 1 | 2 . . . . | -1 . 0 -1 1 | 1 1 2 0 . | -1 0 2* 1 0 2 | -2*",
     "summary": "Independence leader and India’s first prime minister, who built a secular parliamentary democracy, a planned mixed economy with large state industries, and institutions such as the IITs. Co-founded the Non-Aligned Movement; his governments also curbed speech through the First Amendment (1951) and dismissed Kerala’s elected communist government in 1959.",
     "confidence": "low",
-    "years": "1889–1964",
-    "international": true
+    "years": "1889–1964"
   },
   {
     "id": "mandela",
     "label": "Nelson Mandela",
-    "layer": "person",
+    "layer": "historical",
     "family": "left",
     "role": "President of South Africa (1994–99)",
     "v": "1 1 0 1 1 | . . 1 1 2* | 0 . 0 -1 1 | 0 1 1 0 . | 0 0 2* 0 1 0 | -2*",
     "summary": "Anti-apartheid leader who co-founded the ANC’s armed wing in 1961 and was imprisoned for 27 years, then negotiated the end of apartheid and became South Africa’s first democratically elected president. His government set up the Truth and Reconciliation Commission, adopted a constitution banning discrimination by sexual orientation, and moved from nationalization toward market-oriented policy.",
     "confidence": "low",
-    "years": "1918–2013",
-    "international": true
+    "years": "1918–2013"
   }
 ]
