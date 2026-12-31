@@ -56,6 +56,7 @@ export interface Entity extends RawEntity {
   vals: (number | null)[]; // scaled to [-1, 1]
   w: number[]; // per-dim weight (0 = unspecified, 1, CORE_WEIGHT = core)
   coverage: number; // fraction of dims specified
+  hiddenFromMap?: boolean; // too few scored axes to place reliably; the server decides
 }
 
 /** Sources and charts on the Electorate page. */
@@ -71,4 +72,5 @@ export interface RawDataset {
   dimensions: Dimension[];
   entities: RawEntity[];
   electorate: Electorate;
+  hidden_from_map?: string[];
 }

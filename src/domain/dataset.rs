@@ -209,6 +209,8 @@ pub struct Dataset {
 pub struct Payload<'a> {
     pub dimensions: &'a [Dimension],
     pub entities: Vec<&'a RawEntity>,
+    /// People with too few scored axes to place reliably. They stay in the dataset for the Glossary.
+    pub hidden_from_map: Vec<&'a str>,
     pub electorate: &'a Electorate,
 }
 
@@ -292,6 +294,12 @@ impl Dataset {
         Payload {
             dimensions: &self.dimensions,
             entities: self.entities.iter().map(|e| &e.raw).collect(),
+            hidden_from_map: self
+                .entities
+                .iter()
+                .filter(|e| e.hidden_from_map())
+                .map(|e| e.raw.id.as_str())
+                .collect(),
             electorate: &self.electorate,
         }
     }

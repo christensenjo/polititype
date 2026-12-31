@@ -51,12 +51,13 @@ const urlSeed = (): number => {
 };
 
 export default function App({ operatorKey }: { operatorKey: boolean }) {
-  const { all: ALL, anchors: ANCHORS, byId: BY_ID, dimensions: DIMENSIONS, anchorDistances: ANCHOR_D, slugOf, idOfSlug } = useDataset();
+  const { mapped: MAPPED, anchors: ANCHORS, byId: BY_ID, dimensions: DIMENSIONS, anchorDistances: ANCHOR_D, slugOf, idOfSlug } = useDataset();
   const COLOR_BY = useMemo(() => [{ value: 'family', label: 'Ideological family' }, ...DIMENSIONS.map((d, i) => ({ value: String(i), label: `Axis: ${d.label}` }))], [DIMENSIONS]);
-  const LAYER_COUNT = useMemo(() => Object.fromEntries(LAYERS.map((l) => [l, ALL.filter((e) => e.layer === l).length])) as Record<Layer, number>, [ALL]);
+  const LAYER_COUNT = useMemo(() => Object.fromEntries(LAYERS.map((l) => [l, MAPPED.filter((e) => e.layer === l).length])) as Record<Layer, number>, [MAPPED]);
   const [page, setPage] = useState<Page>(initialPage);
   /** An entry id from the URL (/compare?a=…&b=…), or null when it names nothing. */
   const urlEntity = (name: string) => { const v = queryParam(name); return v && BY_ID.has(v) ? v : null; };
+  const hidden = (id: string | null | undefined) => !!id && !!BY_ID.get(id)?.hiddenFromMap;
   /** The id of the glossary entry whose page the address names (/glossary/{slug}), or null for the list. */
   const urlEntry = () => { const s = glossarySlugAt(window.location.pathname); return (s && idOfSlug.get(s)) ?? null; };
   const sidebar = useSidebar('polititype:sidebar');
@@ -74,7 +75,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const [labelAxes, setLabelAxes] = useState(false);
   const [colorBy, setColorBy] = useState<'family' | number>('family');
   // A map link names its selection (/map?select=…); its layer starts on so the point shows.
-  const [initialSelect] = useState(() => (initialPage() === 'map' ? urlEntity('select') : null));
+  const [initialSelect] = useState(() => { const s = initialPage() === 'map' ? urlEntity('select') : null; return hidden(s) ? null : s; });
   const [layers, setLayers] = useState<Record<Layer, boolean>>(() => {
     const on = Object.fromEntries(LAYERS.map((l) => [l, l === 'ideology' || l === 'descriptor'])) as Record<Layer, boolean>;
     return initialSelect ? { ...on, [BY_ID.get(initialSelect)!.layer]: true } : on;
@@ -108,7 +109,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const { points, unit, axes, anchorP } = useMemo((): { points: Placed[]; unit: number | null; axes: AxisInfo[] | null; anchorP: number[][] } => {
     const visible = (e: Entity) => layers[e.layer];
     if (joint) {
-      const extra = ALL.filter((e) => e.layer !== 'ideology' && e.layer !== 'descriptor' && jointKey.split(',').includes(e.layer));
+      const extra = MAPPED.filter((e) => e.layer !== 'ideology' && e.layer !== 'descriptor' && jointKey.split(',').includes(e.layer));
       const set = [...ANCHORS, ...extra];
       const Dset = distanceMatrix(set);
       const { Y: pos, unit } = embedWithScale(Dset, { method, dims, seed });
@@ -116,13 +117,13 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
       return { points: set.map((e, i) => ({ e, p: pos[i] })).filter(({ e }) => visible(e)), unit, axes, anchorP: pos.slice(0, ANCHORS.length) };
     }
     const out: Placed[] = ANCHORS.map((e, i) => ({ e, p: anchorPos[i] })).filter(({ e }) => visible(e));
-    for (const e of ALL) {
+    for (const e of MAPPED) {
       if (e.layer === 'ideology' || e.layer === 'descriptor' || !visible(e)) continue;
       out.push({ e, p: placeOnMap(ANCHORS.map((a) => distance(e, a)), anchorPos) });
     }
     const axes = anchorEmb.unit ? interpretAxes(ANCHORS, anchorPos, anchorEmb.unit, ANCHOR_D, DIMENSIONS) : null;
     return { points: out, unit: anchorEmb.unit, axes, anchorP: anchorPos };
-  }, [ALL, ANCHORS, ANCHOR_D, DIMENSIONS, anchorPos, anchorEmb.unit, layers, joint, jointKey, method, dims, seed]);
+  }, [MAPPED, ANCHORS, ANCHOR_D, DIMENSIONS, anchorPos, anchorEmb.unit, layers, joint, jointKey, method, dims, seed]);
 
   // The visitor is placed like any overlay: from stance distances to the anchors, so the anchors never move.
   const placement = explore.placement;
@@ -159,7 +160,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
       if (p === 'map') {
         setSeed(urlSeed());
         const s = valid('select');
-        if (s) setSelected(s);
+        if (s && !BY_ID.get(s)?.hiddenFromMap) setSelected(s);
       }
       if (p === 'compare') {
         setCmpA((cur) => valid('a') ?? cur);
@@ -193,6 +194,10 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
    * "Compare with…" pick is waiting, another entry opens Compare with the pair instead.
    */
   const select = (id: string | null) => {
+    if (id && hidden(id)) {
+      openEntry(id);
+      return;
+    }
     if (picking) {
       if (id === null) return setPicking(null);
       if (id === picking || id === YOU_ID) return;
@@ -214,6 +219,10 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const nameOf = (id: string | undefined) => (id === YOU_ID ? 'You (approximate)' : id && BY_ID.get(id)?.label);
   const backTo = nameOf(trail.ids[trail.at - 1]), forwardTo = nameOf(trail.ids[trail.at + 1]);
   const showOnMap = (id: string) => {
+    if (hidden(id)) {
+      openEntry(id);
+      return;
+    }
     const e = BY_ID.get(id)!;
     setLayers((l) => ({ ...l, [e.layer]: true }));
     select(id);
@@ -233,8 +242,8 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const glossaryBack = () => (cameFromApp() ? window.history.back() : navigate('glossary'));
   // Vocabulary in descriptions: a map entry selects its point, a glossary-only term opens its glossary page.
   const vocabNav: VocabNav = {
-    href: (to) => (TERM_BY_ID.has(to) ? `/glossary/${slugOf.get(to)}` : `/map?select=${to}`),
-    open: (to) => (TERM_BY_ID.has(to) ? openEntry(to) : showOnMap(to)),
+    href: (to) => (TERM_BY_ID.has(to) || hidden(to) ? `/glossary/${slugOf.get(to)}` : `/map?select=${to}`),
+    open: (to) => (TERM_BY_ID.has(to) || hidden(to) ? openEntry(to) : showOnMap(to)),
   };
   /** A link to another page: a real link, so it opens in a new tab as usual, that switches pages in place on a plain click. */
   const pageLink = (p: Page, children: ReactNode) => (
@@ -308,7 +317,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
       onKeyDown={(e) => {
         if (e.key !== 'Enter') return;
         const q = query.toLowerCase();
-        const hit = ALL.find((x) => x.label.toLowerCase() === q) ?? ALL.find((x) => x.label.toLowerCase().includes(q));
+        const hit = MAPPED.find((x) => x.label.toLowerCase() === q) ?? MAPPED.find((x) => x.label.toLowerCase().includes(q));
         if (hit) showOnMap(hit.id);
       }} />
   );
