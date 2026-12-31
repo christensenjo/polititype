@@ -401,10 +401,7 @@
       "url": "https://en.wikipedia.org/wiki/Marco_Rubio",
       "label": "Marco Rubio"
     },
-    "colby": {
-      "url": "https://en.wikipedia.org/wiki/Elbridge_Colby",
-      "label": "Elbridge Colby"
-    },
+    "colby": {
     "romney": {
       "url": "https://en.wikipedia.org/wiki/Mitt_Romney",
       "label": "Mitt Romney"
@@ -569,10 +566,7 @@
       "url": "https://en.wikipedia.org/wiki/Angela_Merkel",
       "label": "Angela Merkel"
     },
-    "blair": {
-      "url": "https://en.wikipedia.org/wiki/Tony_Blair",
-      "label": "Tony Blair"
-    },
+    "blair": {
     "batista": {
       "url": "https://en.wikipedia.org/wiki/Fulgencio_Batista",
       "label": "Fulgencio Batista"
@@ -937,7 +931,7 @@
       "url": "https://en.wikipedia.org/wiki/Civil_Rights_Act_of_1964",
       "label": "Civil Rights Act of 1964"
     },
-    "term-adrian-vermeule": {
+    "vermeule": {
       "url": "https://en.wikipedia.org/wiki/Adrian_Vermeule",
       "label": "Adrian Vermeule"
     },
@@ -953,7 +947,7 @@
       "url": "https://en.wikipedia.org/wiki/Antonin_Scalia",
       "label": "Antonin Scalia"
     },
-    "term-bill-kristol": {
+    "kristol": {
       "url": "https://en.wikipedia.org/wiki/Bill_Kristol",
       "label": "Bill Kristol"
     },
@@ -961,7 +955,7 @@
       "url": "https://en.wikipedia.org/wiki/Communist_Party_USA",
       "label": "Communist Party USA"
     },
-    "term-christopher-rufo": {
+    "rufo": {
       "url": "https://en.wikipedia.org/wiki/Christopher_Rufo",
       "label": "Christopher Rufo"
     },
@@ -969,19 +963,22 @@
       "url": "https://en.wikipedia.org/wiki/Congressional_Progressive_Caucus",
       "label": "Congressional Progressive Caucus"
     },
-    "term-curtis-yarvin": {
+    "yarvin": {
       "url": "https://en.wikipedia.org/wiki/Curtis_Yarvin",
       "label": "Curtis Yarvin"
     },
-    "term-derek-thompson": {
+    "dthompson": {
       "url": "https://en.wikipedia.org/wiki/Derek_Thompson_(journalist)",
       "label": "Derek Thompson (journalist)"
     },
-    "term-emma-goldman": {
+      "url": "https://en.wikipedia.org/wiki/Elbridge_Colby",
+      "label": "Elbridge Colby"
+    },
+    "goldman": {
       "url": "https://en.wikipedia.org/wiki/Emma_Goldman",
       "label": "Emma Goldman"
     },
-    "term-eugene-debs": {
+    "debs": {
       "url": "https://en.wikipedia.org/wiki/Eugene_V._Debs",
       "label": "Eugene V. Debs"
     },
@@ -1001,11 +998,11 @@
       "url": "https://en.wikipedia.org/wiki/Joe_Lieberman",
       "label": "Joe Lieberman"
     },
-    "term-john-mearsheimer": {
+    "mearsheimer": {
       "url": "https://en.wikipedia.org/wiki/John_Mearsheimer",
       "label": "John Mearsheimer"
     },
-    "term-karl-marx": {
+    "marx": {
       "url": "https://en.wikipedia.org/wiki/Karl_Marx",
       "label": "Karl Marx"
     },
@@ -1021,7 +1018,7 @@
       "url": "https://en.wikipedia.org/wiki/Madeleine_Albright",
       "label": "Madeleine Albright"
     },
-    "term-marc-andreessen": {
+    "andreessen": {
       "url": "https://en.wikipedia.org/wiki/Marc_Andreessen",
       "label": "Marc Andreessen"
     },
@@ -1033,7 +1030,7 @@
       "url": "https://en.wikipedia.org/wiki/Michel_Aflaq",
       "label": "Michel Aflaq"
     },
-    "term-murray-rothbard": {
+    "rothbard": {
       "url": "https://en.wikipedia.org/wiki/Murray_Rothbard",
       "label": "Murray Rothbard"
     },
@@ -1049,11 +1046,11 @@
       "url": "https://en.wikipedia.org/wiki/Nick_Land",
       "label": "Nick Land"
     },
-    "term-pat-buchanan": {
+    "buchanan": {
       "url": "https://en.wikipedia.org/wiki/Pat_Buchanan",
       "label": "Pat Buchanan"
     },
-    "term-patrick-deneen": {
+    "deneen": {
       "url": "https://en.wikipedia.org/wiki/Patrick_Deneen",
       "label": "Patrick Deneen"
     },
@@ -1069,7 +1066,7 @@
       "url": "https://en.wikipedia.org/wiki/Richard_B._Spencer",
       "label": "Richard B. Spencer"
     },
-    "term-rosa-luxemburg": {
+    "luxemburg": {
       "url": "https://en.wikipedia.org/wiki/Rosa_Luxemburg",
       "label": "Rosa Luxemburg"
     },
@@ -1085,7 +1082,7 @@
       "url": "https://en.wikipedia.org/wiki/Shining_Path",
       "label": "Shining Path"
     },
-    "term-sohrab-ahmari": {
+    "ahmari": {
       "url": "https://en.wikipedia.org/wiki/Sohrab_Ahmari",
       "label": "Sohrab Ahmari"
     },
@@ -1097,23 +1094,26 @@
       "url": "https://en.wikipedia.org/wiki/The_Bulwark_(website)",
       "label": "The Bulwark (website)"
     },
-    "term-vladimir-lenin": {
+      "url": "https://en.wikipedia.org/wiki/Tony_Blair",
+      "label": "Tony Blair"
+    },
+    "lenin": {
       "url": "https://en.wikipedia.org/wiki/Vladimir_Lenin",
       "label": "Vladimir Lenin"
     },
-    "term-w-e-b-du-bois": {
+    "dubois": {
       "url": "https://en.wikipedia.org/wiki/W._E._B._Du_Bois",
       "label": "W. E. B. Du Bois"
     },
-    "term-william-f-buckley-jr": {
+    "buckley": {
       "url": "https://en.wikipedia.org/wiki/William_F._Buckley_Jr.",
       "label": "William F. Buckley Jr."
     },
-    "term-william-jennings-bryan": {
+    "bryan": {
       "url": "https://en.wikipedia.org/wiki/William_Jennings_Bryan",
       "label": "William Jennings Bryan"
     },
-    "term-yoram-hazony": {
+    "hazony": {
       "url": "https://en.wikipedia.org/wiki/Yoram_Hazony",
       "label": "Yoram Hazony"
     },
