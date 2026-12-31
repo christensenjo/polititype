@@ -661,6 +661,105 @@
       "wikidata": "Q9049",
       "faceCrop": true
     },
+    "rufo": {
+      "file": "/headshots/rufo.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Chris_Rufo_2022.jpg",
+      "title": "Chris Rufo 2022.jpg",
+      "author": "ReasonTV",
+      "attribution": "ReasonTV",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "wikidata": "Q104783603",
+      "faceCrop": true
+    },
+    "yarvin": {
+      "file": "/headshots/yarvin.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Curtis_Yarvin_portrait.jpg",
+      "title": "Curtis Yarvin portrait.jpg",
+      "author": "David Merfield",
+      "attribution": "David Merfield",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "wikidata": "Q21062238",
+      "faceCrop": true
+    },
+    "vermeule": {
+      "file": "/headshots/vermeule.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Adrian_Vermeule_2018_Chorley_Lecture.jpg",
+      "title": "Adrian Vermeule 2018 Chorley Lecture.jpg",
+      "author": "LSE Law",
+      "attribution": "LSE Law",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "wikidata": "Q4685407",
+      "faceCrop": true
+    },
+    "ahmari": {
+      "file": "/headshots/ahmari.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Sohrab_Ahmari_(51325987012)_(cropped).jpg",
+      "title": "Sohrab Ahmari (51325987012) (cropped).jpg",
+      "author": "Gage Skidmore from Surprise, AZ, United States of America",
+      "attribution": "Gage Skidmore from Surprise, AZ, United States of America",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "wikidata": "Q16981066",
+      "faceCrop": true
+    },
+    "hazony": {
+      "file": "/headshots/hazony.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Yoram_Hazony_wearing_a_kippa.jpg",
+      "title": "Yoram Hazony wearing a kippa.jpg",
+      "author": "National Conservatism",
+      "attribution": "National Conservatism",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "wikidata": "Q8055257",
+      "faceCrop": true
+    },
+    "mearsheimer": {
+      "file": "/headshots/mearsheimer.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Mearsheimer.jpg",
+      "title": "John Mearsheimer.jpg",
+      "author": "John Mearsheimer",
+      "attribution": "John Mearsheimer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "wikidata": "Q461830",
+      "faceCrop": true
+    },
+    "andreessen": {
+      "file": "/headshots/andreessen.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Marc_Andreessen-9_(cropped).jpg",
+      "title": "Marc Andreessen-9 (cropped).jpg",
+      "author": "JD Lasica",
+      "attribution": "JD Lasica",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "wikidata": "Q62882",
+      "faceCrop": true
+    },
+    "kristol": {
+      "file": "/headshots/kristol.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Bill_Kristol_by_Gage_Skidmore.jpg",
+      "title": "Bill Kristol by Gage Skidmore.jpg",
+      "author": "Gage Skidmore",
+      "attribution": "Gage Skidmore",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "wikidata": "Q714646",
+      "faceCrop": true
+    },
+    "dthompson": {
+      "file": "/headshots/dthompson.webp",
+      "source": "https://commons.wikimedia.org/wiki/File:Derek_Thompson_in_2017.png",
+      "title": "Derek Thompson in 2017.png",
+      "author": "Mercatus Center",
+      "attribution": "Mercatus Center",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "wikidata": "Q45099198",
+      "faceCrop": true
+    },
     "fdr": {
       "file": "/headshots/fdr.webp",
       "source": "https://commons.wikimedia.org/wiki/File:FDR_1944_Color_Portrait.jpg",
