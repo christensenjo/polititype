@@ -384,6 +384,19 @@ b { font-weight: var(--weight-semibold); }
 .gloss-section + .gloss-section { margin-top: var(--space-6); }
 .gloss-section > .gloss-section-head { justify-content: space-between; margin-top: 0; }
 .gloss-section-count { color: var(--muted); font-size: var(--text-md); font-weight: var(--weight-medium); }
+.gloss-toggle-all { display: flex; align-items: center; gap: var(--space-3); margin-left: auto; }
+.gloss-toggle-all .ds-btn { color: var(--muted); font-size: var(--text-sm); }
+.gloss-toggle-all .ds-btn:disabled { color: var(--faint); cursor: default; text-decoration: none; }
+.ds-btn.gloss-section-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; min-height: var(--control-h-sm);
+  height: auto; margin: 0; padding: 0; border: 0; border-radius: var(--radius); background: none; box-shadow: none; white-space: normal; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer;
+}
+.gloss-section-end { display: inline-flex; align-items: center; gap: var(--space-2); }
+.gloss-section-toggle .ds-icon { transition: transform var(--motion-micro); }
+.gloss-section-toggle[aria-expanded="false"] .ds-icon { transform: rotate(-90deg); }
+.gloss-section--closed > .gloss-section-head { margin-bottom: 0; }
+.gloss-grid[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .gloss-section-toggle .ds-icon { transition: none; } }
 /* A card opens its entry's page: the title link covers the card, under its vocabulary links and buttons. */
 .gcard--link { position: relative; }
 .gcard-open { color: inherit; text-decoration: none; }
