@@ -214,7 +214,6 @@ pub struct Match {
     pub label: String,
     pub layer: Layer,
     pub family: Family,
-    pub international: bool,
     pub distance: f64,
     pub affinity: f64,
     pub agreements: Vec<AxisNote>,
@@ -260,7 +259,7 @@ pub fn profile_entity(ds: &Dataset, stances: &Stances) -> Entity {
     let raw = RawEntity {
         id: "you".to_owned(),
         label: "You (approximate)".to_owned(),
-        layer: Layer::Person,
+        layer: Layer::UsCommentator,
         family: Family::CrossCutting,
         v: v.join(" "),
         summary: String::new(),
@@ -271,7 +270,6 @@ pub fn profile_entity(ds: &Dataset, stances: &Stances) -> Entity {
         confidence: None,
         role: None,
         years: None,
-        international: None,
         share: None,
         extra: None,
     };
@@ -308,7 +306,7 @@ pub fn place(ds: &Dataset, stances: &Stances) -> Placement {
         uncertainty_radius: uncertainty_radius(coverage),
         anchor_distances: ds.anchors().map(|a| distance(&you, a)).collect(),
         closest_ideologies: matches(&[Layer::Ideology], 5),
-        closest_figures: matches(&[Layer::Person], 5),
+        closest_figures: matches(&Layer::PEOPLE, 5),
         closest_groups: matches(&[Layer::Group], 3),
         uncovered_axes: ds
             .dimensions
@@ -359,7 +357,6 @@ fn describe_match(ds: &Dataset, you: &Entity, them: &Entity, d: f64) -> Match {
         label: them.raw.label.clone(),
         layer: them.raw.layer,
         family: them.raw.family,
-        international: them.raw.international == Some(true),
         distance: d,
         affinity: affinity(d),
         agreements,

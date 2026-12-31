@@ -4,6 +4,7 @@ import { useDataset } from '../data';
 import { coreMatch, dimDiffs, rankAgainst } from '../lib/vectors';
 import { groupDimensions } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
+import { isPerson } from '../lib/layers';
 import { figureTarget, useVocabNav, vocabLink, vocabLinker } from '../lib/vocab';
 import { getStanceNote, sourceDomain } from '../lib/stanceNotes';
 import { Badge, Button, Checkbox, Dot, Hint, Icon, Meta, Num, SectionLabel, Text } from './ui';
@@ -56,7 +57,7 @@ export function Profile({ e, onSelect, onCompare, onOpenCompare, onSeeMore }: {
  */
 export function Ranking({ e, pool, onSelect }: { e: Entity; pool: 'ideologies' | 'anchors' | 'people'; onSelect: (id: string) => void }) {
   const { all, anchors, ideologies, dimensions } = useDataset();
-  const people = useMemo(() => all.filter((x) => x.layer === 'person'), [all]);
+  const people = useMemo(() => all.filter((x) => isPerson(x.layer)), [all]);
   const ranked = rankAgainst(e, pool === 'people' ? people : pool === 'anchors' ? anchors : ideologies);
   const top = ranked.slice(0, 8);
   const bottom = ranked.slice(-3).reverse();

@@ -41,15 +41,8 @@ fn counts_match_the_typescript_dataset() {
 
     let mut counts = BTreeMap::<String, u64>::new();
     for e in &ds.entities {
-        let key = match e.raw.layer {
-            Layer::Person if e.raw.international == Some(true) => "person_international",
-            Layer::Person => "person_us",
-            Layer::Ideology => "ideology",
-            Layer::Descriptor => "descriptor",
-            Layer::Policy => "policy",
-            Layer::Group => "group",
-        };
-        *counts.entry(key.to_owned()).or_default() += 1;
+        let key = serde_json::to_value(e.raw.layer).unwrap();
+        *counts.entry(key.as_str().unwrap().to_owned()).or_default() += 1;
     }
     let expected: BTreeMap<String, u64> = serde_json::from_value(fx["counts"].clone()).unwrap();
     assert_eq!(counts, expected);

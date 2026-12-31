@@ -5,6 +5,7 @@ import type { Entity } from '../data/types';
 import { FAMILY_COLOR } from '../lib/colors';
 import { GLYPH_STYLE, entityGlyph, glyphLayout, termGlyph, type GlyphData, type GlyphLayout, type GlyphStyle } from '../lib/glyph';
 import { HEADSHOTS } from '../lib/headshots';
+import { isPerson } from '../lib/layers';
 import type { GlossaryTerm } from '../lib/vocab';
 import { Icon, Meta } from './ui';
 
@@ -28,7 +29,7 @@ export function EntityVisual({ subject, size = 'sm', glyph = GLYPH_STYLE, classN
     [isEntity, subject, byId, dimensions.length],
   );
   const cls = (k: string) => ['ev', `ev--${size}`, k, className].filter(Boolean).join(' ');
-  if (isEntity && subject.layer === 'person') {
+  if (isEntity && isPerson(subject.layer)) {
     const photo = HEADSHOTS.get(subject.id);
     if (photo) {
       return <img className={cls('ev--photo')} src={photo.file} alt={subject.label} width={px} height={px} loading="lazy" decoding="async" />;
@@ -153,7 +154,7 @@ const DRAW: Record<GlyphStyle, (p: DrawProps) => React.JSX.Element> = { petals: 
 /** The entry's picture, with a small info button on a person's photo that opens its credit. */
 export function CreditedVisual({ subject, size = 'sm', className }: { subject: Entity | GlossaryTerm; size?: VisualSize; className?: string }) {
   const [open, setOpen] = useState(false);
-  const photo = 'layer' in subject && subject.layer === 'person' ? HEADSHOTS.get(subject.id) : undefined;
+  const photo = 'layer' in subject && isPerson(subject.layer) ? HEADSHOTS.get(subject.id) : undefined;
   const visual = <EntityVisual subject={subject} size={size} className={className} />;
   if (!photo) return visual;
   return (

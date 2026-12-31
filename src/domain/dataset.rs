@@ -30,7 +30,10 @@ pub struct Dimension {
 pub enum Layer {
     Ideology,
     Descriptor,
-    Person,
+    UsOfficeholder,
+    UsCommentator,
+    IntlLeader,
+    Historical,
     Policy,
     Group,
 }
@@ -39,6 +42,18 @@ impl Layer {
     /// Ideologies and descriptor terms are the anchors that define the map.
     pub fn is_anchor(self) -> bool {
         matches!(self, Self::Ideology | Self::Descriptor)
+    }
+
+    /// The four people layers, in display order. Everyone in `data/people.json` sits in one.
+    pub const PEOPLE: [Self; 4] = [
+        Self::UsOfficeholder,
+        Self::UsCommentator,
+        Self::IntlLeader,
+        Self::Historical,
+    ];
+
+    pub fn is_person(self) -> bool {
+        Self::PEOPLE.contains(&self)
     }
 }
 
@@ -91,9 +106,6 @@ pub struct RawEntity {
     pub role: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub years: Option<String>,
-    /// People: a non-US figure. Absent means a US figure.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub international: Option<bool>,
     /// Electorate groups: percent of US adults.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub share: Option<f64>,
@@ -232,7 +244,7 @@ impl Dataset {
             ),
             (
                 "people.json",
-                &[Layer::Person],
+                &Layer::PEOPLE,
                 parse_json("people.json", sources.people)?,
             ),
             (
