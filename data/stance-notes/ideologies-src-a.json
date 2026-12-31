@@ -2630,5 +2630,217 @@
       "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
       "inferred": true
     }
+  },
+  "classlib": {
+    "redist": {
+      "text": "Classical liberals hold that taxation should fund a limited state, not reshape the distribution of income, viewing earnings as the fruit of voluntary exchange. Adam Smith and later Hayek warned that pursuing “social justice” through redistribution erodes liberty and the rule of law.",
+      "source": "https://en.wikipedia.org/wiki/Friedrich_Hayek"
+    },
+    "reg": {
+      "text": "Free markets guided by prices, competition and enforceable contracts are trusted to coordinate the economy better than regulators. Following Smith’s “invisible hand” and the repeal of the Corn Laws, the tradition favors general rules over detailed government direction of business.",
+      "source": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations"
+    },
+    "owner": {
+      "text": "Private property is a cornerstone: Locke grounded it in natural rights, and the tradition sees secure ownership as the basis of both prosperity and independence from the state. Nationalized industry is rejected as inefficient and a concentration of political power.",
+      "source": "https://en.wikipedia.org/wiki/John_Locke"
+    },
+    "welfare": {
+      "text": "The classical liberal state is minimal, leaving charity, mutual aid societies and families to provide most support. Many modern classical liberals accept at most a basic floor, such as Hayek’s minimum income, rather than universal entitlement programs.",
+      "source": "https://en.wikipedia.org/wiki/Friedrich_Hayek"
+    },
+    "labor": {
+      "text": "Classical liberals defend workers’ freedom to associate but oppose compulsory union membership and special legal privileges for unions. They see labor as a contract between free individuals, so they generally favor right-to-work rules.",
+      "source": "https://en.wikipedia.org/wiki/Right-to-work_law",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Free trade is a historic signature, from Smith’s case against mercantilism and Ricardo’s comparative advantage to Cobden and Bright’s campaign against the Corn Laws. Tariffs are viewed as taxes on consumers that enrich favored producers and fuel international conflict.",
+      "source": "https://en.wikipedia.org/wiki/Corn_Laws"
+    },
+    "immig": {
+      "text": "The tradition is broadly open to migration as an extension of free movement of labor and individual choice, though many modern adherents accept orderly legal limits. Open exchange of people, like goods, is seen as mutually beneficial.",
+      "source": "https://en.wikipedia.org/wiki/Classical_liberalism",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Mill’s harm principle leads classical liberals to oppose state interference in consensual private life, so most support same-sex marriage and equal treatment under law. Many are wary, however, of mandates on private businesses or speech.",
+      "source": "https://en.wikipedia.org/wiki/Harm_principle",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Many classical liberals lean pro-choice on grounds of bodily autonomy and limiting state control over private decisions. Because the issue turns on whether a fetus has rights, a minority reach pro-life conclusions within the same framework.",
+      "source": "https://en.wikipedia.org/wiki/Classical_liberalism",
+      "inferred": true
+    },
+    "race": {
+      "text": "Classical liberals emphasize equal treatment of individuals under neutral laws and are skeptical of group-based, race-conscious remedies. They favored abolition and equal rights historically and today generally prefer colorblind rules.",
+      "source": "https://en.wikipedia.org/wiki/Classical_liberalism",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Religious toleration and separation of church and state are central legacies, from Locke’s Letter Concerning Toleration to Jefferson’s Virginia statute. The state should neither impose nor suppress faith.",
+      "source": "https://en.wikipedia.org/wiki/A_Letter_Concerning_Toleration"
+    },
+    "guns": {
+      "text": "Classical liberals tend to support the right to self-defense and private arms ownership as a check on tyranny, an idea rooted in Lockean and American founding thought. They generally accept some regulation but oppose broad bans.",
+      "source": "https://en.wikipedia.org/wiki/Classical_liberalism",
+      "inferred": true
+    },
+    "police": {
+      "text": "The tradition values the rule of law and protection of property, which requires effective policing, while also insisting on due process and limits on police power. Views on crime policy are therefore balanced.",
+      "source": "https://plato.stanford.edu/entries/liberalism/",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Views on foreign policy vary; the 19th-century Manchester School linked free trade to peace and opposed intervention, while some modern classical liberals support defending liberal democracies abroad. No single line dominates.",
+      "source": "https://en.wikipedia.org/wiki/Manchester_Liberalism"
+    },
+    "multi": {
+      "text": "Classical liberals generally favor a rules-based international order that protects trade and property, and many support institutions like the WTO and alliances among democracies. They are wary of global bodies acquiring regulatory power.",
+      "source": "https://en.wikipedia.org/wiki/Classical_liberalism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "The tradition is individualist rather than nationalist, though historically many liberals backed national self-determination in the 19th century. National identity is not a central value.",
+      "source": "https://en.wikipedia.org/wiki/Classical_liberalism",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Limiting state power over individuals is the core purpose of classical liberalism: free expression, due process, privacy and habeas corpus are its central achievements. Mill’s On Liberty and the Bill of Rights embody the conviction that government must be constrained.",
+      "source": "https://en.wikipedia.org/wiki/On_Liberty"
+    },
+    "central": {
+      "text": "Classical liberals tend to favor decentralized power, federalism and competition among jurisdictions as safeguards of liberty. They are suspicious of concentrated national government.",
+      "source": "https://en.wikipedia.org/wiki/Classical_liberalism",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Classical liberalism is neither populist nor deferential to elites, distrusting concentrated power whether held by rulers or majorities. Its concern is constraining all power through constitutional limits.",
+      "source": "https://plato.stanford.edu/entries/liberalism/",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Climate positions vary: some classical liberals back market tools like a revenue-neutral carbon tax, while others oppose regulation or doubt the case for urgent action. The issue is not settled within the tradition.",
+      "source": "https://en.wikipedia.org/wiki/Carbon_pricing",
+      "inferred": true
+    },
+    "trad": {
+      "text": "The tradition values spontaneous order and evolved institutions, as Hayek and Burke-influenced liberals stressed, but also individual freedom to depart from convention. It neither champions nor attacks traditional norms.",
+      "source": "https://en.wikipedia.org/wiki/Spontaneous_order"
+    },
+    "radical": {
+      "text": "Classical liberals favor gradual, rule-governed reform over revolution, valuing stability and the evolution of law. Historically they pushed significant change, such as ending feudal privileges, but by legal means.",
+      "source": "https://en.wikipedia.org/wiki/Classical_liberalism",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Constitutional government, separation of powers, rule of law and protections for minorities are defining commitments. Madison and Mill favored representative democracy constrained by rights to prevent tyranny of the majority.",
+      "source": "https://plato.stanford.edu/entries/liberalism/"
+    },
+    "corp": {
+      "text": "Classical liberals favor markets and business freedom but oppose corporate privilege, subsidies and cronyism; Smith himself warned about merchants conspiring against the public. The tradition is pro-market rather than pro-business as such.",
+      "source": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations"
+    },
+    "speech": {
+      "text": "Free expression is a core value, defended by Milton’s Areopagitica and Mill’s argument that truth emerges from open debate. Modern classical liberals are prominent critics of speech codes and cancel culture.",
+      "source": "https://en.wikipedia.org/wiki/Areopagitica"
+    },
+    "expert": {
+      "text": "Classical liberals respect science and scholarship but are wary of central planning, following Hayek’s argument that dispersed knowledge exceeds what any expert can know. They trust evidence but not technocratic control.",
+      "source": "https://en.wikipedia.org/wiki/The_Use_of_Knowledge_in_Society"
+    },
+    "ethno": {
+      "text": "Membership in a political community rests on individual rights and shared principles, not ancestry or religion. Classical liberalism is firmly universalist, grounding rights in human nature rather than ethnicity.",
+      "source": "https://plato.stanford.edu/entries/liberalism/",
+      "inferred": true
+    }
+  },
+  "technocrat": {
+    "owner": {
+      "text": "Technocrats generally favor private markets with government correction, seeing state-run industry as usually less efficient. They judge ownership by results, though, and may accept public provision where evidence supports it.",
+      "source": "https://en.wikipedia.org/wiki/Technocracy",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Most economists support free trade, so technocrats usually do too, citing gains from comparative advantage and lower consumer prices. They prefer adjustment assistance or targeted policy to broad tariffs.",
+      "source": "https://en.wikipedia.org/wiki/Comparative_advantage",
+      "inferred": true
+    },
+    "multi": {
+      "text": "International institutions such as the IMF, WTO and IPCC embody technocratic governance, and technocrats generally support multilateral cooperation. They value expert-led coordination on trade, finance and climate.",
+      "source": "https://en.wikipedia.org/wiki/Technocracy",
+      "inferred": true
+    },
+    "central": {
+      "text": "Technocrats often favor central authorities with the capacity to set uniform standards and coordinate policy, such as independent central banks and federal agencies. Fragmented local control is seen as less efficient.",
+      "source": "https://en.wikipedia.org/wiki/Central_bank_independence",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Technocracy is the opposite of populism: it trusts credentialed experts, independent agencies and institutions to manage policy rather than appeals to popular anger against elites. Populists in turn attack technocrats as unaccountable.",
+      "source": "https://en.wikipedia.org/wiki/Technocracy"
+    },
+    "climate": {
+      "text": "Following scientific consensus, technocrats generally support climate action, often preferring efficient market tools like carbon pricing over sweeping mandates. They emphasize cost-benefit analysis.",
+      "source": "https://en.wikipedia.org/wiki/Cost%E2%80%93benefit_analysis",
+      "inferred": true
+    },
+    "radical": {
+      "text": "The technocratic temperament favors careful, evidence-tested reform over sweeping upheaval. Pilots, randomized trials and incremental adjustments are preferred to revolutionary change.",
+      "source": "https://en.wikipedia.org/wiki/Evidence-based_policy",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Technocrats usually support liberal democracy and institutional checks, but their preference for insulated expert bodies like central banks can sit uneasily with democratic accountability. They generally prefer rule-bound institutions.",
+      "source": "https://en.wikipedia.org/wiki/Technocracy"
+    },
+    "corp": {
+      "text": "Technocrats tend to see business as a partner in growth and favor market-based regulation over hostility to corporations. They assess corporate behavior through evidence rather than ideology.",
+      "source": "https://en.wikipedia.org/wiki/Technocracy",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Trust in experts is the defining trait: technocrats want policy made by evidence, data, scientists and professional civil servants. Cost-benefit analysis, independent agencies and evidence-based policy are their hallmarks.",
+      "source": "https://en.wikipedia.org/wiki/Evidence-based_policy"
+    }
+  },
+  "establishment": {
+    "protect": {
+      "text": "In both parties, the establishment long supported free-trade agreements like NAFTA and permanent normal trade relations with China, reflecting business and economist consensus. That stance became a target of populists in both parties.",
+      "source": "https://en.wikipedia.org/wiki/United_States%E2%80%93China_Relations_Act_of_2000",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "The bipartisan foreign-policy establishment generally favors an active U.S. role abroad, including military commitments and interventions such as the Gulf and Iraq wars. Critics call this consensus “the Blob.”",
+      "source": "https://en.wikipedia.org/wiki/Ben_Rhodes_(speechwriter)"
+    },
+    "multi": {
+      "text": "Support for NATO, the UN, the WTO and the postwar liberal international order is a hallmark of establishment politics. Its leaders see U.S. leadership of alliances as essential to stability and prosperity.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_international_order"
+    },
+    "popul": {
+      "text": "The establishment is, by definition, the elite target of populist politics: party leaders, donors, officials and institutions that defend existing arrangements. It sees itself as a guardian of stability against demagoguery.",
+      "source": "https://en.wikipedia.org/wiki/The_Establishment"
+    },
+    "radical": {
+      "text": "Defending the existing order is the essence of the establishment, which favors continuity, incremental policy and institutional norms. Radical change from either left or right is viewed as dangerous.",
+      "source": "https://en.wikipedia.org/wiki/The_Establishment",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Establishment figures defend elections, constitutional norms and the rule of law, and see institutions as bulwarks against extremism. Critics argue that they also protect insider power within that framework.",
+      "source": "https://en.wikipedia.org/wiki/The_Establishment",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Both party establishments have close ties to corporate donors and business groups, and generally favor pro-business policy. Populists on left and right attack this as capture by special interests.",
+      "source": "https://en.wikipedia.org/wiki/The_Establishment",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Establishment politics leans heavily on experts, credentialed advisers, think tanks and mainstream media for policy direction. Trust in institutions like the Federal Reserve and the CDC is a defining feature.",
+      "source": "https://en.wikipedia.org/wiki/The_Establishment",
+      "inferred": true
+    }
   }
 }
