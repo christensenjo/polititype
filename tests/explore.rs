@@ -600,6 +600,29 @@ async fn live_chat_is_rate_limited_per_client(app: Application) {
 }
 
 #[test]
+fn next_questions_with_lettered_options_are_dropped() {
+    // Open questions, including ones that name a range of views in prose, pass unchanged.
+    for open in [
+        "How do you think about taxes, and who should pay them?",
+        "Some people want more immigration and others less. Where do you land, and why?",
+        "Should the US (or its allies) act first?",
+        "What did you make of Plan B)?",
+    ] {
+        assert_eq!(next_question(open).as_deref(), Some(open));
+    }
+    // A menu of answers leads the visitor, however it is labeled.
+    for menu in [
+        "Which is closer: (A) taxes should go up, or (B) they should go down?",
+        "Which is closer?\nA) Government should do more\nB) Government does too much",
+        "Pick one: (1) more trade, (2) more tariffs, (3) neither?",
+        "Next: Which fits you? a) protect jobs b) lower prices",
+        "Which fits? 1. More spending 2. Less spending",
+    ] {
+        assert_eq!(next_question(menu), None, "{menu}");
+    }
+}
+
+#[test]
 fn demo_conversations_pass_the_same_checks_as_live_ai_output() {
     let demos: Vec<Value> = serde_json::from_str(include_str!("../data/explore-demos.json")).unwrap();
     assert_eq!(demos.len(), 3);

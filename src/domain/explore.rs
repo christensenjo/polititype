@@ -487,7 +487,9 @@ pub fn check_reset(ds: &Dataset, stances: &Stances, requested: &[String]) -> Opt
 }
 
 /// The guide's next question, checked: trimmed, without a "Next:" label the model may have added (the site adds
-/// its own), within [`MAX_NEXT_CHARS`]. `None` when it is empty.
+/// its own), within [`MAX_NEXT_CHARS`]. `None` when it is empty, or when it lists lettered or numbered options
+/// such as "(A) … (B) …": the guide asks open questions the visitor answers in their own words, and a menu of
+/// answers leads them. The reply still shows without it.
 pub fn next_question(raw: &str) -> Option<String> {
     let mut q = raw.trim();
     while let Some(rest) = q
@@ -497,5 +499,24 @@ pub fn next_question(raw: &str) -> Option<String> {
     {
         q = rest;
     }
-    Some(truncate(q.trim(), MAX_NEXT_CHARS)).filter(|q| !q.is_empty())
+    Some(truncate(q.trim(), MAX_NEXT_CHARS)).filter(|q| !q.is_empty() && option_markers(q) < 2)
+}
+
+/// How many answer options `q` labels the way a multiple-choice question does: "(A)", "(b)" or "(1)" anywhere,
+/// or "A)" and "1." at the start of a word.
+fn option_markers(q: &str) -> usize {
+    let b = q.as_bytes();
+    let label = |c: u8| matches!(c, b'A'..=b'F' | b'a'..=b'f' | b'1'..=b'6');
+    let word_start = |i: usize| i == 0 || b[i - 1].is_ascii_whitespace() || b[i - 1] == b':';
+    (0..b.len())
+        .filter(|&i| {
+            let next = |k: usize| b.get(i + k).copied();
+            let spaced = |k: usize| next(k).is_none_or(|c| c.is_ascii_whitespace());
+            (b[i] == b'(' && next(1).is_some_and(label) && next(2) == Some(b')'))
+                || (word_start(i)
+                    && label(b[i])
+                    && (next(1) == Some(b')') || (b[i].is_ascii_digit() && next(1) == Some(b'.')))
+                    && spaced(2))
+        })
+        .count()
 }
