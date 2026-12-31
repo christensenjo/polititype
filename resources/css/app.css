@@ -230,6 +230,10 @@ b { font-weight: var(--weight-semibold); }
 .af-score { font-size: var(--text-xl); font-weight: var(--weight-medium); }
 .af-label { font-weight: var(--weight-semibold); }
 .af-desc { margin: var(--space-1-5) 0; }
+.af-source { margin: 0 0 var(--space-1-5); font-size: var(--text-sm); }
+.af-source a { color: var(--muted); text-underline-offset: var(--space-0-5); }
+.af-source a:hover { color: var(--ink); }
+.af-source .ds-icon { margin-left: var(--space-1); vertical-align: -0.1em; }
 .pc-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: var(--space-2); }
 .compare .pc-row { grid-template-columns: var(--size-chart-label-wide) 1fr; }
 .compare .pc-foot { margin-left: var(--size-chart-label-wide); }

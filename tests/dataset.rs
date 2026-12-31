@@ -1,5 +1,6 @@
 use app::domain::dataset::{Dataset, Sources, dataset};
 use app::domain::glossary::{Glossary, glossary};
+use app::domain::stance_notes::{StanceNotes, StanceNotesSources};
 use app::domain::vectors::distance;
 use serde_json::{Value, json};
 
@@ -283,5 +284,91 @@ fn every_associated_figure_names_an_entry() {
             used.contains(f.as_str()),
             "figures map lists “{f}”, which no entry names"
         );
+    }
+}
+
+#[test]
+fn bundled_stance_notes_are_valid() {
+    StanceNotes::from_sources(dataset(), StanceNotesSources::BUNDLED).unwrap();
+}
+
+/// Load stance notes with `first` as people-us-1.json and `second` as people-intl.json, the other files empty.
+fn load_notes(first: Value, second: Value) -> Result<StanceNotes, String> {
+    let (a, b) = (first.to_string(), second.to_string());
+    StanceNotes::from_sources(
+        dataset(),
+        StanceNotesSources {
+            ideologies: "{}",
+            policies: "{}",
+            people_us_1: &a,
+            people_us_2: "{}",
+            people_intl: &b,
+            electorate: "{}",
+        },
+    )
+    .map_err(|error| error.to_string())
+}
+
+/// An entity with a stance on one axis and none on another: (id, scored axis key, unscored axis key).
+fn scored_and_unscored() -> (String, String, String) {
+    let ds = dataset();
+    let e = ds
+        .entities
+        .iter()
+        .find(|e| e.vals.iter().any(Option::is_none) && e.vals.iter().any(Option::is_some))
+        .expect("some entity has no stance on an axis");
+    let key = |want: bool| {
+        ds.dimensions[e.vals.iter().position(|v| v.is_some() == want).unwrap()]
+            .key
+            .clone()
+    };
+    (e.raw.id.clone(), key(true), key(false))
+}
+
+#[test]
+fn a_valid_stance_note_loads() {
+    let (id, scored, _) = scored_and_unscored();
+    let note = json!({ "text": "Backs it.", "source": "https://example.org/page", "inferred": true });
+    let notes = load_notes(json!({ &id: { &scored: note } }), json!({})).unwrap();
+    let got = notes.get(&id, &scored).unwrap();
+    assert_eq!(got.source.as_deref(), Some("https://example.org/page"));
+    assert_eq!(got.inferred, Some(true));
+}
+
+#[test]
+fn bad_stance_notes_are_rejected() {
+    let (id, scored, unscored) = scored_and_unscored();
+    let ok = json!({ "text": "Backs it." });
+    let bad = |by_axis: Value, expect: &str| {
+        let error = load_notes(json!({ &id: by_axis }), json!({})).map(|_| ()).unwrap_err();
+        assert!(error.contains(expect), "expected “{expect}” in: {error}");
+    };
+
+    let error = load_notes(json!({ "no-such-entity": { &scored: ok } }), json!({}))
+        .map(|_| ())
+        .unwrap_err();
+    assert!(error.contains("unknown entity \"no-such-entity\""), "{error}");
+
+    bad(json!({ "no-such-axis": ok }), "unknown axis \"no-such-axis\"");
+    bad(json!({ &unscored: ok }), "where it has no stance");
+    bad(json!({ &scored: { "text": "  \n" } }), "empty note");
+    bad(json!({ &scored: { "text": "x", "extra": 1 } }), "unknown field");
+
+    let error = load_notes(json!({ &id: { &scored: ok } }), json!({ &id: { &scored: ok } }))
+        .map(|_| ())
+        .unwrap_err();
+    assert!(error.contains("already has notes in people-us-1.json"), "{error}");
+
+    for url in [
+        "http://example.org/page",
+        "https://example.org",
+        "https://example.org/",
+        "https://localhost/page",
+        "https://exa_mple.org/page",
+        "https://example.org/a b",
+        "https://example.org/page#top",
+        "example.org/page",
+    ] {
+        bad(json!({ &scored: { "text": "x", "source": url } }), "bad source");
     }
 }
