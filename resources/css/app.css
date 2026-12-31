@@ -443,3 +443,31 @@ table.dims .dims-group th {
 .explore-confirm p { margin: 0; line-height: var(--leading-relaxed); }
 .explore-confirm .row { flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { .page-header, .detail { transition: none; } }
+
+/* Entity visuals: a person's photo or initials, a stance fingerprint glyph for every other entry (EntityVisual.tsx) */
+.ev { display: block; flex: none; }
+.ev--photo { border-radius: var(--radius-mark); object-fit: cover; background: var(--chip); box-shadow: 0 0 0 var(--border-hairline) var(--line); }
+.ev-init-bg { fill: color-mix(in srgb, currentColor 18%, var(--panel)); }
+.ev-init-ring { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.ev-init-text { fill: var(--ink); font-family: var(--font-sans); font-weight: var(--weight-semibold); letter-spacing: -0.02em; }
+.ev-frame { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.ev-dashed { stroke-dasharray: 3 2.5; }
+.ev-mid { fill: none; stroke: var(--line); stroke-width: 1; }
+.ev-none { fill: var(--faint); }
+.ev-axis { fill: currentColor; fill-opacity: .6; }
+.ev-core { fill: currentColor; }
+.ev-blob { fill: currentColor; fill-opacity: .24; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.ev-hub { fill: currentColor; }
+.ev-hub-ring { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.ev-hub-soft { fill: currentColor; fill-opacity: .25; }
+.entity-head { display: flex; align-items: center; gap: var(--space-3); }
+.entity-head > div { min-width: 0; }
+.gcard-head { display: flex; align-items: flex-start; gap: var(--space-2-5); }
+.gcard-head > div { min-width: 0; flex: 1; }
+.photo-credit { display: flex; white-space: pre; }
+.photo-credit-author { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.photo-credit a { color: inherit; }
+.credits { columns: var(--size-card-min) auto; column-gap: var(--space-6); padding-left: 0; list-style: none; font-size: var(--text-sm); }
+.credits li { break-inside: avoid; margin-bottom: var(--space-1-5); line-height: var(--leading-snug); }
+.legend-row .ev:not(:first-child) { margin-left: var(--space-2); }
+.legend-row .ev + .ds-dot { margin-left: 0; }
