@@ -1,0 +1,377 @@
+{
+  "fiscalcon": {
+    "redist": {
+      "text": "Low taxes and minimal transfers sit at the center of this outlook, along with balanced budgets and debt reduction. Fiscal conservatives argue that a broad, simple, low-rate tax system spurs growth, while redistribution discourages work and investment.",
+      "source": "https://en.wikipedia.org/wiki/Fiscal_conservatism"
+    },
+    "reg": {
+      "text": "Fiscal conservatives generally favor deregulation, arguing that businesses should have more room to operate without government direction.",
+      "source": "https://en.wikipedia.org/wiki/Fiscal_conservatism"
+    },
+    "owner": {
+      "text": "Government-run enterprises are seen as wasteful and costly to taxpayers, so private enterprise is preferred. Privatizing or contracting out services is supported where it saves money.",
+      "source": "https://en.wikipedia.org/wiki/Fiscal_conservatism"
+    },
+    "welfare": {
+      "text": "Proposals to slow the growth of federal spending often focus on health benefits. Paul Ryan's budget plans, for example, proposed changing how Washington pays for Medicare and Medicaid.",
+      "source": "https://en.wikipedia.org/wiki/The_Path_to_Prosperity",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Public payrolls and pensions become budget issues when states face deficits. Wisconsin's 2011 budget law limited collective bargaining and required public employees to contribute more toward benefits.",
+      "source": "https://en.wikipedia.org/wiki/2011_Wisconsin_Act_10",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Tariffs are typically viewed as taxes on consumers and businesses, so the lean is toward free trade. Trade wars and subsidies to protected industries are seen as fiscally and economically costly.",
+      "source": "https://en.wikipedia.org/wiki/Fiscal_conservatism"
+    },
+    "central": {
+      "text": "Giving states more control over spending fits the preference for a smaller federal role. One example is the proposal to give states fixed grants for Medicaid.",
+      "source": "https://en.wikipedia.org/wiki/The_Path_to_Prosperity",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Reform is pursued through budget rules, spending caps and gradual entitlement changes rather than upheaval. Stability for markets and creditors is valued.",
+      "source": "https://en.wikipedia.org/wiki/Fiscal_conservatism",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Fiscal conservatives work within normal democratic politics, valuing checks and balances and a disciplined budget process. Proposals like a balanced-budget amendment aim to constrain spending through constitutional means.",
+      "source": "https://en.wikipedia.org/wiki/Balanced_budget_amendment",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Budget estimates help make the case for spending restraint. The Congressional Budget Office analyzed Paul Ryan's proposals, though the results depended on assumptions about future policy.",
+      "source": "https://en.wikipedia.org/wiki/The_Path_to_Prosperity",
+      "inferred": true
+    }
+  },
+  "socialcon": {
+    "immig": {
+      "text": "In the Republican coalition, social conservatism often goes along with support for stricter border enforcement. Immigration is less central to this outlook than family and religious issues.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Defending marriage as a union of one man and one woman and sex as fixed at birth is central to social conservatism. Advocates backed bans on same-sex marriage before Obergefell and now support limits on gender-transition care for minors and protections for religious objectors.",
+      "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States"
+    },
+    "abort": {
+      "text": "Ending abortion is the signature cause, grounded in the belief that human life begins at conception and deserves legal protection. The movement worked for decades to overturn Roe v. Wade, achieved in Dobbs (2022), and now pursues state bans and pregnancy-support programs.",
+      "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States"
+    },
+    "race": {
+      "text": "Opposition to racial preferences is common in the broader Republican coalition. On this view, public institutions should apply the same rules to everyone regardless of race.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Faith shaping law and culture is foundational: social conservatives support religious-liberty protections, prayer and religious symbols in public life, and laws reflecting Judeo-Christian morality. The Moral Majority and the Family Research Council organized around this agenda.",
+      "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States"
+    },
+    "guns": {
+      "text": "Gun rights draw broad support, often framed around protecting family and home and the traditions of rural and religious communities. The issue is important but secondary to moral questions.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "police": {
+      "text": "Support for tougher penalties, including the death penalty, is common among socially conservative Republicans.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Patriotism runs strong, often alongside the belief that America was founded on religious and moral principles that must be preserved. National identity is valued as part of a broader moral inheritance.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Preserving traditional family structures, religious faith and sexual morality is the defining commitment. Social conservatives resist changes to marriage, gender roles and sexual ethics, seeing them as weakening the institutions that sustain society.",
+      "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States"
+    },
+    "radical": {
+      "text": "The movement both defends existing institutions and seeks sweeping change to reverse cultural shifts, such as overturning Roe or reshaping school curricula. Preservation and activism coexist.",
+      "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Social conservatives organize through parties, elections and advocacy groups. They also seek laws that uphold their moral views, including on issues where voters disagree about the role of religion.",
+      "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Social conservatives want room for religious expression in public schools, but many also support limits on pornography. Their view of speech depends partly on what is being expressed.",
+      "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Disputes over teaching evolution and sex education have led some social conservatives to challenge the authority of educators and scientists on those subjects.",
+      "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "The emphasis on a shared religious and cultural inheritance can narrow ideas of belonging, but it does not by itself require a common ancestry.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States",
+      "inferred": true
+    }
+  },
+  "relright": {
+    "redist": {
+      "text": "The Christian right has supported tax cuts alongside tax credits for families with children. Its economic agenda often reflects its emphasis on family life.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right"
+    },
+    "reg": {
+      "text": "The movement generally accepts the Republican preference for lighter business regulation, viewing free enterprise as compatible with biblical stewardship and personal responsibility. Its own regulatory energy is aimed mostly at moral matters such as obscenity, gambling and broadcast decency rather than markets.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right"
+    },
+    "owner": {
+      "text": "Support for capitalism is widespread among white evangelicals. The movement's alliance with economic conservatives generally puts it on the side of private ownership.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Earlier fundamentalists opposed the New Deal and Great Society. Support for child tax credits shows how aid directed at families can still fit the movement's priorities.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "labor": {
+      "text": "The Christian right's Republican alliances put it closer to supporters of right-to-work laws, though union rules are not a defining religious issue.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Trade is not a core concern, and opinion is divided. Evangelicals long followed Reagan-era free trade, but many have since embraced Trump's tariffs out of loyalty to him and worries about manufacturing towns and China.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right"
+    },
+    "immig": {
+      "text": "The movement's Republican allies generally favor stricter immigration enforcement. This is a less direct consequence of its religious commitments than its positions on marriage and abortion.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Opposition to same-sex marriage and, more recently, to gender transition is central, rooted in a belief that marriage and sex are created by God as male and female. The movement backed state marriage amendments in 2004, fought Obergefell, and now pushes religious-liberty exemptions and limits on youth gender medicine.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right"
+    },
+    "abort": {
+      "text": "Ending legal abortion has been the movement's defining cause since Roe v. Wade, on the conviction that human life begins at conception and deserves legal protection. It built the coalition and judicial strategy that produced Dobbs in 2022 and now backs state bans and limits on abortion pills.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right"
+    },
+    "race": {
+      "text": "The movement has a complicated history on race, including early organizing around segregated schools. Shared views on abortion and marriage have also brought Christians of different racial backgrounds together.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "relig": {
+      "text": "The core premise is that faith should shape law and culture. Activists have pushed for school prayer, public religious displays, religious exemptions and Christian-informed morality in policy, arguing that the founders never intended to drive religion out of public life.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right"
+    },
+    "guns": {
+      "text": "Gun rights are part of the Republican social agenda that many Christian conservatives support, alongside more distinctly religious concerns.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "police": {
+      "text": "The Moral Majority's support for capital punishment illustrates the tougher approach to crime taken by parts of the religious right.",
+      "source": "https://en.wikipedia.org/wiki/Moral_Majority",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Strong support for Israel, often grounded in biblical beliefs, has shaped the movement's foreign policy. That commitment can translate into support for military aid.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Close ties with Israel have a religious significance for many Christian conservatives. That preference for a particular ally says less about their willingness to work through international institutions.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Patriotism is strong, and many in the movement see America as specially blessed or rooted in Christian principles. Still, its main loyalty is framed as religious rather than national, so the nationalism is moderate compared with Christian nationalists.",
+      "source": "https://en.wikipedia.org/wiki/Moral_Majority",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "The Christian right defends parents' freedom to choose religious schooling while favoring legal limits on conduct such as drug use and gambling.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "central": {
+      "text": "Christian conservatives often prefer states, localities and parents to decide schooling and moral questions, a preference sharpened when Dobbs returned abortion to the states. They have still sought federal action, such as a national marriage amendment, when it suited their goals.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "popul": {
+      "text": "The movement has long cast itself as a “moral majority” of ordinary believers resisting secular elites in media, academia and courts. That outsider posture leans populist, though its leaders were deeply integrated into GOP institutions for decades.",
+      "source": "https://en.wikipedia.org/wiki/Moral_Majority",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Many evangelicals are skeptical of aggressive climate policy, citing distrust of secular science bodies, concern for economic costs and a theology of human dominion over nature. A minority “creation care” movement argues that stewardship requires climate action.",
+      "source": "https://en.wikipedia.org/wiki/Evangelical_environmentalism",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Preserving traditional family structures, sexual morality and faith-centered community life is the movement's reason for being. It sees the post-1960s cultural revolution as a decline to be reversed through politics, schools and the courts.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right"
+    },
+    "radical": {
+      "text": "Its goals are restorationist rather than revolutionary. Most of the movement works through elections, judicial appointments and lobbying to roll back specific changes such as Roe, while a more militant fringe talks of fundamental transformation.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "demo": {
+      "text": "The Christian right has built influence by organizing voters and working within the Republican Party. Its efforts to give Christian beliefs a public role raise questions about how equally other beliefs are represented.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Support for free enterprise coexists with objections to businesses that sell pornography or promote gambling. Moral concerns can outweigh a general preference for leaving markets alone.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "speech": {
+      "text": "The movement defends public religious expression while seeking limits on pornography and obscenity. These priorities point in different directions on speech restrictions.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Disputes with schools over evolution and sex education have encouraged reliance on religious authorities and Christian schools instead of mainstream educational institutions.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Most leaders define America in creedal and religious terms rather than racial ones, and the movement increasingly includes Latino and other non-white believers. Critics note that its idea of a Christian America can still shade into a narrower cultural definition of who belongs.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    }
+  },
+  "christnat": {
+    "redist": {
+      "text": "Support for capitalism and skepticism about public welfare often go together in this movement, suggesting limited support for redistribution. Some advocates make exceptions for benefits reserved for nationals.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Many Christian nationalists favor entrepreneurs and free markets. Others criticize unregulated capitalism, so the preference for lighter rules is not universal.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Most American Christian nationalists support private enterprise and capitalism. Some see economic freedom and prosperity as sacred rights.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States"
+    },
+    "welfare": {
+      "text": "Many Christian nationalists distrust government welfare programs. Others support benefits that give priority to members of the nation.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States"
+    },
+    "labor": {
+      "text": "The Republican coalition's preference for right-to-work laws suggests a lean against union power. Collective bargaining is not itself a defining question of Christian identity.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "protect": {
+      "text": "The broader Christian right moved from backing globalization in the Reagan years toward greater support for tariffs under Trump. Religious nationalism alone gives no clear rule on trade.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Surveys link Christian nationalism with more restrictive attitudes toward immigrants. The idea that the country has a distinct Christian identity can make cultural change a particular concern.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States"
+    },
+    "lgbt": {
+      "text": "A vision of America built around traditional Christian gender roles leaves little room for same-sex marriage or departures from those roles.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "abort": {
+      "text": "The belief that law should reflect Christian morality helps explain the movement's close ties to campaigns against abortion.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "race": {
+      "text": "Critics see the movement's account of American history as downplaying racial inequality. Some versions tie the country's Christian identity closely to its white majority.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "relig": {
+      "text": "The defining belief is that America was founded as a Christian nation and that its laws, schools and public symbols should openly reflect Christianity. Proponents reject strict church-state separation as a modern misreading, backing measures like Ten Commandments displays in classrooms.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States"
+    },
+    "guns": {
+      "text": "Research links Christian nationalism to opposition to gun control. For some adherents, protecting gun ownership is part of defending traditional American freedoms.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "police": {
+      "text": "The movement's emphasis on authority and social order points toward giving police broad powers to enforce the law.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Some draw on the Christian right's strong religious support for Israel. That commitment alone does not settle when the United States should use force elsewhere.",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Giving priority to the country's Christian mission leaves less room for international bodies to set rules that conflict with it.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "nation": {
+      "text": "National identity is central and fused with faith: America is seen as a chosen, covenant nation whose greatness depends on returning to Christianity. Loyalty to the nation as a Christian people takes precedence over universalist or cosmopolitan ideals.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States"
+    },
+    "civlib": {
+      "text": "Proponents defend religious liberty and parental rights vigorously, but they also favor using state power to enforce Christian morality, such as bans on drag performances, restrictions on pornography and religious instruction in schools. On balance the movement accepts more state control of personal conduct.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "central": {
+      "text": "The aim is to see Christian principles reflected in government. That can mean action by individual states or an explicit national commitment to Christianity.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "popul": {
+      "text": "The call to reclaim a Christian America often casts ordinary believers as having lost influence to secular institutions.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Distrust of scientific findings seen as challenging religious authority may carry over to climate policy. The connection is less direct than on questions of faith and schooling.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Restoring traditional family structures, gender roles and Christian morality is a core goal. The movement sees secular liberalism as having eroded the nation's moral foundations and seeks to reverse that through law and culture.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States"
+    },
+    "radical": {
+      "text": "Christian nationalists often describe their aims as restoration, but the restoration envisioned would overturn decades of law on church-state separation, sexual freedom and pluralism. Some voices openly call for a dramatic break with the post-1960s order, giving the movement a moderately radical edge.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Many adherents participate in elections, yet the movement's push to privilege one religion in law, along with strong support for efforts to overturn the 2020 election, puts it in tension with pluralism. Some thinkers openly favor a less liberal, more confessional state.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Many Christian nationalists support private business, while some argue that markets need limits to protect the kind of society they want.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Support for public Christian expression can coexist with efforts to give that faith a privileged place in schools and government.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Studies associate Christian nationalism with distrust of science when it appears to challenge biblical authority. Resistance to public health measures during COVID-19 was one example.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States"
+    },
+    "ethno": {
+      "text": "The nation is defined largely in religious terms: a true American identity is tied to Christianity, which makes non-Christians outsiders in a cultural sense. Some strands also merge this with white or Anglo-Protestant heritage, though many adherents reject explicitly racial definitions.",
+      "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States"
+    }
+  }
+}
