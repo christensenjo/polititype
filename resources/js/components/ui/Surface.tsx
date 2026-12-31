@@ -1,5 +1,5 @@
-import type { ElementType, HTMLAttributes, ReactNode } from 'react';
-import { Tooltip, TooltipContent } from '@ui-sdk/react/tooltip';
+import type { ElementType, HTMLAttributes, ReactElement, ReactNode } from 'react';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip';
 
 /**
  * Enamel panel with a hairline edge.
@@ -28,6 +28,20 @@ export function TooltipSurface({ x, y, onDismiss, children }: { x: number; y: nu
       <TooltipContent className="ds-tooltip" anchor={{ x, y }} side="bottom" align="start" sideOffset={14} alignOffset={14} collisionPadding={8}>
         {children}
       </TooltipContent>
+    </Tooltip>
+  );
+}
+
+/**
+ * A short hint on hover or focus of `children`, its trigger: one element such as a Button or a row. It opens
+ * after 150 ms, faster than a native title, and `toggleable` lets a press open it on touch screens, for info
+ * buttons whose only job is the hint. Built on @ui-sdk/react/tooltip (role tooltip, aria-describedby, Escape).
+ */
+export function Hint({ tip, toggleable, children }: { tip: ReactNode; toggleable?: boolean; children: ReactElement }) {
+  return (
+    <Tooltip delay={150} toggleable={toggleable}>
+      <TooltipTrigger render={children} />
+      <TooltipContent className="ds-tooltip" side="top" sideOffset={6} collisionPadding={8}>{tip}</TooltipContent>
     </Tooltip>
   );
 }

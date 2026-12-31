@@ -20,6 +20,7 @@ const PATHS = {
   'panel-right': <><rect x="2" y="3" width="12" height="10" /><path d="M9.5 3v10" /></>,
   sun: <><circle cx="8" cy="8" r="2.75" /><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06" /></>,
   moon: <path d="M13 9.5A5.5 5.5 0 0 1 6.5 3a5.5 5.5 0 1 0 6.5 6.5z" />,
+  info: <><circle cx="8" cy="8" r="6" /><path d="M8 7v4.5" /><circle cx="8" cy="4.75" r=".75" fill="currentColor" stroke="none" /></>,
 } as const;
 
 export type IconName = keyof typeof PATHS;
