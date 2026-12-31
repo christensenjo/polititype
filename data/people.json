@@ -555,6 +555,106 @@
     "confidence": "medium"
   },
   {
+    "id": "rufo",
+    "label": "Christopher Rufo",
+    "layer": "us-commentator",
+    "family": "right",
+    "role": "Manhattan Institute senior fellow",
+    "v": "-1 -0.5 -1 -1 . | . 1.5 -1.5 . -2* | . . 2 0.5 . | 1 . . 1.5 . | 1.5 1.5 -0.5 . 0 -1.5 | -0.5",
+    "summary": "Activist who led the campaigns against critical race theory and DEI in schools and universities. Says his mission is to “overthrow the left-wing ideological regime.”",
+    "confidence": "medium"
+  },
+  {
+    "id": "yarvin",
+    "label": "Curtis Yarvin",
+    "layer": "us-commentator",
+    "family": "far-right",
+    "role": "Blogger (Gray Mirror), Urbit founder",
+    "v": "-1 . . -1 . | . 2 . . -2 | . . 2 -2 -2 | . -2 1 0 -1 | . 2 -2* . . -2 | .",
+    "summary": "Neoreactionary blogger once known as Mencius Moldbug. Argues democracy should give way to a CEO-style monarch and says he doesn’t “believe in voting at all.”",
+    "confidence": "low"
+  },
+  {
+    "id": "deneen",
+    "label": "Patrick Deneen",
+    "layer": "us-commentator",
+    "family": "right",
+    "role": "Notre Dame political theorist",
+    "v": "0.5 1 . 1 1.5 | 1.5 1.5 -2 -2 -1.5 | 2 . . . . | 1 . -0.5 1 . | 2* 1 -1 1 -1.5 -1 | .",
+    "summary": "Author of “Why Liberalism Failed” and “Regime Change.” Calls for an “aristopopulist” postliberal order with public Christianity, pro-family policy, and stronger unions.",
+    "confidence": "medium"
+  },
+  {
+    "id": "vermeule",
+    "label": "Adrian Vermeule",
+    "layer": "us-commentator",
+    "family": "right",
+    "role": "Harvard Law School professor",
+    "v": ". 2 . . . | . -0.5 -2 -2 . | 2* . . . . | -1 -2 1.5 . . | 2 1 -1.5 . -2 1.5 | .",
+    "summary": "Catholic integralist whose “common-good constitutionalism” rejects originalism and backs strong administrative power to promote public morality.",
+    "confidence": "medium"
+  },
+  {
+    "id": "ahmari",
+    "label": "Sohrab Ahmari",
+    "layer": "us-commentator",
+    "family": "right",
+    "role": "UnHerd US editor, Compact co-founder",
+    "v": "1 1.5 0 1 2* | 1.5 1.5 -2 -2 -1 | 2 . . -1.5 . | 1 . 1 1.5 . | 2 1 -0.5 2 -1.5 . | .",
+    "summary": "Catholic convert who pairs strict social conservatism with pro-union, anti-corporate economics (“Tyranny, Inc.”). Former hawk who now opposes the Iran war.",
+    "confidence": "medium"
+  },
+  {
+    "id": "hazony",
+    "label": "Yoram Hazony",
+    "layer": "us-commentator",
+    "family": "right",
+    "role": "Edmund Burke Foundation chairman",
+    "v": ". 0 -1.5 0.5 . | 1.5 2 -2 -1.5 -1.5 | 2* . 1.5 0 -1.5 | 2* . 0 1 . | 2 0 -0.5 0.5 . -1 | 1",
+    "summary": "Israeli-American philosopher behind the NatCon conferences. “The Virtue of Nationalism” argues for independent nation-states, public religion, and much tighter immigration.",
+    "confidence": "medium"
+  },
+  {
+    "id": "mearsheimer",
+    "label": "John Mearsheimer",
+    "layer": "us-commentator",
+    "family": "cross-cutting",
+    "role": "University of Chicago political scientist",
+    "v": ". . . . . | . . . . . | . . . -1.5* -1 | 1 . . 1 . | . . . . 1 . | .",
+    "summary": "Offensive-realist scholar of international relations. Blames NATO expansion for the Ukraine war, opposed the Iraq and Iran wars, and calls Israel a US strategic liability.",
+    "confidence": "medium"
+  },
+  {
+    "id": "andreessen",
+    "label": "Marc Andreessen",
+    "layer": "us-commentator",
+    "family": "right",
+    "role": "a16z co-founder, PCAST member",
+    "v": "-1.5 -2* -2 -1 . | -1 0.5 . . -2 | . . 1 1 . | 0 1 . 1 -1 | -0.5 1 0 -1.5 2 -1.5 | -0.5",
+    "summary": "Netscape co-founder and venture capitalist whose “Techno-Optimist Manifesto” attacks regulation, ESG, and “trust and safety.” A former Democratic donor who backed Trump in 2024.",
+    "confidence": "medium"
+  },
+  {
+    "id": "kristol",
+    "label": "Bill Kristol",
+    "layer": "us-commentator",
+    "family": "center-right",
+    "role": "The Bulwark editor-at-large",
+    "v": "-0.5 -0.5 -1.5 -0.5 . | -1.5 -1.5 1 0 0 | . . 0.5 2* 1.5 | -0.5 0 . -1.5 . | 0.5 -1.5 2* -1 . 1 | -1.5",
+    "summary": "Neoconservative who founded The Weekly Standard and was a leading Iraq War advocate. Left the GOP over Trump and frames his opposition around authoritarianism.",
+    "confidence": "high"
+  },
+  {
+    "id": "dthompson",
+    "label": "Derek Thompson",
+    "layer": "us-commentator",
+    "family": "center-left",
+    "role": "Journalist, “Abundance” co-author",
+    "v": "1 -1 -1 1 0.5 | -1.5 -1 . . . | . . -0.5 . . | . . . . 1.5 | . -0.5 1.5 0 . 1 | .",
+    "summary": "Plain English podcast host who argues with Ezra Klein that liberals should cut zoning and permitting rules to build housing and clean energy. A sharp critic of Trump’s tariffs.",
+    "confidence": "medium"
+  },
+  {
     "id": "fdr",
     "label": "Franklin D. Roosevelt",
     "layer": "historical",

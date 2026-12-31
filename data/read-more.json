@@ -905,7 +905,7 @@
       "url": "https://en.wikipedia.org/wiki/Civil_Rights_Act_of_1964",
       "label": "Civil Rights Act of 1964"
     },
-    "term-adrian-vermeule": {
+    "vermeule": {
       "url": "https://en.wikipedia.org/wiki/Adrian_Vermeule",
       "label": "Adrian Vermeule"
     },
@@ -925,7 +925,7 @@
       "url": "https://en.wikipedia.org/wiki/Antonin_Scalia",
       "label": "Antonin Scalia"
     },
-    "term-bill-kristol": {
+    "kristol": {
       "url": "https://en.wikipedia.org/wiki/Bill_Kristol",
       "label": "Bill Kristol"
     },
@@ -933,7 +933,7 @@
       "url": "https://en.wikipedia.org/wiki/Communist_Party_USA",
       "label": "Communist Party USA"
     },
-    "term-christopher-rufo": {
+    "rufo": {
       "url": "https://en.wikipedia.org/wiki/Christopher_Rufo",
       "label": "Christopher Rufo"
     },
@@ -941,11 +941,11 @@
       "url": "https://en.wikipedia.org/wiki/Congressional_Progressive_Caucus",
       "label": "Congressional Progressive Caucus"
     },
-    "term-curtis-yarvin": {
+    "yarvin": {
       "url": "https://en.wikipedia.org/wiki/Curtis_Yarvin",
       "label": "Curtis Yarvin"
     },
-    "term-derek-thompson": {
+    "dthompson": {
       "url": "https://en.wikipedia.org/wiki/Derek_Thompson_(journalist)",
       "label": "Derek Thompson (journalist)"
     },
@@ -985,7 +985,7 @@
       "url": "https://en.wikipedia.org/wiki/Joe_Lieberman",
       "label": "Joe Lieberman"
     },
-    "term-john-mearsheimer": {
+    "mearsheimer": {
       "url": "https://en.wikipedia.org/wiki/John_Mearsheimer",
       "label": "John Mearsheimer"
     },
@@ -1005,7 +1005,7 @@
       "url": "https://en.wikipedia.org/wiki/Madeleine_Albright",
       "label": "Madeleine Albright"
     },
-    "term-marc-andreessen": {
+    "andreessen": {
       "url": "https://en.wikipedia.org/wiki/Marc_Andreessen",
       "label": "Marc Andreessen"
     },
@@ -1037,7 +1037,7 @@
       "url": "https://en.wikipedia.org/wiki/Pat_Buchanan",
       "label": "Pat Buchanan"
     },
-    "term-patrick-deneen": {
+    "deneen": {
       "url": "https://en.wikipedia.org/wiki/Patrick_Deneen",
       "label": "Patrick Deneen"
     },
@@ -1073,7 +1073,7 @@
       "url": "https://en.wikipedia.org/wiki/Shining_Path",
       "label": "Shining Path"
     },
-    "term-sohrab-ahmari": {
+    "ahmari": {
       "url": "https://en.wikipedia.org/wiki/Sohrab_Ahmari",
       "label": "Sohrab Ahmari"
     },
@@ -1105,7 +1105,7 @@
       "url": "https://en.wikipedia.org/wiki/William_Jennings_Bryan",
       "label": "William Jennings Bryan"
     },
-    "term-yoram-hazony": {
+    "hazony": {
       "url": "https://en.wikipedia.org/wiki/Yoram_Hazony",
       "label": "Yoram Hazony"
     },

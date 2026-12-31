@@ -1,6 +1,10 @@
 {
   "$comment": "People with no usable headshot, and why. Written by scripts/headshots.py. They show an initials avatar.",
   "skipped": {
+    "deneen": {
+      "label": "Patrick Deneen",
+      "reason": "Wikidata Q47490750 has no image (P18)"
+    },
     "degaulle": {
       "label": "Charles de Gaulle",
       "reason": "license not in the allowed set (public domain, CC0, CC BY, CC BY-SA): No restrictions",
