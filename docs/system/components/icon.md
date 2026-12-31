@@ -12,7 +12,7 @@
 
 ## Variants
 
-Icon names: `search`, `reseed`, `recenter`, `swap`, `pause`, `rotate`, `chevron-down`, `check`, `arrows-h`. Sizes `sm` 12, `md` 14, `lg` 16.
+Icon names: `search`, `reseed`, `recenter`, `swap`, `pause`, `rotate`, `chevron-down`, `check`, `arrows-h`, `info`. Sizes `sm` 12, `md` 14, `lg` 16.
 Layer markers: `ideology` (filled circle), `descriptor` (dashed ring), `person` (small dot), `policy` (diamond), `group` (translucent ring).
 
 ## Props

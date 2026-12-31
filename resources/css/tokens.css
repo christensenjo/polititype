@@ -181,6 +181,7 @@
   --size-chart-label-wide: 200px; /* the Compare chart has room for full axis names */
   --size-gauge: 132px;            /* the mini scale on Compare's agree and split rows */
   --size-chart-track: 18px;
+  --size-chart-pick-track: 140px; /* the profile panel's stance track, narrower so axis names can be larger */
   --size-stack: 46px;
   --size-gallup-bar: 28px;
   --size-year: 40px;
