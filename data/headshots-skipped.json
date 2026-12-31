@@ -1,6 +1,11 @@
 {
   "$comment": "People with no usable headshot, and why. Written by scripts/headshots.py. They show an initials avatar.",
   "skipped": {
+    "milei": {
+      "label": "Javier Milei",
+      "reason": "license not in the allowed set (public domain, CC0, CC BY, CC BY-SA): Attribution",
+      "source": "https://commons.wikimedia.org/wiki/File:Mattarella_Milei_2024_(cropped).jpg"
+    },
     "degaulle": {
       "label": "Charles de Gaulle",
       "reason": "license not in the allowed set (public domain, CC0, CC BY, CC BY-SA): No restrictions",

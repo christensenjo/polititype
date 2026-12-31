@@ -58,7 +58,9 @@ TITLES = {
     "mosaddegh": "Mohammad Mosaddegh", "arbenz": "Jacobo Árbenz", "franco": "Francisco Franco",
     "suharto": "Suharto", "pahlavi": "Mohammad Reza Pahlavi", "lky": "Lee Kuan Yew",
     "adenauer": "Konrad Adenauer", "degaulle": "Charles de Gaulle", "thatcher": "Margaret Thatcher",
-    "nehru": "Jawaharlal Nehru", "mandela": "Nelson Mandela",
+    "nehru": "Jawaharlal Nehru", "mandela": "Nelson Mandela", "tlaib": "Rashida Tlaib",
+    "elsayed": "Abdul El-Sayed", "talarico": "James Talarico", "golden": "Jared Golden", "colby": "Elbridge Colby",
+    "milei": "Javier Milei", "merkel": "Angela Merkel", "blair": "Tony Blair",
 }
 
 # Commons files to use instead of the Wikidata image, when that image does not show the face. Same license check.
