@@ -33,6 +33,10 @@
       "url": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States",
       "label": "Modern liberalism in the United States"
     },
+    "leftist": {
+      "url": "https://en.wikipedia.org/wiki/American_Left",
+      "label": "American Left"
+    },
     "socialist": {
       "url": "https://en.wikipedia.org/wiki/Socialism",
       "label": "Socialism"
@@ -212,6 +216,10 @@
     "isolationist": {
       "url": "https://en.wikipedia.org/wiki/Isolationism",
       "label": "Isolationism"
+    },
+    "restrainer": {
+      "url": "https://en.wikipedia.org/wiki/Realism_(international_relations)",
+      "label": "Realism (international relations)"
     },
     "interventionist": {
       "url": "https://en.wikipedia.org/wiki/Liberal_internationalism",
@@ -613,6 +621,10 @@
       "url": "https://en.wikipedia.org/wiki/Wealth_tax",
       "label": "Wealth tax"
     },
+    "ctc": {
+      "url": "https://en.wikipedia.org/wiki/Child_tax_credit_(United_States)",
+      "label": "Child tax credit (United States)"
+    },
     "ubi": {
       "url": "https://en.wikipedia.org/wiki/Universal_basic_income",
       "label": "Universal basic income"
@@ -630,8 +642,16 @@
       "label": "2025 United States federal mass layoffs"
     },
     "vouchers": {
-      "url": "https://en.wikipedia.org/wiki/School_voucher",
-      "label": "School voucher"
+      "url": "https://en.wikipedia.org/wiki/School_choice",
+      "label": "School choice"
+    },
+    "yimby": {
+      "url": "https://en.wikipedia.org/wiki/YIMBY",
+      "label": "YIMBY"
+    },
+    "nuclear": {
+      "url": "https://en.wikipedia.org/wiki/Nuclear_power_in_the_United_States",
+      "label": "Nuclear power in the United States"
     },
     "gnd": {
       "url": "https://en.wikipedia.org/wiki/Green_New_Deal",
@@ -664,6 +684,10 @@
     "sanctuary": {
       "url": "https://en.wikipedia.org/wiki/Sanctuary_city",
       "label": "Sanctuary city"
+    },
+    "h1b": {
+      "url": "https://en.wikipedia.org/wiki/H-1B_visa",
+      "label": "H-1B visa"
     },
     "codifyroe": {
       "url": "https://en.wikipedia.org/wiki/Women's_Health_Protection_Act",
@@ -701,13 +725,33 @@
       "url": "https://en.wikipedia.org/wiki/Mass_surveillance_in_the_United_States",
       "label": "Mass surveillance in the United States"
     },
+    "ukraineaid": {
+      "url": "https://en.wikipedia.org/wiki/Military_aid_to_Ukraine_during_the_Russo-Ukrainian_war",
+      "label": "Military aid to Ukraine during the Russo-Ukrainian war"
+    },
     "iraq": {
       "url": "https://en.wikipedia.org/wiki/Iraq_War",
       "label": "Iraq War"
     },
+    "nato": {
+      "url": "https://en.wikipedia.org/wiki/NATO",
+      "label": "NATO"
+    },
+    "israelaid": {
+      "url": "https://en.wikipedia.org/wiki/Israel%E2%80%93United_States_military_relations",
+      "label": "Israel–United States military relations"
+    },
+    "citizensunited": {
+      "url": "https://en.wikipedia.org/wiki/Citizens_United_v._FEC",
+      "label": "Citizens United v. FEC"
+    },
     "voterid": {
       "url": "https://en.wikipedia.org/wiki/Voter_identification_laws_in_the_United_States",
       "label": "Voter identification laws in the United States"
+    },
+    "section230": {
+      "url": "https://en.wikipedia.org/wiki/Section_230",
+      "label": "Section 230"
     },
     "term-gang-of-eight": {
       "url": "https://en.wikipedia.org/wiki/Gang_of_Eight_(immigration)",
