@@ -3095,5 +3095,331 @@
       "text": "Free expression was severely restricted, with state-controlled media, bans on independent press and harsh punishment for criticism of the leader. Dissidents abroad were targeted as “stray dogs.”",
       "source": "https://en.wikipedia.org/wiki/History_of_Libya_under_Muammar_Gaddafi"
     }
+  },
+  "revsoc": {
+    "redist": {
+      "text": "Revolutionary socialists seek to abolish class inequality by expropriating capitalist wealth rather than merely taxing it. Redistribution is part of a broader goal of reorganizing the economy around human need.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism"
+    },
+    "reg": {
+      "text": "Markets are seen as inherently exploitative, so the goal is democratic planning of production rather than regulation of capitalists. Heavy regulation is treated as a stopgap at most.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Social ownership of the means of production is the defining aim: factories, banks, land and infrastructure should be held collectively and run by workers. Private profit from others’ labor would be abolished.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism"
+    },
+    "welfare": {
+      "text": "Revolutionary socialists support universal provision of healthcare, housing, education and income, but argue these can only be secured by ending capitalism. Reforms are welcomed as gains while their limits are emphasized.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism",
+      "inferred": true
+    },
+    "labor": {
+      "text": "The working class is seen as the agent of revolution, so militant unions, strikes and workplace organizing are central. Groups often encourage rank-and-file movements independent of union bureaucracies.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism"
+    },
+    "immig": {
+      "text": "Most revolutionary socialists favor open borders or minimal restrictions, arguing that workers of all countries share interests and that border controls divide the working class. Solidarity with migrant workers is a common theme.",
+      "source": "https://en.wikipedia.org/wiki/Proletarian_internationalism",
+      "inferred": true
+    },
+    "race": {
+      "text": "Racism is seen as a tool of capitalist division, and revolutionary socialists support anti-racist movements and struggles against police violence. Many emphasize class as the primary frame, keeping race-conscious politics a lean.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Following Marx, revolutionary socialists generally favor secularism and see organized religion as tied to existing power. Most defend religious freedom for individuals while opposing religious influence on law.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism",
+      "inferred": true
+    },
+    "police": {
+      "text": "Police are seen as defenders of property and capitalist order, so revolutionary socialists support cutting police power and ending mass incarceration. Many envision replacing police with community-controlled alternatives after revolution.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Revolutionary socialists oppose imperialist wars waged by capitalist states, as in Vietnam and Iraq. They may support armed revolution or national liberation struggles, keeping this a lean rather than pacifism.",
+      "source": "https://en.wikipedia.org/wiki/Anti-imperialism",
+      "inferred": true
+    },
+    "multi": {
+      "text": "NATO and Western-led institutions are seen as tools of capitalist and imperial power, and revolutionary socialists prefer international working-class solidarity. Trotskyist groups also reject alliances with authoritarian states.",
+      "source": "https://en.wikipedia.org/wiki/Proletarian_internationalism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Workers’ internationalism takes priority over national loyalty, captured in the slogan “workers of the world, unite.” Nationalism is seen as dividing workers who share common class interests.",
+      "source": "https://en.wikipedia.org/wiki/Proletarian_internationalism"
+    },
+    "central": {
+      "text": "Coordinated economic planning implies some central authority, though many revolutionary socialists stress workers’ councils and democratic control from below. The lean toward centralization is moderate.",
+      "source": "https://en.wikipedia.org/wiki/Workers%27_council",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Politics is framed as the working majority against a capitalist ruling class and the parties that serve it. Revolutionary socialists reject both major US parties as defenders of the system.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Revolutionary socialists generally support feminism, LGBTQ liberation and challenges to traditional hierarchies. They view inherited norms around family and gender as often reinforcing class rule.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism",
+      "inferred": true
+    },
+    "radical": {
+      "text": "The defining belief is that capitalism cannot be reformed away and must be overthrown through mass revolutionary struggle. The Russian Revolution of 1917 remains the central reference point for many groups.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism"
+    },
+    "demo": {
+      "text": "Revolutionary socialists view liberal democracy as dominated by capital and favor workers’ councils or soviets instead. Many claim to stand for deeper democracy, but they reject existing parliamentary institutions as the main path to change.",
+      "source": "https://en.wikipedia.org/wiki/Workers%27_council"
+    },
+    "corp": {
+      "text": "Big corporations embody the capitalist exploitation revolutionary socialists aim to abolish. They advocate expropriation of major firms and their placement under workers’ control.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism"
+    },
+    "expert": {
+      "text": "Mainstream economists, media and institutions are often viewed as serving the interests of capital. Revolutionary socialists trust scientific findings but distrust the institutions that frame them.",
+      "source": "https://en.wikipedia.org/wiki/Revolutionary_socialism",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Class solidarity across race, ethnicity and religion is the guiding principle, and revolutionary socialists reject ethnic definitions of nationhood. Belonging is defined by shared class interests rather than ancestry.",
+      "source": "https://en.wikipedia.org/wiki/Proletarian_internationalism"
+    }
+  },
+  "maoist": {
+    "redist": {
+      "text": "Maoism calls for radical redistribution, beginning with land seized from landlords and given to poor peasants, as in China’s land reform of 1947–52. Class enemies’ property was confiscated outright rather than taxed.",
+      "source": "https://en.wikipedia.org/wiki/Land_Reform_Movement"
+    },
+    "reg": {
+      "text": "Markets were replaced by central planning, state quotas and mass campaigns such as the Great Leap Forward. Private commerce was treated as a seedbed of capitalist restoration.",
+      "source": "https://en.wikipedia.org/wiki/Great_Leap_Forward"
+    },
+    "owner": {
+      "text": "Collective ownership is fundamental, from agricultural cooperatives to the people’s communes of 1958 and state ownership of industry. Mao saw any return of private enterprise as a betrayal of socialism.",
+      "source": "https://en.wikipedia.org/wiki/People%27s_commune"
+    },
+    "welfare": {
+      "text": "Maoist China provided basic healthcare through “barefoot doctors,” the “iron rice bowl” of guaranteed work, and collective welfare through communes. Universal basic provision was framed as the fruit of collective labor.",
+      "source": "https://en.wikipedia.org/wiki/Barefoot_doctor"
+    },
+    "labor": {
+      "text": "Workers were celebrated as a leading class, but Maoism centered the peasantry as the main revolutionary force. Independent unions were not tolerated, as labor organizations operated under party control.",
+      "source": "https://en.wikipedia.org/wiki/Maoism"
+    },
+    "protect": {
+      "text": "Maoism emphasized self-reliance and economic independence from both Western capitalism and, after the Sino-Soviet split, the Soviet bloc. Foreign trade was limited and tightly controlled by the state.",
+      "source": "https://en.wikipedia.org/wiki/Sino-Soviet_split",
+      "inferred": true
+    },
+    "race": {
+      "text": "Mao issued statements supporting the African American struggle against racism and framed it as part of anti-imperialism. Western Maoist groups like the Black Panthers combined class and race-conscious analysis.",
+      "source": "https://en.wikipedia.org/wiki/Black_Panther_Party"
+    },
+    "relig": {
+      "text": "Maoism is firmly atheist and treated religion as feudal superstition; temples, churches and monasteries were destroyed during the Cultural Revolution. Religious practice was suppressed in favor of revolutionary ideology.",
+      "source": "https://en.wikipedia.org/wiki/Cultural_Revolution"
+    },
+    "police": {
+      "text": "Order was maintained through public security forces, mass campaigns and labor camps, with “class enemies” targeted for punishment. Mass mobilization often replaced formal policing, as with the Red Guards.",
+      "source": "https://en.wikipedia.org/wiki/Red_Guards"
+    },
+    "hawk": {
+      "text": "Maoism combines doctrines of “people’s war” and support for revolutionary insurgencies abroad with a defensive national military posture. China fought in Korea and border conflicts but generally avoided distant interventions, making the record mixed.",
+      "source": "https://en.wikipedia.org/wiki/Maoism"
+    },
+    "multi": {
+      "text": "Maoist China stood outside both Western alliances and, after the 1960s split, the Soviet bloc, denouncing both as imperialist. Global institutions were seen as tools of the superpowers.",
+      "source": "https://en.wikipedia.org/wiki/Sino-Soviet_split"
+    },
+    "nation": {
+      "text": "Maoism mixed internationalist revolutionary rhetoric with strong Chinese national pride and sovereignty concerns. The adaptation of Marxism to Chinese conditions blends both orientations.",
+      "source": "https://en.wikipedia.org/wiki/Maoism",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Individual rights were subordinated to the revolution, with mass surveillance by neighbors, struggle sessions, forced confessions and labor camps. The Cultural Revolution persecuted millions accused of political deviation.",
+      "source": "https://en.wikipedia.org/wiki/Struggle_session"
+    },
+    "central": {
+      "text": "Power was concentrated in the Communist Party and in Mao personally, with central planning of the economy. Mao’s calls for mass mobilization against local bureaucrats still reinforced loyalty to the center.",
+      "source": "https://en.wikipedia.org/wiki/Maoism"
+    },
+    "popul": {
+      "text": "Maoism exalts “the masses” against bureaucrats, intellectuals and “capitalist roaders” within the party itself. The Cultural Revolution encouraged youth to attack established authority in the name of the people.",
+      "source": "https://en.wikipedia.org/wiki/Cultural_Revolution"
+    },
+    "trad": {
+      "text": "Maoism aimed to destroy old customs, culture, habits and ideas, the “Four Olds,” along with Confucian family hierarchy. Traditional temples, texts and rituals were targeted as feudal remnants.",
+      "source": "https://en.wikipedia.org/wiki/Four_Olds"
+    },
+    "radical": {
+      "text": "Continuous revolution is a core Maoist doctrine: even after taking power, society must be repeatedly upended to prevent bureaucratic and capitalist restoration. Peasant-based armed revolution is the model for seizing power.",
+      "source": "https://en.wikipedia.org/wiki/Maoism"
+    },
+    "demo": {
+      "text": "Maoism rejects multiparty elections and liberal checks and balances in favor of party dictatorship. Political pluralism was seen as a vehicle for class enemies.",
+      "source": "https://en.wikipedia.org/wiki/Maoism"
+    },
+    "corp": {
+      "text": "Private capital and corporations are viewed as the enemy of the people, and Maoist China abolished them. Western Maoist groups target multinational corporations as engines of imperialism.",
+      "source": "https://en.wikipedia.org/wiki/Maoism",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Speech was tightly controlled through censorship, propaganda and persecution of critics, as in the Anti-Rightist Campaign after the brief Hundred Flowers opening of 1956–57. Ideological conformity was enforced.",
+      "source": "https://en.wikipedia.org/wiki/Anti-Rightist_Campaign"
+    },
+    "expert": {
+      "text": "Maoism prized being “red” over being “expert,” distrusting intellectuals and technical specialists as a potential new elite. During the Cultural Revolution, universities closed and scholars were sent to the countryside.",
+      "source": "https://en.wikipedia.org/wiki/Both_red_and_expert"
+    }
+  },
+  "thirdworld": {
+    "redist": {
+      "text": "Third Worldists often favor redistributing wealth from rich to poor nations and within developing countries, as in the 1974 call for a New International Economic Order. Global inequality is framed as a legacy of colonial extraction.",
+      "source": "https://en.wikipedia.org/wiki/New_International_Economic_Order"
+    },
+    "protect": {
+      "text": "Drawing on dependency theory, Third Worldists favor protecting developing economies through import substitution and limits on foreign capital. Free trade is seen as locking poor countries into exporting raw materials.",
+      "source": "https://en.wikipedia.org/wiki/Dependency_theory"
+    },
+    "race": {
+      "text": "Colonialism and global inequality are seen as bound up with racism and white supremacy, as Fanon argued. Solidarity among peoples of color across the Global South is a recurring theme.",
+      "source": "https://en.wikipedia.org/wiki/Frantz_Fanon"
+    },
+    "hawk": {
+      "text": "Third Worldism opposes Western military interventions in the Global South and favored non-alignment during the Cold War. Support for armed liberation movements keeps it from being strictly pacifist.",
+      "source": "https://en.wikipedia.org/wiki/Non-Aligned_Movement",
+      "inferred": true
+    },
+    "nation": {
+      "text": "National liberation and sovereignty for formerly colonized states are central, as at the Bandung Conference. That nationalism is paired with solidarity across the Third World.",
+      "source": "https://en.wikipedia.org/wiki/Bandung_Conference"
+    },
+    "popul": {
+      "text": "The outlook frames global politics as the poor and colonized majority against wealthy Western powers and their allied elites. That framing gives it an anti-establishment orientation toward the international order.",
+      "source": "https://en.wikipedia.org/wiki/Third-worldism",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Third Worldists seek a fundamental restructuring of the global economic and political order, not mere reform. Some strands, influenced by Maoism, see revolution in poorer nations as the driving force of world change.",
+      "source": "https://en.wikipedia.org/wiki/Third-worldism"
+    },
+    "corp": {
+      "text": "Multinational corporations are often viewed as instruments of neocolonialism, extracting resources and profits from poorer nations. Nationalization and controls on foreign investment are common responses.",
+      "source": "https://en.wikipedia.org/wiki/Neocolonialism"
+    }
+  },
+  "campism": {
+    "multi": {
+      "text": "Campists reject the Western-led alliance system, especially NATO, as the main driver of global conflict. They often favor a multipolar order and sympathize with blocs like BRICS or states opposing US power.",
+      "source": "https://en.wikipedia.org/wiki/Campism"
+    },
+    "popul": {
+      "text": "Campism often frames Western governments and mainstream media as a hypocritical elite manufacturing consent for war. That suspicion of the Western establishment gives it an anti-establishment tone.",
+      "source": "https://en.wikipedia.org/wiki/Campism",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Because sympathy goes to states that oppose the main adversary, campists often downplay or excuse authoritarian conduct by governments like Russia, China or Iran. Democratic pluralism is treated as secondary to geopolitics.",
+      "source": "https://en.wikipedia.org/wiki/Campism"
+    },
+    "expert": {
+      "text": "Campists tend to distrust Western media, think tanks and human-rights reporting on rival states, viewing them as propaganda. Alternative and state-affiliated sources are often seen as more credible.",
+      "source": "https://en.wikipedia.org/wiki/Campism",
+      "inferred": true
+    }
+  },
+  "christdem": {
+    "redist": {
+      "text": "Christian democrats accept progressive taxation and social spending as part of a social market economy, but resist heavy redistribution that weakens family or private initiative. Positions vary between pro-business and labor-oriented wings.",
+      "source": "https://en.wikipedia.org/wiki/Social_market_economy",
+      "inferred": true
+    },
+    "reg": {
+      "text": "The social market economy, shaped by Germany’s CDU under Ludwig Erhard, pairs free markets with rules that protect workers, consumers and competition. Markets are seen as serving human dignity rather than as ends in themselves.",
+      "source": "https://en.wikipedia.org/wiki/Social_market_economy"
+    },
+    "owner": {
+      "text": "Private property is defended as a natural right in Catholic social teaching, while accepting that it carries social obligations. Christian democrats generally oppose large-scale nationalization.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy"
+    },
+    "welfare": {
+      "text": "Christian democrats built much of Europe’s welfare state, often routing benefits through families, churches and insurance funds, as in Germany’s Bismarckian system. Support for the family, child benefits and pensions is central.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy"
+    },
+    "labor": {
+      "text": "Inspired by Rerum Novarum (1891), Christian democrats favor cooperation between employers and unions, as in German codetermination, which gives workers seats on company boards. Class conflict is rejected in favor of social partnership.",
+      "source": "https://en.wikipedia.org/wiki/Codetermination_in_Germany"
+    },
+    "lgbt": {
+      "text": "Christian democrats traditionally upheld marriage between a man and a woman and opposed gender-identity reforms. Many parties have since accepted civil unions or same-sex marriage, keeping this a lean.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Christian democrats historically opposed abortion on religious grounds and supported restrictions. Many now accept compromise laws, such as Germany’s counseling requirement, rather than pushing for outright bans.",
+      "source": "https://en.wikipedia.org/wiki/Abortion_in_Germany",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Christian values and social teaching are the foundation of the tradition, shaping policy on family, welfare and human dignity. Parties often maintain ties with churches while accepting democratic pluralism.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy"
+    },
+    "police": {
+      "text": "Christian democrats generally favor public order and effective law enforcement as part of a stable society. Their approach tends to be moderate rather than hardline.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy",
+      "inferred": true
+    },
+    "multi": {
+      "text": "European integration and NATO are core commitments, with founders like Konrad Adenauer, Robert Schuman and Alcide De Gasperi championing the European Communities. Multilateralism is seen as a guarantee of peace.",
+      "source": "https://en.wikipedia.org/wiki/Founding_fathers_of_the_European_Union"
+    },
+    "nation": {
+      "text": "Christian democrats lean toward European and universal Christian identity rather than narrow nationalism, a legacy of postwar reconciliation. National identity is respected but subordinated to cooperation.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy",
+      "inferred": true
+    },
+    "central": {
+      "text": "Subsidiarity holds that decisions should be made at the lowest workable level, favoring families, communities and regions. That principle shapes federalism in Germany and decentralization elsewhere.",
+      "source": "https://en.wikipedia.org/wiki/Subsidiarity"
+    },
+    "popul": {
+      "text": "Christian democratic parties have been pillars of the political establishment in postwar Europe. They generally favor institutional continuity over populist rhetoric.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Preserving family, faith and community is central, with the family seen as the basic unit of society. Christian democrats emphasize moral and cultural continuity drawn from Christian heritage.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy"
+    },
+    "radical": {
+      "text": "Christian democrats prefer gradual reform, consensus and stability over upheaval. The tradition emerged partly as a moderate alternative to both socialism and fascism.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy"
+    },
+    "demo": {
+      "text": "Christian democracy was a central force in rebuilding liberal democracy in postwar Europe, emphasizing constitutional government, pluralism and the rule of law. Opposition to totalitarianism shaped its identity.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy"
+    },
+    "corp": {
+      "text": "Christian democrats support business within a social market framework but expect corporations to serve the common good. They oppose both unregulated capitalism and hostility to enterprise, leaving their stance mixed.",
+      "source": "https://en.wikipedia.org/wiki/Social_market_economy",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Christian democratic governments have generally relied on technocratic administration, civil-service expertise and European institutions. Trust in institutions is a lean, tempered by religious and moral considerations.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "National belonging is framed in civic and cultural terms, with emphasis on shared Christian heritage rather than ethnicity. Christian democrats generally reject ethnic nationalism, though some debate the role of Christian identity.",
+      "source": "https://en.wikipedia.org/wiki/Christian_democracy",
+      "inferred": true
+    }
   }
 }
