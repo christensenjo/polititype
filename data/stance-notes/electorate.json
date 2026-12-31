@@ -1,1 +1,1060 @@
-{}
+{
+  "pew-nar": {
+    "redist": {
+      "text": "Strongly opposed to taxing the rich more: just 21% favor raising tax rates on large businesses and corporations, the lowest share of any typology group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "reg": {
+      "text": "They want less regulation: about eight-in-ten say government regulation of business does more harm than good, the only group in which a clear majority holds this view.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "owner": {
+      "text": "Pew does not ask about public ownership. The private-enterprise lean is inferred from the group's small-government profile and the fact that just 1% like politicians who call themselves democratic socialists.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "They want a much leaner safety net: 87% say it is not the government's responsibility to ensure healthcare coverage, and three-quarters say the federal government should provide less assistance to people in need.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "labor": {
+      "text": "Unions are not covered in Pew's typology. The placement is inferred from the group's strong preference for smaller government and less regulation of business.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Trade and tariffs are not covered in the typology report. The protectionist placement is inferred from the group's near-total support for Trump's agenda and the 82% who say other countries do not treat the U.S. fairly.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/",
+      "inferred": true
+    },
+    "immig": {
+      "text": "The most restrictionist group: 81% back a national effort to deport undocumented immigrants, and all (100%) say maintaining secure borders is extremely or very important.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/beyond-red-vs-blue-the-political-typology/"
+    },
+    "lgbt": {
+      "text": "They hold traditional views on gender and sexuality: nearly all say gender is determined by sex at birth, and they overwhelmingly express discomfort with \"they/them\" pronouns and with transgender athletes competing on teams that don't match their sex at birth.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "abort": {
+      "text": "Strongly pro-life: 73% say abortion should be illegal in all or most cases, second only to Faith First Conservatives.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/beyond-red-vs-blue-the-political-typology/"
+    },
+    "race": {
+      "text": "They reject the systemic-racism frame: they are the group most likely to say White people face discrimination and least likely to say Black and Hispanic people do, and most say the legacy of slavery has no impact on Black Americans today.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "relig": {
+      "text": "68% say it is extremely or very important for the U.S. to have a culture based in Christian religious beliefs, a view held by a minority in every group except this one and Faith First Conservatives.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/beyond-red-vs-blue-the-political-typology/"
+    },
+    "guns": {
+      "text": "The most pro-gun group: 55% say gun laws should be less strict than they are today, the highest share of any group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "police": {
+      "text": "Firmly law-and-order: 86% say police should be allowed to stop and search anyone who resembles a crime suspect, the highest share of any group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "hawk": {
+      "text": "Mixed on using force: they say America's status as a military superpower is very important, but they are content with the U.S. \"going it alone,\" and half say the U.S. is giving too much support to Ukraine.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "multi": {
+      "text": "Skeptical of alliances: 85% say the U.S. does not benefit much from NATO membership, and many say America's traditional alliances have been a burden.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "nation": {
+      "text": "The most nationalist group: 68% say the U.S. stands above all other countries in the world.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "civlib": {
+      "text": "Civil liberties are not polled directly. A middle placement is inferred from findings that cut both ways: the group wants a smaller federal government, yet 86% say police should be allowed to stop and search anyone who resembles a suspect.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "central": {
+      "text": "Federal-versus-state power is not polled. The localist lean is inferred from the group's near-unanimous support for the Trump administration's cuts to federal departments and agencies.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Fervent backers of Trump and the MAGA movement, they are uncompromising in their politics: they are the group least likely to say it's important for Trump to find ways to work with Democrats.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "climate": {
+      "text": "Skeptical of climate action: about two-thirds say climate change is not a problem for the country, and most say climate scientists have too much influence on climate policy debates.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "trad": {
+      "text": "74% describe themselves as \"traditional,\" the highest share of any typology group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "radical": {
+      "text": "Only 44% say the best way to solve problems is with proven approaches that work gradually, far fewer than in any other group, suggesting more appetite for fast, disruptive change.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "demo": {
+      "text": "Pew does not measure support for democratic institutions. The illiberal lean is inferred from the group's combative style: 53% like it when politicians they agree with humiliate opponents, far more than any other group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Not hostile to business: 55% say large corporations make too much profit, the lowest share of any group, and 45% have confidence in business leaders to act in the public's interest.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "speech": {
+      "text": "They reject \"politically correct\" language: 70% say it is not important to avoid language others find offensive, compared with 29% of the public.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "expert": {
+      "text": "The most skeptical of experts: just 34% say experts are better at making good policy decisions than other people, and they are far more likely than other groups to describe themselves as skeptical of experts.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "ethno": {
+      "text": "Only 33% say having a population of many different races, ethnicities and religions strengthens U.S. society, the lowest share of any group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    }
+  },
+  "pew-ffc": {
+    "redist": {
+      "text": "Mostly opposed to higher taxes on business: 35% favor raising tax rates on large corporations, more than No Apologies Right (21%) but far fewer than other groups.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "reg": {
+      "text": "Regulation is not reported for this group. The deregulatory lean is inferred from Pew's description of them as preferring a government that is more hands-off on economic issues.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Pew does not ask about public ownership. The private-enterprise lean is inferred from the group's small-government economics and the 1% who like democratic socialist politicians.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "They want to limit the safety net: most reject the idea that the government is responsible for ensuring healthcare coverage, and about three-quarters say government services should be reduced.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "labor": {
+      "text": "Unions are not covered in Pew's typology. The placement is inferred from the group's small-government, hands-off economic preferences.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Trade and tariffs are not covered in the typology report. The protectionist lean is inferred from the group's strong support for Trump's agenda and the 62% who say other countries do not treat the U.S. fairly.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Strongly restrictionist: 98% say secure borders are extremely or very important and 68% back a national deportation effort, though they are less hard-line than No Apologies Right.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/beyond-red-vs-blue-the-political-typology/"
+    },
+    "lgbt": {
+      "text": "The most traditional group on sexuality: 82% say homosexuality is morally wrong, the highest of any group, and nearly all say gender is determined by sex at birth.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "abort": {
+      "text": "The most pro-life group: they are more likely than any other group to oppose abortion, and 69% say medication abortion should be illegal.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "race": {
+      "text": "Largely reject the systemic-racism frame: just 45% say Black Americans face discrimination, second-lowest after No Apologies Right.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "relig": {
+      "text": "By far the most religious and most Christian group, and the only one in which half or more (53%) say religion shapes the way they vote.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "guns": {
+      "text": "Strongly pro-gun: 55% are extremely or very comfortable with people openly carrying guns in public, and only 19% call gun violence a very big problem.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "police": {
+      "text": "Law-and-order oriented: 70% say police should be allowed to stop and search anyone who resembles a crime suspect.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "hawk": {
+      "text": "Mixed on using force: they say America's military superpower status is very important, but they prefer to follow U.S. interests even when allies disagree, and 39% say the U.S. gives Ukraine too much support.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "multi": {
+      "text": "Skeptical of alliances: along with No Apologies Right, they have the most negative views of NATO, with seven-in-ten or more viewing it unfavorably.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "nation": {
+      "text": "Strongly nationalist: 54% say the U.S. stands above all other countries in the world, second only to No Apologies Right.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "civlib": {
+      "text": "Civil liberties are not polled directly. A middle placement is inferred from the group's small-government views alongside strong support for police powers (70% back stop-and-search of anyone resembling a suspect).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "central": {
+      "text": "Federal-versus-state power is not polled. The localist lean is inferred from the group's preference for smaller government and its rural profile (41% live in rural areas).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Loyal to Trump and the MAGA movement (81% approve of Trump and nine-in-ten back MAGA), but less combative than No Apologies Right, with many having mixed feelings about how Trump conducts himself.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "climate": {
+      "text": "Climate change is not covered in this group's profile. The placement is inferred from its deeply conservative, small-government values, which closely track No Apologies Right's on most issues.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Deeply traditionalist: 64% say fewer people having children is bad for society, and they are more likely than other groups to see gambling, pornography, marijuana use and divorce as morally wrong.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "radical": {
+      "text": "61% say the best way to solve problems is with proven approaches that work gradually, fewer than most groups but well above No Apologies Right (44%).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "demo": {
+      "text": "Pew does not measure support for democratic institutions. A middle placement is inferred from their less combative style: 27% like seeing opponents humiliated, half the share of No Apologies Right (53%).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Mixed on big business: 67% say large corporations make too much profit, while 42% have confidence in business leaders to act in the public's interest.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "speech": {
+      "text": "Somewhat resistant to speech norms: 37% say it is not important to avoid language others find offensive, above the public overall (29%) but far below No Apologies Right (70%).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "expert": {
+      "text": "Leaning skeptical of experts: 44% say experts are better at making good policy decisions than other people.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "ethno": {
+      "text": "Only 37% say having many different races, ethnicities and religions strengthens U.S. society, one of the lowest shares, consistent with a partly religious view of national identity.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    }
+  },
+  "pew-ur": {
+    "redist": {
+      "text": "Evenly split on taxing business: 51% favor raising tax rates on large businesses and corporations.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "reg": {
+      "text": "Regulation is not reported for this group. A middle placement is inferred from Pew's description of them as generally favoring smaller government but divided on its economic role.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Pew does not ask about public ownership. A middle placement is inferred from the group's mixed economic views; only 4% like democratic socialist politicians.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Divided on the safety net: 49% say the federal government has no responsibility to provide an adequate standard of living, and they split 48% to 51% on whether it should provide health insurance.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "labor": {
+      "text": "Unions are not covered in Pew's typology. A middle placement is inferred from the group's mixed views on the government's economic role.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Trade and tariffs are not covered in the typology report. The protectionist lean is inferred from the group's Republican orientation and its 79% to 16% vote for Trump in 2024.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Restrictionist but less hard-line than groups to their right: 57% say undocumented immigrants should not be allowed to stay in the country legally.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "lgbt": {
+      "text": "Generally conservative on sexuality and gender identity, but less hard-line than Faith First Conservatives and No Apologies Right and not as opposed to same-sex marriage.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "abort": {
+      "text": "Mixed on abortion: a modest majority (56%) say it should be legal in all or most cases.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "race": {
+      "text": "Skeptical of efforts to promote diversity in workplaces and schools, and only 45% say the nation's mix of races, ethnicities and religions strengthens society.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "relig": {
+      "text": "Younger and less religious than other Republican-oriented groups, and less likely than those groups to say religion is very important in their lives.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "guns": {
+      "text": "Mixed on guns: like groups to their right, only 29% call gun violence a very big problem, but just 24% are extremely or very comfortable with open carry, and Pew notes they are uncomfortable with looser gun laws.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "police": {
+      "text": "Lean law-and-order: 63% say police should be allowed to stop and search anyone who resembles a crime suspect.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "hawk": {
+      "text": "Middle of the road: most say it is at least somewhat important for the U.S. to be the only military superpower, but most also want the U.S. to account for allies' interests.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "multi": {
+      "text": "Less critical of allies than groups to their right: 52% view NATO favorably, and more want U.S. decision-makers to account for allies' interests.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "nation": {
+      "text": "31% say the U.S. stands above all other countries, behind only the two most conservative groups.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "civlib": {
+      "text": "Civil liberties are not polled directly. A middle placement is inferred from the group's mixed profile; 63% would let police stop and search anyone resembling a suspect.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "central": {
+      "text": "Federal-versus-state power is not polled. A middle placement is inferred from the group's general preference for smaller government combined with divided views on its role.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Weakly attached to parties: only 26% are strong Republicans, about half call themselves independents or something else, and Trump's approval among them fell from 78% to 53%.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "climate": {
+      "text": "Climate change is not covered in this group's profile. The lean against climate action is inferred from its generally conservative, Republican-oriented values.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "43% describe themselves as \"traditional,\" fewer than the other right-leaning groups.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "radical": {
+      "text": "69% say the best way to solve problems is with proven approaches that work gradually, about the same as the public overall (68%).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "demo": {
+      "text": "Pew does not measure support for democratic institutions. A middle placement is inferred from the group's moderate political style; 28% like it when politicians they agree with humiliate opponents.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Mixed on big business: 67% say large corporations make too much profit, while 44% have confidence in business leaders to act in the public's interest.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "speech": {
+      "text": "Resistant to speech norms: 47% say it is not important to avoid language others find offensive, compared with 29% of all Americans.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "expert": {
+      "text": "Split on experts: 51% say experts are better at making good policy decisions than other people, well below the left-leaning groups.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "ethno": {
+      "text": "45% say the nation's mix of races, ethnicities and religions strengthens society, below most groups but above the two most conservative ones.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    }
+  },
+  "pew-ppr": {
+    "redist": {
+      "text": "Economically conservative but not absolutist: they are more likely than groups to their right to see inequality as a problem, and 62% favor raising tax rates on large corporations.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "reg": {
+      "text": "Regulation is not reported for this group. The deregulatory lean is inferred from their economic conservatism and strong attachment to capitalism.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Pro-capitalist: they are far more likely than groups to their left to say it is important for the U.S. economic system to be based on capitalism and to see it as at least somewhat fair.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "welfare": {
+      "text": "Small-government conservatives: 42% say the federal government does not have a responsibility to provide an adequate standard of living, more than any group to their left.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "labor": {
+      "text": "Unions are not covered in Pew's typology. The placement is inferred from the group's economic conservatism and small-government outlook.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Trade and tariffs are not covered in the typology report. A middle placement is inferred from the group's measured economics and its break with Trump (just 36% approve of his job performance).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Moderate: they want border security and worry about illegal immigration, but two-thirds favor a path to legal status, and they break from groups to their right on deportations and asylum suspensions.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "lgbt": {
+      "text": "Pew describes them as somewhat conservative on sexuality and gender identity, while closer to the middle or left on several other cultural issues.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "abort": {
+      "text": "Evenly divided: 51% say abortion should be legal in all or most cases.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "race": {
+      "text": "Moderate to liberal on race: clear majorities say diversity strengthens society, that the legacy of slavery still affects Black Americans, and that Black, Hispanic and Asian Americans face discrimination.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "relig": {
+      "text": "Relatively religious: 53% say religion is very important in their lives and 41% attend services at least a few times a month, second only to Faith First Conservatives.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "guns": {
+      "text": "Closer to the middle on guns: 57% call gun violence a very big problem, while no more than three-in-ten in groups to their right say so.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "police": {
+      "text": "Lean law-and-order: 57% say police should be allowed to stop and search anyone who resembles a crime suspect.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "hawk": {
+      "text": "More internationally engaged than groups to their right: 59% say the U.S. has a responsibility to help Ukraine defend itself.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "multi": {
+      "text": "They value traditional alliances and institutions like NATO more than groups to their right, and 75% say it is very important that the U.S. is respected by other countries.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "nation": {
+      "text": "Only 21% say the U.S. stands above all other countries, far fewer than the two most conservative groups.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "civlib": {
+      "text": "Civil liberties are not polled directly. A middle placement is inferred from the group's moderate profile; 57% would let police stop and search anyone resembling a suspect.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "central": {
+      "text": "Federal-versus-state power is not polled. The localist lean is inferred from the group's small-government conservatism.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Establishment-minded: they prize civility and compromise and are more likely than most groups to want politicians to seek bipartisan common ground.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "climate": {
+      "text": "Climate change is not covered in this group's profile. A middle placement is inferred from its moderate, mixed issue positions.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Moderately traditional: 51% describe themselves as \"traditional\" and 87% as \"respectful of authority.\"",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "radical": {
+      "text": "The most incremental group: 78% say the best way to solve problems is with proven approaches that work gradually, the highest share of any group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "demo": {
+      "text": "Pew does not measure support for democratic institutions. The strong pluralist placement is inferred from their emphasis on civility: 86% say officials should avoid heated language that could encourage violence, and 70% dislike it a lot when politicians humiliate opponents.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Mixed on big business: 75% say large corporations make too much profit, while 47% have confidence in business leaders to act in the public's interest.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "speech": {
+      "text": "They favor polite speech: 72% say people saying offensive things is a major problem in society today.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "expert": {
+      "text": "Lean toward trusting experts: 61% say experts are better at making good policy decisions than other people.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "ethno": {
+      "text": "72% say the nation's mix of races, ethnicities and religions strengthens society, more than any other right-leaning group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    }
+  },
+  "pew-tom": {
+    "redist": {
+      "text": "Split on taxing business: 54% favor raising tax rates on large businesses and corporations.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "reg": {
+      "text": "Regulation is not reported for this group. A middle placement is inferred from its generally weak and mixed issue positions.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Pew does not ask about public ownership. A middle placement is inferred from the group's mixed views; 15% like democratic socialist politicians.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Modestly favor a larger government and safety net: 74% say the government has a responsibility to provide an adequate standard of living, including support for Social Security and government-provided healthcare.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/"
+    },
+    "labor": {
+      "text": "Unions are not covered in Pew's typology. A middle placement is inferred from the group's low engagement and mixed views, despite its lower-income, financially strained profile.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Trade and tariffs are not covered in the typology report. A middle placement is inferred from the group's lack of strong positions on most issues.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Moderate: they support both border security and a pathway to legal status for people in the country illegally.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/"
+    },
+    "lgbt": {
+      "text": "More moderate or conservative on gender identity and sexuality: 47% say same-sex marriage is bad for society.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/"
+    },
+    "abort": {
+      "text": "Pew places them toward the middle on abortion, and they split almost evenly, with 49% saying it should be legal in all or most cases.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/"
+    },
+    "race": {
+      "text": "70% say Black Americans face discrimination, lower than any majority-Democratic group but higher than Unconventional Right and the two most conservative groups.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "relig": {
+      "text": "30% say religion shapes the way they vote, third-highest after Faith First Conservatives and No Apologies Right, though it is still a minority view.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "guns": {
+      "text": "Middling on guns: 41% call gun violence a very big problem, and 22% are extremely or very comfortable with open carry.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "police": {
+      "text": "51% say violent crime is a very big problem in the country today, close to the right-leaning groups.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/"
+    },
+    "hawk": {
+      "text": "Toward the middle on foreign policy: they are more likely than most groups to say using military force against Iran was the wrong decision.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "multi": {
+      "text": "Middling on alliances: they are more likely than most groups to say the U.S. should follow its own interests even when allies strongly disagree.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "nation": {
+      "text": "Only 17% say the U.S. stands above all other countries in the world.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "civlib": {
+      "text": "Civil liberties are not polled directly. A middle placement is inferred from the group's mixed views; 39% would let police stop and search anyone resembling a suspect.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "central": {
+      "text": "Federal-versus-state power is not polled. A middle placement is inferred from the group's lack of strong positions, though it modestly prefers larger government.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Distrustful and tuned out: 68% say most people can't be trusted, only 35% see a great deal of difference between the parties, and just 31% say it really matters who wins Congress.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/"
+    },
+    "climate": {
+      "text": "Pew places them toward the middle of the political spectrum on climate change.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/"
+    },
+    "trad": {
+      "text": "34% describe themselves as \"traditional,\" in the middle of the typology groups.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "radical": {
+      "text": "61% say the best way to solve problems is with proven approaches that work gradually, a bit below the public overall (68%).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "demo": {
+      "text": "Pew does not measure support for democratic institutions. A middle placement is inferred from the group's disengagement; just 32% voted in 2024, the lowest of any group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Not especially hostile to business: 57% say large corporations make too much profit, and 49% have confidence in business leaders, the highest share of any group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "speech": {
+      "text": "54% say they at least sometimes feel unfairly judged because of how they express themselves, the highest share of any group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/tuned-out-middle/"
+    },
+    "expert": {
+      "text": "Lean skeptical: 40% say experts are better at making good policy decisions than other people.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "ethno": {
+      "text": "45% say the nation's mix of races, ethnicities and religions strengthens society, though this is also the most racially diverse group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    }
+  },
+  "pew-ool": {
+    "redist": {
+      "text": "Lean toward redistribution: 74% favor raising tax rates on large businesses and corporations.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "reg": {
+      "text": "Regulation is not reported for this group. The pro-regulation lean is inferred from its criticism of some aspects of the economic system; 83% say large corporations make too much profit.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Pew does not ask about public ownership. A middle placement is inferred from the group's economic individualism relative to other left-leaning groups; 11% like democratic socialist politicians.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "They generally support a larger federal government with more services, though with more economic individualism than the groups further left.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "labor": {
+      "text": "Unions are not covered in Pew's typology. The pro-labor lean is inferred from the group's economically liberal views and lower-income profile.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Trade and tariffs are not covered in the typology report. A middle placement is inferred from the group's mixed, moderate profile.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Moderate: 60% favor a large military presence at the U.S.-Mexico border, but they do not support widespread deportation and detention and oppose suspending asylum applications.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "lgbt": {
+      "text": "Mixed: 51% say same-sex marriage is neither good nor bad for society and 71% say gender is determined by sex at birth, yet 62% say transgender people face a lot of discrimination.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "abort": {
+      "text": "Pew describes them as liberal, though not maximalist, on abortion.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "race": {
+      "text": "Race-conscious: 91% say Black Americans face discrimination, more than any group except Leftward Progressives and Loyal Liberals.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "relig": {
+      "text": "Fairly religious: 71% say religion is at least somewhat important in their lives, and they attend services more often than other majority-Democratic groups.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "guns": {
+      "text": "Favor gun control: 72% call gun violence a very big problem, and only 8% are comfortable with people openly carrying guns in public.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "police": {
+      "text": "Order-minded: they trust the police and military more than groups to their left, worry more about violent crime, and 42% would let police stop and search anyone who resembles a suspect.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "hawk": {
+      "text": "Middle of the road: most say it is at least somewhat important for the U.S. to be the only military superpower, and most also want the U.S. to account for allies' interests.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "multi": {
+      "text": "Most say the U.S. should take its allies' interests into account, even if it means making compromises with them.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "nation": {
+      "text": "13% say the U.S. stands above all other countries in the world.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "civlib": {
+      "text": "Civil liberties are not polled directly. A middle placement is inferred from the group's support for law enforcement powers: 42% back stop-and-search of anyone resembling a suspect, versus 24% or fewer in groups to their left.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "central": {
+      "text": "Federal-versus-state power is not polled. The centralizing lean is inferred from the group's support for a larger federal government with more services.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Lean Democratic without strong ties: 58% view the Democratic Party favorably and 24% the Republican Party.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/beyond-red-vs-blue-the-political-typology/"
+    },
+    "climate": {
+      "text": "Climate change is not covered in this group's profile. The lean toward climate action is inferred from its Democratic tilt and economically liberal views.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "More traditional than other left-leaning groups: 32% describe themselves as \"traditional\" and 74% as \"respectful of authority.\"",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "radical": {
+      "text": "Incremental: 76% say the best way to solve problems is with proven approaches that work gradually.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "demo": {
+      "text": "Pew does not measure support for democratic institutions directly. The pluralist lean is inferred from their broad support for voting access: 65% favor automatic voter registration and 70% favor letting any voter vote by mail, alongside 84% support for photo ID.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Critical of corporate profits (83% say large corporations make too much profit), though 40% have confidence in business leaders, more than groups to their left.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "speech": {
+      "text": "Only 18% say it is not important to avoid language others find offensive, below the public overall (29%).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "expert": {
+      "text": "Moderately trusting: 63% say experts are better at making good policy decisions than other people.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "ethno": {
+      "text": "69% say the nation's mix of races, ethnicities and religions strengthens society; this is one of the most racially and ethnically diverse groups.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    }
+  },
+  "pew-lol": {
+    "redist": {
+      "text": "Strongly favor redistribution: 78% are bothered a lot that wealthy people don't pay their fair share in federal taxes, and 46% say billionaires are bad for the country.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/"
+    },
+    "reg": {
+      "text": "Regulation is not reported for this group. The pro-regulation lean is inferred from Pew's finding that they doubt the fairness of the economic system and the power and profits of large corporations.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Pew does not ask about public ownership. A middle placement is inferred from the group's economic skepticism paired with modest support for democratic socialists (22% like such politicians).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Strongly pro-safety-net: they say the government has a responsibility to ensure Americans have healthcare coverage, adequate retirement income and a high-quality K-12 education.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/"
+    },
+    "labor": {
+      "text": "Unions are not covered in Pew's typology. The pro-labor lean is inferred from the group's working-class profile (65% describe themselves as working class) and liberal economic views.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Trade and tariffs are not covered in the typology report. A middle placement is inferred from the group's mix of economic populism and Democratic leanings.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Lean toward openness: just 38% call border security extremely or very important, a majority favor a path to legal status, and they oppose many of the administration's restrictive policies.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/"
+    },
+    "lgbt": {
+      "text": "Left-leaning but moderate: broadly accepting of same-sex marriage, but mixed on gender identity, with 45% saying someone's gender can differ from their sex at birth.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/"
+    },
+    "abort": {
+      "text": "Pro-choice: 83% say abortion should be legal in all or most cases.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/"
+    },
+    "race": {
+      "text": "Race-conscious: 85% say Black Americans face discrimination.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "relig": {
+      "text": "Very secular in politics: 12% say religion shapes how they vote, the lowest share of any group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "guns": {
+      "text": "Lean toward gun control: 55% call gun violence a very big problem, and 19% are comfortable with open carry.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "police": {
+      "text": "Split on policing: 49% have confidence in the police to act in the public's best interest, between the groups to their left and right.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/"
+    },
+    "hawk": {
+      "text": "Lean toward restraint: 71% say U.S. efforts to solve problems around the world usually make things worse, second only to Leftward Progressives.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/"
+    },
+    "multi": {
+      "text": "Most say the U.S. should take its allies' interests into account, even if it means making compromises with them.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "nation": {
+      "text": "Just 4% say the U.S. stands above all other countries in the world.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "civlib": {
+      "text": "Civil liberties are not polled directly. A middle placement is inferred from the group's broader profile; 24% would let police stop and search anyone resembling a suspect.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "central": {
+      "text": "Federal-versus-state power is not polled. The centralizing lean is inferred from the group's view that the federal government should guarantee healthcare, retirement income and education.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Deeply disaffected: three-quarters say few or no elected officials ran to serve the public, the highest of any group, and they are the only group in which fewer than half say voting gives people like them a say.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/"
+    },
+    "climate": {
+      "text": "Climate change is not covered in this group's profile. The lean toward climate action is inferred from its Democratic orientation.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "19% describe themselves as \"traditional,\" fewer than the groups to their right.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "radical": {
+      "text": "Pessimistic but not revolutionary: 57% say the country can't solve many of its important problems, yet 74% still prefer proven approaches that solve problems gradually.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "demo": {
+      "text": "Pew does not measure support for democratic institutions. A middle placement is inferred from the group's doubts about the system: 78% lack confidence in the future of the political system.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Anti-corporate: 90% say large corporations make too much profit, and only 22% have confidence in business leaders to act in the public's interest.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "speech": {
+      "text": "32% say it is not important to avoid language others find offensive, close to the public overall (29%).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "expert": {
+      "text": "Their distrust is aimed more at politics than expertise: 65% say experts are better at making good policy decisions than other people.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "ethno": {
+      "text": "78% say the nation's mix of races, ethnicities and religions strengthens society.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    }
+  },
+  "pew-ll": {
+    "redist": {
+      "text": "Support taxing the rich: 92% favor raising tax rates on large businesses and corporations, though they are less far left on economics than Leftward Progressives.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/"
+    },
+    "reg": {
+      "text": "Regulation is not reported for this group. The pro-regulation lean is inferred from its liberal economic views and support for raising corporate taxes.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Pew does not ask about public ownership. The private-enterprise lean is inferred from Pew's finding that they are far more likely than Leftward Progressives to believe the current system can provide a pathway to prosperity.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Pro-safety-net: 80% say the government should expand its services, and 95% say it has a responsibility to provide health insurance to all Americans.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/"
+    },
+    "labor": {
+      "text": "Unions are not covered in Pew's typology. The pro-labor lean is inferred from the group's broadly progressive economic values and strong Democratic allegiance.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Trade and tariffs are not covered in the typology report. The free-trade lean is inferred from the group's strong support for traditional alliances and U.S. diplomatic leadership.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Generally pro-immigration: 96% oppose suspending all asylum applications, and a majority says legal immigration should be increased.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/"
+    },
+    "lgbt": {
+      "text": "Strongly progressive: 82% say legal same-sex marriage is good for society and most are comfortable with \"they/them\" pronouns, though they are less comfortable than Leftward Progressives with transgender athletes.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/"
+    },
+    "abort": {
+      "text": "Strongly pro-choice: Pew finds they strongly support abortion being legal.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/"
+    },
+    "race": {
+      "text": "Race-conscious: they want to see more done to ensure equal rights for Black Americans.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/"
+    },
+    "relig": {
+      "text": "Secular: just 3% say it is extremely or very important for the U.S. to have a culture based in Christian religious beliefs.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/beyond-red-vs-blue-the-political-typology/"
+    },
+    "guns": {
+      "text": "Strongly favor gun control: 74% call gun violence a very big problem, and only 2% are comfortable with open carry.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "police": {
+      "text": "Lean toward less policing: only 14% say police should be allowed to stop and search anyone who resembles a crime suspect.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "hawk": {
+      "text": "Neither hawkish nor isolationist: they are the group most likely to say the U.S. is not providing enough aid to Ukraine, while most say U.S. military superpower status is at least somewhat important.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "multi": {
+      "text": "The strongest backers of alliances: about half have a very favorable view of NATO, more than any other group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "nation": {
+      "text": "Only 4% say the U.S. stands above all other countries in the world.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/faith-first-conservatives/"
+    },
+    "civlib": {
+      "text": "Civil liberties are not polled directly. The civil-liberties lean is inferred from the group's low support for broad police powers (14% back stop-and-search of anyone resembling a suspect).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "central": {
+      "text": "Federal-versus-state power is not polled. The centralizing lean is inferred from the group's view that the federal government is responsible for healthcare and other services.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/",
+      "inferred": true
+    },
+    "popul": {
+      "text": "The most establishment-oriented group: 82% say the Democratic Party represents people like them well, and they are the least likely to say most politicians ran to make money.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/"
+    },
+    "climate": {
+      "text": "Climate change is not covered in this group's profile. The strong climate-action placement is inferred from its progressive values and high confidence in scientists.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Only 14% describe themselves as \"traditional.\"",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "radical": {
+      "text": "Incremental: 75% say the best way to solve problems is with proven approaches that work gradually.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "demo": {
+      "text": "Pew does not measure support for democratic institutions directly. The strong pluralist placement is inferred from the group's high trust in institutions and its view that voting gives people a say (78%).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/left-out-left/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Critical of corporate profits: 93% say large corporations make too much profit, and 18% have confidence in business leaders.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "speech": {
+      "text": "Accept speech norms: only 16% say it is not important to avoid language others find offensive.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "expert": {
+      "text": "The most trusting of experts: 67% have a great deal of confidence in scientists and 82% trust information from national news organizations, the highest of any group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/loyal-liberals/"
+    },
+    "ethno": {
+      "text": "96% say the nation's mix of races, ethnicities and religions strengthens society.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    }
+  },
+  "pew-lp": {
+    "redist": {
+      "text": "The strongest redistributionists: 82% say it is bad for the country that some people have billion-dollar fortunes, and they are the only group in which a majority (63%) says being extremely rich is morally wrong.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/"
+    },
+    "reg": {
+      "text": "Regulation is not reported for this group. The strong pro-regulation placement is inferred from Pew's finding that they are the most concerned about economic inequality and most supportive of changes to address it.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Pew does not ask about public ownership. The lean toward social ownership is inferred from the 66% who like democratic socialist politicians and the 92% who call the economic system unfair.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "The most pro-safety-net group: 78% say Social Security should cover more people with greater benefits, and their support for expanding government services often goes beyond other Democrats.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/"
+    },
+    "labor": {
+      "text": "Unions are not covered in Pew's typology. The strong pro-labor placement is inferred from the group's economic populism and support for democratic socialist leaders.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Trade and tariffs are not covered in the typology report. A middle placement is inferred because the group's economic populism and its opposition to the Trump administration point in different directions.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "immig": {
+      "text": "The most open to immigration: 0% back a national deportation effort, and only 20% say maintaining secure borders is extremely or very important.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/beyond-red-vs-blue-the-political-typology/"
+    },
+    "lgbt": {
+      "text": "Strongly progressive: 77% are very comfortable with transgender athletes competing on teams that don't match their sex at birth, far more than any other group, and 36% identify as LGBTQ.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/"
+    },
+    "abort": {
+      "text": "Strongly pro-choice: 98% say abortion should be legal in all or most cases.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/"
+    },
+    "race": {
+      "text": "Race-conscious: Pew describes them as deeply concerned about racial and ethnic discrimination in U.S. society.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/"
+    },
+    "relig": {
+      "text": "Very secular: 63% are atheist, agnostic or \"nothing in particular,\" and just 6% attend religious services weekly or more.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/"
+    },
+    "guns": {
+      "text": "Strongly favor gun control: 74% call gun violence a very big problem, and just 3% are comfortable with open carry.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    },
+    "police": {
+      "text": "The most skeptical of policing: only 7% say police should be allowed to stop and search anyone who resembles a crime suspect.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "hawk": {
+      "text": "The most anti-interventionist group: they are the only group that does not see U.S. military superpower status as important (just 14% do), and Pew notes they are skeptical of U.S. military power.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "multi": {
+      "text": "Supportive of allies: they overwhelmingly say the U.S. should take its allies' interests into account, even if it means making compromises.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "nation": {
+      "text": "The most cosmopolitan group: nearly three-quarters say there are other countries better than the U.S., the only group in which a majority says this.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/how-foreign-policy-values-and-issues-cut-across-the-political-typology-groups/"
+    },
+    "civlib": {
+      "text": "Civil liberties are not polled directly. The civil-liberties lean is inferred from the group's opposition to broad police powers (7% back stop-and-search of anyone resembling a suspect).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/",
+      "inferred": true
+    },
+    "central": {
+      "text": "Federal-versus-state power is not polled. The centralizing lean is inferred from the group's support for expanding federal programs such as Social Security.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Back Democrats but doubt the system: just 20% say candidates often share their views, and 70% wish there were more political parties, the highest share of any group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/"
+    },
+    "climate": {
+      "text": "Climate change is not covered in this group's profile. The strong climate-action placement is inferred from its progressive views across nearly every issue area.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "The least traditional group: only 5% describe themselves as \"traditional.\"",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "radical": {
+      "text": "The most critical of the economic system (92% call it unfair), though 67% still prefer proven approaches that solve problems gradually.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/pragmatic-and-polite-right/"
+    },
+    "demo": {
+      "text": "Pew does not measure support for democratic institutions directly. The strong pluralist placement is inferred from the group's high engagement and its wish for more political choice (70% want more parties).",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/leftward-progressives/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "The most anti-corporate group: 98% say large corporations make too much profit, and just 11% have confidence in business leaders.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/order-and-opportunity-left/"
+    },
+    "speech": {
+      "text": "Accept speech norms: only 15% say it is not important to avoid language others find offensive.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "expert": {
+      "text": "Trusting of experts: 92% say experts are better at making good policy decisions than other people.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/no-apologies-right/"
+    },
+    "ethno": {
+      "text": "97% say the nation's mix of races, ethnicities and religions strengthens society, the highest share of any group.",
+      "source": "https://www.pewresearch.org/politics/2026/06/10/unconventional-right/"
+    }
+  }
+}
