@@ -126,6 +126,12 @@ export function useExplore(operatorKey: boolean) {
 
   /** Reopens the input after the wrap-up, so the visitor can keep shaping their scores. */
   const keepRefining = () => { setFinished(false); setRefining(true); };
+  /**
+   * Shows the results again while refining, with the latest scores: the conversation stays, and Keep talking
+   * reopens it. Only after a wrap-up the visitor has not reset since (a reset clears `wrapped`).
+   */
+  const canReturnToResults = refining && !finished && wrapped !== null;
+  const backToResults = () => { if (canReturnToResults) setFinished(true); };
 
   const setMode = (m: ExploreMode) => { if (m !== mode) { reset(); setModeState(m); } };
 
@@ -193,7 +199,7 @@ export function useExplore(operatorKey: boolean) {
   });
 
   return {
-    finished, refining, keepRefining, mode, setMode, operatorKey, visitorKey, keyLoaded, keyNotice, liveReady, acceptKey, forget, messages, stances, writeup, setWriteup, placement, askReset, setAskReset, pending, error,
+    finished, refining, keepRefining, canReturnToResults, backToResults, mode, setMode, operatorKey, visitorKey, keyLoaded, keyNotice, liveReady, acceptKey, forget, messages, stances, writeup, setWriteup, placement, askReset, setAskReset, pending, error,
     send, reset, proposal, dismissProposal: () => setProposal(null), applyReset, demo, demoStep, startDemo, nextDemoTurn, editStance, clearStance,
   };
 }

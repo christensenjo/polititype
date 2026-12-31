@@ -95,6 +95,7 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
             options={[{ value: 'guided', label: 'Guided' }, { value: 'manual', label: 'Manual' }]} />
           <div className="explore-head-tools">
             {tab === 'guided' && <Confidence session={s} />}
+            {tab === 'guided' && s.canReturnToResults && <Button size="sm" variant="ghost" onClick={s.backToResults}>Back to results</Button>}
             <StartOver session={s} />
           </div>
         </div>
