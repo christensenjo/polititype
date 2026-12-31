@@ -42,9 +42,9 @@ export function Profile({ e, onSelect, onCompare, onOpenCompare, onSeeMore }: {
       {e.figures && <p className="meta"><b>Associated:</b> <Figures e={e} /></p>}
       <Button onClick={() => onCompare(e.id)}>Compare with…</Button>
 
-      <Closest key={e.id} e={e} onSelect={onSelect} onOpenCompare={onOpenCompare} />
+      <Closest key={`closest-${e.id}`} e={e} onSelect={onSelect} onOpenCompare={onOpenCompare} />
 
-      <Stance key={e.id} e={e} />
+      <Stance key={`stance-${e.id}`} e={e} />
       {onSeeMore && <Button className="profile-more" onClick={() => onSeeMore(e.id)}>See more</Button>}
     </div>
   );
@@ -234,6 +234,7 @@ function ClosestFocus({ e, a, s, onBack, onSelect, onOpenCompare }: {
   return (
     <div className="closest-focus" role="group" aria-label={`${e.label} and ${a.label}`}
       onKeyDown={(ev) => { if (ev.key === 'Escape') { ev.stopPropagation(); onBack(); } }}>
+      <SectionLabel>Closest ideologies › {a.label}</SectionLabel>
       <div className="sec-head">
         <Button variant="ghost" size="sm" icon="chevron-left" data-closest-back onClick={onBack}>Back to closest</Button>
       </div>
