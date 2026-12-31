@@ -194,7 +194,7 @@
     "pew-ll": ["Loyal Liberals"],
     "pew-lp": ["Leftward Progressives"]
   },
-  "plain": ["spending restraint", "liberal capitalism", "socially liberal", "Arab socialism", "African socialism", "socialism with Chinese characteristics", "Provisional IRA", "Nationalist side", "Christian Democracy", "Anti-Imperialist League"],
+  "plain": ["spending restraint", "liberal capitalism", "socially liberal", "Arab socialism", "African socialism", "socialism with Chinese characteristics", "Provisional IRA", "Nationalist side", "Christian Democracy", "Anti-Imperialist League", "Communist Manifesto", "Socialist Party of America", "Communist Party of Germany", "Communist Party of Peru", "Council of Conservative Citizens", "Christian Democratic Union"],
   "terms": [
     {"id": "term-gang-of-eight", "label": "Gang of Eight", "forms": ["Gang of Eight"], "summary": "Four Democratic and four Republican senators, among them Marco Rubio and Chuck Schumer, who wrote the 2013 comprehensive immigration reform bill. It paired a path to citizenship with more border security, passed the Senate 68–32, and never got a House vote."},
     {"id": "term-progressive-era", "label": "Progressive Era", "forms": ["Progressive Era"], "summary": "A period of US reform from roughly the 1890s to the 1920s that took on monopolies, political corruption and unsafe work and food. It brought antitrust enforcement, food and drug safety laws, the federal income tax, the direct election of senators and women’s suffrage."},
