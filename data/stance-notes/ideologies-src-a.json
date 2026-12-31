@@ -1917,5 +1917,372 @@
       "text": "Ethnic and religious definitions of nationhood are rejected as hierarchical and exclusionary. Anarchists oppose nation-states altogether and organize against ethnonationalist movements.",
       "source": "https://en.wikipedia.org/wiki/Anarchism_and_nationalism"
     }
+  },
+  "green": {
+    "redist": {
+      "text": "Greens generally favor progressive taxation and proposals like a universal basic income or carbon dividends, arguing that ecological transition must not fall hardest on the poor. Redistribution supports their social-justice pillar, though ecology comes first.",
+      "source": "https://www.gp.org/economic_justice_and_sustainability"
+    },
+    "reg": {
+      "text": "Strict regulation of polluters, chemicals, agriculture and extractive industries is central, from emissions caps to bans on fracking and pesticides. Markets are seen as ignoring environmental costs unless the state intervenes forcefully.",
+      "source": "https://www.gp.org/ecological_sustainability"
+    },
+    "owner": {
+      "text": "Views on ownership are mixed. Some Greens favor public or community ownership of energy grids and utilities, while European Green parties largely accept private enterprise guided by green taxes and regulation.",
+      "source": "https://en.wikipedia.org/wiki/Green_politics",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Greens tend to support a robust safety net, including universal healthcare and experiments with basic income. A strong welfare state is seen as cushioning workers through the shift away from fossil fuels.",
+      "source": "https://www.gp.org/economic_justice_and_sustainability"
+    },
+    "labor": {
+      "text": "Unions are generally supported, with calls for a just transition that retrains fossil-fuel workers and creates union green jobs. Tensions occasionally arise with unions in coal, oil or logging.",
+      "source": "https://en.wikipedia.org/wiki/Just_transition"
+    },
+    "protect": {
+      "text": "Greens criticize free-trade deals that lower environmental standards, as in opposition to the TTIP, while favoring carbon border adjustments over broad tariffs. They often prefer localized economies without embracing traditional protectionism.",
+      "source": "https://en.wikipedia.org/wiki/Transatlantic_Trade_and_Investment_Partnership",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Green parties generally support humane asylum policy, refugee protection and pathways to citizenship. Some recognize climate migration as a growing reason for openness.",
+      "source": "https://www.gp.org/social_justice"
+    },
+    "lgbt": {
+      "text": "Greens back LGBTQ rights and same-sex marriage as part of their social-justice values, and German Greens were early champions of gay rights. The issue is supported but secondary to ecology.",
+      "source": "https://en.wikipedia.org/wiki/Alliance_90/The_Greens"
+    },
+    "abort": {
+      "text": "Reproductive choice is supported as a matter of bodily autonomy and women's equality. Some Greens connect it to voluntary family planning and population concerns.",
+      "source": "https://www.gp.org/social_justice"
+    },
+    "race": {
+      "text": "Environmental justice, the idea that pollution falls disproportionately on communities of color, links Greens to race-conscious politics. They support anti-discrimination measures and directing green investment to marginalized communities.",
+      "source": "https://en.wikipedia.org/wiki/Environmental_justice"
+    },
+    "relig": {
+      "text": "Greens mostly favor secular governance and church-state separation. Some currents draw on spiritual ecology or religious stewardship, so secularism is not militant.",
+      "source": "https://en.wikipedia.org/wiki/Green_politics",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Most Greens support stronger gun control, consistent with their commitment to nonviolence. The issue is not a major focus.",
+      "source": "https://www.gp.org/social_justice"
+    },
+    "police": {
+      "text": "Grounded in nonviolence, Greens tend to favor community-based safety, restorative justice and reduced incarceration. US Greens have supported shifting police funds to social services.",
+      "source": "https://www.gp.org/social_justice"
+    },
+    "hawk": {
+      "text": "Nonviolence is one of the Green Party's 'Four Pillars,' so Greens generally oppose military interventions and favor cutting defense budgets. Some European Greens, like Germany's, have nevertheless backed military aid to Ukraine.",
+      "source": "https://en.wikipedia.org/wiki/Alliance_90/The_Greens"
+    },
+    "multi": {
+      "text": "International cooperation through the UN and climate treaties like the Paris Agreement is essential for global environmental problems. Some Greens are more skeptical of NATO than of other institutions.",
+      "source": "https://en.wikipedia.org/wiki/Global_Greens_Charter"
+    },
+    "nation": {
+      "text": "Greens emphasize global responsibility for a shared planet, favoring cosmopolitan and internationalist outlooks. National interest is seen as secondary to planetary limits.",
+      "source": "https://en.wikipedia.org/wiki/Global_Greens_Charter",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Greens generally defend privacy, protest rights and opposition to mass surveillance, partly from experience with policing of environmental activists. They support civil liberties while accepting a strong state role in environmental protection.",
+      "source": "https://www.gp.org/democracy"
+    },
+    "central": {
+      "text": "Strong national climate policy is favored to drive rapid emissions cuts. Greens also prize grassroots democracy and local decision-making, tempering the preference for central power.",
+      "source": "https://www.gp.org/ten_key_values",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Greens criticize fossil-fuel interests and corporate influence over politics and often position themselves outside the two-party system. Their populism targets polluting elites rather than institutions in general.",
+      "source": "https://en.wikipedia.org/wiki/Green_Party_of_the_United_States",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Aggressive decarbonization is the movement's defining cause: rapid phase-out of coal, oil and gas, massive renewable investment and a Green New Deal. Climate change is treated as an existential emergency.",
+      "source": "https://en.wikipedia.org/wiki/Green_New_Deal"
+    },
+    "trad": {
+      "text": "Greens tend to favor progressive social change and question consumerist and patriarchal norms. Some value traditional rural life and conservation, softening the break with tradition.",
+      "source": "https://en.wikipedia.org/wiki/Green_politics",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Greens call for a deep transformation of how economies produce and consume, and some advocate degrowth. Most work through elections, protests and coalition governments rather than revolution.",
+      "source": "https://en.wikipedia.org/wiki/Degrowth",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Grassroots democracy is a founding Green principle, and Green parties compete in elections and join coalition governments. Some activists use civil disobedience but within a democratic framework.",
+      "source": "https://en.wikipedia.org/wiki/Green_politics"
+    },
+    "corp": {
+      "text": "Greens are strongly critical of large corporations, especially fossil-fuel, agribusiness and chemical companies, for environmental damage and political influence. They favor holding polluters liable and limiting corporate lobbying.",
+      "source": "https://www.gp.org/economic_justice_and_sustainability"
+    },
+    "speech": {
+      "text": "Speech is not a central issue for Greens. They defend protest rights while generally supporting moderation of disinformation, particularly climate denial.",
+      "source": "https://www.gp.org/democracy",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Greens place strong trust in climate science and bodies like the IPCC, using scientific consensus to justify action. Some currents distrust experts on issues like nuclear power or genetically modified crops.",
+      "source": "https://en.wikipedia.org/wiki/Green_politics",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Greens hold an inclusive, civic view of membership and oppose ethnonationalism. Their outlook emphasizes shared humanity and global responsibility.",
+      "source": "https://en.wikipedia.org/wiki/Global_Greens_Charter",
+      "inferred": true
+    }
+  },
+  "leftpop": {
+    "redist": {
+      "text": "Left-populists call for heavy taxation of billionaires and corporations, such as Sanders's wealth tax, to fund programs for working people. Concentrated wealth is framed as rigging both the economy and the political system.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders"
+    },
+    "reg": {
+      "text": "Strong regulation of Wall Street, Big Pharma and Big Tech is favored, including drug price caps, antitrust enforcement and banking rules. Markets are seen as rigged by corporate power unless government steps in.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders"
+    },
+    "owner": {
+      "text": "Public options are favored in specific areas, like single-payer healthcare or public broadband, but wholesale nationalization is not a priority. The emphasis is on curbing corporate power more than replacing private enterprise.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_populism",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Expansive universal programs such as Medicare for All, free public college, expanded Social Security and paid leave are central. They are framed as what working people are owed in the richest country in history.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders"
+    },
+    "labor": {
+      "text": "Unions are central to left-populism, which supports strikes, the PRO Act and higher minimum wages. Workers organizing for power is seen as the core way to fight oligarchy.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_populism"
+    },
+    "protect": {
+      "text": "Left-populists oppose trade deals like NAFTA and the TPP for offshoring manufacturing jobs, and some support tariffs to protect workers. This is a key area of overlap with right-populism.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders"
+    },
+    "immig": {
+      "text": "Immigration stances are mixed. Most left-populists support legalization and oppose harsh enforcement, while figures such as Bernie Sanders have criticized open borders on the grounds that high immigration can depress domestic wages.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders"
+    },
+    "lgbt": {
+      "text": "LGBTQ rights are generally supported, but left-populists tend to emphasize class over cultural issues. Some argue that leading with identity alienates working-class voters.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Abortion rights are supported, often framed as healthcare access for working women. The issue usually takes a back seat to economic messaging.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
+      "inferred": true
+    },
+    "race": {
+      "text": "Left-populists acknowledge racial injustice and support civil rights, but tend to favor universal, class-based programs over race-specific remedies. The argument is that economic gains help working people of all races.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_populism",
+      "inferred": true
+    },
+    "relig": {
+      "text": "The outlook is mostly secular but tends to avoid culture-war fights over religion. Some left-populists appeal to faith traditions of economic justice.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_populism",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Gun policy is mixed. Many support background checks, but left-populists seeking rural working-class voters often downplay gun control, as Sanders did early in his career.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders"
+    },
+    "police": {
+      "text": "Left-populists tend to support criminal-justice reform, ending private prisons and cash bail, and addressing poverty as a root cause of crime. Some avoid 'defund' slogans as politically damaging.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Left-populists are skeptical of foreign wars, arguing that they enrich defense contractors while working-class soldiers fight them. Sanders's vote against the Iraq War is a reference point.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders"
+    },
+    "multi": {
+      "text": "International alliances are not a focus. Left-populists tend to support diplomacy and the UN but criticize institutions like the IMF and WTO for serving global corporate interests.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_populism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Left-populism sometimes appeals to patriotic or national-economic themes like rebuilding American manufacturing, while rejecting exclusionary nationalism. National identity is neither embraced nor rejected.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_populism",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Left-populists tend to oppose mass surveillance and the Patriot Act, seeing them as threats to ordinary people. Support for civil liberties is moderate and not the movement's focus.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders"
+    },
+    "central": {
+      "text": "Federal programs and national standards, such as a federal minimum wage and national healthcare, are favored. Centralized power is seen as necessary to counter corporate influence in states.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Politics is framed as working people against corrupt billionaire and corporate elites who have bought both parties. This anti-oligarchy message, central to the Sanders campaigns and the 'Fighting Oligarchy' tour, is the defining feature.",
+      "source": "https://en.wikipedia.org/wiki/Fighting_Oligarchy_tour"
+    },
+    "climate": {
+      "text": "Left-populists support climate action, often through a Green New Deal framed around jobs and taking on fossil-fuel companies. Climate is usually presented in economic terms rather than as the top priority.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders"
+    },
+    "trad": {
+      "text": "Left-populists are socially progressive in the main but often avoid cultural battles to win working-class voters. Some in the 'dirtbag left' openly mock progressive cultural norms.",
+      "source": "https://en.wikipedia.org/wiki/Dirtbag_left",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Left-populists call for a 'political revolution' against the billionaire class, but in practice pursue sweeping reform through elections and primaries. The change sought is large but not revolutionary.",
+      "source": "https://en.wikipedia.org/wiki/Bernie_Sanders"
+    },
+    "demo": {
+      "text": "Left-populists work through elections and argue for getting money out of politics to restore democracy. Their populist distrust of institutions sits alongside support for democratic processes.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_populism"
+    },
+    "corp": {
+      "text": "Hostility to big corporations is defining: left-populists target Wall Street, Big Pharma, Big Tech and corporate monopolies as the root of economic injustice. They favor breaking up big banks and refusing corporate PAC money.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_populism"
+    },
+    "speech": {
+      "text": "Positions on speech are mixed. Some left-populists, especially in the 'dirtbag left,' criticize call-out culture and identity-based speech policing, while others support platform moderation.",
+      "source": "https://en.wikipedia.org/wiki/Dirtbag_left",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Left-populists tend to distrust mainstream media, centrist pundits and corporate-funded economists, seeing them as protectors of the status quo. They still generally trust science on climate and health.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_populism",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Left-populism defines 'the people' by class and economic interest rather than ethnicity. Exclusionary ethnic nationalism is rejected.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_populism"
+    }
+  },
+  "neoliberal": {
+    "redist": {
+      "text": "Neoliberals favor lower marginal tax rates and efficient tax systems, arguing that high taxes deter growth and investment. Targeted transfers like the Earned Income Tax Credit are often preferred over broad redistribution.",
+      "source": "https://en.wikipedia.org/wiki/Neoliberalism"
+    },
+    "reg": {
+      "text": "Deregulation is a defining tenet, from airline and trucking deregulation under Carter to financial deregulation under Reagan and Clinton. Markets are trusted to allocate resources more efficiently than regulators.",
+      "source": "https://en.wikipedia.org/wiki/Deregulation"
+    },
+    "owner": {
+      "text": "Privatization of state-owned industries, as under Thatcher in Britain, and a strong preference for private enterprise are core to neoliberalism. Public ownership is seen as inefficient and politically distorted.",
+      "source": "https://en.wikipedia.org/wiki/Thatcherism"
+    },
+    "welfare": {
+      "text": "Neoliberals favor reforming and trimming entitlements to encourage work, as with the 1996 US welfare reform. Some support means-tested or market-based programs over universal ones.",
+      "source": "https://en.wikipedia.org/wiki/Personal_Responsibility_and_Work_Opportunity_Act"
+    },
+    "labor": {
+      "text": "Neoliberal policy has generally weakened unions, seen as distorting labor markets, as with Reagan's firing of striking air traffic controllers and Thatcher's battles with the miners. Labor-market flexibility is prioritized.",
+      "source": "https://en.wikipedia.org/wiki/PATCO_strike",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Free trade is a defining commitment, embodied in NAFTA, the WTO and globalization of supply chains. Tariffs are seen as raising prices and hurting overall welfare.",
+      "source": "https://en.wikipedia.org/wiki/North_American_Free_Trade_Agreement"
+    },
+    "immig": {
+      "text": "Neoliberals tend to support relatively open immigration, especially high-skilled and labor migration, as a driver of economic growth. The online neoliberal crowd champions expanded immigration.",
+      "source": "https://en.wikipedia.org/wiki/Neoliberalism",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Many neoliberals are socially liberal and support LGBTQ rights and marriage equality. The issue is secondary to economic policy.",
+      "source": "https://en.wikipedia.org/wiki/Center_for_New_Liberalism",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Neoliberals tend toward pro-choice positions consistent with social liberalism. Abortion is not a focus of neoliberal economics.",
+      "source": "https://en.wikipedia.org/wiki/Center_for_New_Liberalism",
+      "inferred": true
+    },
+    "race": {
+      "text": "Positions on race-conscious policy are mixed. Neoliberals generally support anti-discrimination laws and some diversity efforts, but favor market-based or colorblind approaches to opportunity.",
+      "source": "https://en.wikipedia.org/wiki/Neoliberalism",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Religion is not central to neoliberal thought. Neoliberals generally accept existing church-state arrangements without strong positions either way.",
+      "source": "https://en.wikipedia.org/wiki/Neoliberalism",
+      "inferred": true
+    },
+    "police": {
+      "text": "Neoliberalism has no distinct position on policing. The 1994 crime bill marked the Clinton-era center's tough-on-crime turn, while many current neoliberals support evidence-based criminal justice reform.",
+      "source": "https://en.wikipedia.org/wiki/Violent_Crime_Control_and_Law_Enforcement_Act",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Neoliberals tend to support US global leadership and occasional interventions to uphold a liberal international order, as in Kosovo. They also favor using trade and sanctions as tools of influence.",
+      "source": "https://en.wikipedia.org/wiki/NATO_bombing_of_Yugoslavia",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Strong support for NATO, the WTO, the IMF and other multilateral institutions is a defining feature. A rules-based global order is seen as underpinning trade and peace.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_international_order"
+    },
+    "nation": {
+      "text": "Neoliberals tend toward a cosmopolitan, globalist outlook that values open markets and cross-border exchange over national identity. Economic nationalism is seen as costly.",
+      "source": "https://en.wikipedia.org/wiki/Neoliberalism",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Neoliberals have no strong stance on civil liberties. Many endorsed post-9/11 security measures while also valuing individual freedom.",
+      "source": "https://en.wikipedia.org/wiki/Neoliberalism",
+      "inferred": true
+    },
+    "central": {
+      "text": "Neoliberalism has no clear position on federalism. It favors limiting government overall while relying on strong central institutions like independent central banks.",
+      "source": "https://en.wikipedia.org/wiki/Central_bank_independence",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Neoliberals trust established institutions, central banks and expert-led policymaking, and are skeptical of populism on both left and right. They often serve as the establishment populists attack.",
+      "source": "https://plato.stanford.edu/entries/neoliberalism/",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Many neoliberals support market-based climate policy like carbon taxes or cap-and-trade instead of heavy-handed regulation. Climate action is favored when it uses market mechanisms.",
+      "source": "https://en.wikipedia.org/wiki/Carbon_pricing",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Neoliberals generally embrace social liberalism and change in cultural norms, consistent with open markets and individual choice. Tradition is not a priority.",
+      "source": "https://en.wikipedia.org/wiki/Neoliberalism",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Neoliberals favor incremental reform within the existing market system and defend the post-Cold War consensus. Radical change is viewed with skepticism.",
+      "source": "https://en.wikipedia.org/wiki/Washington_Consensus",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Liberal democracy, rule of law and checks and balances are strongly valued, as stable institutions underpin markets and property rights. Neoliberals often present free markets and democracy as mutually reinforcing.",
+      "source": "https://plato.stanford.edu/entries/neoliberalism/"
+    },
+    "corp": {
+      "text": "Neoliberals are generally pro-business, seeing corporations as engines of growth and innovation. Some support antitrust enforcement against anti-competitive practices.",
+      "source": "https://en.wikipedia.org/wiki/Neoliberalism"
+    },
+    "speech": {
+      "text": "Speech is not a central neoliberal concern. Some value open debate while others accept content moderation on platforms.",
+      "source": "https://en.wikipedia.org/wiki/Neoliberalism",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Neoliberals place strong trust in economists, central banks and technocratic policymaking, valuing evidence and expertise over ideology. Independent institutions like the Federal Reserve are seen as models.",
+      "source": "https://en.wikipedia.org/wiki/Central_bank_independence",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Neoliberals hold a firmly civic and cosmopolitan view of nationhood, valuing openness and individual merit over ethnic identity. Ethnonationalism is seen as both economically and morally harmful.",
+      "source": "https://en.wikipedia.org/wiki/Liberal_international_order",
+      "inferred": true
+    }
   }
 }
