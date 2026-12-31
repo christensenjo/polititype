@@ -2284,5 +2284,351 @@
       "source": "https://en.wikipedia.org/wiki/Liberal_international_order",
       "inferred": true
     }
+  },
+  "thirdway": {
+    "redist": {
+      "text": "New Democrats accepted moderately progressive taxation, as in Clinton’s 1993 top-rate increase and the expanded Earned Income Tax Credit, but rejected large-scale redistribution. They preferred growth, deficit reduction and targeted credits for working families to broad transfers.",
+      "source": "https://en.wikipedia.org/wiki/Omnibus_Budget_Reconciliation_Act_of_1993"
+    },
+    "reg": {
+      "text": "Third Way Democrats favored lighter, market-friendly rules, backing financial deregulation such as the Gramm-Leach-Bliley Act and the 1996 Telecommunications Act. They argued that a dynamic private sector, not heavy-handed regulation, would generate jobs and revenue for public goals.",
+      "source": "https://en.wikipedia.org/wiki/Gramm%E2%80%93Leach%E2%80%93Bliley_Act"
+    },
+    "owner": {
+      "text": "Public ownership of industry played no part in the project; Tony Blair’s Labour even rewrote Clause IV to drop its nationalization pledge. New Democrats preferred public-private partnerships and market competition to government-run enterprises.",
+      "source": "https://en.wikipedia.org/wiki/Clause_IV"
+    },
+    "welfare": {
+      "text": "The movement aimed to “end welfare as we know it” through the 1996 welfare reform, which added work requirements and time limits. At the same time it expanded the EITC and children’s health coverage (CHIP), reshaping the safety net around work rather than shrinking it outright.",
+      "source": "https://en.wikipedia.org/wiki/Personal_Responsibility_and_Work_Opportunity_Act"
+    },
+    "labor": {
+      "text": "Unions remained Democratic allies, but DLC centrists kept them at arm’s length, pushing trade deals that labor opposed and courting business donors. They saw an over-identification with organized labor as a reason the party lost suburban and middle-class voters.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Leadership_Council",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Free trade was a signature commitment: Clinton passed NAFTA, backed the WTO’s creation and normalized trade with China. New Democrats argued that open markets lower prices, spur exports and that displaced workers should be helped through retraining rather than tariffs.",
+      "source": "https://en.wikipedia.org/wiki/North_American_Free_Trade_Agreement"
+    },
+    "immig": {
+      "text": "Third Way Democrats generally favored legal immigration as an economic asset while stressing enforcement; the Clinton era expanded border control and passed the strict 1996 immigration law. The resulting stance pairs openness to skilled and legal migration with toughness on illegal entry.",
+      "source": "https://en.wikipedia.org/wiki/Illegal_Immigration_Reform_and_Immigrant_Responsibility_Act_of_1996"
+    },
+    "lgbt": {
+      "text": "New Democrats moved cautiously toward gay rights, ending explicit bans on gay federal workers but also signing Don’t Ask, Don’t Tell and the Defense of Marriage Act. Over time most of the tradition embraced same-sex marriage as public opinion shifted.",
+      "source": "https://en.wikipedia.org/wiki/Defense_of_Marriage_Act"
+    },
+    "abort": {
+      "text": "Abortion rights were defended under the formula that abortion should be “safe, legal and rare.” The phrasing aimed to keep pro-choice policy while reassuring moderate and religious voters uneasy about the issue.",
+      "source": "https://en.wikipedia.org/wiki/Safe,_legal_and_rare"
+    },
+    "race": {
+      "text": "Racial politics were approached through universal economic programs and opportunity rather than explicitly race-conscious remedies. Clinton’s “mend it, don’t end it” stance on affirmative action captured the middle path between preserving such policies and rolling them back.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_Bill_Clinton",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Third Way politicians were comfortable invoking faith and values, and Clinton signed the Religious Freedom Restoration Act, while still upholding church-state separation. Religion was treated as a source of shared values rather than a basis for legislation.",
+      "source": "https://en.wikipedia.org/wiki/Religious_Freedom_Restoration_Act"
+    },
+    "guns": {
+      "text": "The record is mixed: Clinton signed the Brady Bill and the 1994 assault weapons ban, yet New Democrats often courted gun owners and avoided sweeping restrictions afterward. They framed modest controls as compatible with respect for hunting and self-defense.",
+      "source": "https://en.wikipedia.org/wiki/Brady_Handgun_Violence_Prevention_Act"
+    },
+    "police": {
+      "text": "Being “tough on crime” was central to neutralizing a Republican advantage: the 1994 crime bill funded 100,000 new police officers, expanded the federal death penalty and backed longer sentences. Centrists argued that public safety was a precondition for progressive governance.",
+      "source": "https://en.wikipedia.org/wiki/Violent_Crime_Control_and_Law_Enforcement_Act"
+    },
+    "hawk": {
+      "text": "New Democrats supported a muscular, values-driven foreign policy, including NATO interventions in Bosnia and Kosovo and, for many, the 2003 Iraq war. They believed Democrats needed credibility on national security and that force could serve humanitarian ends.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_Bill_Clinton"
+    },
+    "multi": {
+      "text": "Internationalism was a core belief: the tradition backed NATO enlargement, the WTO, and working through the UN and allied coalitions. Globalization was seen as both inevitable and beneficial when managed by strong multilateral institutions.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_Bill_Clinton"
+    },
+    "nation": {
+      "text": "Patriotic language came easily, but New Democrats were globalists in outlook, prizing open markets and alliances over national self-assertion. National identity mattered mainly as a civic, optimistic story about American opportunity.",
+      "source": "https://en.wikipedia.org/wiki/Third_Way",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Civil-liberties positions were mixed. Third Way leaders defended privacy and some rights, but also backed expanded surveillance and anti-terror powers, including the 1996 antiterrorism law and, later, the Patriot Act.",
+      "source": "https://en.wikipedia.org/wiki/Antiterrorism_and_Effective_Death_Penalty_Act_of_1996"
+    },
+    "central": {
+      "text": "The approach blended federal leadership with devolution, giving states flexibility through block grants in welfare reform while setting national goals. Clinton and Gore’s “reinventing government” sought a leaner, more efficient federal role rather than a bigger or smaller one.",
+      "source": "https://en.wikipedia.org/wiki/National_Partnership_for_Reinventing_Government"
+    },
+    "popul": {
+      "text": "Third Way politics was unapologetically establishment-oriented, built by party insiders, think tanks and donors to modernize the Democratic Party. It rejected populist rhetoric against business and elites as economically naive and electorally risky.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Leadership_Council",
+      "inferred": true
+    },
+    "climate": {
+      "text": "New Democrats supported climate action through market-based tools such as emissions trading, and the Clinton administration signed the Kyoto Protocol. They favored measures they saw as compatible with growth rather than aggressive mandates.",
+      "source": "https://en.wikipedia.org/wiki/Kyoto_Protocol"
+    },
+    "trad": {
+      "text": "Culturally, Third Way figures mixed modernizing views with appeals to family values, personal responsibility and community, as in Clinton’s support for school uniforms and the V-chip. They sought to reclaim traditional values language without embracing social conservatism.",
+      "source": "https://en.wikipedia.org/wiki/V-chip",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Incrementalism defined the movement, which explicitly rejected both old-left statism and the New Right’s rollback in favor of pragmatic, poll-tested reforms. Its premise was that modest, achievable changes win elections and build lasting coalitions.",
+      "source": "https://en.wikipedia.org/wiki/Third_Way"
+    },
+    "demo": {
+      "text": "Liberal democracy, checks and balances and pluralism were taken as given, and the project worked entirely within existing parties and institutions. Its foreign policy also promoted democracy abroad as part of a rules-based world order.",
+      "source": "https://en.wikipedia.org/wiki/Third_Way",
+      "inferred": true
+    },
+    "corp": {
+      "text": "The movement cultivated close ties with business and Wall Street, viewing the private sector as a partner in growth and innovation. It rejected anti-corporate rhetoric, though it still accepted regulation and some consumer protections.",
+      "source": "https://en.wikipedia.org/wiki/New_Democrats_(United_States)"
+    },
+    "speech": {
+      "text": "Free speech was not a defining issue; New Democrats defended the First Amendment generally but also supported measures like the Communications Decency Act and the V-chip to protect children. They took a balanced, mainstream view of expression and its limits.",
+      "source": "https://en.wikipedia.org/wiki/Communications_Decency_Act"
+    },
+    "expert": {
+      "text": "Policy was meant to be evidence-based and wonkish, drawing on economists, think tanks like the Progressive Policy Institute and data-driven program evaluation. Trust in expertise and professional institutions was central to the Third Way’s self-image as modern and pragmatic.",
+      "source": "https://en.wikipedia.org/wiki/Progressive_Policy_Institute"
+    },
+    "ethno": {
+      "text": "Membership in the nation was framed in civic terms: Clinton-era rhetoric celebrated America as a nation of immigrants united by shared values and opportunity. Ethnic or religious definitions of national identity had no place in the outlook.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_Bill_Clinton",
+      "inferred": true
+    }
+  },
+  "abundance": {
+    "redist": {
+      "text": "Abundance writers are largely agnostic about tax levels, arguing that the left’s bottleneck is not money but the ability to turn spending into built things. They accept existing progressive redistribution while shifting attention from transfers to supply.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism",
+      "inferred": true
+    },
+    "reg": {
+      "text": "The central claim is that permitting rules, environmental review (such as NEPA and California’s CEQA), zoning and procedural “everything-bagel” requirements block housing, transit and clean energy. Proponents want to cut or streamline these rules so the state and private builders can actually build.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    },
+    "welfare": {
+      "text": "Supporters generally favor a robust safety net and insist they are not attacking the welfare state. Their twist is that public programs fail when supply is scarce, so cheaper housing, health care and childcare require more building alongside subsidies.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism"
+    },
+    "labor": {
+      "text": "Abundance thinkers are wary of rules that unions often champion, such as project labor agreements, prevailing-wage mandates and construction staffing requirements, when these raise costs. This has put them at odds with some building-trades and public-sector unions.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Many in the movement are skeptical of tariffs and Buy American rules that raise costs for solar panels, steel and housing materials. Some accept targeted industrial policy, but the general bias is toward cheap inputs and trade that speeds construction.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Abundance liberals tend to favor more immigration, especially of skilled workers and construction labor, as a source of growth, innovation and housing supply. They see restriction as another artificial scarcity holding back the economy.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism"
+    },
+    "lgbt": {
+      "text": "On LGBTQ rights the movement shares mainstream Democratic views but treats culture-war issues as secondary to its building agenda. Some proponents argue that liberals should spend less political capital on social fights and more on material results.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Supporters are typically pro-choice in line with mainstream liberalism, though abortion is not part of the abundance agenda itself. The movement’s focus is on housing, energy and state capacity rather than reproductive politics.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism",
+      "inferred": true
+    },
+    "race": {
+      "text": "Views on race-conscious policy vary, and the issue is not central. Abundance advocates often frame exclusionary zoning as a driver of segregation, but prefer universal supply-side fixes to explicitly race-targeted remedies.",
+      "source": "https://en.wikipedia.org/wiki/Exclusionary_zoning",
+      "inferred": true
+    },
+    "police": {
+      "text": "Policing is mostly outside the abundance agenda, and adherents hold a range of views. Some extend the state-capacity argument to public safety and transit, saying functioning services require order as well as investment.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Proponents generally share liberal internationalist views, supporting allies and global cooperation on clean-energy supply chains. International institutions are not a focus, but the outlook favors open exchange of goods, talent and technology.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "National identity plays little role, though some proponents invoke American greatness in building, recalling the interstate highways or the Apollo program, and competition with China. The appeal is to national capacity more than nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)",
+      "inferred": true
+    },
+    "central": {
+      "text": "Because local vetoes and fragmented permitting block projects, many abundance advocates favor state or federal preemption of local zoning and stronger national authority to site transmission lines and infrastructure. They see localism as a frequent source of obstruction.",
+      "source": "https://en.wikipedia.org/wiki/YIMBY",
+      "inferred": true
+    },
+    "popul": {
+      "text": "The movement is largely an elite, think-tank and journalist project, but it criticizes the liberal establishment’s own process obsession and interest-group capture. It seeks reform from within institutions rather than a populist revolt against them.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Rapid decarbonization through building is a central goal: proponents want solar, wind, nuclear, geothermal and transmission lines built quickly. They argue that the clean-energy transition fails if permitting and local opposition slow every project.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)"
+    },
+    "radical": {
+      "text": "The agenda calls for sweeping change in how government works, but through legal and policy reform rather than upheaval. It is ambitious about outcomes while remaining institutionalist in methods.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Abundance liberals are committed to liberal democracy and argue that democracies must deliver tangible results to retain legitimacy against authoritarian rivals. Their critique targets procedural vetoes, not elections or pluralism.",
+      "source": "https://en.wikipedia.org/wiki/Abundance_(Klein_and_Thompson_book)",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Private developers, energy firms and tech companies are treated as partners in building, and the movement is comfortable with market incentives and growth. Left critics see this as too friendly to business, though proponents also support public construction.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism",
+      "inferred": true
+    },
+    "expert": {
+      "text": "State capacity and competent expertise are defining themes: proponents want empowered civil servants, engineers and scientists, plus public investment in research and innovation. They argue that procedures and litigation have displaced expert judgment in getting things built.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism"
+    },
+    "ethno": {
+      "text": "Abundance liberals hold a civic, open view of national membership, consistent with their support for immigration. The nation is defined by shared institutions and ambitions rather than ancestry.",
+      "source": "https://en.wikipedia.org/wiki/Supply-side_progressivism",
+      "inferred": true
+    }
+  },
+  "bluedog": {
+    "redist": {
+      "text": "Blue Dogs emphasize balanced budgets and the pay-as-you-go principle, making them wary of large tax increases and new spending. They accept progressive taxation but resist expansive redistribution that adds to deficits.",
+      "source": "https://en.wikipedia.org/wiki/Statutory_Pay-As-You-Go_Act_of_2010"
+    },
+    "reg": {
+      "text": "Positions on regulation are mixed: Blue Dogs often side with small business, agriculture and energy producers against new rules, while supporting some consumer and financial protections. They judge regulation case by case rather than by ideology.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "owner": {
+      "text": "These Democrats firmly back private enterprise, small business and family farms. Public ownership is outside their politics, though they support rural public utilities and infrastructure traditions such as rural electric cooperatives.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "The coalition protects Social Security, Medicare and farm programs that matter to rural constituents, yet insists that expansions be paid for; during the 2009–10 health-care debate Blue Dogs pressed to drop the public option and trim costs. The result is a defensive but cost-conscious approach to the safety net.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition"
+    },
+    "labor": {
+      "text": "Labor views are split: some Blue Dogs from industrial districts are union-friendly, while many Southern members represent right-to-work states and are cooler toward organized labor. The group rarely makes union power a priority.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Trade divides the caucus, with some members backing free-trade agreements that help agricultural exports and others protecting local manufacturing. There is no consistent line between free trade and protectionism.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Blue Dogs tend to emphasize border security and enforcement, often supporting tougher measures and breaking with their party on immigration votes. They reflect rural and Southern constituents worried about illegal immigration.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition"
+    },
+    "lgbt": {
+      "text": "Members range from socially conservative to moderate on LGBTQ issues; many were slow to back same-sex marriage, while others have since shifted with public opinion. The caucus typically avoids leading on these issues.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Blue Dog Democrats are divided on abortion, with the coalition historically including pro-life Democrats alongside pro-choice moderates. Many seek to downplay the issue or support restrictions like the Hyde Amendment while not opposing legal abortion outright.",
+      "source": "https://en.wikipedia.org/wiki/Hyde_Amendment",
+      "inferred": true
+    },
+    "race": {
+      "text": "Blue Dogs generally prefer race-neutral, universal programs and are cautious about systemic-racism framing that may alienate rural white voters. They tend to emphasize economic opportunity over race-conscious remedies.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Many Blue Dogs represent religious, often evangelical or Catholic, communities and speak comfortably about faith in public life. They tend to defend religious expression and traditional values while stopping short of religious-right positions.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Gun rights are a hallmark of the Blue Dog identity, and members frequently earned NRA endorsements in rural districts. They oppose sweeping gun-control measures while sometimes supporting background checks.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden",
+      "inferred": true
+    },
+    "police": {
+      "text": "Blue Dogs favor strong support for law enforcement and opposed calls to “defund the police.” They see public safety and funding for local police as core expectations of their moderate constituencies.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "On defense, Blue Dogs lean toward a strong military, robust defense budgets and support for military action when U.S. interests are threatened. Many represent districts with military bases or large veteran populations.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition"
+    },
+    "multi": {
+      "text": "The caucus generally supports NATO and traditional alliances as part of a bipartisan national-security consensus. It is less enthusiastic about global governance that could constrain U.S. sovereignty.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Patriotic, flag-and-family appeals are common among Blue Dogs, who emphasize American strength and pride. Their nationalism is mainstream and civic rather than ethnic or isolationist.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Civil liberties views are mixed: many supported post-9/11 security powers like the Patriot Act, while some rural members are protective of privacy and gun owners’ rights. There is no strong collective stance.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "central": {
+      "text": "Blue Dogs are sympathetic to state and local control, reflecting rural constituencies skeptical of Washington mandates. They favor flexibility for states in programs like education and health care.",
+      "source": "https://en.wikipedia.org/wiki/Joe_Manchin",
+      "inferred": true
+    },
+    "popul": {
+      "text": "The group mixes institutional loyalty to the Democratic Party with occasional populist appeals to rural voters who distrust coastal elites. It neither embraces anti-establishment politics nor fully identifies with party leadership.",
+      "source": "https://en.wikipedia.org/wiki/Jared_Golden",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Many Blue Dogs represent fossil-fuel, farming or manufacturing areas and resist aggressive climate mandates such as cap-and-trade, while others back modest clean-energy incentives. The caucus is split and cautious.",
+      "source": "https://en.wikipedia.org/wiki/American_Clean_Energy_and_Security_Act",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Cultural traditionalism shows up in respect for faith, family and rural ways of life, often framed as reflecting district values. Blue Dogs tend to resist rapid cultural change without making it their central cause.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Blue Dogs are committed incrementalists who see themselves as a moderating force against sweeping change from either party. They favor bipartisan compromise and gradual reform.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition"
+    },
+    "demo": {
+      "text": "The caucus supports constitutional checks and balances and bipartisan dealmaking within Congress. Its emphasis on compromise reflects a broad commitment to pluralist democratic norms.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Blue Dogs balance support for local business and agriculture with suspicion of large corporate interests such as Wall Street and big agribusiness. There is no dominant pro- or anti-corporate stance.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Free speech is not a distinctive issue for Blue Dogs, who hold mainstream views and rarely engage in debates over cancel culture or content moderation. Positions vary by member.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    },
+    "expert": {
+      "text": "These Democrats generally respect institutional expertise, such as the Congressional Budget Office’s cost estimates that underpin their fiscal arguments. They pair that trust with a practical skepticism of Washington policy proposals.",
+      "source": "https://en.wikipedia.org/wiki/Congressional_Budget_Office",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Views on national identity are broadly civic, though Blue Dogs represent communities with strong regional and cultural identities. The caucus does not define the nation in ethnic terms, nor does it emphasize cosmopolitan framing.",
+      "source": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition",
+      "inferred": true
+    }
   }
 }
