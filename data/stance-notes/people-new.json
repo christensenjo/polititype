@@ -351,5 +351,350 @@
       "text": "Goldman campaigned for the right to hold public meetings and speak on controversial subjects, including birth control.",
       "source": "https://en.wikipedia.org/wiki/Emma_Goldman"
     }
+  },
+  "rothbard": {
+    "redist": {
+      "text": "Rothbard treated taxation as a compulsory taking of property and wanted services financed voluntarily.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "reg": {
+      "text": "He argued for unrestricted exchange between consenting owners, with force reserved for violations of rights.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "owner": {
+      "text": "He proposed private providers even for policing, courts and national defense.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "welfare": {
+      "text": "His later populist program called for deep cuts to the welfare system.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "labor": {
+      "text": "He criticized unions that joined government and favored businesses in arrangements that protected insiders.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "protect": {
+      "text": "Rothbard held up peace and free trade with all countries as principles of classical liberalism.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "immig": {
+      "text": "In his later work Rothbard rejected open borders, arguing that landowners in a fully private society would decide whom to admit.",
+      "source": "https://www.rothbard.it/teoria/libertarianism.pdf"
+    },
+    "abort": {
+      "text": "Rothbard defended a woman’s right to end a pregnancy on grounds of individual liberty.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "race": {
+      "text": "He called for ending affirmative action and racial set-asides.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "police": {
+      "text": "His 1990s populist program called for police to punish street offenders on the spot, with officers liable for mistakes.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "hawk": {
+      "text": "Rothbard opposed American participation in wars throughout his lifetime and worked with antiwar groups on the left.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "multi": {
+      "text": "His opposition to military intervention and foreign aid suggests little support for international commitments that oblige states to intervene.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Rothbard defended the freedom to engage in consensual conduct that the state classified as vice.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "central": {
+      "text": "He proposed dispensing with the state itself, including its monopoly on law enforcement.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "popul": {
+      "text": "Rothbard urged a right-wing populist movement against an alliance of government, media elites and politically connected business.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "trad": {
+      "text": "Late in life he aligned with paleoconservatives in reaction to the cultural liberalism of other libertarians.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "radical": {
+      "text": "Rothbard proposed replacing government institutions with voluntary arrangements rather than stopping at a smaller state.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "demo": {
+      "text": "He objected to majority rule where it overrode an individual’s freedom to choose institutions.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "corp": {
+      "text": "He defended private enterprise while criticizing businesses that secured privileges through government.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard"
+    },
+    "speech": {
+      "text": "Rothbard defended the freedom to publish and assemble while insisting that owners could decide how their premises were used.",
+      "source": "https://www.rothbard.it/books/for-a-new-liberty.pdf"
+    },
+    "expert": {
+      "text": "His portrayal of media elites as beneficiaries of political privilege suggests skepticism toward their claims to impartial authority.",
+      "source": "https://en.wikipedia.org/wiki/Murray_Rothbard",
+      "inferred": true
+    }
+  },
+  "buckley": {
+    "redist": {
+      "text": "The narrow peacetime duties Buckley assigned government suggest little room for taxation to redistribute income.",
+      "source": "https://www.nationalreview.com/ourmission-1955",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Buckley’s founding statement for National Review defended competitive prices against both government control and monopolies.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "owner": {
+      "text": "He argued for capitalism over socialism and made protecting property a central duty of government.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "welfare": {
+      "text": "His argument that government activity beyond protecting life, liberty and property diminished freedom suggests opposition to expanding federal benefits.",
+      "source": "https://www.nationalreview.com/ourmission-1955",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Buckley opposed same-sex marriage but supported legalizing consensual same-sex relations.",
+      "source": "https://en.wikipedia.org/wiki/William_F._Buckley_Jr."
+    },
+    "abort": {
+      "text": "He generally opposed abortion rights and supported overturning Roe v. Wade.",
+      "source": "https://en.wikipedia.org/wiki/William_F._Buckley_Jr."
+    },
+    "race": {
+      "text": "Buckley initially resisted federal action against segregation. By 2004 he said he had been wrong and that federal intervention was necessary.",
+      "source": "https://en.wikipedia.org/wiki/William_F._Buckley_Jr."
+    },
+    "relig": {
+      "text": "In God and Man at Yale he accused professors of undermining students’ religious beliefs.",
+      "source": "https://en.wikipedia.org/wiki/God_and_Man_at_Yale"
+    },
+    "police": {
+      "text": "Buckley argued that the costs of drug prohibition justified abandoning the war on drugs.",
+      "source": "https://www.nationalreview.com/2014/07/war-drugs-lost-nro-staff"
+    },
+    "hawk": {
+      "text": "National Review’s founding statement rejected coexistence with communism and called for victory in the Cold War.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "multi": {
+      "text": "He questioned reliance on the United Nations and rejected proposals for world government.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "nation": {
+      "text": "Buckley made the defense of American sovereignty a principle of his magazine.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "civlib": {
+      "text": "In 1986 he proposed compulsory identifying tattoos for people with HIV to warn others of infection risks.",
+      "source": "https://en.wikipedia.org/wiki/William_F._Buckley_Jr."
+    },
+    "central": {
+      "text": "He wanted central government in peacetime confined to protecting life, liberty and property.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    },
+    "popul": {
+      "text": "His attacks on the liberal establishment came through a journal of intellectual debate, suggesting an effort to change elite opinion as well as challenge it.",
+      "source": "https://www.nationalreview.com/ourmission-1955",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Buckley wanted Yale to pass on the religious and economic convictions he believed its alumni valued.",
+      "source": "https://en.wikipedia.org/wiki/God_and_Man_at_Yale"
+    },
+    "radical": {
+      "text": "His call to resist prevailing trends suggests a defensive approach to social change, though he wanted to reverse the growth of government.",
+      "source": "https://www.nationalreview.com/ourmission-1955",
+      "inferred": true
+    },
+    "demo": {
+      "text": "His preference for republican government and limits on central power suggests support for constitutional restraints.",
+      "source": "https://www.nationalreview.com/ourmission-1955",
+      "inferred": true
+    },
+    "corp": {
+      "text": "He defended the competitive market while warning that private monopolies could undermine it.",
+      "source": "https://www.nationalreview.com/ourmission-1955"
+    }
+  },
+  "buchanan": {
+    "protect": {
+      "text": "Buchanan called for tariffs on Chinese goods and opposed NAFTA.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "immig": {
+      "text": "He described unauthorized immigration as a threat to the country’s economy and culture in State of Emergency.",
+      "source": "https://en.wikipedia.org/wiki/State_of_Emergency:_The_Third_World_Invasion_and_Conquest_of_America"
+    },
+    "lgbt": {
+      "text": "His 1992 convention speech opposed the gay rights movement’s place in the Democratic platform.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "abort": {
+      "text": "Buchanan criticized the Democrats for backing abortion rights and excluding an anti-abortion governor from the convention podium.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "race": {
+      "text": "He proposed abolishing racial quotas.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "relig": {
+      "text": "He argued that religious convictions belonged in national politics, including debates over schools and family life.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "police": {
+      "text": "Buchanan praised the use of troops to restore order during the Los Angeles riots.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "hawk": {
+      "text": "In A Republic, Not an Empire he argued for avoiding military and diplomatic intervention in other countries’ affairs.",
+      "source": "https://en.wikipedia.org/wiki/A_Republic,_Not_an_Empire"
+    },
+    "multi": {
+      "text": "He opposed the WTO on sovereignty grounds and questioned extending American defense guarantees through NATO.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "nation": {
+      "text": "Buchanan put American economic independence at the center of his America First trade program.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "popul": {
+      "text": "He appealed to workers he said political leaders had overlooked, including people facing the loss of industrial jobs.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "climate": {
+      "text": "He opposed the Kyoto climate agreement and higher vehicle fuel economy standards.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "trad": {
+      "text": "He described the 1992 election as a contest over the place of traditional family and religious values in American life.",
+      "source": "https://voicesofdemocracy.umd.edu/buchanan-culture-war-speech-speech-text/"
+    },
+    "radical": {
+      "text": "His challenges to incumbent party leaders and eventual Reform Party run suggest a willingness to break with the two-party establishment.",
+      "source": "https://en.wikipedia.org/wiki/Pat_Buchanan",
+      "inferred": true
+    },
+    "corp": {
+      "text": "He called for limits on corporate and political action committee contributions to campaigns.",
+      "source": "https://www.ontheissues.org/Pat_Buchanan.htm"
+    },
+    "ethno": {
+      "text": "His concern about the declining white share of the population suggests he saw demographic continuity as part of national identity.",
+      "source": "https://en.wikipedia.org/wiki/Pat_Buchanan",
+      "inferred": true
+    }
+  },
+  "bryan": {
+    "redist": {
+      "text": "Bryan championed a progressive federal income tax.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "reg": {
+      "text": "He favored government regulation of railroads and action to curb the power of trusts.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "owner": {
+      "text": "In 1906 he proposed public ownership of railroads but later retreated from the proposal.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "labor": {
+      "text": "In his Cross of Gold speech Bryan included wage earners among the business interests he wanted monetary policy to serve.",
+      "source": "https://en.wikipedia.org/wiki/Cross_of_Gold_speech"
+    },
+    "relig": {
+      "text": "He brought his Christian beliefs into public campaigns for Prohibition and against teaching evolution.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "hawk": {
+      "text": "Bryan opposed annexing the Philippines and later resigned as secretary of state over Wilson’s response to German submarine warfare.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "multi": {
+      "text": "He negotiated treaties requiring countries to submit disputes to an investigative commission before going to war.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "central": {
+      "text": "His railroad proposal divided ownership between the federal government and the states. He also favored local ownership of utilities.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "popul": {
+      "text": "Bryan contrasted farmers and wage earners with the financial interests he saw as dictating the country’s monetary policy.",
+      "source": "https://en.wikipedia.org/wiki/Cross_of_Gold_speech"
+    },
+    "trad": {
+      "text": "He campaigned to prohibit alcohol and helped prosecute John Scopes for teaching evolution.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "radical": {
+      "text": "His effort to overturn the gold standard through a presidential campaign suggests sweeping economic change through existing institutions.",
+      "source": "https://en.wikipedia.org/wiki/Cross_of_Gold_speech",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Bryan supported direct election of senators and state initiatives and referendums.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "corp": {
+      "text": "He made the power of large corporations and trusts a recurring campaign issue.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan"
+    },
+    "expert": {
+      "text": "His challenge to the teaching of evolution suggests he placed limits on scientific authority over the school curriculum.",
+      "source": "https://en.wikipedia.org/wiki/William_Jennings_Bryan",
+      "inferred": true
+    }
+  },
+  "dubois": {
+    "redist": {
+      "text": "In 1961 Du Bois called for eliminating poverty and capping personal income.",
+      "source": "https://www.peoplesworld.org/article/from-the-peoples-world-archives-w-e-b-dubois-joins-the-communist-party"
+    },
+    "owner": {
+      "text": "He advocated public ownership of natural resources, capital, transportation and communications.",
+      "source": "https://www.peoplesworld.org/article/from-the-peoples-world-archives-w-e-b-dubois-joins-the-communist-party"
+    },
+    "race": {
+      "text": "Du Bois helped found the NAACP and documented racial discrimination in a petition for international redress.",
+      "source": "https://en.wikipedia.org/wiki/W._E._B._Du_Bois"
+    },
+    "hawk": {
+      "text": "He chaired the Peace Information Center, which circulated the Stockholm Appeal against nuclear weapons.",
+      "source": "https://en.wikipedia.org/wiki/W._E._B._Du_Bois"
+    },
+    "multi": {
+      "text": "Du Bois helped bring the NAACP’s 1947 petition on racial discrimination in the United States before the United Nations.",
+      "source": "https://en.wikipedia.org/wiki/W._E._B._Du_Bois"
+    },
+    "civlib": {
+      "text": "He condemned the disenfranchisement of Black citizens and called for greater freedom of thought.",
+      "source": "https://www.peoplesworld.org/article/from-the-peoples-world-archives-w-e-b-dubois-joins-the-communist-party"
+    },
+    "popul": {
+      "text": "In Black Reconstruction he argued that racial divisions prevented poor white and Black workers from uniting against the planter elite.",
+      "source": "https://en.wikipedia.org/wiki/Black_Reconstruction_in_America"
+    },
+    "radical": {
+      "text": "By the time he sought Communist Party membership, Du Bois had concluded that capitalism could not reform itself.",
+      "source": "https://www.peoplesworld.org/article/from-the-peoples-world-archives-w-e-b-dubois-joins-the-communist-party"
+    },
+    "demo": {
+      "text": "He fought for Black political rights in the United States while later praising Stalin’s leadership in the Soviet Union.",
+      "source": "https://en.wikipedia.org/wiki/W._E._B._Du_Bois"
+    },
+    "corp": {
+      "text": "Du Bois accused both major parties of serving monopoly interests and called for ending the exploitation of labor.",
+      "source": "https://www.peoplesworld.org/article/from-the-peoples-world-archives-w-e-b-dubois-joins-the-communist-party"
+    },
+    "expert": {
+      "text": "In The Philadelphia Negro he used household research and statistical evidence to study the conditions facing Black residents.",
+      "source": "https://en.wikipedia.org/wiki/The_Philadelphia_Negro"
+    }
   }
 }
