@@ -438,7 +438,7 @@ b { font-weight: var(--weight-semibold); }
 .gentry-facts dd { margin: 0; }
 .gentry-readmore a { color: var(--ink); text-underline-offset: var(--space-0-5); }
 .gentry-readmore .ds-icon { margin-left: var(--space-1); vertical-align: -0.1em; }
-.gentry-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+.gentry-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-5); }
 .gentry-side > :first-child.sec-head { margin-top: var(--space-1); }
 .profile-more { margin-top: var(--space-4); }
 ::view-transition-group(*) { animation-duration: 260ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }

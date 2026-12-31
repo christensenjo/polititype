@@ -34,7 +34,10 @@ struct HomeProps {
 /// Every page renders the whole app; the browser receives the full dataset, runs the projections itself and
 /// shows the page its URL names.
 pub async fn show(request: Request) -> Response {
-    if let Some(to) = legacy_tab(&request).or_else(|| legacy_term(&request)) {
+    if let Some(to) = legacy_tab(&request)
+        .or_else(|| legacy_term(&request))
+        .or_else(|| hidden_selection(&request))
+    {
         return Redirect::to(to).into_response();
     }
     render()
@@ -59,6 +62,22 @@ fn render() -> Response {
         },
     )
     .into_response()
+}
+
+/// An old map link to a person who is not on the map opens their glossary page instead.
+fn hidden_selection(request: &Request) -> Option<String> {
+    if request.uri().path().trim_end_matches('/') != "/map" {
+        return None;
+    }
+    let id = request
+        .uri()
+        .query()?
+        .split('&')
+        .find_map(|p| p.strip_prefix("select="))?;
+    if !dataset().entity(id)?.hidden_from_map() {
+        return None;
+    }
+    Some(format!("/glossary/{}", glossary().slug_of(id)?))
 }
 
 /// Glossary links used to be `/glossary?term={id}`. Such a link now opens the entry's own page.

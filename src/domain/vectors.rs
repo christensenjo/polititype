@@ -84,6 +84,15 @@ pub fn parse_entity(raw: RawEntity, dims: usize) -> Result<Entity, ParseError> {
     Ok(Entity { raw, vals, w, coverage })
 }
 
+impl Entity {
+    /// A person needs scores on at least half of the axes for their map position to be reliable.
+    /// Other layers are never hidden by this rule: some terms are intentionally about a few axes.
+    pub fn hidden_from_map(&self) -> bool {
+        let scored = self.vals.iter().filter(|v| v.is_some()).count();
+        self.raw.layer.is_person() && scored * 2 < self.vals.len()
+    }
+}
+
 /// Masked, weighted RMS distance in [0, 2].
 ///
 /// - both specified: weight = mean of the two weights (defining tenets count [`CORE_WEIGHT`]×)

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { useDataset } from '../data';
+import { lowConfidenceNote, useDataset } from '../data';
 import { FAMILY_COLOR } from '../lib/colors';
 import { confidence, CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match } from '../lib/explore';
 import { KEY_PATTERN } from '../lib/providerKey';
@@ -566,6 +566,7 @@ function AxisItem({ session: s, axis }: { session: ExploreSession; axis: string 
 }
 
 function MatchList({ title, items, onShow }: { title: string; items: Match[]; onShow: (id: string) => void }) {
+  const { byId } = useDataset();
   if (!items.length) return null;
   return (
     <>
@@ -573,7 +574,7 @@ function MatchList({ title, items, onShow }: { title: string; items: Match[]; on
       <ul className="rank explore-matches">
         {items.map((m) => (
           <li key={m.id}>
-            <Button variant="row" className="rank-row" onClick={() => onShow(m.id)} title="Show on the map">
+            <Button variant="row" className="rank-row" onClick={() => onShow(m.id)} title={byId.get(m.id)?.hiddenFromMap ? 'Show in the Glossary' : 'Show on the map'}>
               <span className="rk-label"><Dot color={FAMILY_COLOR[m.family]} />{m.label}</span>
               <span className="rk-bar"><span style={{ width: `${m.affinity * 100}%`, background: FAMILY_COLOR[m.family] }} /></span>
               <Num className="rk-val">{Math.round(m.affinity * 100)}%</Num>
@@ -581,6 +582,7 @@ function MatchList({ title, items, onShow }: { title: string; items: Match[]; on
                 ? <Badge tone={m.core_match.hit === m.core_match.total ? 'ok' : 'default'}><Num>{m.core_match.hit}/{m.core_match.total}</Num> core</Badge>
                 : <span />}
             </Button>
+            {byId.get(m.id)?.hiddenFromMap && <Meta>{lowConfidenceNote(byId.get(m.id)!)}</Meta>}
             {(m.agreements.length > 0 || m.differences.length > 0) && (
               <Meta className="explore-notes">
                 {m.agreements.length > 0 && <>Agree on {m.agreements.map((a) => a.label).join(', ')}. </>}
