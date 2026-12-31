@@ -1,1 +1,1000 @@
-{}
+{
+  "m4a": {
+    "redist": {
+      "text": "Funds care through broad public taxes instead of premiums and deductibles, so higher earners pay more and lower earners pay less than they do now. It redistributes, though it is framed as a health program rather than a tax plan."
+    },
+    "reg": {
+      "text": "Sets provider payment rates and covered benefits nationally, a large step up in government rules over the health sector."
+    },
+    "owner": {
+      "text": "Replaces private insurance with one public insurer for nearly all coverage, moving health financing from private companies into public hands. This is a defining feature of the plan.",
+      "source": "https://en.wikipedia.org/wiki/Medicare_for_All_Act"
+    },
+    "welfare": {
+      "text": "Guarantees comprehensive coverage to every resident with no premiums or cost-sharing, the most expansive health safety net proposed in the US. Universality is the plan's core promise."
+    },
+    "labor": {
+      "text": "Backed by many unions and nurses' groups because it takes health benefits off the bargaining table, though some unions with strong negotiated plans are wary."
+    },
+    "central": {
+      "text": "Moves health coverage into one federal program, replacing employer plans and much of the state role in Medicaid."
+    },
+    "radical": {
+      "text": "Would eliminate an entire private insurance industry and restructure about a sixth of the economy in a few years, a sweeping rather than incremental change."
+    },
+    "corp": {
+      "text": "Casts private insurers as a cost to cut out of the system entirely, putting it in direct conflict with the insurance industry."
+    }
+  },
+  "publicoption": {
+    "redist": {
+      "text": "Subsidized public coverage would lower costs for lower- and middle-income buyers, a modest redistributive effect."
+    },
+    "reg": {
+      "text": "Uses a government plan to discipline private insurers' prices rather than mandating them outright, a moderate rise in market oversight."
+    },
+    "owner": {
+      "text": "Adds a government-run insurer alongside private ones, a partial step toward public ownership that leaves private insurance in place."
+    },
+    "welfare": {
+      "text": "Expands the safety net by giving anyone a public coverage option, but keeps it as a choice rather than a universal guarantee. That expansion is the policy's purpose.",
+      "source": "https://en.wikipedia.org/wiki/Public_health_insurance_option"
+    },
+    "central": {
+      "text": "Would be run by the federal government, adding a national program to the existing mix of state and private coverage."
+    },
+    "radical": {
+      "text": "Pitched as the incremental alternative to single-payer: build on the ACA instead of replacing the system."
+    },
+    "corp": {
+      "text": "Aims to curb insurers' pricing power through competition, which the insurance industry has fought, though it stops short of removing insurers."
+    },
+    "expert": {
+      "text": "Its case rests on health economists' arguments about competition and administrative costs, a technocratic fix to a market problem."
+    }
+  },
+  "aca": {
+    "redist": {
+      "text": "Income-based premium subsidies and Medicaid expansion, paid for partly by taxes on high earners, shift resources toward lower-income households."
+    },
+    "reg": {
+      "text": "Requires insurers to cover pre-existing conditions, essential benefits and limits on pricing by age, a large expansion of insurance-market rules."
+    },
+    "owner": {
+      "text": "Keeps private insurers at the center and routes subsidies through them; the public share grows only through Medicaid. It neither nationalizes nor privatizes health care."
+    },
+    "welfare": {
+      "text": "Expanded coverage to about 20 million people through subsidies and Medicaid, a major safety-net expansion that stops short of universal care. This is its central achievement.",
+      "source": "https://en.wikipedia.org/wiki/Affordable_Care_Act"
+    },
+    "central": {
+      "text": "Created national insurance rules and marketplaces, though states run Medicaid and could opt out of the expansion after the 2012 Supreme Court ruling."
+    },
+    "radical": {
+      "text": "Built on the existing employer and private system rather than replacing it, a deliberately incremental reform."
+    },
+    "expert": {
+      "text": "Designed around health-policy experts' models such as exchanges, mandates and subsidies, and relies on agencies to set many of the details."
+    }
+  },
+  "drugneg": {
+    "reg": {
+      "text": "Lets the federal government set negotiated maximum prices for some of Medicare's costliest drugs, ending a ban on Medicare price negotiation. Direct price-setting is the policy's defining feature.",
+      "source": "https://en.wikipedia.org/wiki/Inflation_Reduction_Act"
+    },
+    "welfare": {
+      "text": "Lowers costs for Medicare and its enrollees, strengthening an existing entitlement rather than creating a new one."
+    },
+    "central": {
+      "text": "Gives a federal agency, Medicare, the power to negotiate prices for a national program."
+    },
+    "popul": {
+      "text": "Sold as standing up to drug companies on behalf of patients, a theme popular across party lines."
+    },
+    "corp": {
+      "text": "Targets the pharmaceutical industry's pricing power directly, and drugmakers sued to block it."
+    }
+  },
+  "minwage": {
+    "redist": {
+      "text": "Raises pay for low-wage workers, partly at the expense of employers and consumers, without using the tax system."
+    },
+    "reg": {
+      "text": "Sets a legal floor on wages, roughly doubling the current $7.25 federal minimum, one of the most direct forms of labor-market regulation. That mandate is the core of the policy.",
+      "source": "https://en.wikipedia.org/wiki/Fight_for_$15"
+    },
+    "welfare": {
+      "text": "Aims to lift full-time workers above poverty so fewer need public aid, supporting the safety net through wages rather than transfers."
+    },
+    "labor": {
+      "text": "Born from the union-backed Fight for $15 campaign and aimed at raising worker bargaining power at the bottom of the market."
+    },
+    "central": {
+      "text": "Imposes one federal floor nationwide, overriding lower state minimums in places with lower costs of living."
+    },
+    "popul": {
+      "text": "Framed as working people against low-wage corporations, and it has passed by ballot initiative even in conservative states."
+    },
+    "corp": {
+      "text": "Puts the cost on employers, especially large low-wage chains, which have lobbied against it."
+    }
+  },
+  "wealthtax": {
+    "redist": {
+      "text": "Taxes accumulated fortunes each year, not just income, to raise revenue from the very richest households and reduce wealth concentration. Redistribution is the explicit goal.",
+      "source": "https://en.wikipedia.org/wiki/Wealth_tax"
+    },
+    "reg": {
+      "text": "Requires new federal valuation and reporting of large assets, expanding the government's oversight of private wealth."
+    },
+    "welfare": {
+      "text": "Revenue is earmarked in most proposals for child care, education and other social programs."
+    },
+    "central": {
+      "text": "Would be a new federal tax administered by the IRS; critics also question whether it is constitutional."
+    },
+    "popul": {
+      "text": "Built around the idea that billionaires have rigged the system, framed as ordinary people against an economic elite."
+    },
+    "radical": {
+      "text": "No federal wealth tax has ever existed in the US, and several European countries have repealed theirs, so it is a significant break from current policy."
+    },
+    "corp": {
+      "text": "Aimed at the owners of large companies and their stock holdings, reflecting hostility to concentrated corporate wealth."
+    }
+  },
+  "ssexpand": {
+    "redist": {
+      "text": "Lifts the cap on payroll taxes so high earners pay on all wages, shifting more of the program's cost to the top."
+    },
+    "welfare": {
+      "text": "Raises benefits for current and future retirees instead of trimming them, the opposite of entitlement reform. Expanding the program is the point.",
+      "source": "https://en.wikipedia.org/wiki/Social_Security_(United_States)"
+    },
+    "popul": {
+      "text": "Pitched as protecting ordinary retirees against Washington's pressure to cut benefits."
+    }
+  },
+  "ctc": {
+    "redist": {
+      "text": "Pays the full credit even to families with little or no income, which sent most of its benefit to lower- and middle-income households."
+    },
+    "welfare": {
+      "text": "Turned a tax break into a monthly, near-universal child allowance, which cut child poverty sharply in 2021 before it lapsed. That expansion of family support defines the policy.",
+      "source": "https://en.wikipedia.org/wiki/Child_tax_credit_(United_States)"
+    },
+    "central": {
+      "text": "Delivered by the IRS as a uniform federal benefit rather than through state programs."
+    },
+    "trad": {
+      "text": "Some social conservatives back it as pro-family and pro-natal support for parents, which gives it a mildly traditionalist appeal.",
+      "inferred": true
+    }
+  },
+  "studentdebt": {
+    "redist": {
+      "text": "Moves debt from borrowers to taxpayers; critics note that much of the benefit goes to college graduates, who tend to out-earn non-graduates."
+    },
+    "welfare": {
+      "text": "Treats education debt as a burden the government should lift, an expansive new form of relief. That relief is the whole policy.",
+      "source": "https://en.wikipedia.org/wiki/Biden_v._Nebraska"
+    },
+    "central": {
+      "text": "Pursued through federal executive action under the Education Department, which the Supreme Court ruled exceeded its authority."
+    },
+    "popul": {
+      "text": "Framed as relief for a generation saddled by a broken system, with resentment aimed at lenders and rising tuition."
+    },
+    "radical": {
+      "text": "Mass cancellation of hundreds of billions in loans would be a large one-time break with how federal lending works."
+    },
+    "corp": {
+      "text": "Supporters cast loan servicers and for-profit colleges as villains of the debt crisis.",
+      "inferred": true
+    }
+  },
+  "ubi": {
+    "redist": {
+      "text": "Pays everyone the same cash amount, funded by taxes, which on net transfers income from higher to lower earners."
+    },
+    "reg": {
+      "text": "Some backers, especially libertarians, see it as a replacement for paternalistic programs and rules, letting people spend as they choose.",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Makes a cash floor universal and unconditional, with no work requirements or means test, the broadest possible safety net. Universality is its core idea.",
+      "source": "https://en.wikipedia.org/wiki/Universal_basic_income"
+    },
+    "labor": {
+      "text": "Treats income security as an individual payment rather than something won through unions and bargaining, which some labor advocates see as weakening collective power.",
+      "inferred": true
+    },
+    "central": {
+      "text": "Would be a federal program sending payments to every adult nationwide."
+    },
+    "popul": {
+      "text": "Andrew Yang pitched it as protecting ordinary people from automation and a tech elite that captures the gains."
+    },
+    "radical": {
+      "text": "Paying everyone unconditionally would restructure the safety net, a large departure from targeted programs."
+    }
+  },
+  "proact": {
+    "reg": {
+      "text": "Adds penalties for employers who interfere with organizing and limits practices such as mandatory anti-union meetings, more rules on how companies manage labor relations."
+    },
+    "labor": {
+      "text": "Makes it easier to unionize and override state right-to-work laws, the biggest proposed expansion of union power in decades. Strengthening unions is its whole purpose.",
+      "source": "https://en.wikipedia.org/wiki/PRO_Act"
+    },
+    "central": {
+      "text": "Would override state right-to-work laws with one national standard."
+    },
+    "corp": {
+      "text": "Strongly opposed by business groups because it shifts bargaining power from employers to workers."
+    }
+  },
+  "obbba": {
+    "redist": {
+      "text": "Made the 2017 tax cuts permanent, with the largest gains going to high earners, while cutting Medicaid and SNAP for low-income households. Budget analysts found it reduces resources for the bottom and raises them for the top, the core of its placement.",
+      "source": "https://en.wikipedia.org/wiki/One_Big_Beautiful_Bill_Act"
+    },
+    "reg": {
+      "text": "Repealed or phased out clean-energy incentives and trimmed several regulatory programs, a modest shift toward lighter government involvement in markets."
+    },
+    "welfare": {
+      "text": "Added Medicaid work requirements and SNAP cuts projected to leave millions more people uninsured, a large rollback of entitlements."
+    },
+    "immig": {
+      "text": "Provided tens of billions for border enforcement, detention and deportations, funding the administration's immigration crackdown."
+    },
+    "police": {
+      "text": "Expanded funding for ICE and border enforcement personnel, part of a broader law-and-order spending emphasis.",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Ended or accelerated the expiration of most clean-energy tax credits from the 2022 climate law, a sharp reversal on decarbonization."
+    }
+  },
+  "doge": {
+    "redist": {
+      "text": "Cut aid programs and agencies that served lower-income people and foreign aid recipients, part of a broader effort to shrink government spending.",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Shut down or gutted regulators such as the Consumer Financial Protection Bureau, a sharp move toward deregulation."
+    },
+    "owner": {
+      "text": "Pushed to privatize or eliminate public functions and favored outsourcing government work to private firms."
+    },
+    "welfare": {
+      "text": "Targeted agencies and contracts tied to social programs and foreign aid, aiming to shrink the federal role in social provision."
+    },
+    "labor": {
+      "text": "Fired tens of thousands of federal workers and stripped collective-bargaining rights from many, a direct hit to public-sector unions."
+    },
+    "central": {
+      "text": "Its goal was to dismantle much of the federal bureaucracy, though it did so by concentrating power in the executive branch."
+    },
+    "popul": {
+      "text": "Framed as an outsider war on a wasteful, unaccountable Washington bureaucracy, led by a billionaire outside government."
+    },
+    "radical": {
+      "text": "Closed whole agencies like USAID within weeks rather than reforming them, a tear-it-down approach."
+    },
+    "demo": {
+      "text": "Bypassed Congress on spending and agency structure, drawing many court rulings that it exceeded executive authority and weakened checks and balances."
+    },
+    "expert": {
+      "text": "Treated career civil servants and agency experts as an obstacle to remove, the defining feature of the effort.",
+      "source": "https://en.wikipedia.org/wiki/Department_of_Government_Efficiency"
+    }
+  },
+  "vouchers": {
+    "reg": {
+      "text": "Lets families choose schools outside the public system with fewer state rules on curriculum and testing for the private schools that take public money."
+    },
+    "owner": {
+      "text": "Moves public education money into private and religious schools, shifting schooling from public provision to private markets."
+    },
+    "welfare": {
+      "text": "Diverts funds from public schools, a universal public service, toward individual accounts, which critics say weakens the public system."
+    },
+    "labor": {
+      "text": "Teachers' unions are its strongest opponents, since most private and charter schools are not unionized."
+    },
+    "lgbt": {
+      "text": "Many participating religious schools may set traditional rules on sexuality and gender that public schools cannot, which critics see as public money backing those policies.",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Lets public money pay for religious schooling, which the Supreme Court has said states must allow if they fund private schools."
+    },
+    "central": {
+      "text": "Hands control of education dollars to parents and states instead of federal or district systems, its central principle.",
+      "source": "https://en.wikipedia.org/wiki/School_voucher"
+    },
+    "trad": {
+      "text": "Popular with parents who want schools that reflect their faith and values, part of the broader parents' rights movement."
+    },
+    "expert": {
+      "text": "Advocates often distrust public-school administrators and education bureaucracies and prefer parental choice to professional judgment.",
+      "inferred": true
+    }
+  },
+  "yimby": {
+    "reg": {
+      "text": "Strips back zoning rules, environmental reviews and permits that block housing and energy projects. Removing those rules is the defining aim.",
+      "source": "https://en.wikipedia.org/wiki/YIMBY"
+    },
+    "labor": {
+      "text": "Has clashed with some construction unions over prevailing-wage and labor requirements that supporters say raise costs.",
+      "inferred": true
+    },
+    "central": {
+      "text": "Often uses state or federal law to override local zoning boards, moving land-use power up from cities and towns."
+    },
+    "climate": {
+      "text": "Faster permitting for transmission lines, solar and transit supports the clean-energy build-out, and denser housing can cut driving."
+    },
+    "corp": {
+      "text": "Welcomes private developers and builders as part of the solution rather than treating them as the problem.",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Draws heavily on economists' consensus that housing supply limits drive high prices."
+    }
+  },
+  "nuclear": {
+    "reg": {
+      "text": "The ADVANCE Act speeds up and lowers the cost of licensing new reactors, easing safety-review rules that the industry says block new plants."
+    },
+    "climate": {
+      "text": "Nuclear power produces almost no carbon, so expanding it supports decarbonization, though some environmental groups oppose it."
+    },
+    "corp": {
+      "text": "Relies on private utilities and reactor startups, backed by public support, rather than viewing industry with suspicion."
+    },
+    "expert": {
+      "text": "Its case rests on engineers' and climate scientists' assessments that nuclear is safe and needed for a low-carbon grid. Deferring to that technical view is what defines the policy.",
+      "source": "https://en.wikipedia.org/wiki/ADVANCE_Act"
+    }
+  },
+  "gnd": {
+    "redist": {
+      "text": "Calls for a just transition that directs investment and jobs to low-income and frontline communities."
+    },
+    "reg": {
+      "text": "Envisions sweeping federal standards for buildings, transport and energy to rapidly cut emissions."
+    },
+    "owner": {
+      "text": "Calls for heavy public investment and some public ownership of energy and infrastructure, though it is a resolution rather than detailed legislation."
+    },
+    "welfare": {
+      "text": "Pairs climate action with a federal jobs guarantee, health care and housing, a broad expansion of social programs."
+    },
+    "labor": {
+      "text": "Promises union jobs with high wages and strong labor standards in the clean economy."
+    },
+    "race": {
+      "text": "Explicitly names frontline communities of color as owed remedies for environmental injustice."
+    },
+    "central": {
+      "text": "Relies on a large federal mobilization, often compared to the New Deal or World War II."
+    },
+    "popul": {
+      "text": "Framed as a people's movement against fossil-fuel interests and political inaction."
+    },
+    "climate": {
+      "text": "Aims for net-zero emissions within about ten years through a massive federal effort, the most aggressive climate goal in US politics. Climate action is its defining aim.",
+      "source": "https://en.wikipedia.org/wiki/Green_New_Deal"
+    },
+    "radical": {
+      "text": "Seeks to transform the energy system and economy in a decade, a sweeping rather than incremental plan."
+    },
+    "corp": {
+      "text": "Casts fossil-fuel companies as the main obstacle and favors public investment over private markets."
+    }
+  },
+  "carbontax": {
+    "redist": {
+      "text": "In the fee-and-dividend version, carbon revenue is returned to households as equal checks, which roughly offsets the higher energy prices for most families. It neither taxes the rich nor cuts taxes on net."
+    },
+    "reg": {
+      "text": "Puts a price on emissions rather than regulating specific technologies, a market-based form of government intervention."
+    },
+    "climate": {
+      "text": "Makes polluters pay for each ton of carbon so that emissions fall across the economy, the policy's whole purpose.",
+      "source": "https://en.wikipedia.org/wiki/Carbon_fee_and_dividend"
+    },
+    "radical": {
+      "text": "Works through prices within the existing market economy, an incremental reform rather than a restructuring."
+    },
+    "expert": {
+      "text": "Endorsed by thousands of economists as the most efficient climate policy, the classic technocratic approach."
+    }
+  },
+  "tariffs": {
+    "labor": {
+      "text": "Defended as protecting manufacturing jobs from foreign competition, which appeals to some union voters even though unions did not design it."
+    },
+    "protect": {
+      "text": "Imposes a baseline tariff on nearly all imports plus higher rates by country, the broadest US tariff wall in nearly a century. Protectionism is its whole point.",
+      "source": "https://en.wikipedia.org/wiki/Tariffs_in_the_second_Trump_administration"
+    },
+    "immig": {
+      "text": "Tariff threats have been used as leverage to push Mexico and other countries to curb migration and drug flows.",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Imposed unilaterally, bypassing World Trade Organization rules and existing trade agreements."
+    },
+    "nation": {
+      "text": "Framed as putting American workers and industry first, the core of the America First economic agenda."
+    },
+    "central": {
+      "text": "Imposed by presidential emergency order rather than by Congress, expanding executive power over trade."
+    },
+    "popul": {
+      "text": "Pitched as standing up to global elites and countries that have exploited US trade policy."
+    },
+    "radical": {
+      "text": "Reverses decades of bipartisan free-trade policy abruptly, a major break with the postwar trading order."
+    },
+    "expert": {
+      "text": "Rejects the near-consensus among economists that broad tariffs raise prices and hurt growth."
+    }
+  },
+  "freetrade": {
+    "reg": {
+      "text": "Cuts government barriers to trade and harmonizes rules across countries, favoring market integration."
+    },
+    "labor": {
+      "text": "Unions opposed NAFTA and TPP, arguing they sent manufacturing jobs abroad and weakened workers' bargaining power."
+    },
+    "protect": {
+      "text": "Lowers or eliminates tariffs between member countries, the opposite of protectionism. Free trade is what defines it.",
+      "source": "https://en.wikipedia.org/wiki/North_American_Free_Trade_Agreement"
+    },
+    "multi": {
+      "text": "Built on binding international agreements and dispute-settlement bodies, part of a rules-based global order."
+    },
+    "nation": {
+      "text": "Treats national economies as parts of an integrated global market rather than putting domestic industry first.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Long championed by both parties' establishments and business groups, which later made it a target of populist backlash."
+    },
+    "radical": {
+      "text": "Represented the mainstream bipartisan consensus of the 1990s and 2000s, a status-quo position."
+    },
+    "corp": {
+      "text": "Supported strongly by large exporters and multinational corporations that benefit from global supply chains."
+    },
+    "expert": {
+      "text": "Most economists hold that free trade raises overall prosperity, though they acknowledge it hurts some workers and regions."
+    }
+  },
+  "wall": {
+    "immig": {
+      "text": "Builds a physical barrier along the US-Mexico border to block unauthorized crossings. Stopping immigration at the border is its whole purpose.",
+      "source": "https://en.wikipedia.org/wiki/Trump_wall"
+    },
+    "police": {
+      "text": "Treats border crossing primarily as a security and enforcement problem."
+    },
+    "nation": {
+      "text": "A symbol of national sovereignty and control over who enters the country."
+    },
+    "popul": {
+      "text": "Became a rallying cry against political elites seen as unwilling to secure the border."
+    }
+  },
+  "deport": {
+    "immig": {
+      "text": "Seeks to remove millions of undocumented immigrants through a nationwide enforcement campaign, the most restrictive immigration policy in modern US history. That removal campaign defines it.",
+      "source": "https://en.wikipedia.org/wiki/Deportation_in_the_second_Trump_presidency"
+    },
+    "race": {
+      "text": "Supporters present it as enforcing the law equally, while rejecting critics' arguments that it targets Latino communities.",
+      "inferred": true
+    },
+    "police": {
+      "text": "Depends on a large expansion of ICE, detention facilities and cooperation with local police."
+    },
+    "nation": {
+      "text": "Framed as reclaiming the nation and its laws for citizens."
+    },
+    "civlib": {
+      "text": "Includes expanded detention, faster removals with fewer hearings, and raids that critics say weaken due-process protections."
+    },
+    "central": {
+      "text": "Expands federal enforcement capacity and pressures states and cities to cooperate."
+    },
+    "popul": {
+      "text": "Presented as fulfilling the wishes of ordinary voters over elites who tolerated illegal immigration."
+    },
+    "radical": {
+      "text": "Its scale, potentially millions of removals, would be unprecedented and disruptive to communities and labor markets."
+    },
+    "demo": {
+      "text": "Has drawn court rulings against removals without hearings and the use of wartime powers, raising concerns about checks on executive power."
+    },
+    "ethno": {
+      "text": "Some supporters frame it as protecting the country's cultural or demographic character, beyond the rule of law alone.",
+      "inferred": true
+    }
+  },
+  "abolishice": {
+    "immig": {
+      "text": "Would dismantle the main federal agency that arrests and deports immigrants inside the country, a sharp move away from enforcement. Ending that agency is the whole demand.",
+      "source": "https://en.wikipedia.org/wiki/Abolish_ICE"
+    },
+    "race": {
+      "text": "Advocates argue immigration enforcement falls hardest on Latino and Black immigrant communities."
+    },
+    "police": {
+      "text": "Part of a broader push to shrink enforcement and detention, though most proposals keep some border functions."
+    },
+    "nation": {
+      "text": "Rests on universal humanitarian ideals rather than a nation-first view of borders."
+    },
+    "radical": {
+      "text": "Abolishing an entire federal agency is a far-reaching demand that most Democratic leaders rejected."
+    },
+    "ethno": {
+      "text": "Rejects any notion that the nation belongs to one group, treating immigrants as full members of the community."
+    }
+  },
+  "sanctuary": {
+    "immig": {
+      "text": "Limits local police and jails from holding people for ICE or sharing information, protecting undocumented residents from deportation. That protection defines it.",
+      "source": "https://en.wikipedia.org/wiki/Sanctuary_city"
+    },
+    "police": {
+      "text": "Supporters argue it builds trust between immigrant communities and local police so crimes get reported."
+    },
+    "civlib": {
+      "text": "Refuses to hold people past their release date without a judicial warrant, a due-process argument."
+    },
+    "central": {
+      "text": "Asserts local and state control over policing against federal immigration demands."
+    },
+    "ethno": {
+      "text": "Treats immigrant residents as part of the local community regardless of status."
+    }
+  },
+  "h1b": {
+    "labor": {
+      "text": "Critics, including some unions and tech workers, say the visas let companies replace domestic workers with cheaper labor tied to their employer."
+    },
+    "protect": {
+      "text": "Opening the domestic labor market to foreign skilled workers follows the same logic as opening goods markets to trade.",
+      "inferred": true
+    },
+    "immig": {
+      "text": "More high-skill visas would raise legal immigration, a moderate pro-immigration position limited to skilled workers. Raising that visa cap is the policy.",
+      "source": "https://en.wikipedia.org/wiki/H-1B_visa"
+    },
+    "nation": {
+      "text": "Prioritizes attracting global talent over hiring Americans first, which nationalist critics oppose."
+    },
+    "popul": {
+      "text": "Backed by tech executives and business groups, and attacked by populist conservatives as serving elites."
+    },
+    "corp": {
+      "text": "Large tech companies are its main backers because it widens their hiring pool."
+    },
+    "expert": {
+      "text": "Supporters cite economists' findings that skilled immigrants boost innovation and growth."
+    },
+    "ethno": {
+      "text": "Treats newcomers as able to contribute and belong based on skill, not origin."
+    }
+  },
+  "codifyroe": {
+    "lgbt": {
+      "text": "Supported by the same coalition that backs expansive LGBTQ rights, and both rest on a right to bodily autonomy and privacy.",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Would write a nationwide legal right to abortion into federal law, restoring the protections Roe gave before Dobbs. Protecting access is the whole purpose.",
+      "source": "https://en.wikipedia.org/wiki/Women's_Health_Protection_Act"
+    },
+    "relig": {
+      "text": "Opposes letting religious views on when life begins set abortion law for everyone."
+    },
+    "civlib": {
+      "text": "Framed as protecting a personal medical decision from government interference."
+    },
+    "central": {
+      "text": "Sets one national standard that would override state abortion bans."
+    },
+    "trad": {
+      "text": "Rejects traditional moral views that see abortion as wrong in most cases."
+    }
+  },
+  "abortionban": {
+    "lgbt": {
+      "text": "Backed by the same socially conservative coalition that opposes expanding LGBTQ rights, reflecting a shared view of sex and family.",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Would set a federal limit, such as 15 weeks, that applies even in states that protect abortion. Restricting abortion nationwide is the core aim.",
+      "source": "https://en.wikipedia.org/wiki/Dobbs_v._Jackson_Women's_Health_Organization"
+    },
+    "relig": {
+      "text": "Driven largely by religious conservatives who believe life begins at conception and law should protect it."
+    },
+    "nation": {
+      "text": "Framed by some backers as a moral standard the whole nation should share rather than leave to states.",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Restricts a personal medical decision through state power, with penalties for providers."
+    },
+    "central": {
+      "text": "Would impose one federal rule even after Dobbs returned the issue to the states, a sharp centralizing step."
+    },
+    "trad": {
+      "text": "Rooted in traditional views of family, sexuality and the moral status of the unborn."
+    },
+    "radical": {
+      "text": "A nationwide ban would override the laws of about half the states, a major change from the current state-by-state system."
+    }
+  },
+  "ssm": {
+    "lgbt": {
+      "text": "Gives same-sex couples the same marriage rights as other couples nationwide, a landmark of LGBTQ equality. That equality is the whole policy.",
+      "source": "https://en.wikipedia.org/wiki/Obergefell_v._Hodges"
+    },
+    "relig": {
+      "text": "Separates civil marriage from religious definitions, though the 2022 law protects religious groups from having to perform such weddings."
+    },
+    "civlib": {
+      "text": "Treats marriage as an individual right the state cannot deny based on sex."
+    },
+    "trad": {
+      "text": "Changes the traditional definition of marriage as between a man and a woman."
+    }
+  },
+  "gacban": {
+    "lgbt": {
+      "text": "Prohibits puberty blockers, hormones and surgery for transgender minors, a major restriction on transgender rights. That ban defines the policy.",
+      "source": "https://en.wikipedia.org/wiki/United_States_v._Skrmetti"
+    },
+    "relig": {
+      "text": "Strongly backed by religious conservatives who hold that sex is fixed at birth."
+    },
+    "civlib": {
+      "text": "Overrides parents' and doctors' medical decisions with state law."
+    },
+    "trad": {
+      "text": "Rooted in traditional views that sex is binary and should define gender."
+    },
+    "expert": {
+      "text": "Rejects guidance from major US medical associations that support such care in some cases, though some European health systems have also restricted it."
+    }
+  },
+  "affaction": {
+    "lgbt": {
+      "text": "Backed by the same progressive coalition that supports LGBTQ rights, and some employer diversity programs include sexual orientation and gender identity.",
+      "inferred": true
+    },
+    "race": {
+      "text": "Considers race in admissions and hiring to remedy past and ongoing discrimination, the core of race-conscious policy. That approach defines it.",
+      "source": "https://en.wikipedia.org/wiki/Students_for_Fair_Admissions_v._Harvard"
+    },
+    "central": {
+      "text": "Long enforced through federal civil-rights law and agency rules applied to schools and contractors."
+    },
+    "trad": {
+      "text": "Challenges traditional norms of merit and selection that supporters see as entrenching inequality."
+    },
+    "expert": {
+      "text": "Has been defended by universities and many scholars who argue diversity benefits education."
+    }
+  },
+  "enddei": {
+    "lgbt": {
+      "text": "Also eliminates many programs focused on LGBTQ inclusion, such as pronoun and gender-identity training."
+    },
+    "race": {
+      "text": "Removes diversity, equity and inclusion offices and race-conscious programs, rejecting the systemic-racism framing behind them. That rejection defines the policy.",
+      "source": "https://en.wikipedia.org/wiki/Ending_Illegal_Discrimination_and_Restoring_Merit-Based_Opportunity"
+    },
+    "nation": {
+      "text": "Framed as restoring a shared national identity and merit over group identity.",
+      "inferred": true
+    },
+    "central": {
+      "text": "Uses federal executive orders and funding threats to force changes at agencies, contractors and universities."
+    },
+    "popul": {
+      "text": "Presented as fighting an elite, ideological bureaucracy in universities and corporations."
+    },
+    "trad": {
+      "text": "Appeals to traditional ideas of individual merit and equal treatment."
+    },
+    "speech": {
+      "text": "Supporters argue DEI programs police speech and that ending them frees open debate."
+    },
+    "expert": {
+      "text": "Distrusts university and HR professionals who designed and promoted these programs."
+    }
+  },
+  "tencomm": {
+    "lgbt": {
+      "text": "Part of a broader religious-conservative push in schools that also opposes LGBTQ-inclusive curricula.",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Requires public school classrooms to display a religious text, putting faith directly into public institutions. That display requirement is the policy.",
+      "source": "https://en.wikipedia.org/wiki/Roake_v._Brumley"
+    },
+    "nation": {
+      "text": "Backers describe the Ten Commandments as part of the nation's moral and legal heritage."
+    },
+    "civlib": {
+      "text": "Critics say it pressures students of other faiths or none, and courts have blocked it as government endorsement of religion."
+    },
+    "central": {
+      "text": "Passed by individual states, which assert their right to set school policy over federal court precedent."
+    },
+    "trad": {
+      "text": "Seeks to restore religious morality in schools, a traditionalist goal."
+    }
+  },
+  "marijuana": {
+    "race": {
+      "text": "Supporters stress that drug arrests have fallen most heavily on Black Americans despite similar use rates."
+    },
+    "relig": {
+      "text": "Rejects morally based prohibition rooted partly in religious views of vice."
+    },
+    "police": {
+      "text": "Ends arrests and prosecutions for possession, shrinking a large share of drug enforcement."
+    },
+    "civlib": {
+      "text": "Treats what adults consume as their own choice, not the state's, the main argument for legalization. That personal-liberty case defines it.",
+      "source": "https://en.wikipedia.org/wiki/Legality_of_cannabis_by_U.S._jurisdiction"
+    },
+    "central": {
+      "text": "Advanced mostly by states acting on their own while federal prohibition remains."
+    },
+    "trad": {
+      "text": "Reverses a long-standing moral and cultural prohibition, normalizing a drug once treated as a vice. Breaking that norm is central to the policy."
+    }
+  },
+  "awban": {
+    "reg": {
+      "text": "Restricts the manufacture and sale of certain firearm types and magazines, regulating the gun market."
+    },
+    "guns": {
+      "text": "Bans semi-automatic rifles like the AR-15, a major restriction on gun ownership. That restriction defines the policy.",
+      "source": "https://en.wikipedia.org/wiki/Federal_Assault_Weapons_Ban"
+    },
+    "civlib": {
+      "text": "Gun-rights advocates see it as infringing an individual right, though supporters frame it as public safety."
+    },
+    "central": {
+      "text": "A federal ban would apply nationwide, overriding states with looser gun laws."
+    },
+    "expert": {
+      "text": "Supporters cite public-health researchers, though studies of the 1994 ban's effect on overall gun deaths are mixed."
+    }
+  },
+  "concarry": {
+    "guns": {
+      "text": "Lets adults carry a handgun without a permit or training, one of the most expansive gun-rights policies. That freedom to carry defines it.",
+      "source": "https://en.wikipedia.org/wiki/Constitutional_carry"
+    },
+    "civlib": {
+      "text": "Framed as removing government permission from a constitutional right."
+    },
+    "central": {
+      "text": "Adopted state by state, reflecting a localist approach to gun laws."
+    },
+    "trad": {
+      "text": "Popular in rural and traditional communities where gun ownership is part of the culture.",
+      "inferred": true
+    }
+  },
+  "defund": {
+    "owner": {
+      "text": "Would move money from police to publicly run services such as mental-health response teams, expanding public provision.",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Shifts police budgets toward housing, mental health and social services as a way to prevent crime."
+    },
+    "race": {
+      "text": "Grew out of the 2020 protests over police killings of Black Americans and argues policing is shaped by systemic racism."
+    },
+    "police": {
+      "text": "Cuts police budgets and, for abolitionists, aims to eliminate police altogether, the sharpest anti-policing position. Shrinking police is its core demand.",
+      "source": "https://en.wikipedia.org/wiki/Defund_the_police"
+    },
+    "nation": {
+      "text": "Draws on a critical view of national institutions rather than a nation-first identity.",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Seeks to limit state power to stop, search and use force against people."
+    },
+    "popul": {
+      "text": "Framed as communities against an unaccountable police establishment."
+    },
+    "trad": {
+      "text": "Challenges traditional views of policing as the basis of order and safety."
+    },
+    "radical": {
+      "text": "Calls for transforming or abolishing a core public institution, a far-reaching rather than incremental demand."
+    },
+    "expert": {
+      "text": "Skeptical of criminal-justice institutions and police leaders who defend existing practices.",
+      "inferred": true
+    }
+  },
+  "surveil": {
+    "police": {
+      "text": "Gives the FBI tools to search collected data on Americans, extending its use into domestic law enforcement."
+    },
+    "hawk": {
+      "text": "Built for counterterrorism and foreign intelligence, part of the national-security apparatus."
+    },
+    "nation": {
+      "text": "Justified by protecting the homeland against foreign threats.",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Allows large-scale collection of communications without individual warrants, including Americans' messages swept up with foreign targets. That trade of privacy for security defines the policy.",
+      "source": "https://en.wikipedia.org/wiki/FISA_Section_702"
+    },
+    "central": {
+      "text": "Concentrates large surveillance powers in federal agencies."
+    },
+    "demo": {
+      "text": "Operates largely in secret with limited court oversight, which critics say weakens checks and balances."
+    }
+  },
+  "ukraineaid": {
+    "hawk": {
+      "text": "Provides weapons and money to help Ukraine fight Russia's invasion, an active use of US power abroad short of sending troops. That military support defines the policy.",
+      "source": "https://en.wikipedia.org/wiki/United_States_military_aid_to_Ukraine_during_the_Russo-Ukrainian_War"
+    },
+    "multi": {
+      "text": "Coordinated with NATO and the European Union as part of a collective response."
+    },
+    "nation": {
+      "text": "Frames US interests as tied to defending other nations and the international order."
+    },
+    "popul": {
+      "text": "Backed by both parties' foreign-policy leaders and opposed by populists on the right and parts of the left."
+    },
+    "demo": {
+      "text": "Defended as supporting a democracy against an authoritarian invader."
+    },
+    "expert": {
+      "text": "Supported by most national-security experts and former officials."
+    }
+  },
+  "iraq": {
+    "hawk": {
+      "text": "A preemptive invasion to remove a regime the US said had weapons of mass destruction, the clearest case of hawkish interventionism. Using force abroad defines it.",
+      "source": "https://en.wikipedia.org/wiki/Iraq_War"
+    },
+    "multi": {
+      "text": "Fought with a coalition of allies but without UN Security Council authorization, mixing alliance work with unilateral action."
+    },
+    "nation": {
+      "text": "Sold after 9/11 as defending the nation, with patriotic appeals to support the troops."
+    },
+    "civlib": {
+      "text": "Came alongside expanded wartime security powers at home and abuses such as torture at Abu Ghraib."
+    },
+    "central": {
+      "text": "Expanded federal and presidential war powers under a broad congressional authorization."
+    },
+    "popul": {
+      "text": "Backed by the leadership of both parties, the press and foreign-policy experts, and its failure later fed anti-establishment anger."
+    },
+    "demo": {
+      "text": "Justified partly as spreading democracy to the Middle East."
+    }
+  },
+  "nato": {
+    "hawk": {
+      "text": "Commits the US to defend allies and raise military spending, a willingness to use force for collective defense."
+    },
+    "multi": {
+      "text": "Strengthens the main Western military alliance and its mutual-defense pledge, the core of multilateral security. That commitment defines the policy.",
+      "source": "https://en.wikipedia.org/wiki/NATO"
+    },
+    "nation": {
+      "text": "Ties US security to its allies rather than going it alone."
+    },
+    "popul": {
+      "text": "Supported by foreign-policy elites in both parties and questioned by America First populists."
+    },
+    "demo": {
+      "text": "Presented as defending democracies in Europe against Russian aggression."
+    },
+    "expert": {
+      "text": "Backed by most foreign-policy and military experts."
+    }
+  },
+  "israelaid": {
+    "relig": {
+      "text": "Strongly backed by evangelical Christians who see support for Israel as a religious duty."
+    },
+    "hawk": {
+      "text": "Provides weapons without limits on how they are used, including in the war in Gaza, a hawkish commitment. That unconditional military backing defines it.",
+      "source": "https://en.wikipedia.org/wiki/United_States_military_aid_to_Israel"
+    },
+    "multi": {
+      "text": "A bilateral alliance that often runs against UN resolutions, so it neither embraces nor rejects multilateral institutions on net."
+    },
+    "popul": {
+      "text": "Supported by party leaders and pro-Israel lobbying groups, and criticized by populist and progressive outsiders."
+    }
+  },
+  "citizensunited": {
+    "reg": {
+      "text": "Would let Congress and states limit corporate and outside spending in elections, sharply increasing regulation of political money."
+    },
+    "labor": {
+      "text": "Many unions back it, though the 2010 ruling also freed union political spending.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Framed as taking politics back from billionaires and corporations."
+    },
+    "demo": {
+      "text": "Aims to reduce the outsized influence of big money on elections and strengthen democratic equality."
+    },
+    "corp": {
+      "text": "Targets the political spending power corporations gained in the 2010 ruling, the reform's defining aim.",
+      "source": "https://en.wikipedia.org/wiki/Citizens_United_v._FEC"
+    }
+  },
+  "voterid": {
+    "immig": {
+      "text": "Often promoted alongside concerns about noncitizen voting, though such cases are rare.",
+      "inferred": true
+    },
+    "race": {
+      "text": "Supporters call it a neutral rule for all voters, rejecting critics' arguments that it burdens Black and Latino voters more."
+    },
+    "nation": {
+      "text": "Framed as protecting citizens' control over their elections.",
+      "inferred": true
+    },
+    "central": {
+      "text": "Set by states, which run their own elections."
+    },
+    "popul": {
+      "text": "Appeals to distrust that elections are run fairly and to a sense that officials ignore fraud."
+    },
+    "trad": {
+      "text": "Popular with conservatives who see it as a common-sense safeguard of an orderly civic tradition.",
+      "inferred": true
+    }
+  },
+  "section230": {
+    "reg": {
+      "text": "Would make online platforms legally liable for user posts, a major new form of tech regulation."
+    },
+    "central": {
+      "text": "A federal change that would reshape the rules for internet companies nationwide."
+    },
+    "popul": {
+      "text": "Draws anger from both sides at Big Tech: the left over harmful content, the right over moderation it sees as censorship."
+    },
+    "corp": {
+      "text": "Aimed squarely at large tech platforms, removing a legal shield that let them grow. Hostility to those companies defines the policy.",
+      "source": "https://en.wikipedia.org/wiki/Section_230"
+    }
+  }
+}

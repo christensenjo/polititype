@@ -7,7 +7,7 @@ import { formsOf, GLOSSARY_TERMS, TERM_BY_ID, useVocabNav, vocabLinker, type Glo
 import readMoreJson from '../../../data/read-more.json';
 import { clearNames, morph, vtName } from '../lib/morph';
 import { Badges, Figures, ProfileChart, Ranking } from './Profile';
-import { CreditedVisual } from './EntityVisual';
+import { CreditedVisual, EntityVisual, PhotoCredit } from './EntityVisual';
 import { Badge, Button, Card, Checkbox, Icon, Meta, Num, SearchInput, SectionLabel, Select } from './ui';
 
 /** Verified "Read more" pages by entry id. data/read-more.json says how each was checked. */
@@ -36,6 +36,16 @@ const SECTIONS: { key: Layer | 'vocab'; label: string }[] = [
 const matchesQuery = (q: string, ...texts: (string | undefined)[]) => !q || texts.join(' ').toLowerCase().includes(q.toLowerCase());
 const byFamily = (a: Entity, b: Entity) => FAMILY_ORDER.indexOf(a.family) - FAMILY_ORDER.indexOf(b.family) || a.label.localeCompare(b.label);
 
+/** Layer ids whose Glossary sections the visitor collapsed. */
+const COLLAPSED_KEY = 'polititype:glossary-collapsed';
+function readCollapsed(): string[] {
+  try {
+    if (typeof window === 'undefined') return [];
+    const saved: unknown = JSON.parse(window.localStorage.getItem(COLLAPSED_KEY) ?? '[]');
+    return Array.isArray(saved) ? saved.filter((x): x is string => typeof x === 'string') : [];
+  } catch { return []; }
+}
+
 /** A plain left click, which the app handles in place; any other click opens the link as usual. */
 const plainClick = (ev: MouseEvent) => ev.button === 0 && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey;
 
@@ -48,6 +58,11 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
   const [q, setQ] = useState(memory.q);
   const [fam, setFam] = useState<Family | 'all'>(memory.fam);
   const [kind, setKind] = useState<Kind>(memory.kind);
+  const [collapsed, setCollapsed] = useState<string[]>(readCollapsed);
+  const saveCollapsed = (next: string[]) => {
+    setCollapsed(next);
+    try { window.localStorage.setItem(COLLAPSED_KEY, JSON.stringify(next)); } catch { /* storage blocked: the choice lasts while the list is open */ }
+  };
   Object.assign(memory, { q, fam, kind });
   const nav = useVocabNav();
   const root = useRef<HTMLDivElement>(null);
@@ -83,7 +98,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
   const card = (subject: Entity | GlossaryTerm, children: ReactNode) => (
     <Card as="article" key={subject.id} id={`gloss-${subject.id}`} className="gcard gcard--link">
       <div className="gcard-head">
-        <CreditedVisual subject={subject} />
+        <EntityVisual subject={subject} />
         <div>
           <h3><a className="gcard-open" href={`/glossary/${slugOf.get(subject.id)}`} onClick={(ev) => open(subject.id, ev)}>{subject.label}</a></h3>
           {'role' in subject && subject.role && <div className="role">{subject.role}</div>}
@@ -101,6 +116,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
         <p>{link(e.summary)}</p>
         {e.usage && <p className="usage"><b>Usage:</b> {link(e.usage)}</p>}
         <Meta>Nearest: {near}</Meta>
+        <PhotoCredit id={e.id} />
         <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>
       </>
     ));
@@ -124,13 +140,31 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
         <Select<Kind> className="toolbar-select" label="Kind of entry" value={kind} onChange={setKind} options={KIND_OPTIONS} />
         <Select<Family | 'all'> className="toolbar-select" label="Ideological family" value={fam} onChange={setFam} options={FAMILY_OPTIONS} />
         <Meta as="span"><Num>{entities.length + terms.length}</Num> entries</Meta>
+        {kind === 'all' && sections.length > 0 && (
+          <div className="gloss-toggle-all">
+            <Button variant="link" size="sm" disabled={!sections.some((s) => collapsed.includes(s.key))} onClick={() => saveCollapsed([])}>Expand all</Button>
+            <Button variant="link" size="sm" disabled={sections.every((s) => collapsed.includes(s.key))}
+              onClick={() => saveCollapsed([...new Set([...collapsed, ...sections.map((s) => s.key as string)])])}>Collapse all</Button>
+          </div>
+        )}
       </div>
-      {sections.map((s) => (
-        <section key={s.key} className="gloss-section" aria-label={s.label || undefined}>
-          {s.label && <SectionLabel as="h2" className="gloss-section-head"><span>{s.label}</span><Num className="gloss-section-count">{s.cards.length}</Num></SectionLabel>}
-          <div className="gloss-grid">{s.cards}</div>
-        </section>
-      ))}
+      {sections.map((s) => {
+        const collapsible = kind === 'all';
+        const closed = collapsible && collapsed.includes(s.key);
+        const panel = 'gloss-section-' + s.key;
+        return (
+          <section key={s.key} className={`gloss-section${closed ? ' gloss-section--closed' : ''}`} aria-label={s.label || undefined}>
+            {s.label && <SectionLabel as="h2" className="gloss-section-head">
+              <Button variant="ghost" className="gloss-section-toggle" aria-expanded={!closed} aria-controls={panel}
+                onClick={() => saveCollapsed(closed ? collapsed.filter((key) => key !== s.key) : [...collapsed, s.key])}>
+                <span>{s.label}</span>
+                <span className="gloss-section-end"><Num className="gloss-section-count">{s.cards.length}</Num><Icon name="chevron-down" size="sm" /></span>
+              </Button>
+            </SectionLabel>}
+            <div className="gloss-grid" id={panel} hidden={closed}>{closed ? null : s.cards}</div>
+          </section>
+        );
+      })}
     </div>
   );
 }
