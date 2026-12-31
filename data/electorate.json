@@ -30,7 +30,7 @@
       "family": "center-right",
       "share": 12,
       "extra": "65% favor GOP, 18% Dem. 53% approve of Trump (slipping).",
-      "v": "0 0 0 0 0 | 1 1 -1 0 -1 | 0 1 1 0 -1 | 1 0 0 1 -1 | 0 1 0 0 1 -1 | 0",
+      "v": "0 0 0 0 0 | 1 1 -1 0 -1 | 0 1 1 0 0 | 1 0 0 1 -1 | 0 -1 0 0 1 -1 | 0",
       "summary": "Younger, less engaged Republicans who are more moderate on abortion (43% illegal in most cases) and on the safety net. Most voted Trump in 2024, but he has lost ground with them.",
       "confidence": "medium"
     },
@@ -41,7 +41,7 @@
       "family": "center-right",
       "share": 11,
       "extra": "56% Rep/lean, 37% Dem/lean. Only 36% approve of Trump; voted Trump 54–40 in 2024.",
-      "v": "-1 -1 -1 -1 -1 | 0 0 0 0 0 | 0 1 1 1 1 | 0 0 -1 -1 0 | 0 -1 2 0 0 1 | -1",
+      "v": "0 -1 -1 -1 -1 | 0 0 0 0 0 | 0 1 1 1 1 | 0 0 -1 -1 0 | 0 -1 2 0 -1 1 | -1",
       "summary": "The oldest group. Economically conservative, moderate on race and immigration (27% back mass deportation), and values civility. The pre-Trump GOP’s remaining base.",
       "confidence": "medium"
     },
@@ -52,7 +52,7 @@
       "family": "center",
       "share": 9,
       "extra": "43% favor GOP, 49% Dem. Only 31% say which party wins Congress really matters.",
-      "v": "0 0 0 0 0 | 0 0 0 0 0 | 0 0 0 0 0 | 0 0 0 1 0 | 0 0 0 0 0 -1 | 0",
+      "v": "0 0 0 1 0 | 0 0 0 0 0 | 0 0 0 0 0 | 0 0 0 1 0 | 0 0 0 0 0 -1 | 0",
       "summary": "Politically divided, with exceptionally low interest in politics. Mixed or no views on most issues.",
       "confidence": "medium"
     },
@@ -74,7 +74,7 @@
       "family": "left",
       "share": 12,
       "extra": "52% favor Dem, 10% GOP. 22% like democratic socialists.",
-      "v": "2 1 0 2 1 | 0 -1 1 1 2 | 0 -1 0 -1 0 | 0 0 1 2 1 | 0 1 0 2 0 -2 | -1",
+      "v": "2 1 0 2 1 | 0 -1 1 1 2 | 0 -1 0 -1 0 | 0 0 1 2 1 | 0 1 0 2 0 1 | -1",
       "summary": "Financially stressed, young and diverse, and feels ignored by politics. Deeply skeptical of institutions and the nation’s future. Democratic-leaning but not attached to the party.",
       "confidence": "medium"
     },
@@ -96,7 +96,7 @@
       "family": "far-left",
       "share": 7,
       "extra": "61% favorable to Dem Party (skeptical); 66% like democratic socialists.",
-      "v": "2 2 1 2 2 | 0 -2 2 2 2 | -2 -2 -2 -2 0 | -2 1 1 1 2 | -2 2 2 2 -1 0 | -2",
+      "v": "2 2 1 2 2 | 0 -2 2 2 2 | -2 -2 -2 -2 2 | -2 1 1 1 2 | -2 0 2 2 -1 2 | -2",
       "summary": "The youngest group, very progressive across the board. Critical of the economic system and of US military power, 0% favor deportation, and they back Democrats while doubting the party.",
       "confidence": "medium"
     }
