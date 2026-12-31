@@ -172,7 +172,7 @@
     },
     "police": {
       "text": "The Moral Majority's support for capital punishment illustrates the tougher approach to crime taken by parts of the religious right.",
-      "source": "https://en.wikipedia.org/wiki/Moral_Majority",
+      "source": "https://en.wikipedia.org/wiki/Christian_right",
       "inferred": true
     },
     "hawk": {
@@ -372,6 +372,522 @@
     "ethno": {
       "text": "The nation is defined largely in religious terms: a true American identity is tied to Christianity, which makes non-Christians outsiders in a cultural sense. Some strands also merge this with white or Anglo-Protestant heritage, though many adherents reject explicitly racial definitions.",
       "source": "https://en.wikipedia.org/wiki/Christian_nationalism_in_the_United_States"
+    }
+  },
+  "compcon": {
+    "redist": {
+      "text": "Compassionate conservatives favored broad tax cuts, as in Bush's 2001 and 2003 packages, on the view that growth helps everyone. They paired that with targeted help such as an expanded child tax credit rather than heavy redistribution.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_George_W._Bush",
+      "inferred": true
+    },
+    "reg": {
+      "text": "The approach leaned deregulatory and market-friendly, consistent with the business wing of the GOP. It accepted some new rules where needed, such as the Sarbanes-Oxley accounting reforms after the Enron scandal.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_George_W._Bush",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Private enterprise and an “ownership society” were central themes, with proposals to let workers own retirement accounts and help families buy homes. Bush's 2005 push to partly privatize Social Security reflected this preference.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_George_W._Bush",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Rather than simply shrinking the safety net, Bush expanded parts of it, most notably the Medicare prescription-drug benefit of 2003. At the same time he sought to channel aid through faith-based groups and private accounts, producing a mixed stance.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_George_W._Bush",
+      "inferred": true
+    },
+    "labor": {
+      "text": "In the United States, the movement worked within a Republican Party that generally opposed expanding union power. Its own proposals to help poor families focused on work and community support.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "protect": {
+      "text": "The Bush administration pursued free-trade agreements with Central America, Australia, Chile and others, seeing open markets as a source of growth and development. Its 2002 steel tariffs were a notable but temporary exception.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_George_W._Bush",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Bush called immigration a source of national renewal and backed a 2006–2007 comprehensive reform pairing border security with a guest-worker program and a path to legal status. That softer tone put him at odds with many in his own party, leaving the position balanced.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_George_W._Bush",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "The approach favored traditional marriage, with Bush endorsing a federal marriage amendment in 2004, but it avoided the harsher rhetoric of the religious right. Gay rights were handled cautiously rather than as a central cause.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_George_W._Bush",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Firmly pro-life, the Bush administration signed the Partial-Birth Abortion Ban Act, restricted federal funding for embryonic stem-cell research and reinstated the Mexico City policy. The stated aim was a “culture of life” in which every child is welcomed.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_George_W._Bush",
+      "inferred": true
+    },
+    "race": {
+      "text": "The Bush administration used school accountability rules to draw attention to racial gaps in achievement. No Child Left Behind required schools to report results separately for different groups of students.",
+      "source": "https://en.wikipedia.org/wiki/No_Child_Left_Behind_Act",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Faith was presented as a source of social healing, and the White House Office of Faith-Based and Community Initiatives let religious charities compete for federal grants. The aim was partnership with churches rather than imposing religious law.",
+      "source": "https://en.wikipedia.org/wiki/Compassionate_conservatism"
+    },
+    "guns": {
+      "text": "Bush generally opposed gun control but supported some restrictions. He said he favored renewing the federal assault-weapons ban, though he did little to press Congress before it expired in 2004.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_George_W._Bush",
+      "inferred": true
+    },
+    "police": {
+      "text": "Compassionate conservatives favor active policing. They see public safety as one way to improve conditions in struggling communities.",
+      "source": "https://en.wikipedia.org/wiki/Compassionate_conservatism"
+    },
+    "hawk": {
+      "text": "In the Bush years compassionate conservatism became linked with an assertive foreign policy after 9/11, including the Afghanistan and Iraq wars. It also included major humanitarian initiatives such as PEPFAR against AIDS in Africa.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_George_W._Bush",
+      "inferred": true
+    },
+    "multi": {
+      "text": "The tradition worked within NATO and broad coalitions and expanded foreign aid, even while acting outside the UN Security Council on Iraq. It generally favored American leadership of the existing international order.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_George_W._Bush",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Patriotism was strong but framed in civic and universal terms, with America as a defender of freedom for all peoples. The approach avoided ethnic or exclusionary nationalism, leaving it near the middle.",
+      "source": "https://en.wikipedia.org/wiki/Bush_Doctrine",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Compassionate conservatism spoke of limiting government's reach into family and church life, but the Bush administration also signed the Patriot Act and expanded surveillance after 9/11. The result is a mixed record on state power over individuals.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_George_W._Bush",
+      "inferred": true
+    },
+    "central": {
+      "text": "Despite small-government rhetoric, Bush expanded the federal role in education through No Child Left Behind and in health care through Medicare Part D. That federal activism sat alongside a professed respect for local and state control.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_George_W._Bush",
+      "inferred": true
+    },
+    "popul": {
+      "text": "This was an establishment brand: Bush came from a political dynasty, and the movement worked through party leaders, business groups and think tanks. It spoke of empathy for ordinary people rather than anger at elites.",
+      "source": "https://en.wikipedia.org/wiki/Compassionate_conservatism",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Compassionate conservatives were cautious on climate policy, declining the Kyoto Protocol over economic costs. They nonetheless acknowledged human-caused warming in some statements and supported clean-energy research and higher vehicle-efficiency standards in the 2007 energy bill.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_George_W._Bush",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Compassionate conservatives see traditional families and religious charities as important sources of support. They want public programs to reinforce those relationships.",
+      "source": "https://en.wikipedia.org/wiki/Compassionate_conservatism"
+    },
+    "radical": {
+      "text": "Compassionate conservatism was reformist, aiming to improve schools, charities and social programs through incremental change. It accepted the basic framework of the American system and rejected sweeping upheaval.",
+      "source": "https://en.wikipedia.org/wiki/Compassionate_conservatism",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Bush's foreign policy treated democratic government as a goal that extended beyond the United States. His administration argued that expanding political freedom abroad would also improve security.",
+      "source": "https://en.wikipedia.org/wiki/Bush_Doctrine",
+      "inferred": true
+    },
+    "corp": {
+      "text": "The movement was broadly pro-business, favoring tax cuts, free trade and partnerships with the private sector. Corporate wrongdoing like Enron drew targeted reforms rather than general hostility to big companies.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_George_W._Bush",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Free speech was not a defining theme. Compassionate conservatives supported conventional First Amendment protections, but the Bush-era FCC also stepped up indecency fines, so the stance is balanced.",
+      "source": "https://en.wikipedia.org/wiki/Broadcast_Decency_Enforcement_Act_of_2005",
+      "inferred": true
+    },
+    "expert": {
+      "text": "The approach relied on policy experts, think tanks and data-driven reforms such as No Child Left Behind's testing regime. It generally trusted institutions, though it clashed with some scientists over stem cells and climate.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_George_W._Bush",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "America was framed in civic and creedal terms, open to anyone who embraced its ideals. Bush's outreach to Latino and Muslim Americans after 9/11 reflected an explicitly inclusive view of national membership.",
+      "source": "https://en.wikipedia.org/wiki/George_W._Bush",
+      "inferred": true
+    }
+  },
+  "reaganite": {
+    "redist": {
+      "text": "Cutting taxes is a founding commitment: Reagan lowered the top income-tax rate from 70% to 28% through the 1981 and 1986 tax acts. Supply-side reasoning holds that low rates spur investment and growth, so redistribution is seen as harmful to prosperity.",
+      "source": "https://en.wikipedia.org/wiki/Reaganomics"
+    },
+    "reg": {
+      "text": "“Government is not the solution to our problem; government is the problem” sums up the view. Reaganites pursued deregulation of energy, banking, transport and telecommunications, arguing that markets allocate resources better than bureaucrats.",
+      "source": "https://en.wikipedia.org/wiki/Reaganomics"
+    },
+    "owner": {
+      "text": "Private enterprise is treated as the engine of prosperity and freedom, and the Cold War made opposition to socialism and state ownership a moral cause. Reagan-era conservatives admired Thatcher's privatizations and promoted market reform abroad.",
+      "source": "https://en.wikipedia.org/wiki/Fusionism"
+    },
+    "welfare": {
+      "text": "Reaganites sought to trim means-tested welfare, attacking dependency and fraud with images like the “welfare queen,” and cut programs such as food stamps and housing aid. They largely left Social Security intact, shoring it up in the 1983 reforms, so this is a lean rather than an all-out assault.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ronald_Reagan"
+    },
+    "labor": {
+      "text": "Reagan's firing of 11,000 striking air-traffic controllers in 1981 became a symbol of this tradition's stance on unions. Fusionist conservatives back right-to-work laws and see union power as a drag on competitiveness and a source of inflation.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_Ronald_Reagan"
+    },
+    "protect": {
+      "text": "Free trade is a strong commitment, grounded in classical economics and the belief that open markets strengthen the free world. Reagan launched negotiations that led to NAFTA and the WTO, though he did impose some quotas, such as on Japanese cars.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ronald_Reagan"
+    },
+    "immig": {
+      "text": "Reagan described America as a “shining city” open to newcomers and signed the 1986 amnesty for about 3 million undocumented immigrants alongside employer sanctions. Later fusionists split between business-friendly openness and growing calls for enforcement, leaving the tradition in the middle.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ronald_Reagan"
+    },
+    "lgbt": {
+      "text": "Fusionist conservatives generally upheld traditional marriage and were reluctant to expand gay rights, reflecting the influence of the religious right in the coalition. Libertarian partners pushed for tolerance, and Reagan himself opposed California's 1978 Briggs Initiative barring gay teachers.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ronald_Reagan",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Opposition to abortion became a core commitment of the coalition, with Reagan writing “Abortion and the Conscience of the Nation” in 1983 and introducing the Mexico City policy. Appointing judges who might overturn Roe became a long-term goal.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ronald_Reagan"
+    },
+    "race": {
+      "text": "Reaganites favored colorblind equality of opportunity and opposed racial quotas, busing and expanded affirmative action. They argued that free markets and economic growth, not race-conscious government programs, offered the best path for minority advancement.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ronald_Reagan"
+    },
+    "relig": {
+      "text": "Religion was welcomed in public life as a moral foundation, and Reagan courted evangelicals and backed a school-prayer amendment. Fusionism nonetheless kept a libertarian strand that limited how far faith was written into law.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ronald_Reagan"
+    },
+    "guns": {
+      "text": "Reagan belonged to the NRA and carried a pistol for protection. He also signed limits on carrying loaded guns in public in California and later backed the Brady bill and the 1994 federal assault-weapons ban.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ronald_Reagan",
+      "inferred": true
+    },
+    "police": {
+      "text": "Reagan-era conservatives supported tougher sentencing, expanded prisons and the War on Drugs, including the 1984 and 1986 crime and drug acts. Crime was framed as a matter of individual responsibility rather than social causes.",
+      "source": "https://en.wikipedia.org/wiki/Domestic_policy_of_the_Ronald_Reagan_administration"
+    },
+    "hawk": {
+      "text": "Peace through strength defines the foreign policy: a large military buildup, support for anti-communist insurgents under the Reagan Doctrine, and a willingness to confront the Soviet Union as an “evil empire.” Reaganites believe American power deters aggression and spreads freedom.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ronald_Reagan"
+    },
+    "multi": {
+      "text": "The tradition strongly backed NATO and alliances against Soviet communism but was often skeptical of the UN and left UNESCO in 1984. It favored a U.S.-led order of alliances over universal international institutions.",
+      "source": "https://en.wikipedia.org/wiki/Foreign_policy_of_the_Ronald_Reagan_administration",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Patriotism and American exceptionalism are prominent, with the country seen as a beacon of liberty. That pride is civic and optimistic rather than ethnically exclusive, making it a moderate nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Ronald_Reagan",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Fusionists champion individual liberty against government in economics, guns and property. They also supported drug enforcement, intelligence powers and morals legislation, leaving a mixed record on state power over personal life.",
+      "source": "https://en.wikipedia.org/wiki/Domestic_policy_of_the_Ronald_Reagan_administration",
+      "inferred": true
+    },
+    "central": {
+      "text": "Reagan's “New Federalism” sought to return power and programs to the states and shrink Washington's reach. Conservatives of this school see federal centralization as a threat to liberty and self-government.",
+      "source": "https://en.wikipedia.org/wiki/New_Federalism"
+    },
+    "popul": {
+      "text": "Reagan cast himself as a citizen-politician against Washington bureaucracy, yet the movement ran on a well-funded network of think tanks, donors and party institutions. Its anti-government rhetoric sat alongside comfort with business and party elites.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_Ronald_Reagan",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Fusionist conservatives tend to doubt the case for heavy environmental regulation, favoring energy production and market solutions. Reagan's administration nevertheless signed the Montreal Protocol on ozone, so skepticism is a lean rather than outright denial.",
+      "source": "https://en.wikipedia.org/wiki/Domestic_policy_of_the_Ronald_Reagan_administration",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Traditional values, especially family, faith and patriotism, form one leg of the three-legged stool. Fusionism defends them alongside economic freedom, arguing that virtue flourishes best when government is small.",
+      "source": "https://en.wikipedia.org/wiki/Fusionism",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Though called the “Reagan Revolution,” the program worked through elections and legislation to roll back government incrementally. It aimed to restore what it saw as founding principles rather than to overturn the constitutional order.",
+      "source": "https://en.wikipedia.org/wiki/Presidency_of_Ronald_Reagan",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Reaganites operated within constitutional democracy and celebrated free elections as the core contrast with communist regimes. The Iran-Contra affair and Cold War support for some anti-communist dictatorships complicate the record, keeping this a lean.",
+      "source": "https://en.wikipedia.org/wiki/Foreign_policy_of_the_Ronald_Reagan_administration",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Big business is seen as a partner in prosperity, and the tradition generally favors lower corporate taxes, deregulation and pro-business courts. Hostility to corporations is rare, apart from objections to bailouts and corporate welfare from its more libertarian wing.",
+      "source": "https://en.wikipedia.org/wiki/Reaganomics",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Reagan's administration favored giving broadcasters more control over political coverage. In 1987 the FCC dropped the Fairness Doctrine, which had required coverage of contrasting viewpoints on controversial issues.",
+      "source": "https://en.wikipedia.org/wiki/Fairness_doctrine",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Reaganites trusted economists like Milton Friedman and conservative think tanks while distrusting government planners and academic liberals. That selective view of expertise leaves the tradition in the middle.",
+      "source": "https://en.wikipedia.org/wiki/Reaganomics",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "National identity is defined by shared ideals of liberty and opportunity, open to immigrants who adopt them. Reagan spoke of America as a nation anyone could join, a civic rather than ethnic vision.",
+      "source": "https://en.wikipedia.org/wiki/Ronald_Reagan",
+      "inferred": true
+    }
+  },
+  "neocon": {
+    "redist": {
+      "text": "Neoconservatives generally favor lower taxes and supply-side growth, though some early figures accepted parts of the New Deal. Their domestic focus is less on redistribution than on the unintended consequences of Great Society programs.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism"
+    },
+    "reg": {
+      "text": "The tradition leans market-friendly and is skeptical of ambitious regulation, building on Irving Kristol's critique of social engineering. It is not as deregulatory as libertarian conservatives, accepting a limited, effective state.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism"
+    },
+    "owner": {
+      "text": "Private enterprise is supported as a basis of liberal democracy and prosperity, a view reinforced by former leftists' disillusionment with socialism. Kristol offered “two cheers for capitalism,” endorsing markets while noting their moral limits.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism"
+    },
+    "welfare": {
+      "text": "Neoconservatives criticized Great Society welfare for fostering dependency and family breakdown, as in the work of Daniel Patrick Moynihan and James Q. Wilson. They supported welfare reform but accepted a basic safety net and the core entitlements.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism"
+    },
+    "labor": {
+      "text": "The movement's shift from the anti-communist left toward free-market conservatism helps explain its distance from organized labor. Union policy is secondary to its foreign-policy aims.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Free trade is generally favored as a pillar of the U.S.-led liberal order and a tool for binding allies together. Neoconservatives tend to see protectionism as economically costly and strategically divisive.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Many neoconservatives support relatively generous legal immigration, seeing it as a source of American strength and dynamism. Others stress assimilation and border security, leaving the position mixed.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Respect for tradition can make neoconservatives wary of changes to family law. Their main commitment to promoting democracy abroad gives less guidance on gay rights at home.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Neoconservatives generally align with the Republican pro-life position, but abortion is not a defining concern. Many are more focused on foreign policy and accept incremental restrictions over sweeping bans.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "race": {
+      "text": "The tradition opposes racial quotas and race-conscious preferences, a stance shaped by thinkers like Nathan Glazer and Norman Podhoretz. It favors colorblind equality and individual achievement, while acknowledging historical injustice.",
+      "source": "https://en.wikipedia.org/wiki/Nathan_Glazer",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Neoconservatives often value religion as a source of social cohesion and moral order. They stop short of wanting faith to shape law, keeping a broadly pluralist stance.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Gun rights are generally supported in line with the Republican coalition, but they are not a priority for this largely urban, intellectual movement. The lean is mild.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "police": {
+      "text": "Neoconservatives backed tough policing, as in James Q. Wilson's “broken windows” theory, which influenced New York City in the 1990s. Public order is seen as a precondition for a healthy civil society.",
+      "source": "https://en.wikipedia.org/wiki/Broken_windows_theory",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Assertive use of American power is the movement's defining commitment: confronting the Soviet Union, intervening in the Balkans, and leading the 2003 invasion of Iraq to spread democracy. Neoconservatives argue that American strength and moral clarity make the world safer.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism"
+    },
+    "multi": {
+      "text": "Neoconservatives strongly support NATO and U.S.-led alliances, but they are skeptical of the UN when it constrains American action, as on Iraq. They prefer coalitions of democracies to universal institutions.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism"
+    },
+    "nation": {
+      "text": "American exceptionalism and pride are central, framed as a duty to lead the free world. That nationalism is idealistic and civic, rooted in universal principles rather than ethnic identity.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism"
+    },
+    "civlib": {
+      "text": "In the post-9/11 era neoconservatives defended expanded surveillance, the Patriot Act and aggressive counterterrorism, including enhanced interrogation. They see a strong security state as necessary to protect liberty against external threats.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_George_W._Bush",
+      "inferred": true
+    },
+    "central": {
+      "text": "Federalism is not a defining concern. Neoconservatives accept a capable central government, especially for national security, while generally favoring smaller domestic programs.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Neoconservatism is an elite intellectual tradition centered on journals, think tanks and government service, and it has been sharply critical of populism on both left and right. Many of its figures became prominent critics of Trump's anti-establishment politics.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    },
+    "climate": {
+      "text": "The emphasis on national security offers a reason to care about energy supplies. It gives no clear answer about how far to regulate emissions.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Neoconservatives value traditional institutions such as family, religion and civic virtue, arguing that liberal societies depend on them. Their traditionalism is moderate and focused on social stability more than religious morality.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism"
+    },
+    "radical": {
+      "text": "Domestically neoconservatism is a reformist tradition wary of utopian schemes, which it saw as the error of the 1960s left. Its radicalism, where it exists, appears in foreign policy ambitions rather than at home.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Liberal democracy is the core value: spreading elections, rule of law and pluralism abroad was the justification for much of its foreign policy. Neoconservatives have been among the most vocal defenders of democratic norms against authoritarian movements at home.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism"
+    },
+    "corp": {
+      "text": "Neoconservatives generally view business favorably as a pillar of a free society and a partner in national power, including the defense industry. They rarely express hostility to large corporations.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Support for liberal democracy points toward protecting political debate, while the emphasis on national security can pull in the other direction in wartime.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    },
+    "expert": {
+      "text": "The movement places a high value on policy expertise, think tanks and foreign-policy professionals. It trusts institutions when properly led, though early neoconservatives were skeptical of social scientists who designed failed programs.",
+      "source": "https://en.wikipedia.org/wiki/Project_for_the_New_American_Century",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "America is seen as a creedal nation founded on universal principles, open to anyone who embraces them. Many early neoconservatives were children of Jewish immigrants who saw the country as a land of opportunity for all.",
+      "source": "https://en.wikipedia.org/wiki/Neoconservatism",
+      "inferred": true
+    }
+  },
+  "paleocon": {
+    "redist": {
+      "text": "Paleoconservatives generally oppose high taxes and the redistributive welfare state, which they associate with managerial liberalism. Economic questions matter less to them than culture and sovereignty, so the stance is a lean rather than a crusade.",
+      "source": "https://en.wikipedia.org/wiki/Pat_Buchanan",
+      "inferred": true
+    },
+    "reg": {
+      "text": "The tradition is broadly skeptical of federal regulation as part of an overreaching managerial state. Unlike free-market purists, though, it is willing to restrain trade and capital when they harm communities.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Private property, especially family farms and small businesses, is seen as a basis of independence and rooted community. Paleoconservatives oppose socialism but also distrust large concentrations of corporate wealth.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Paleoconservatives criticize federal welfare as eroding self-reliance and family obligations, preferring local and charitable support. Some, like Pat Buchanan, defended Social Security and Medicare for working Americans, keeping the stance moderate.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Distrust of large national institutions can extend to unions. Support for protecting local industries also gives paleoconservatives common ground with workers concerned about imports.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Economic nationalism is a defining tenet: Pat Buchanan's 1992 and 1996 campaigns attacked NAFTA and the WTO for shipping jobs overseas. Paleoconservatives argue that tariffs protect domestic industry, communities and national self-sufficiency.",
+      "source": "https://en.wikipedia.org/wiki/Pat_Buchanan"
+    },
+    "immig": {
+      "text": "Sharp reductions in immigration are central, with figures like Buchanan and Peter Brimelow calling for a moratorium on new arrivals and strict border enforcement. They argue that mass immigration threatens cultural cohesion, wages and national identity.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism"
+    },
+    "lgbt": {
+      "text": "Paleoconservatives firmly oppose gay rights advances, same-sex marriage and gender ideology, seeing them as attacks on natural law and traditional family. Buchanan's 1992 “culture war” speech made this a signature theme.",
+      "source": "https://en.wikipedia.org/wiki/Pat_Buchanan",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Abortion is opposed as a grave moral wrong, consistent with the tradition's Catholic and Protestant roots. Paleoconservatives back restrictions and often favor returning the issue to states and communities.",
+      "source": "https://en.wikipedia.org/wiki/Pat_Buchanan",
+      "inferred": true
+    },
+    "race": {
+      "text": "The tradition firmly rejects affirmative action, civil-rights-era federal mandates and the systemic-racism frame. Some prominent paleoconservatives, such as Sam Francis, went further into explicitly racial politics, which drew criticism even from other conservatives.",
+      "source": "https://en.wikipedia.org/wiki/Sam_Francis_(writer)",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Religion, particularly traditional Christianity, is regarded as the foundation of Western civilization and public morality. Paleoconservatives want faith to shape culture and law and reject strict secularism.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism"
+    },
+    "guns": {
+      "text": "Gun rights are strongly supported as part of local self-reliance and resistance to centralized power. The tradition sees an armed citizenry as a check on federal tyranny.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "police": {
+      "text": "Paleoconservatives favor strong policing and harsh penalties, framing crime and disorder as symptoms of cultural decline. They backed tough-on-crime measures and opposed what they saw as leniency toward rioters.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Non-interventionism is a defining commitment, rooted in the America First tradition of the 1930s. Paleoconservatives opposed the Gulf War, the Iraq War and nation-building abroad, arguing that empire drains American resources and liberties.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism"
+    },
+    "multi": {
+      "text": "International institutions like the UN and WTO are seen as threats to sovereignty, and many paleoconservatives question NATO after the Cold War. They favor an independent foreign policy free of entangling alliances.",
+      "source": "https://en.wikipedia.org/wiki/Pat_Buchanan",
+      "inferred": true
+    },
+    "nation": {
+      "text": "The nation as a historical community of people, place and culture is central. Paleoconservatives put national interest and identity above universal ideals or global obligations.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism"
+    },
+    "civlib": {
+      "text": "Suspicion of centralized power favors limits on federal interference. The desire to uphold traditional moral rules locally can point toward restrictions on personal conduct.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    },
+    "central": {
+      "text": "Decentralization and states' rights are core values, rooted in Southern agrarian and Jeffersonian traditions. Paleoconservatives see federal centralization as the engine of cultural and political decline.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism"
+    },
+    "popul": {
+      "text": "The movement casts itself against a managerial elite in government, media, corporations and the conservative establishment. Buchanan's “pitchfork” campaigns embodied this anti-establishment populism.",
+      "source": "https://en.wikipedia.org/wiki/Pat_Buchanan",
+      "inferred": true
+    },
+    "climate": {
+      "text": "A preference for local control and national independence makes binding international climate rules a difficult fit. That does not settle views on the science itself.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Preserving inherited traditions, faith, family and regional cultures is the core of paleoconservatism. It sees modern liberalism and mass culture as eroding the roots of Western civilization.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism"
+    },
+    "radical": {
+      "text": "Paleoconservatives seek restoration of an older America rather than revolution. Yet their opposition to the post-1965 immigration and civil-rights order is so deep that they are not defenders of the status quo, leaving them in the middle.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    },
+    "demo": {
+      "text": "The tradition values local self-government and constitutional limits, but some of its writers express doubts about mass democracy and pluralism. Its preference for a culturally homogeneous nation puts it in tension with liberal pluralism.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Paleoconservatives distrust multinational corporations that offshore jobs or push progressive culture, yet they defend private enterprise. That combination leaves them neither pro- nor anti-business on balance.",
+      "source": "https://en.wikipedia.org/wiki/Pat_Buchanan",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Opposition to prevailing cultural norms gives paleoconservatives a reason to defend unpopular speech. Their emphasis on tradition can also leave room for local standards of public conduct.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Deep distrust of the managerial class, academia, mainstream media and foreign-policy experts runs through the tradition. Paleoconservatives see these experts as a self-serving elite detached from ordinary Americans.",
+      "source": "https://en.wikipedia.org/wiki/Sam_Francis_(writer)",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Paleoconservatives tend to define the nation through shared European, Christian and Anglo-Protestant heritage rather than creed alone. Some writers went further into explicitly racial definitions, though others framed it more culturally.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
     }
   }
 }
