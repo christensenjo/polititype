@@ -9,7 +9,7 @@ import { vocabPieces, type GlossaryTerm } from './vocab';
  *  - strip: one bar per axis, up for the + pole and down for the − pole, like a barcode
  */
 export type GlyphStyle = 'petals' | 'bloom' | 'strip';
-export const GLYPH_STYLE: GlyphStyle = 'bloom';
+export const GLYPH_STYLE: GlyphStyle = 'petals';
 
 /** How each style draws a score, for the Method page. */
 export const GLYPH_HOW: Record<GlyphStyle, string> = {
