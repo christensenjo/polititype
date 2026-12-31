@@ -1648,5 +1648,775 @@
       "text": "A middle position on national identity is inferred from Gabbard’s broader record.",
       "inferred": true
     }
+  },
+  "bannon": {
+    "redist": {
+      "text": "Bannon proposed a 44% federal income tax rate on incomes above $5 million to finance middle-class tax cuts.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "reg": {
+      "text": "Bannon wanted Wall Street banks held accountable for their role in the financial crisis but also called for dismantling the federal administrative apparatus.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "owner": {
+      "text": "A leaning toward private enterprise is inferred from Bannon’s broader record.",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "A middle position on public benefits is inferred from Bannon’s broader record.",
+      "inferred": true
+    },
+    "labor": {
+      "text": "A leaning toward stronger unions is inferred from Bannon’s broader record.",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Bannon favored restricting trade with China and Mexico to protect American manufacturing.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "immig": {
+      "text": "Bannon called for reducing legal as well as unauthorized immigration, arguing that immigration threatened national sovereignty.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "lgbt": {
+      "text": "A strong preference for traditional gender norms is inferred from Bannon’s broader record.",
+      "inferred": true
+    },
+    "abort": {
+      "text": "A strong preference for tighter abortion limits is inferred from Bannon’s broader record.",
+      "inferred": true
+    },
+    "race": {
+      "text": "A strong preference for race-neutral policy is inferred from Bannon’s broader record.",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Bannon framed conflicts with Islam in terms of defending a shared Judeo-Christian civilization.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "guns": {
+      "text": "Bannon advocated broader access to firearms and warned Trump that tighter controls would alienate his supporters.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "police": {
+      "text": "A strong preference for tougher law enforcement is inferred from Bannon’s broader record.",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Bannon opposed expanding U.S. military involvement in Afghanistan, Syria and Venezuela.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "multi": {
+      "text": "Bannon criticized allies for relying on American protection and wanted NATO members to spend at least 2% of GDP on defense.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "nation": {
+      "text": "Bannon called himself an economic nationalist and favored protecting domestic production even at the expense of free trade.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "civlib": {
+      "text": "A leaning toward wider security powers is inferred from Bannon’s broader record.",
+      "inferred": true
+    },
+    "central": {
+      "text": "A middle position on federal power is inferred from Bannon’s broader record.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Bannon sought to build an international network of populist movements and blamed European elites for immigration policies he opposed.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "climate": {
+      "text": "Bannon urged Trump to withdraw the United States from the Paris climate agreement.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "trad": {
+      "text": "A strong preference for traditional social norms is inferred from Bannon’s broader record.",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Bannon called for dismantling what he termed the administrative state.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "demo": {
+      "text": "Before the 2020 election, Bannon described a strategy of declaring Trump the winner while mail ballots were still being counted, regardless of the final outcome.",
+      "source": "https://www.motherjones.com/politics/2022/08/full-transcript-of-leaked-steve-bannon-tape-donald-trump-2020-election"
+    },
+    "corp": {
+      "text": "Bannon opposed large bank bailouts and favored higher taxes on corporations.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "speech": {
+      "text": "Bannon opposed expanding laws that penalize participation in boycotts of Israel.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "expert": {
+      "text": "Bannon described the media as his real political opposition and advocated overwhelming it with competing messages.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    },
+    "ethno": {
+      "text": "Bannon portrayed Muslim immigration to Europe as a threat to Western identity while rejecting the label of white nationalist.",
+      "source": "https://en.wikipedia.org/wiki/Steve_Bannon"
+    }
+  },
+  "tucker": {
+    "redist": {
+      "text": "Carlson criticized tax rules that let some investors pay much lower rates than people working for wages.",
+      "source": "https://lexfridman.com/tucker-carlson-transcript/"
+    },
+    "reg": {
+      "text": "Carlson praised Theodore Roosevelt’s intervention in the economy despite earlier objections to rules such as seat belt laws.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "owner": {
+      "text": "Carlson rejected treating market capitalism as unquestionable and argued that economic systems should be judged by their effects on families.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "welfare": {
+      "text": "A middle position on public benefits is inferred from Carlson’s broader record.",
+      "inferred": true
+    },
+    "labor": {
+      "text": "A middle position on union power is inferred from Carlson’s broader record.",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Carlson defended Trump’s threat to impose tariffs on Mexico to press for tighter immigration enforcement.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "immig": {
+      "text": "Carlson opposed mass immigration, claiming that Democrats were using it to change the electorate.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "lgbt": {
+      "text": "Carlson once supported legalizing same-sex marriage but later called for treating hospitals that provide gender-affirming care to minors as criminals.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "abort": {
+      "text": "Carlson described opposition to abortion as the one political position on which he would not compromise.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "race": {
+      "text": "Carlson dismissed the idea that the George Floyd protests were primarily about police brutality, arguing that they sought ideological control.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "relig": {
+      "text": "Carlson cited his Christian faith as one reason for his opposition to war.",
+      "source": "https://lexfridman.com/tucker-carlson-transcript/"
+    },
+    "guns": {
+      "text": "Carlson defended the right to bear arms and opposed a ban on assault weapons.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "police": {
+      "text": "Carlson argued that Trump had let Black Lives Matter protests go too far in 2020.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "hawk": {
+      "text": "Carlson turned against the Iraq War after supporting it initially and questioned the prolonged U.S. presence in Afghanistan.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "multi": {
+      "text": "Discussing aid to Ukraine in 2019, Carlson said he would side with Russia if forced to choose between the two countries.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "nation": {
+      "text": "Carlson said that he judged foreign conflicts by what served the United States, alongside his personal opposition to war.",
+      "source": "https://lexfridman.com/tucker-carlson-transcript/"
+    },
+    "civlib": {
+      "text": "Carlson criticized what he described as NSA surveillance of his private communications.",
+      "source": "https://lexfridman.com/tucker-carlson-transcript/"
+    },
+    "central": {
+      "text": "A leaning toward state autonomy is inferred from Carlson’s broader record.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Carlson accused banks of controlling some Republican politicians and blamed financial interests for the decline of the middle class.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "climate": {
+      "text": "Carlson dismissed a connection between climate change and more frequent or intense hurricanes.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "trad": {
+      "text": "Carlson argued that an economic system that weakens families is incompatible with a healthy society.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "radical": {
+      "text": "A strong preference for sweeping change is inferred from Carlson’s broader record.",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Carlson aired false allegations of fraud after the 2020 election and praised Hungary’s Viktor Orbán.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "corp": {
+      "text": "Carlson criticized private equity firms and accused payday lenders of making loans their customers could not repay.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "speech": {
+      "text": "Carlson accused Attorney General Pam Bondi of using Charlie Kirk’s assassination to justify suppressing speech.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "expert": {
+      "text": "Carlson repeatedly challenged Anthony Fauci and claimed that the military’s vaccine mandate was designed to force people out.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    },
+    "ethno": {
+      "text": "Carlson promoted the unfounded theory that political elites were deliberately replacing the existing electorate through immigration.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Tucker_Carlson"
+    }
+  },
+  "shapiro": {
+    "redist": {
+      "text": "Shapiro favored reducing taxes on the wealthiest Americans.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "reg": {
+      "text": "Shapiro praised the Trump administration’s cuts to federal regulations.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "owner": {
+      "text": "Shapiro backed moving Social Security into private hands.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "welfare": {
+      "text": "Shapiro questioned retirement at 65 and supported privatizing Social Security. He also opposed the Affordable Care Act.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "labor": {
+      "text": "A strong preference for less union influence is inferred from Shapiro’s broader record.",
+      "inferred": true
+    },
+    "protect": {
+      "text": "A leaning toward freer trade is inferred from Shapiro’s broader record.",
+      "inferred": true
+    },
+    "immig": {
+      "text": "A leaning toward immigration controls is inferred from Shapiro’s broader record.",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Shapiro opposed same-sex marriage and the expansion of transgender rights.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "abort": {
+      "text": "Speaking at the March for Life, Shapiro described abortion as an act of violence.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "race": {
+      "text": "Shapiro criticized Black Lives Matter for broadening its focus beyond police brutality.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "relig": {
+      "text": "In The Right Side of History, Shapiro argued that Judeo-Christian values were crucial to Western development and lamented their decline.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "guns": {
+      "text": "Shapiro opposed gun control legislation.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "police": {
+      "text": "Shapiro defended the death penalty, arguing that people can forfeit their right to life by violating the rights of others.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "hawk": {
+      "text": "Shapiro supported the U.S. invasion of Iraq in 2003.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "multi": {
+      "text": "A middle position on alliances is inferred from Shapiro’s broader record.",
+      "inferred": true
+    },
+    "nation": {
+      "text": "A leaning toward national priorities is inferred from Shapiro’s broader record.",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Shapiro supported COVID-19 vaccination for himself but opposed government mandates.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "central": {
+      "text": "Shapiro distinguished local drug enforcement from the federal government’s more limited role in stopping fentanyl at the border.",
+      "source": "https://lexfridman.com/ben-shapiro-transcript/"
+    },
+    "popul": {
+      "text": "Shapiro praised Trump’s deregulation and judicial appointments but criticized his decision to fire FBI director James Comey.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "climate": {
+      "text": "Shapiro accepted that the climate was changing but questioned the extent of human responsibility and backed leaving the Paris Agreement.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "trad": {
+      "text": "Shapiro argued that parents should pass inherited wisdom to their children while leaving room for innovation.",
+      "source": "https://lexfridman.com/ben-shapiro-transcript/"
+    },
+    "radical": {
+      "text": "A middle position on institutional change is inferred from Shapiro’s broader record.",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Shapiro rejected claims that Trump had won in 2020 and condemned the January 6 attack on the Capitol.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "corp": {
+      "text": "A leaning toward business interests is inferred from Shapiro’s broader record.",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Shapiro warned that blaming speakers for violent acts by listeners would undermine free expression.",
+      "source": "https://lexfridman.com/ben-shapiro-transcript/"
+    },
+    "expert": {
+      "text": "Shapiro accepted COVID-19 vaccination while questioning how much global warming was attributable to human activity.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    },
+    "ethno": {
+      "text": "Shapiro called for censuring Representative Steve King over his defense of the terms white supremacy and white nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Ben_Shapiro"
+    }
+  },
+  "kirk": {
+    "redist": {
+      "text": "A strong preference for lower taxes is inferred from Kirk’s broader record.",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Kirk described the purpose of his student organization as promoting free markets and limited government.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "owner": {
+      "text": "Kirk made private markets a central principle of Turning Point USA’s student organizing.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "welfare": {
+      "text": "A leaning toward narrower benefits is inferred from Kirk’s broader record.",
+      "inferred": true
+    },
+    "labor": {
+      "text": "A leaning toward less union influence is inferred from Kirk’s broader record.",
+      "inferred": true
+    },
+    "protect": {
+      "text": "A leaning toward trade barriers is inferred from Kirk’s broader record.",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Kirk opposed Democratic immigration policies, alleging that they were designed to reduce the white share of the population.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "lgbt": {
+      "text": "Kirk opposed transgender rights, including access to medical transition.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "abort": {
+      "text": "Kirk wanted abortion outlawed even in cases of rape involving children.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "race": {
+      "text": "Kirk opposed diversity and inclusion programs and criticized the Civil Rights Act of 1964.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "relig": {
+      "text": "Kirk initially defended separation of church and state but later argued that liberty required a Christian population.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "guns": {
+      "text": "Kirk said that preserving the Second Amendment justified accepting some gun deaths each year.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "police": {
+      "text": "Kirk called for imprisonment or capital punishment for Joe Biden over what Kirk characterized as crimes against the country.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "hawk": {
+      "text": "Kirk questioned further military assistance to Ukraine and warned that intervention in Iran could trigger a refugee crisis.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "multi": {
+      "text": "Kirk welcomed international opposition to globalism and criticized additional military aid to Ukraine.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "nation": {
+      "text": "Kirk promoted an America First approach to education through Turning Point Academy.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "civlib": {
+      "text": "Kirk objected to federal action against campus protesters when he believed it threatened free expression.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "central": {
+      "text": "A leaning toward state autonomy is inferred from Kirk’s broader record.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Kirk favored the Republican Party’s shift toward Trump’s brand of populism.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "climate": {
+      "text": "Kirk called global warming a hoax and opposed the Paris Agreement.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "trad": {
+      "text": "Kirk encouraged young women to prioritize marriage and promoted traditional gender roles.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "radical": {
+      "text": "A leaning toward sweeping change is inferred from Kirk’s broader record.",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Kirk promoted false allegations of fraud after Trump lost in 2020 and led a Stop the Steal protest.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "corp": {
+      "text": "A middle position on corporate power is inferred from Kirk’s broader record.",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Kirk warned that the Trump administration could use accusations of antisemitism to restrict speech on campus.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "expert": {
+      "text": "Kirk questioned both the effectiveness and the safety of COVID-19 vaccines.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    },
+    "ethno": {
+      "text": "Kirk linked American liberty to a Christian population and portrayed immigration policy as a threat to the country’s white majority.",
+      "source": "https://en.wikipedia.org/wiki/Charlie_Kirk"
+    }
+  },
+  "fuentes": {
+    "redist": {
+      "text": "A middle position on redistribution is inferred from Fuentes’s broader record.",
+      "inferred": true
+    },
+    "reg": {
+      "text": "A middle position on business regulation is inferred from Fuentes’s broader record.",
+      "inferred": true
+    },
+    "owner": {
+      "text": "A middle position on ownership of industry is inferred from Fuentes’s broader record.",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "A middle position on public benefits is inferred from Fuentes’s broader record.",
+      "inferred": true
+    },
+    "labor": {
+      "text": "A middle position on union power is inferred from Fuentes’s broader record.",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Fuentes criticized the refunding of Trump’s tariffs, citing it as an example of an unfulfilled political agenda.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "immig": {
+      "text": "Fuentes opposed immigration, particularly from nonwhite populations, and advocated deporting tens of millions of people.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "lgbt": {
+      "text": "Fuentes called for banning same-sex marriage and condemned transgender identities.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "abort": {
+      "text": "Fuentes welcomed the reversal of Roe v. Wade and argued that further restrictions on contraception could follow.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "race": {
+      "text": "Fuentes placed white identity at the center of American nationality and promoted the false theory of a coordinated campaign against white people.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "relig": {
+      "text": "Fuentes expressed support for a Catholic monarchy and cited the Crusades and Inquisition approvingly.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "guns": {
+      "text": "A strong preference for gun rights is inferred from Fuentes’s broader record.",
+      "inferred": true
+    },
+    "police": {
+      "text": "During the January 6 attack, Fuentes urged people at the Capitol to disregard police and break through barriers.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "hawk": {
+      "text": "Fuentes criticized war with Iran but supported threatening Venezuela over its natural resources while opposing regime change there.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "multi": {
+      "text": "A strong preference for less reliance on international bodies is inferred from Fuentes’s broader record.",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Fuentes organized supporters to challenge conservative groups he saw as insufficiently committed to America First politics.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "civlib": {
+      "text": "Fuentes suggested that CNN executives should face arrest or execution over media coverage.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "central": {
+      "text": "A leaning toward federal authority is inferred from Fuentes’s broader record.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Fuentes mobilized followers against established conservative organizations that he believed had abandoned Trump’s populist themes.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "climate": {
+      "text": "A strong preference for fewer limits on fossil fuels is inferred from Fuentes’s broader record.",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Fuentes argued that wives should occupy a subordinate position in marriage.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "radical": {
+      "text": "Fuentes proposed replacing democratic government with forms of autocratic rule, including monarchy.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "demo": {
+      "text": "Fuentes explicitly rejected democracy and expressed support for dictatorship.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "corp": {
+      "text": "A leaning toward curbing corporate power is inferred from Fuentes’s broader record.",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Fuentes said the First Amendment was not intended to protect Muslims or immigrants and called for punishing media executives.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "expert": {
+      "text": "Fuentes spread misinformation about COVID-19 vaccines and accused the media of being controlled by globalists.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    },
+    "ethno": {
+      "text": "Fuentes described a white demographic core as essential to American national identity.",
+      "source": "https://en.wikipedia.org/wiki/Nick_Fuentes"
+    }
+  },
+  "musk": {
+    "redist": {
+      "text": "Musk opposed a wealth tax and preferred taxing consumption to taxing income, though he supported an estate tax.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "reg": {
+      "text": "Musk proposed eliminating the Consumer Financial Protection Bureau as part of a drive to shrink federal agencies.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "owner": {
+      "text": "Musk pursued human spaceflight through SpaceX, the first private company to put astronauts in orbit.",
+      "source": "https://en.wikipedia.org/wiki/Elon_Musk"
+    },
+    "welfare": {
+      "text": "Musk endorsed universal basic income despite his broader push for cuts to the federal budget.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "labor": {
+      "text": "Musk questioned why Tesla employees would pay union dues and risk losing stock options by organizing.",
+      "source": "https://en.wikipedia.org/wiki/Tesla_and_unions"
+    },
+    "protect": {
+      "text": "A middle position on trade barriers is inferred from Musk’s broader record.",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Musk criticized unauthorized immigration but defended H-1B visas for skilled workers.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "lgbt": {
+      "text": "Musk said he would lobby to criminalize gender-affirming care for minors.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "abort": {
+      "text": "A middle position on abortion is inferred from Musk’s broader record.",
+      "inferred": true
+    },
+    "race": {
+      "text": "Musk criticized diversity and inclusion programs and accused news outlets of discriminating against white and Asian people.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "relig": {
+      "text": "Musk endorsed Christian principles such as loving one’s neighbor.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "guns": {
+      "text": "Musk viewed armed citizens as a safeguard against tyranny but supported background checks on all purchases and limits on assault rifle sales.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "police": {
+      "text": "A leaning toward tougher law enforcement is inferred from Musk’s broader record.",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Musk provided Starlink service to Ukraine but declined a request to activate it over Crimea for an attack on Russian naval forces.",
+      "source": "https://en.wikipedia.org/wiki/Elon_Musk"
+    },
+    "multi": {
+      "text": "Musk called for the United States to leave both NATO and the United Nations.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "nation": {
+      "text": "A leaning toward national priorities is inferred from Musk’s broader record.",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Musk defied COVID-19 lockdown orders and opposed vaccine mandates.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "central": {
+      "text": "Musk proposed consolidating hundreds of federal agencies into fewer than a hundred.",
+      "source": "https://en.wikipedia.org/wiki/Department_of_Government_Efficiency"
+    },
+    "popul": {
+      "text": "Musk amplified misleading claims that immigration policy was being used to bring in new voters for partisan advantage.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "climate": {
+      "text": "Musk backed a carbon tax and expressed concern about warming, while also criticizing government subsidies.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "trad": {
+      "text": "Musk encouraged people to have children, arguing that low birth rates endangered society.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "radical": {
+      "text": "Musk argued that his government efficiency initiative could cut federal spending by at least $2 trillion.",
+      "source": "https://en.wikipedia.org/wiki/Department_of_Government_Efficiency"
+    },
+    "demo": {
+      "text": "Musk called for sweeping judicial impeachments after federal judges ruled against actions of the Trump administration.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "corp": {
+      "text": "Musk backed political movements in multiple countries that sought to reduce business regulation.",
+      "source": "https://en.wikipedia.org/wiki/Elon_Musk"
+    },
+    "speech": {
+      "text": "Musk described himself as a free speech absolutist and refused requests to block Russian news outlets on Starlink.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "expert": {
+      "text": "Musk called for prosecuting Anthony Fauci and rejected public health restrictions during the pandemic.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    },
+    "ethno": {
+      "text": "Musk promoted the false claim that white South Africans were facing genocide and warned of demographic change through immigration.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Elon_Musk"
+    }
+  },
+  "thiel": {
+    "redist": {
+      "text": "Thiel opposed a proposed California tax of 5% on the wealth of billionaires.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "reg": {
+      "text": "Thiel portrayed restrictions on technological development as a grave threat, even describing some regulations in religious terms.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "owner": {
+      "text": "Thiel described his original ambition for PayPal as creating a currency independent of government control.",
+      "source": "https://www.cato-unbound.org/2009/04/13/peter-thiel/education-libertarian/"
+    },
+    "welfare": {
+      "text": "Thiel viewed the growth in the number of welfare recipients as a political obstacle to free-market policies.",
+      "source": "https://www.cato-unbound.org/2009/04/13/peter-thiel/education-libertarian/"
+    },
+    "labor": {
+      "text": "A strong preference for less union influence is inferred from Thiel’s broader record.",
+      "inferred": true
+    },
+    "protect": {
+      "text": "A leaning toward trade barriers is inferred from Thiel’s broader record.",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Thiel’s Free Forever political committee backed candidates who favored tighter borders and more restrictive immigration rules.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "lgbt": {
+      "text": "Thiel supported gay rights organizations including the American Foundation for Equal Rights and GOProud.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "abort": {
+      "text": "A middle position on abortion is inferred from Thiel’s broader record.",
+      "inferred": true
+    },
+    "race": {
+      "text": "Thiel co-authored a book criticizing multiculturalism in higher education, arguing that it weakened academic standards.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "relig": {
+      "text": "Thiel described himself as a believer in Christianity with an unconventional approach to the faith.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "guns": {
+      "text": "A leaning toward gun rights is inferred from Thiel’s broader record.",
+      "inferred": true
+    },
+    "police": {
+      "text": "Thiel co-founded Palantir, whose data analysis technology has been used by police agencies.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "hawk": {
+      "text": "Thiel questioned NATO expansion but argued that the United States could not simply abandon Ukraine.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "multi": {
+      "text": "Thiel questioned the wisdom of NATO enlargement while allowing that some international governance could work if it accommodated dissent.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "nation": {
+      "text": "Thiel’s political committee combined calls for tighter U.S. borders with support for veterans and opposition to foreign intervention.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "civlib": {
+      "text": "Thiel co-founded Palantir, whose software analyzes clients’ data and has drawn criticism for enabling surveillance.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "central": {
+      "text": "A middle position on federal power is inferred from Thiel’s broader record.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Thiel saw Trump and other populists as disruptive forces that could prepare the way for rebuilding institutions.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "climate": {
+      "text": "Thiel denounced climate activist Greta Thunberg in religious terms, linking her to what he viewed as threats to technological progress.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "trad": {
+      "text": "A leaning toward traditional social norms is inferred from Thiel’s broader record.",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Thiel proposed looking beyond electoral politics to build new spaces for individual freedom online, at sea and in outer space.",
+      "source": "https://www.cato-unbound.org/2009/04/13/peter-thiel/education-libertarian/"
+    },
+    "demo": {
+      "text": "In a 2009 essay, Thiel wrote that he no longer believed freedom and democracy were compatible.",
+      "source": "https://www.cato-unbound.org/2009/04/13/peter-thiel/education-libertarian/"
+    },
+    "corp": {
+      "text": "Thiel encouraged businesses to develop monopolies by creating new products and dominating niche markets.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "speech": {
+      "text": "Thiel criticized political correctness on campus but also financed Hulk Hogan’s privacy lawsuit against Gawker.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "expert": {
+      "text": "Thiel argued that universities needed outside pressure to change and offered young people funding to leave college and start businesses.",
+      "source": "https://en.wikipedia.org/wiki/Peter_Thiel"
+    },
+    "ethno": {
+      "text": "A middle position on national identity is inferred from Thiel’s broader record.",
+      "inferred": true
+    }
   }
 }
