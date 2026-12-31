@@ -1,0 +1,436 @@
+{
+  "left": {
+    "redist": {
+      "text": "The left generally supports progressive taxation and transfer programs to narrow income and wealth gaps.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Democrats on the American left back consumer protections and rules on workplace safety and pollution.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "The American left generally supports a strong safety net, including Social Security and Medicare.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Organized labor is a longstanding ally of the American left. Democrats have supported unions and a higher minimum wage.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "immig": {
+      "text": "The left tends to favor legal pathways, protections for Dreamers and a path to citizenship for long-settled undocumented immigrants.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Democrats on the left support equal marriage rights and protections against discrimination based on sexual orientation.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "abort": {
+      "text": "The American left generally supports legal abortion. The Democratic platform backs access to safe, legal abortion.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "race": {
+      "text": "The Democratic Party’s support for voting rights and racial equity reflects the left’s emphasis on equal opportunity.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Much of the Western left favors separation of church and state. Religious movements such as the Social Gospel have also shaped the American left.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_politics"
+    },
+    "guns": {
+      "text": "On the American left, Democrats have backed gun restrictions including the Brady law and the 1994 federal assault weapons ban.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "police": {
+      "text": "One strand of the American left, the Congressional Progressive Caucus, calls for ending mass incarceration.",
+      "source": "https://progressives.house.gov/the-progressive-promise",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Internationalists on the left stress solidarity across borders. National liberation movements have also drawn on left-wing ideas.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_politics"
+    },
+    "central": {
+      "text": "New Deal liberals looked to the federal government to provide economic security, a precedent for national programs on the American left.",
+      "source": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Democrats on the left support expanding wind and solar power to cut carbon emissions.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Social progressives on the left have challenged established norms through movements for women’s rights and civil rights.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_politics"
+    },
+    "corp": {
+      "text": "Congressional progressives want federal action against monopolies and tighter oversight of financial institutions.",
+      "source": "https://progressives.house.gov/the-progressive-promise",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Support for equal rights and a path to citizenship for immigrants points toward a view of belonging based on citizenship rather than ancestry.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
+      "inferred": true
+    }
+  },
+  "right": {
+    "redist": {
+      "text": "The American right has traditionally favored lower taxes, arguing that private enterprise drives prosperity.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Free-market Republicans favor reducing regulation of business, a longstanding priority on the American right.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Republicans have criticized welfare programs for encouraging dependence. Their record on Social Security and Medicare is more mixed.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Republican opposition to union power has included efforts to limit collective bargaining by public employees in Wisconsin.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "immig": {
+      "text": "The Republican right has emphasized enforcement, including a border wall and mass deportations in the 2024 platform. Other Republicans have backed a path to legal status.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Social conservatives have opposed same-sex marriage, while some Republican groups advocate for LGBT rights.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Much of the American right opposes abortion on moral or religious grounds. Some Republicans favor keeping abortion legal.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "race": {
+      "text": "Republicans generally oppose affirmative action, arguing that preferences based on race can be unfair to other applicants.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Religious conservatives, especially on the Christian right, want public life to reflect their faith.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "guns": {
+      "text": "Republicans broadly defend gun ownership under the Second Amendment and oppose many restrictions on firearms.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "police": {
+      "text": "The Republican right favors strict law enforcement and generally supports the death penalty.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "nation": {
+      "text": "American exceptionalism is a recurring theme on the conservative right. It casts the United States as having a distinctive role in the world.",
+      "source": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
+    },
+    "central": {
+      "text": "The American right has traditionally favored a smaller federal government and more authority for the states.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Republicans disagree about the human causes of climate change. Younger Republicans have expressed more concern than older ones.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    },
+    "trad": {
+      "text": "The right generally places value on inherited institutions and social order. Religious conservatives put particular emphasis on family and faith.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_politics"
+    },
+    "corp": {
+      "text": "Traditional Republican support for lower business taxes and lighter regulation reflects a belief that private enterprise drives growth.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Republican_Party_(United_States)",
+      "inferred": true
+    }
+  },
+  "moderate": {
+    "redist": {
+      "text": "One middle-ground approach combines concern about inequality with a preference for low taxes and balanced budgets.",
+      "source": "https://en.wikipedia.org/wiki/Centrism",
+      "inferred": true
+    },
+    "reg": {
+      "text": "A bipartisan House proposal would have kept insurance exchanges running while easing some of the rules on employers.",
+      "source": "https://en.wikipedia.org/wiki/Problem_Solvers_Caucus",
+      "inferred": true
+    },
+    "owner": {
+      "text": "The centrist Third Way keeps a market economy while giving government a role in addressing inequality.",
+      "source": "https://en.wikipedia.org/wiki/Third_Way",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "The House Problem Solvers Caucus proposed shoring up existing health insurance exchanges rather than replacing them.",
+      "source": "https://en.wikipedia.org/wiki/Problem_Solvers_Caucus",
+      "inferred": true
+    },
+    "labor": {
+      "text": "A middle course on labor policy puts weight on both employment opportunities and a flexible labor market.",
+      "source": "https://en.wikipedia.org/wiki/Third_Way",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Joe Biden’s Senate record illustrates a middle position on trade. He favored lowering barriers but did not back every trade deal.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "immig": {
+      "text": "The bipartisan immigration bill Biden supported in 2013 combined stronger border security with a path to citizenship.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Views in the political center have changed over time. Biden voted for the Defense of Marriage Act in 1996 and publicly backed same-sex marriage in 2012.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Biden’s record illustrates how support for legal abortion can coexist with limits. He voted to ban a particular late-term procedure in 2003.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "race": {
+      "text": "Biden backed civil rights but opposed some uses of school busing to achieve integration, a distinction that divided Democrats.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "relig": {
+      "text": "The political center includes both Christian democrats and social liberals, so it has no single view of religion’s role in government.",
+      "source": "https://en.wikipedia.org/wiki/Centrism",
+      "inferred": true
+    },
+    "guns": {
+      "text": "One compromise on guns is to keep private ownership legal while requiring background checks, as the Brady law did for handgun purchases.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "police": {
+      "text": "Biden’s response to calls to defund the police illustrates a middle course: maintain funding while pressing for changes in policing.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Biden’s support for NATO action in the Balkans illustrates a willingness to use force in cooperation with allies.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Biden’s call to repair relations with NATO allies illustrates support for working through established alliances.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "nation": {
+      "text": "A middle position on national identity leaves room for both attachment to one’s country and cooperation across borders.",
+      "source": "https://en.wikipedia.org/wiki/Centrism",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "A moderate approach can weigh individual privacy against public safety rather than treating either as absolute.",
+      "source": "https://en.wikipedia.org/wiki/Moderate",
+      "inferred": true
+    },
+    "central": {
+      "text": "A compromise on health insurance illustrates how federal support can coexist with flexibility for states in managing their markets.",
+      "source": "https://en.wikipedia.org/wiki/Problem_Solvers_Caucus",
+      "inferred": true
+    },
+    "popul": {
+      "text": "The Problem Solvers Caucus seeks agreement among elected officials across party lines, working through existing institutions.",
+      "source": "https://en.wikipedia.org/wiki/Problem_Solvers_Caucus",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Joe Manchin opposed restrictions on coal mining but helped negotiate the Inflation Reduction Act, which included clean energy spending.",
+      "source": "https://en.wikipedia.org/wiki/Joe_Manchin",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Christian democrats and social liberals can both occupy the political center despite differing over how much to preserve traditional social norms.",
+      "source": "https://en.wikipedia.org/wiki/Centrism",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Moderates reject political extremes. Some identify as moderate for practical reasons rather than out of commitment to a particular ideology.",
+      "source": "https://en.wikipedia.org/wiki/Moderate"
+    },
+    "demo": {
+      "text": "The bipartisan Problem Solvers Caucus backed an investigation into the attack on the Capitol after the 2020 election.",
+      "source": "https://en.wikipedia.org/wiki/Problem_Solvers_Caucus",
+      "inferred": true
+    },
+    "corp": {
+      "text": "The Problem Solvers Caucus proposed repealing a tax on medical devices while keeping the health insurance exchanges in place.",
+      "source": "https://en.wikipedia.org/wiki/Problem_Solvers_Caucus",
+      "inferred": true
+    },
+    "speech": {
+      "text": "A middle position on speech can combine a presumption in favor of open debate with limits in cases of serious harm.",
+      "source": "https://en.wikipedia.org/wiki/Moderate",
+      "inferred": true
+    },
+    "expert": {
+      "text": "A pragmatic approach leaves room to consult specialists without giving them the final say over policy.",
+      "source": "https://en.wikipedia.org/wiki/Moderate",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "The bipartisan immigration proposal Biden supported would have allowed some undocumented residents to become citizens, a route to membership independent of ancestry.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    }
+  },
+  "centrist": {
+    "redist": {
+      "text": "One middle-ground approach combines concern about inequality with a preference for low taxes and balanced budgets.",
+      "source": "https://en.wikipedia.org/wiki/Centrism",
+      "inferred": true
+    },
+    "reg": {
+      "text": "A bipartisan House proposal would have kept insurance exchanges running while easing some of the rules on employers.",
+      "source": "https://en.wikipedia.org/wiki/Problem_Solvers_Caucus",
+      "inferred": true
+    },
+    "owner": {
+      "text": "The centrist Third Way keeps a market economy while giving government a role in addressing inequality.",
+      "source": "https://en.wikipedia.org/wiki/Third_Way",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "The House Problem Solvers Caucus proposed shoring up existing health insurance exchanges rather than replacing them.",
+      "source": "https://en.wikipedia.org/wiki/Problem_Solvers_Caucus",
+      "inferred": true
+    },
+    "labor": {
+      "text": "A middle course on labor policy puts weight on both employment opportunities and a flexible labor market.",
+      "source": "https://en.wikipedia.org/wiki/Third_Way",
+      "inferred": true
+    },
+    "protect": {
+      "text": "The centrist New Democrats embraced freer trade, including the North American Free Trade Agreement under Bill Clinton.",
+      "source": "https://en.wikipedia.org/wiki/New_Democrats_(United_States)",
+      "inferred": true
+    },
+    "immig": {
+      "text": "The bipartisan immigration bill Biden supported in 2013 combined stronger border security with a path to citizenship.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Views in the political center have changed over time. Biden voted for the Defense of Marriage Act in 1996 and publicly backed same-sex marriage in 2012.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Biden’s record illustrates how support for legal abortion can coexist with limits. He voted to ban a particular late-term procedure in 2003.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "race": {
+      "text": "Biden backed civil rights but opposed some uses of school busing to achieve integration, a distinction that divided Democrats.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "relig": {
+      "text": "The political center includes both Christian democrats and social liberals, so it has no single view of religion’s role in government.",
+      "source": "https://en.wikipedia.org/wiki/Centrism",
+      "inferred": true
+    },
+    "guns": {
+      "text": "One compromise on guns is to keep private ownership legal while requiring background checks, as the Brady law did for handgun purchases.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "police": {
+      "text": "Biden’s response to calls to defund the police illustrates a middle course: maintain funding while pressing for changes in policing.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Biden’s support for NATO action in the Balkans illustrates a willingness to use force in cooperation with allies.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Biden’s call to repair relations with NATO allies illustrates support for working through established alliances.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    },
+    "nation": {
+      "text": "A middle position on national identity leaves room for both attachment to one’s country and cooperation across borders.",
+      "source": "https://en.wikipedia.org/wiki/Centrism",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "A moderate approach can weigh individual privacy against public safety rather than treating either as absolute.",
+      "source": "https://en.wikipedia.org/wiki/Moderate",
+      "inferred": true
+    },
+    "central": {
+      "text": "A compromise on health insurance illustrates how federal support can coexist with flexibility for states in managing their markets.",
+      "source": "https://en.wikipedia.org/wiki/Problem_Solvers_Caucus",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Centrism often involves building coalitions across party lines, but centrist populists also exist and define themselves in opposition to those in power.",
+      "source": "https://en.wikipedia.org/wiki/Centrism"
+    },
+    "climate": {
+      "text": "Joe Manchin opposed restrictions on coal mining but helped negotiate the Inflation Reduction Act, which included clean energy spending.",
+      "source": "https://en.wikipedia.org/wiki/Joe_Manchin",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Christian democrats and social liberals can both occupy the political center despite differing over how much to preserve traditional social norms.",
+      "source": "https://en.wikipedia.org/wiki/Centrism",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Centrists occupy the middle ground between left and right. That often lends itself to compromise, though radical centrists also advocate major reforms.",
+      "source": "https://en.wikipedia.org/wiki/Centrism"
+    },
+    "demo": {
+      "text": "The bipartisan Problem Solvers Caucus backed an investigation into the attack on the Capitol after the 2020 election.",
+      "source": "https://en.wikipedia.org/wiki/Problem_Solvers_Caucus",
+      "inferred": true
+    },
+    "corp": {
+      "text": "The Problem Solvers Caucus proposed repealing a tax on medical devices while keeping the health insurance exchanges in place.",
+      "source": "https://en.wikipedia.org/wiki/Problem_Solvers_Caucus",
+      "inferred": true
+    },
+    "speech": {
+      "text": "A middle position on speech can combine a presumption in favor of open debate with limits in cases of serious harm.",
+      "source": "https://en.wikipedia.org/wiki/Moderate",
+      "inferred": true
+    },
+    "expert": {
+      "text": "A pragmatic approach leaves room to consult specialists without giving them the final say over policy.",
+      "source": "https://en.wikipedia.org/wiki/Moderate",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "The bipartisan immigration proposal Biden supported would have allowed some undocumented residents to become citizens, a route to membership independent of ancestry.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Joe_Biden",
+      "inferred": true
+    }
+  }
+}
