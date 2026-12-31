@@ -233,3 +233,55 @@ fn read_more_links_are_well_formed() {
         );
     }
 }
+
+/// Every "Associated" item names an entry, the way the browser links it: the explicit `figures` map in
+/// data/vocabulary.json, else an exact linked form, glossary term label, or entry label or aka.
+#[test]
+fn every_associated_figure_names_an_entry() {
+    let vocab: Value = serde_json::from_str(include_str!("../data/vocabulary.json")).unwrap();
+    let ds = dataset();
+    let figures = vocab["figures"].as_object().unwrap();
+    let mut names = std::collections::HashMap::<String, String>::new();
+    for (to, forms) in vocab["links"].as_object().unwrap() {
+        for f in forms.as_array().unwrap() {
+            names
+                .entry(f.as_str().unwrap().to_owned())
+                .or_insert_with(|| to.clone());
+        }
+    }
+    for t in vocab["terms"].as_array().unwrap() {
+        let id = t["id"].as_str().unwrap();
+        for n in t["forms"].as_array().unwrap().iter().chain([&t["label"]]) {
+            names
+                .entry(n.as_str().unwrap().to_owned())
+                .or_insert_with(|| id.to_owned());
+        }
+    }
+    for e in &ds.entities {
+        for n in std::iter::once(&e.raw.label).chain(e.raw.aka.iter().flatten()) {
+            names.entry(n.clone()).or_insert_with(|| e.raw.id.clone());
+        }
+    }
+    let mut used = std::collections::HashSet::new();
+    for e in &ds.entities {
+        for f in e.raw.figures.iter().flatten() {
+            let to = figures
+                .get(f)
+                .map(|v| v.as_str().unwrap().to_owned())
+                .or_else(|| names.get(f).cloned());
+            let to = to.unwrap_or_else(|| panic!("{}: associated “{f}” names no entry", e.raw.id));
+            assert!(
+                glossary().slug_of(&to).is_some(),
+                "{}: “{f}” points at unknown entry {to}",
+                e.raw.id
+            );
+            used.insert(f.as_str());
+        }
+    }
+    for f in figures.keys() {
+        assert!(
+            used.contains(f.as_str()),
+            "figures map lists “{f}”, which no entry names"
+        );
+    }
+}

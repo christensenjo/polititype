@@ -7,7 +7,7 @@ import vocabJson from '../../../data/vocabulary.json';
  * and glossary-only terms for vocabulary with no point on the map. Only listed forms link: nothing is guessed.
  */
 export interface GlossaryTerm { id: string; label: string; summary: string; forms: string[] }
-interface Vocabulary { links: Record<string, string[]>; plain: string[]; terms: GlossaryTerm[] }
+interface Vocabulary { links: Record<string, string[]>; plain: string[]; terms: GlossaryTerm[]; figures: Record<string, string> }
 const VOCAB = vocabJson as Vocabulary;
 
 export const GLOSSARY_TERMS: GlossaryTerm[] = [...VOCAB.terms].sort((a, b) => a.label.localeCompare(b.label));
@@ -29,6 +29,16 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const PATTERN = new RegExp(
   `(?<![\\p{L}\\p{N}-])(?:${[...TARGET.keys()].sort((a, b) => b.length - a.length).map(escape).join('|')})(?![\\p{L}\\p{N}])`, 'gu',
 );
+
+const FIGURES = new Map(Object.entries(VOCAB.figures));
+const TERM_BY_LABEL = new Map(VOCAB.terms.map((t) => [t.label, t.id]));
+/**
+ * The entry an "Associated" item names, or null: the explicit `figures` map in data/vocabulary.json where the
+ * text differs from the entry ("AOC", "CPUSA"), else an exact linked form, glossary term label, or, through
+ * `byName`, an entry's label or aka. tests/dataset.rs checks that every item resolves.
+ */
+export const figureTarget = (text: string, byName: Map<string, string>): string | null =>
+  FIGURES.get(text) ?? TARGET.get(text) ?? TERM_BY_LABEL.get(text) ?? byName.get(text) ?? null;
 
 /** Text split into plain runs and links. `seen` holds the entries a description already links; `self` never links. */
 export function vocabPieces(text: string, self: string, seen: Set<string>): (string | { text: string; to: string })[] {
@@ -59,13 +69,16 @@ export function vocabLinker(nav: VocabNav | null, self: string) {
   const seen = new Set<string>();
   return (text: string): ReactNode => {
     if (!nav) return text;
-    return vocabPieces(text, self, seen).map((p, i) => (typeof p === 'string' ? p : createElement('a', {
-      key: i, className: 'vocab-link', href: nav.href(p.to),
-      onClick: (ev: MouseEvent<HTMLAnchorElement>) => {
-        if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-        ev.preventDefault();
-        nav.open(p.to);
-      },
-    }, p.text)));
+    return vocabPieces(text, self, seen).map((p, i) => (typeof p === 'string' ? p : vocabLink(nav, p.to, p.text, i)));
   };
 }
+
+/** A link to entry `to`, as vocabulary links in descriptions draw it and follow it. */
+export const vocabLink = (nav: VocabNav, to: string, text: string, key?: number | string) => createElement('a', {
+  key, className: 'vocab-link', href: nav.href(to),
+  onClick: (ev: MouseEvent<HTMLAnchorElement>) => {
+    if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    nav.open(to);
+  },
+}, text);

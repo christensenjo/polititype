@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import type { Entity } from '../data/types';
 import { useDataset } from '../data';
 import { coreMatch, rankAgainst } from '../lib/vectors';
 import { groupDimensions } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
-import { useVocabNav, vocabLinker } from '../lib/vocab';
+import { figureTarget, useVocabNav, vocabLink, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Checkbox, Dot, Meta, Num, SectionLabel } from './ui';
 
 export function Badges({ e }: { e: Entity }) {
@@ -33,7 +33,7 @@ export function Profile({ e, onSelect, onCompare, onSeeMore }: {
       <p className="summary">{link(e.summary)}</p>
       {e.usage && (<><SectionLabel>How the word is used</SectionLabel><p className="usage">{link(e.usage)}</p></>)}
       {e.aka && <p className="meta"><b>Also:</b> {e.aka.join(', ')}</p>}
-      {e.figures && <p className="meta"><b>Associated:</b> {e.figures.join(', ')}</p>}
+      {e.figures && <p className="meta"><b>Associated:</b> <Figures e={e} /></p>}
       <Button onClick={() => onCompare(e.id)}>Compare with…</Button>
 
       <div className="sec-head">
@@ -116,4 +116,14 @@ export function ProfileChart({ a, b }: { a: Entity; b?: Entity }) {
       <Meta>Larger ringed dots are defining tenets. Hover a row to see what each pole means. The poles are not “left” and “right” in the partisan sense.</Meta>
     </div>
   );
+}
+
+/** An entry's associated figures, each linked to its entry like vocabulary in descriptions. The entry itself stays plain. */
+export function Figures({ e }: { e: Entity }) {
+  const { byName } = useDataset();
+  const nav = useVocabNav();
+  return (e.figures ?? []).map((f, i) => {
+    const to = figureTarget(f, byName);
+    return <Fragment key={f}>{i > 0 && ', '}{nav && to && to !== e.id ? vocabLink(nav, to, f) : f}</Fragment>;
+  });
 }

@@ -16,6 +16,8 @@ export interface Dataset {
   /** Each glossary entry's page slug (/glossary/{slug}) by entry id, and the reverse. The server computes them. */
   slugOf: Map<string, string>;
   idOfSlug: Map<string, string>;
+  /** Entry ids by exact label and aka. */
+  byName: Map<string, string>;
 }
 
 /** Parses the server's dataset. A malformed score line throws, as it does on the server. */
@@ -32,6 +34,7 @@ export function buildDataset(raw: RawDataset, slugs: Record<string, string> = {}
     electorate: raw.electorate,
     slugOf: new Map(Object.entries(slugs)),
     idOfSlug: new Map(Object.entries(slugs).map(([id, slug]) => [slug, id])),
+    byName: new Map(all.flatMap((e) => [e.label, ...(e.aka ?? [])].map((n) => [n, e.id] as const))),
   };
 }
 

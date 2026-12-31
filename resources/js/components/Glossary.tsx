@@ -6,7 +6,7 @@ import { FAMILY_LABEL, FAMILY_ORDER } from '../lib/colors';
 import { formsOf, GLOSSARY_TERMS, TERM_BY_ID, useVocabNav, vocabLinker, type GlossaryTerm } from '../lib/vocab';
 import readMoreJson from '../../../data/read-more.json';
 import { clearNames, morph, vtName } from '../lib/morph';
-import { Badges, ProfileChart, Ranking } from './Profile';
+import { Badges, Figures, ProfileChart, Ranking } from './Profile';
 import { Badge, Button, Card, Checkbox, Icon, Meta, Num, SearchInput, SectionLabel, Select } from './ui';
 
 /** Verified "Read more" pages by entry id. data/read-more.json says how each was checked. */
@@ -186,7 +186,7 @@ export function GlossaryEntry({ id, onBack, onOpen, onShow, onCompare }: {
               <dl className="gentry-facts">
                 {e?.aka && <><dt>Also known as</dt><dd>{e.aka.join(', ')}</dd></>}
                 {forms.length > 0 && <><dt>Forms linked here</dt><dd>{forms.join(', ')}</dd></>}
-                {e?.figures && <><dt>Associated figures</dt><dd>{e.figures.join(', ')}</dd></>}
+                {e?.figures && <><dt>Associated figures</dt><dd><Figures e={e} /></dd></>}
               </dl>
             )}
             {!e && <Meta>Background term. It has no point on the map, so it has no stance profile or neighbors.</Meta>}
