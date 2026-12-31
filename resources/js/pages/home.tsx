@@ -5,8 +5,9 @@ import type { RawDataset } from '../data/types';
 
 /** The whole app. The server sends the raw dataset; the browser parses it and runs the projections. */
 /** `operator_key` says whether the site has its own AI key, so visitors skip key setup; the key never reaches the browser. */
-export default function Home({ dimensions, entities, electorate, operator_key }: RawDataset & { operator_key: boolean }) {
-  const dataset = useMemo(() => buildDataset({ dimensions, entities, electorate }), [dimensions, entities, electorate]);
+/** `slugs` names each glossary entry's page, /glossary/{slug}, by entry id. */
+export default function Home({ dimensions, entities, electorate, operator_key, slugs }: RawDataset & { operator_key: boolean; slugs: Record<string, string> }) {
+  const dataset = useMemo(() => buildDataset({ dimensions, entities, electorate }, slugs), [dimensions, entities, electorate, slugs]);
   return (
     <DatasetContext value={dataset}>
       <App operatorKey={operator_key} />

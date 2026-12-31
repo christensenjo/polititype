@@ -18,13 +18,11 @@ export function Badges({ e }: { e: Entity }) {
   );
 }
 
-export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: string) => void; onCompare: (id: string) => void }) {
-  const { anchors, ideologies, dimensions } = useDataset();
+/** `onSeeMore`, when given, ends the details with a button to the entry's glossary page. */
+export function Profile({ e, onSelect, onCompare, onSeeMore }: {
+  e: Entity; onSelect: (id: string) => void; onCompare: (id: string) => void; onSeeMore?: (id: string) => void;
+}) {
   const [withDesc, setWithDesc] = useState(false);
-  const pool = withDesc ? anchors : ideologies;
-  const ranked = rankAgainst(e, pool);
-  const top = ranked.slice(0, 8);
-  const bottom = ranked.slice(-3).reverse();
   const link = vocabLinker(useVocabNav(), e.id);
   return (
     <div className="profile">
@@ -42,6 +40,27 @@ export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: 
         <SectionLabel>Closest ideologies</SectionLabel>
         <Checkbox size="sm" checked={withDesc} onChange={setWithDesc}>Include descriptor terms</Checkbox>
       </div>
+      <Ranking e={e} pool={withDesc ? 'anchors' : 'ideologies'} onSelect={onSelect} />
+
+      <SectionLabel>Stance profile</SectionLabel>
+      <ProfileChart a={e} />
+      {onSeeMore && <Button className="profile-more" onClick={() => onSeeMore(e.id)}>See more</Button>}
+    </div>
+  );
+}
+
+/**
+ * The entries closest to `e` by affinity, with how many of each one's defining tenets `e` shares, then the
+ * furthest. `pool` picks whom to rank: ideologies, ideologies and descriptor terms, or people.
+ */
+export function Ranking({ e, pool, onSelect }: { e: Entity; pool: 'ideologies' | 'anchors' | 'people'; onSelect: (id: string) => void }) {
+  const { all, anchors, ideologies, dimensions } = useDataset();
+  const people = useMemo(() => all.filter((x) => x.layer === 'person'), [all]);
+  const ranked = rankAgainst(e, pool === 'people' ? people : pool === 'anchors' ? anchors : ideologies);
+  const top = ranked.slice(0, 8);
+  const bottom = ranked.slice(-3).reverse();
+  return (
+    <>
       <ul className="rank">
         {top.map(({ a, s }) => {
           const cm = coreMatch(e, a);
@@ -58,11 +77,8 @@ export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: 
         })}
       </ul>
       <Meta>Furthest: {bottom.map((b) => `${b.a.label} (${Math.round(b.s * 100)}%)`).join(', ')}</Meta>
-      <Meta>Affinity measures how much two stance profiles overlap. It is not a label or membership claim. “Core” counts how many of that ideology’s defining tenets this entry shares. Hover a row to see which ones it misses.</Meta>
-
-      <SectionLabel>Stance profile</SectionLabel>
-      <ProfileChart a={e} />
-    </div>
+      {pool !== 'people' && <Meta>Affinity measures how much two stance profiles overlap. It is not a label or membership claim. “Core” counts how many of that ideology’s defining tenets this entry shares. Hover a row to see which ones it misses.</Meta>}
+    </>
   );
 }
 

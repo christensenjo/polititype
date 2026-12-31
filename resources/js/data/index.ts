@@ -13,10 +13,13 @@ export interface Dataset {
   /** Stance distances between anchors, in `anchors` order. */
   anchorDistances: number[][];
   electorate: Electorate;
+  /** Each glossary entry's page slug (/glossary/{slug}) by entry id, and the reverse. The server computes them. */
+  slugOf: Map<string, string>;
+  idOfSlug: Map<string, string>;
 }
 
 /** Parses the server's dataset. A malformed score line throws, as it does on the server. */
-export function buildDataset(raw: RawDataset): Dataset {
+export function buildDataset(raw: RawDataset, slugs: Record<string, string> = {}): Dataset {
   const all = raw.entities.map((e) => parseEntity(e, raw.dimensions.length));
   const anchors = all.filter((e) => e.layer === 'ideology' || e.layer === 'descriptor');
   return {
@@ -27,6 +30,8 @@ export function buildDataset(raw: RawDataset): Dataset {
     ideologies: anchors.filter((e) => e.layer === 'ideology'),
     anchorDistances: distanceMatrix(anchors),
     electorate: raw.electorate,
+    slugOf: new Map(Object.entries(slugs)),
+    idOfSlug: new Map(Object.entries(slugs).map(([id, slug]) => [slug, id])),
   };
 }
 

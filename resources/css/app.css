@@ -326,6 +326,39 @@ b { font-weight: var(--weight-semibold); }
 .locator span:last-child { border-right: 0; }
 .locator .locator-here { background: var(--mark); }
 .gcard p { margin: var(--space-1-5) 0; }
+/* Glossary list: "All layers" groups the cards under one heading per layer. */
+.gloss-section + .gloss-section { margin-top: var(--space-6); }
+.gloss-section > .gloss-section-head { justify-content: space-between; margin-top: 0; }
+.gloss-section-count { color: var(--muted); font-size: var(--text-md); font-weight: var(--weight-medium); }
+/* A card opens its entry's page: the title link covers the card, under its vocabulary links and buttons. */
+.gcard--link { position: relative; }
+.gcard-open { color: inherit; text-decoration: none; }
+.gcard-open::after { content: ""; position: absolute; inset: 0; }
+.gcard-open:focus-visible { outline: none; }
+.gcard--link:has(.gcard-open:focus-visible) { outline: var(--focus-width) solid var(--focus); outline-offset: var(--space-0-5); }
+.gcard--link :is(a.vocab-link, .ds-btn) { position: relative; z-index: 1; }
+@media (hover: hover) {
+  .gcard--link:hover { border-color: var(--line-strong); }
+  .gcard--link:hover .gcard-open { text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: var(--space-0-5); }
+}
+/* Glossary entry page: one large card where the list was. Its picture and longer write-up slots stay hidden while empty. */
+.gentry-head { display: flex; gap: var(--space-4); align-items: flex-start; }
+.gentry-visual:empty, .gentry-deep:empty { display: none; }
+.gentry-heading { min-width: 0; }
+.gentry-heading h2 { margin: 0 0 var(--space-1); }
+.gentry-body--split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+.gentry-main { max-width: var(--measure-lede); }
+.gentry-summary { margin: var(--space-2) 0 var(--space-3); font-size: var(--text-lg); line-height: var(--leading-relaxed); }
+.gentry-main .usage { line-height: var(--leading-relaxed); }
+.gentry-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1-5) var(--space-4); margin: var(--space-5) 0; font-size: var(--text-md); }
+.gentry-facts dt { color: var(--muted); }
+.gentry-facts dd { margin: 0; }
+.gentry-readmore a { color: var(--ink); text-underline-offset: var(--space-0-5); }
+.gentry-readmore .ds-icon { margin-left: var(--space-1); vertical-align: -0.1em; }
+.gentry-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+.gentry-side > :first-child.sec-head { margin-top: var(--space-1); }
+.profile-more { margin-top: var(--space-4); }
+::view-transition-group(*) { animation-duration: 260ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
 .card h3, .ds-card > h3:first-child { margin: 0 0 var(--space-0-5); }
 .cmp-head { display: flex; gap: var(--space-2-5); align-items: end; flex-wrap: wrap; margin-bottom: var(--space-4); }
 .picker { display: flex; flex-direction: column; gap: var(--space-1); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); min-width: var(--size-picker); }
@@ -417,7 +450,10 @@ table.dims .dims-group th {
   .compare .pc-foot { margin-left: var(--size-chart-label); }
   .pc-foot span:nth-child(2) { display: none; }
   .picker { min-width: 0; flex: 1; }
+  .gentry-facts { grid-template-columns: 1fr; gap: var(--space-0-5); }
+  .gentry-facts dd + dt { margin-top: var(--space-1-5); }
 }
+@media (max-width: 1000px) { .gentry-body--split { grid-template-columns: 1fr; gap: var(--space-2); } }
 
 /* Explore: setup for a visitor's own API key */
 .explore-setup { display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--measure-lede); }
@@ -442,4 +478,7 @@ table.dims .dims-group th {
 .explore-confirm h3 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-semibold); }
 .explore-confirm p { margin: 0; line-height: var(--leading-relaxed); }
 .explore-confirm .row { flex-wrap: wrap; }
-@media (prefers-reduced-motion: reduce) { .page-header, .detail { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-header, .detail { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}

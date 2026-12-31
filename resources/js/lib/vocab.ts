@@ -12,6 +12,8 @@ const VOCAB = vocabJson as Vocabulary;
 
 export const GLOSSARY_TERMS: GlossaryTerm[] = [...VOCAB.terms].sort((a, b) => a.label.localeCompare(b.label));
 export const TERM_BY_ID = new Map(GLOSSARY_TERMS.map((t) => [t.id, t]));
+/** The forms in descriptions that link to an entry: "neocon" and "neocons" for Neoconservative. */
+export const formsOf = (id: string): string[] => VOCAB.links[id] ?? TERM_BY_ID.get(id)?.forms ?? [];
 
 // Each form also matches with its first letter capitalized, as at the start of a sentence. null marks plain phrases.
 const TARGET = new Map<string, string | null>();
