@@ -1377,5 +1377,455 @@
       "source": "https://en.wikipedia.org/wiki/Postliberalism",
       "inferred": true
     }
+  },
+  "techright": {
+    "redist": {
+      "text": "The emphasis falls on growing wealth through new technology. Marc Andreessen argues that markets are the most effective way to lift people out of poverty.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Deregulation is the movement’s rallying cry: figures like Marc Andreessen and Elon Musk attacked the Biden administration’s approach to AI, crypto and antitrust. Andreessen’s “Techno-Optimist Manifesto” casts regulation as an obstacle to progress and abundance.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Private enterprise and founder control are treated as engines of civilization. The tech right firmly rejects public ownership, favoring privatization and turning government functions over to private firms, as with SpaceX’s role in spaceflight.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Most tech-right figures want a leaner state and see entitlement spending as wasteful, a view expressed through DOGE’s 2025 push to cut federal programs and staff. Some have entertained ideas like universal basic income for an AI-automated future, softening the stance.",
+      "source": "https://en.wikipedia.org/wiki/Department_of_Government_Efficiency",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Strongly skeptical of unions, the tech right sees organized labor as a drag on productivity. Musk has fought union drives at Tesla and SpaceX challenged the National Labor Relations Board’s constitutionality.",
+      "source": "https://en.wikipedia.org/wiki/Elon_Musk_and_unions",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Global markets are attractive to technology businesses. Elon Musk, for example, has argued for freer trade even while supporting a president who favors tariffs.",
+      "source": "https://en.wikipedia.org/wiki/Political_views_of_Elon_Musk",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Tech-right figures largely backed Trump’s border crackdown and deportations of unauthorized migrants, but sharply defended H-1B visas and high-skill immigration in the December 2024 clash with MAGA nationalists. The result is a selective, skills-based restrictionism.",
+      "source": "https://en.wikipedia.org/wiki/Political_views_of_Elon_Musk",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Many tech-right figures turned against what they call gender ideology, especially youth gender transition, which Musk has made a personal cause. They are less concerned with gay rights, so the stance is anti-trans more than broadly traditionalist.",
+      "source": "https://en.wikipedia.org/wiki/Political_views_of_Elon_Musk",
+      "inferred": true
+    },
+    "race": {
+      "text": "Opposition to DEI and race-conscious hiring is a major reason many tech leaders moved right. They champion meritocracy and colorblind standards and celebrated companies dropping diversity programs.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Some figures support gun ownership while accepting limits. After the Uvalde shooting, Elon Musk called for stricter background checks and restrictions on sales of assault rifles.",
+      "source": "https://en.wikipedia.org/wiki/Political_views_of_Elon_Musk",
+      "inferred": true
+    },
+    "police": {
+      "text": "Tech-right figures in San Francisco and elsewhere backed recalls of progressive prosecutors like Chesa Boudin and pushed for tougher responses to street crime and disorder. Public order is framed as a basic test of competent government.",
+      "source": "https://en.wikipedia.org/wiki/2022_San_Francisco_District_Attorney_recall_election",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "A willingness to invest in military technology need not mean support for every intervention. Tech investor David Sacks has argued against American involvement in the war in Ukraine.",
+      "source": "https://en.wikipedia.org/wiki/David_Sacks",
+      "inferred": true
+    },
+    "multi": {
+      "text": "The tech right is generally skeptical of international institutions and foreign aid, cheering cuts to USAID and questioning alliance burdens. It prefers national strength and deal-making to multilateral commitments.",
+      "source": "https://en.wikipedia.org/wiki/Department_of_Government_Efficiency",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Many tech-right figures embrace American dominance and technological nationalism, especially in a race with China over AI. Their nationalism is more about competitiveness than cultural heritage.",
+      "source": "https://en.wikipedia.org/wiki/Palmer_Luckey",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "The industry's work with government agencies complicates its libertarian image. Palantir's tools for combining and analyzing personal data have raised concerns about surveillance.",
+      "source": "https://en.wikipedia.org/wiki/Palantir_Technologies",
+      "inferred": true
+    },
+    "central": {
+      "text": "The preference for fewer restrictions on the internet applies to regulators at any level. It gives little guidance on whether states or the federal government should set the rules.",
+      "source": "https://en.wikipedia.org/wiki/Technolibertarianism",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Tech-right figures attack legacy media, universities and the federal bureaucracy as a failing establishment. As billionaires themselves, they champion builders against bureaucrats more than ordinary people against elites.",
+      "source": "https://en.wikipedia.org/wiki/Political_views_of_Elon_Musk",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Tech optimists favor expanding energy supplies. Andreessen argues that nuclear power can provide abundant energy without increasing emissions.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Cultural traditionalism is mixed. Some figures promote higher birth rates and traditional family roles, while the movement’s ethos of disruption and libertarian lifestyles cuts against conservative social norms.",
+      "source": "https://en.wikipedia.org/wiki/Political_views_of_Elon_Musk",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Accelerationist and disruptive, the tech right wants rapid transformation rather than incremental reform. DOGE’s attempt to gut federal agencies in 2025 reflected the Silicon Valley instinct to move fast and break things.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Peter Thiel has questioned whether freedom and democracy are compatible. His argument illustrates why some on the tech right look for alternatives to electoral politics.",
+      "source": "https://www.cato-unbound.org/2009/04/13/peter-thiel/education-libertarian/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "The tech right is fundamentally pro-business and pro-founder, opposing antitrust actions and corporate regulation. Its hostility is aimed at ESG investors and progressive corporate culture rather than big business itself.",
+      "source": "https://a16z.com/the-techno-optimist-manifesto/",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Free-speech maximalism is a defining cause. Musk bought Twitter in 2022 to roll back content moderation, and tech-right figures denounce “censorship industrial complex” pressure on platforms over misinformation.",
+      "source": "https://en.wikipedia.org/wiki/Acquisition_of_Twitter_by_Elon_Musk",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Deep distrust of legacy media, academia and public-health bodies runs through the movement, sharpened by pandemic-era policies. Tech-right figures prefer founders, engineers and direct data to credentialed institutions.",
+      "source": "https://en.wikipedia.org/wiki/Marc_Andreessen",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Tech-right figures generally hold a merit-based, civic view of the nation, which is why many defended immigrant engineers against nativists in 2024. They see talent from anywhere as compatible with American identity.",
+      "source": "https://en.wikipedia.org/wiki/Political_views_of_Elon_Musk",
+      "inferred": true
+    }
+  },
+  "nrx": {
+    "redist": {
+      "text": "The model of government as a business puts the value of the enterprise ahead of equalizing residents' incomes.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "reg": {
+      "text": "NRX writers like Curtis Yarvin oppose the regulatory state as part of a bloated bureaucracy run by unaccountable officials. They want the state run like a firm, with sovereign control replacing rule-making by agencies.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Neoreaction envisions the state itself as a privately owned corporation, a “gov-corp” with shareholders. Private property and enterprise are central, and collective ownership is rejected outright.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment"
+    },
+    "welfare": {
+      "text": "A city run for its owners would judge public benefits by how well they serve the city as a business. Residents could leave, but they could not vote themselves more generous benefits.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "labor": {
+      "text": "A government modeled on a company gives final authority to its owners and executives. That leaves little room for workers to share in decisions through independent unions.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "protect": {
+      "text": "The idea of competing city-states leaves trade rules to each government. Competition between jurisdictions matters more to the theory than a common tariff policy.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Residents are supposed to be free to leave one city for another, but the receiving city decides whom to admit. There is no guarantee that another government will take them in.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "The rejection of equal rights as a governing principle cuts against treating legal protections for sexual minorities as binding on every ruler.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "abort": {
+      "text": "The preference for hierarchy over individual autonomy leaves abortion rules to the ruler. It does not establish which restrictions every city would adopt.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "race": {
+      "text": "Neoreactionaries reject the systemic-racism frame, attributing group disparities to hereditary differences, a view known as human biodiversity. They see anti-racism as a dogma of “the Cathedral.”",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment"
+    },
+    "relig": {
+      "text": "Religion plays an ambiguous role. Yarvin describes progressivism as a secularized Puritan faith, and some followers embrace traditional Christianity, while others remain secular technologists.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin",
+      "inferred": true
+    },
+    "guns": {
+      "text": "A sovereign responsible for maintaining order would decide who may carry weapons. The model offers no guarantee of an individual right to bear arms.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "police": {
+      "text": "Order is paramount: neoreactionaries favor harsh policing and punishment, often citing Singapore or Bukele’s El Salvador as models. They view crime as the result of a weak democratic state unwilling to impose order.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment"
+    },
+    "hawk": {
+      "text": "Neoreactionaries admire strong states but reject the idea that democracy is a model to spread abroad. That leaves the use of force to each ruler's judgment.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Independent, competing city-states would have little reason to accept binding rules from a higher international authority.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "nation": {
+      "text": "NRX writers favor sovereignty and particular communities over universalist cosmopolitanism. Their ideal of competing corporate-sovereign states makes them more neo-cameralist than traditionally nationalist.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Neoreactionaries reject liberal rights against the state, arguing a secure, absolute sovereign will govern better than one constrained by democratic rights. Personal freedoms would exist at the ruler’s discretion.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "central": {
+      "text": "Neoreaction favors concentrated sovereign power under a single executive, often called a CEO-monarch. Yet Yarvin’s “patchwork” of small sovereign states also suggests fragmenting large polities, softening the stance.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment"
+    },
+    "popul": {
+      "text": "Neoreactionaries attack the Cathedral of universities, media and bureaucracy as the true ruling class. They are not populists in a democratic sense, however, and often disdain the masses as much as elites.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin",
+      "inferred": true
+    },
+    "climate": {
+      "text": "Distrust of universities and the press can extend to their advice on climate policy. The movement's model of government leaves individual rulers free to choose their response.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Neoreaction prizes hierarchy, traditional family structures and pre-democratic social orders, which it believes were more stable. Its writers romanticize monarchy and earlier eras as better-governed.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment"
+    },
+    "radical": {
+      "text": "Neoreaction seeks to overthrow the democratic order, not reform it. Yarvin has proposed a “RAGE” (Retire All Government Employees) purge of the bureaucracy and a transfer of power to a single executive.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin"
+    },
+    "demo": {
+      "text": "Rejecting democracy is the movement’s core tenet. Neoreactionaries argue elections produce short-termism and ever-growing government, and they favor monarchy or corporate-style executive rule instead.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment"
+    },
+    "corp": {
+      "text": "Neoreaction models governance on the corporation and admires effective business leaders. It is broadly pro-business, though it criticizes corporations that adopt progressive values.",
+      "source": "https://en.wikipedia.org/wiki/Curtis_Yarvin",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Neoreactionaries are strong critics of progressive speech norms and campus orthodoxy, having grown up on anonymous blogs. Their ideal sovereign, however, would not be bound to guarantee free expression.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment"
+    },
+    "expert": {
+      "text": "Distrust of academia and media is foundational: the Cathedral is cast as a self-perpetuating priesthood that manufactures consensus. Neoreactionaries reject the authority of mainstream scientific and journalistic institutions.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment"
+    },
+    "ethno": {
+      "text": "Influenced by human biodiversity ideas, many neoreactionaries see nations as shaped by heredity and ancestry rather than shared creed. The emphasis is less explicitly racial than among white nationalists.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    }
+  },
+  "reactionary": {
+    "immig": {
+      "text": "Reactionaries typically want sharp immigration restriction and often deportations, seeking to restore the demographic and cultural makeup of an earlier era. They see mass migration as a break with the nation’s historic character.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Reactionary politics seeks to roll back same-sex marriage, gender transition and other changes in sexual norms rather than merely halt them. It upholds fixed sex roles and the patriarchal family as the natural order.",
+      "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "abort": {
+      "text": "In American abortion politics, a reactionary approach seeks to restore legal restrictions that earlier reforms removed. Opposition to Roe v. Wade was one example.",
+      "source": "https://en.wikipedia.org/wiki/Social_conservatism_in_the_United_States",
+      "inferred": true
+    },
+    "race": {
+      "text": "A drive to restore an earlier social order can extend to its racial hierarchies. Which changes come under attack depends on the period advocates want to restore.",
+      "source": "https://en.wikipedia.org/wiki/Reactionary",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Restoring religion’s authority over law and culture is central for most reactionaries, who look back to eras when Christianity shaped public life. Secularism is viewed as a cause of social decline.",
+      "source": "https://en.wikipedia.org/wiki/Reactionary"
+    },
+    "police": {
+      "text": "Reactionaries favor harsh punishment, expanded policing and the restoration of order they associate with earlier decades. Crime and disorder are treated as evidence that modern permissiveness has failed.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Reactionaries generally favor a strong national identity tied to the past, over cosmopolitan or universalist commitments. National heritage is a key part of the order they want to restore.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Reactionaries are willing to use state power to enforce moral and social order, accepting limits on individual liberties to do so. Restoring hierarchy takes precedence over expanding personal freedom.",
+      "source": "https://en.wikipedia.org/wiki/Reactionary",
+      "inferred": true
+    },
+    "climate": {
+      "text": "A wish to preserve older ways of life can lead to resistance to changes in energy use. The same attachment to the past can also motivate conservation.",
+      "source": "https://en.wikipedia.org/wiki/Reactionary",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Restoring tradition is the defining aim: reactionaries want to bring back a past social order of family, faith and hierarchy, not merely preserve what remains. This distinguishes them from conservatives who accept gradual change.",
+      "source": "https://en.wikipedia.org/wiki/Reactionary"
+    },
+    "radical": {
+      "text": "Because the goal is to reverse decades of change rather than slow it, reactionary politics calls for sweeping, even revolutionary, transformation. Its proponents see the present order as too corrupt to conserve.",
+      "source": "https://en.wikipedia.org/wiki/Reactionary"
+    },
+    "demo": {
+      "text": "Reactionaries often regard liberal democracy as part of the modern decline and are open to more hierarchical or authoritarian arrangements. Many still work through elections, so the hostility is partial rather than total.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Reactionaries distrust modern universities, media and scientific bodies, seeing them as engines of progressive change. They prefer inherited wisdom and religious authority to credentialed expertise.",
+      "source": "https://en.wikipedia.org/wiki/Dark_Enlightenment",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Reactionaries often define the nation by its historic ethnic and religious majority, looking back to an era when national identity was explicitly tied to ancestry and Christianity. Not all go as far as explicit racial nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Paleoconservatism",
+      "inferred": true
+    }
+  },
+  "rightpop": {
+    "redist": {
+      "text": "Some right-populists support redistribution within a limited group. They want to reserve social benefits for people they consider members of the nation.",
+      "source": "https://en.wikipedia.org/wiki/Welfare_chauvinism",
+      "inferred": true
+    },
+    "reg": {
+      "text": "The American example combines efforts to cut business rules with direct intervention in selected companies. The deciding question is often whether an industry serves national interests.",
+      "source": "https://en.wikipedia.org/wiki/Economic_policy_of_the_second_Trump_administration",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Right-populists can combine private ownership with government stakes in strategic industries. The Trump administration's deal to take a stake in Intel is one example.",
+      "source": "https://en.wikipedia.org/wiki/Economic_policy_of_the_second_Trump_administration",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Right-populists tend to defend pensions and benefits for natives while restricting them for immigrants, a stance scholars call welfare chauvinism. Trump’s pledge not to cut Social Security reflects the pattern.",
+      "source": "https://en.wikipedia.org/wiki/Welfare_chauvinism"
+    },
+    "labor": {
+      "text": "Appeals to union members do not always win over union leaders. JD Vance sided with striking auto workers in 2023, but labor leaders have criticized his voting record.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Tariffs and economic nationalism are central, aimed at bringing back manufacturing jobs lost to globalization. Trump’s sweeping tariffs and attacks on NAFTA and China trade exemplify the stance.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
+    },
+    "immig": {
+      "text": "Restricting immigration is the defining issue: right-populists call for border walls, mass deportations and lower legal immigration. They argue migration depresses wages, strains services and erodes national identity.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
+    },
+    "lgbt": {
+      "text": "Right-populists generally oppose gender ideology in schools, trans participation in women’s sports and youth transition. Some European right-populists, like Geert Wilders, have framed gay rights as a value threatened by immigration, so the stance is a lean.",
+      "source": "https://en.wikipedia.org/wiki/Social_policy_of_the_second_Trump_administration",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Many right-populists lean pro-life, but abortion is often secondary to immigration and economics. Trump took credit for overturning Roe yet resisted a national ban, and some European populists avoid the issue.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Donald_Trump",
+      "inferred": true
+    },
+    "race": {
+      "text": "Right-populists strongly reject systemic-racism framing, DEI programs and race-conscious remedies, which they cast as elite attacks on ordinary people. Ending diversity initiatives has become a signature policy.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Right-populists often invoke Christian heritage as a marker of national identity and defense against Islam or secular elites. Religion serves more as cultural identity than doctrinal program.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
+    },
+    "guns": {
+      "text": "In the U.S., right-populists firmly champion Second Amendment rights and oppose gun control, framing gun ownership as a freedom elites want to take away.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Donald_Trump",
+      "inferred": true
+    },
+    "police": {
+      "text": "Law and order is a core message: right-populists pledge tougher sentencing, more police and crackdowns on crime they often link to immigration. Opposition to defund-the-police movements is a major rallying point.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Right-populists tend to oppose “forever wars” and foreign entanglements, arguing resources should go to citizens at home. Trump’s America First rhetoric criticized the Iraq war and aid to Ukraine.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Skepticism of international institutions is common: right-populists criticize NATO burden-sharing, the UN, the WTO and the EU as constraints on national sovereignty. Few, however, actually withdraw from alliances.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
+    },
+    "nation": {
+      "text": "The nation comes first: right-populists frame politics around sovereignty, borders and national pride against globalism. Slogans like America First and Make America Great Again capture the stance.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
+    },
+    "civlib": {
+      "text": "Civil liberties are mixed. Right-populists decry government surveillance and censorship when aimed at their own side, but support expanded policing, immigration enforcement and executive power.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism",
+      "inferred": true
+    },
+    "central": {
+      "text": "In the U.S., right-populists lean toward states’ rights on issues like abortion and education and attack the federal bureaucracy, though in power they have often expanded executive authority.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Donald_Trump",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Pitting ordinary people against corrupt elites is the movement’s defining frame. Right-populists target media, academia, bureaucracies and “globalists” as an establishment that betrayed the nation.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
+    },
+    "climate": {
+      "text": "Right-populists strongly oppose climate mandates, carbon taxes and green regulations, which they portray as elite projects that raise costs for working people. Many favor expanded fossil-fuel production and question climate science.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
+    },
+    "trad": {
+      "text": "Right-populists defend traditional family values and national customs, but often more as identity than as a strict moral program. Their messaging emphasizes protecting ordinary ways of life from elite cultural change.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
+    },
+    "radical": {
+      "text": "Right-populists promise to “drain the swamp” and upend entrenched institutions, favoring disruption over incremental politics. Most nonetheless work through elections rather than seeking revolution.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Right-populists compete in elections and claim to speak for the majority, but critics point to attacks on courts, media and electoral results, as in Hungary and the 2020 U.S. election dispute. Their commitment to pluralism is contested.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
+    },
+    "corp": {
+      "text": "Right-populists attack “woke” corporations, Big Tech and multinationals that offshore jobs, though many remain friendly to business and tax cuts. Their corporate criticism is cultural and nationalist more than anti-capitalist.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_JD_Vance",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Right-populists oppose cancel culture, content moderation and campus speech codes they see as silencing conservatives. In power, some have pressured critical media, so the commitment is partial.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Deep distrust of experts, mainstream media and scientific bodies defines right-populism, which treats them as part of the elite establishment. Skepticism peaked over pandemic restrictions and climate consensus.",
+      "source": "https://en.wikipedia.org/wiki/Trumpism",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Right-populism mixes civic and ethnic appeals: it defines the people partly by shared heritage, language and culture, but mainstream figures avoid explicitly racial definitions of the nation.",
+      "source": "https://en.wikipedia.org/wiki/Right-wing_populism"
+    }
   }
 }
