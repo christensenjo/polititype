@@ -5,7 +5,8 @@ import { coreMatch, dimDiffs, rankAgainst } from '../lib/vectors';
 import { groupDimensions } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
 import { figureTarget, useVocabNav, vocabLink, vocabLinker } from '../lib/vocab';
-import { Badge, Button, Checkbox, Dot, Hint, Meta, Num, SectionLabel, Text } from './ui';
+import { getStanceNote, sourceDomain } from '../lib/stanceNotes';
+import { Badge, Button, Checkbox, Dot, Hint, Icon, Meta, Num, SectionLabel, Text } from './ui';
 import { CreditedVisual } from './EntityVisual';
 
 export function Badges({ e }: { e: Entity }) {
@@ -340,9 +341,14 @@ export function ProfileChart({ a, b, onPick }: { a: Entity; b?: Entity; onPick?:
   );
 }
 
-/** One stance axis opened from the profile panel: both poles spelled out, the scale, and this entry's stance. */
+/**
+ * One stance axis opened from the profile panel: both poles spelled out, the scale, and this entry's stance, in its
+ * written note when data/stance-notes/ has one, else in words built from the score.
+ */
 function AxisFocus({ e, d, i, onBack }: { e: Entity; d: Dimension; i: number; onBack: () => void }) {
   const v = e.vals[i], core = e.w[i] > 1;
+  const note = v !== null ? getStanceNote(e.id, d.key) : undefined;
+  const coreNote = ' This is one of its defining tenets, so the axis weighs more when comparing it with other entries.';
   const x = (u: number) => ((u + 1) / 2) * W;
   const [strength, side] = v === null ? [null, 1 as const] : lean(v);
   const toward = side === 0 ? d.neg : d.pos, away = side === 0 ? d.pos : d.neg;
@@ -374,9 +380,24 @@ function AxisFocus({ e, d, i, onBack }: { e: Entity; d: Dimension; i: number; on
         {v !== null && <Num className="af-score">{fmtScore(v)}</Num>}
         <span className="af-label">{label}</span>
         {core ? <Badge tone="ok">Defining tenet</Badge> : v !== null && <Badge>Not a defining tenet</Badge>}
+        {note?.inferred && <Badge dashed title="Inferred from the broader record, not a direct statement on this axis">Inferred</Badge>}
       </div>
-      <p className="af-desc">{description}{core && ' This is one of its defining tenets, so the axis weighs more when comparing it with other entries.'}</p>
-      <Meta>{v !== null && 'Written from this score and the two pole definitions; the dataset has no sourced quote for this axis, so read it as an estimate, not a statement of fact. '}The poles are not “left” and “right” in the partisan sense.</Meta>
+      {note ? (
+        <>
+          <p className="af-desc">{note.text}</p>
+          {note.source && (
+            <p className="af-source">
+              <a href={note.source} target="_blank" rel="noopener noreferrer">Source: {sourceDomain(note.source)}<Icon name="external" size="sm" /></a>
+            </p>
+          )}
+          <Meta>{note.inferred && 'Inferred from broader record; no single direct citation on this axis. '}{core && `${coreNote.trim()} `}The poles are not “left” and “right” in the partisan sense.</Meta>
+        </>
+      ) : (
+        <>
+          <p className="af-desc">{description}{core && coreNote}</p>
+          <Meta>{v !== null && 'Written from this score and the two pole definitions; the dataset has no sourced quote for this axis, so read it as an estimate, not a statement of fact. '}The poles are not “left” and “right” in the partisan sense.</Meta>
+        </>
+      )}
     </div>
   );
 }
