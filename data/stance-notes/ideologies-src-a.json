@@ -943,5 +943,635 @@
       "source": "https://en.wikipedia.org/wiki/Political_positions_of_the_Democratic_Party_(United_States)",
       "inferred": true
     }
+  },
+  "leftist": {
+    "redist": {
+      "text": "For anti-capitalist leftists, taxing large fortunes can shift resources from wealthy owners into goods and services shared by everyone.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Leftists in DSA favor strict controls on investment properties and universal rent control alongside public housing.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Socialist leftists want production under social control, whether through public ownership or enterprises run by workers.",
+      "source": "https://en.wikipedia.org/wiki/Socialism",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "DSA illustrates the leftist case for treating housing, health care and education as rights rather than goods sold for profit.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Leftists in the labor movement seek power both at work and inside unions, defending strikes and rank-and-file organizing.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "protect": {
+      "text": "American leftists have challenged trade agreements from an internationalist perspective. DSA campaigned against NAFTA and joined protests against the WTO.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
+      "inferred": true
+    },
+    "immig": {
+      "text": "DSA’s call to abolish ICE, end deportations and remove visa quotas illustrates the open-borders strand of the American left.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "The Socialist Party USA defends access to public facilities and identity documents that reflect a person’s gender.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Socialist feminists advocate removing restrictions on abortion and covering reproductive care through universal health care.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "race": {
+      "text": "The Socialist Party USA calls for federal reparations for slavery and the treatment of Native nations.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Western leftists generally support secular government, although religious activism has also contributed to movements on the left.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_politics"
+    },
+    "guns": {
+      "text": "Some leftists defend armed self-defense. The Socialist Rifle Association promotes firearms education outside traditional conservative gun culture.",
+      "source": "https://en.wikipedia.org/wiki/Socialist_Rifle_Association",
+      "inferred": true
+    },
+    "police": {
+      "text": "Some leftists want trained community residents to replace police, with independent elected oversight councils as an interim step.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Antiwar leftists in DSA call for an end to foreign wars and the closure of overseas military bases.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Opposition to NATO on the American left includes DSA’s call for US withdrawal and its criticism of the alliance’s expansion.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Internationalism and solidarity across borders are core leftist values, and nationalism is seen as a tool to divide workers.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_politics"
+    },
+    "civlib": {
+      "text": "The Socialist Party USA defends privacy, free assembly and due process in deportation proceedings.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "central": {
+      "text": "Demands for a federal jobs guarantee and national voting reforms imply a substantial federal role in a leftist program.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "popul": {
+      "text": "DSA frames political conflict in class terms, contrasting workers with the billionaires it sees as influential in both major parties.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "climate": {
+      "text": "The leftist case for a Green New Deal combines a fossil fuel phaseout with public ownership of energy and transit.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Socialist feminism challenges restrictions on gender expression and on personal decisions about marriage and childbearing.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Anti-capitalist leftists seek to change who controls the economy rather than rely solely on reforms within capitalism.",
+      "source": "https://en.wikipedia.org/wiki/Far-left_politics",
+      "inferred": true
+    },
+    "demo": {
+      "text": "DSA illustrates a participatory strand of leftism with proposals for multiparty elections, proportional representation and broader voting rights.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Some leftists want the largest corporations brought under public ownership so that the public can direct their decisions.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Some antifascist activists try to prevent white supremacists from reaching an audience by disrupting their rallies.",
+      "source": "https://en.wikipedia.org/wiki/Antifa_(United_States)",
+      "inferred": true
+    },
+    "expert": {
+      "text": "The Socialist International argues that technology reflects the interests of those who design it and calls for public assessment of its effects.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "Extending voting rights to all permanent residents, as DSA proposes, would tie political membership to residence rather than ancestry.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    }
+  },
+  "socialist": {
+    "redist": {
+      "text": "The Socialist Party USA proposes steeply graduated income and estate taxes to narrow the gap between rich and poor.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "reg": {
+      "text": "The Socialist International calls for public oversight of markets and international monitoring of multinational firms.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Social ownership of the means of production, through state enterprises, cooperatives or worker control, is the defining socialist aim. Reformist socialists, like postwar British Labour, nationalized key industries, while revolutionary socialists seek to abolish private capital outright.",
+      "source": "https://en.wikipedia.org/wiki/Socialism"
+    },
+    "welfare": {
+      "text": "American socialists in DSA envision publicly funded retirement, housing as a right and free access to education and medical care.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "labor": {
+      "text": "The labor movement is the historical base of socialism, and socialists strongly support unions, strikes and worker representation in management.",
+      "source": "https://en.wikipedia.org/wiki/Socialism"
+    },
+    "protect": {
+      "text": "The Socialist Party USA wants the United States to leave several trade agreements, including the one with Mexico and Canada.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "immig": {
+      "text": "The Socialist Party USA calls for free movement across borders, an end to immigrant detention and equal access to health care.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "The Socialist Party USA wants legal and workplace restrictions on LGBTQ people removed.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "abort": {
+      "text": "The Socialist Party USA supports free abortion on demand and repeal of restrictions on public funding.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "race": {
+      "text": "The Socialist Party USA calls for reparations for the federal government’s role in slavery and violence against Native peoples.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "relig": {
+      "text": "The Socialist Party USA supports separation of church and state as a safeguard for religious choice.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "police": {
+      "text": "The Socialist Party USA favors elected civilian oversight and ultimately replacing police with residents trained in conflict resolution.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "The Socialist International favors negotiated disarmament over reliance on a nuclear arms race to maintain peace.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "multi": {
+      "text": "The Socialist International supports cooperation across borders, including international oversight of corporations and joint environmental action.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Socialism emphasizes international working-class solidarity over national identity, captured in the Internationale.",
+      "source": "https://en.wikipedia.org/wiki/Left-wing_politics",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "The Socialist International defends freedom of belief, expression and association as basic rights.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "central": {
+      "text": "Socialist approaches range from centralized state planning to decentralized ownership by cooperatives and workers.",
+      "source": "https://en.wikipedia.org/wiki/Socialism"
+    },
+    "popul": {
+      "text": "In the Marxist tradition, political conflict centers on workers and the class that owns the means of production.",
+      "source": "https://www.marxists.org/archive/marx/works/1848/communist-manifesto/ch02.htm",
+      "inferred": true
+    },
+    "climate": {
+      "text": "The Socialist Party USA calls for rapid expansion of renewable energy and local public ownership of energy plants.",
+      "source": "https://www.socialistpartyusa.net/platform",
+      "inferred": true
+    },
+    "trad": {
+      "text": "The Socialist International challenges inherited inequalities between men and women in economic and public life.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Socialism seeks systemic change to capitalism, but socialists divide between reformists working through elections and revolutionaries.",
+      "source": "https://en.wikipedia.org/wiki/Socialism"
+    },
+    "demo": {
+      "text": "Democratic socialists seek popular control of both government and the economy. Other socialist traditions have relied on one-party states.",
+      "source": "https://en.wikipedia.org/wiki/Socialism"
+    },
+    "corp": {
+      "text": "The Socialist International wants multinational firms subject to international oversight and workers able to organize across borders.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "expert": {
+      "text": "The Socialist International values technical progress but argues that decisions about its use reflect social interests as well as scientific knowledge.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "The Socialist International grounds equal rights in a shared humanity that crosses national and ethnic boundaries.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    }
+  },
+  "demsoc": {
+    "redist": {
+      "text": "American democratic socialists in DSA propose wealth taxes on the richest people and corporations to pay for public goods.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Democratic socialists in the Socialist International want governments to shape markets and monitor multinational corporations.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/"
+    },
+    "owner": {
+      "text": "Democratic socialists favor social ownership and worker control. Proposals range from competing worker-run firms to democratically planned production.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_socialism"
+    },
+    "welfare": {
+      "text": "DSA’s program illustrates the case for providing health care and education free of charge and building publicly owned housing.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Democratic socialists want workers to have a say in running their workplaces as well as a vote in political elections.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_socialism"
+    },
+    "protect": {
+      "text": "Bernie Sanders opposed NAFTA on the grounds that trade rules should protect jobs and labor standards.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
+      "inferred": true
+    },
+    "immig": {
+      "text": "DSA takes an expansive approach to migration, calling for legalization and a path to citizenship for all permanent residents.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "DSA makes freedom of gender expression and access to gender-affirming care part of its socialist feminist program.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "abort": {
+      "text": "DSA calls for an end to restrictions on abortion and for reproductive care at no cost to patients.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "race": {
+      "text": "DSA links racial inequality to slavery and colonialism and backs reparations and investment in neglected communities.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "relig": {
+      "text": "The Socialist International defends freedom of belief and rejects religious and political fundamentalism.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/"
+    },
+    "guns": {
+      "text": "Sanders supports universal background checks and a ban on assault weapons, though he voted against the Brady bill in the House.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
+      "inferred": true
+    },
+    "police": {
+      "text": "One wing of democratic socialism, represented by DSA, supports moving money from police departments into public services.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "The Socialist International favors disarmament and cooperation between countries with different political systems.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/"
+    },
+    "multi": {
+      "text": "The Socialist International calls for cross-border cooperation on peace, environmental protection and oversight of multinational companies.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/"
+    },
+    "nation": {
+      "text": "Democratic socialists in the Socialist International define solidarity as a global obligation that extends beyond national borders.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/"
+    },
+    "civlib": {
+      "text": "The Socialist International defends freedom of association, personal safety and protection from torture.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/"
+    },
+    "central": {
+      "text": "Democratic socialists differ over how much authority to concentrate in national institutions. Some favor central planning and others favor decentralized self-management.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_socialism"
+    },
+    "popul": {
+      "text": "Sanders contrasts the political influence of billionaires with the interests of working people.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Bernie_Sanders",
+      "inferred": true
+    },
+    "climate": {
+      "text": "American democratic socialists in DSA want a Green New Deal with publicly owned energy and transit and a phaseout of fossil fuels.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "The Socialist International sees traditional inequalities between men and women as obstacles to democracy.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Democratic socialists seek to move beyond capitalism. The movement includes both gradual reformers and advocates of revolutionary change.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_socialism"
+    },
+    "demo": {
+      "text": "Democracy is the defining commitment: socialism must be won and maintained through free elections, civil liberties and multiparty competition. The tradition explicitly rejects the one-party model of Soviet-style communism and seeks to extend democracy into the workplace.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_socialism"
+    },
+    "corp": {
+      "text": "DSA calls for public ownership of the largest corporations as a way to make them accountable to the public.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "speech": {
+      "text": "The Socialist International explicitly protects free expression of opinion as a basic right.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/"
+    },
+    "expert": {
+      "text": "The Socialist International favors assessing new technology in light of public needs rather than relying on technical considerations alone.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "The principle of equal human worth makes ancestry a poor basis for deciding who should enjoy political rights.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    }
+  },
+  "dsa": {
+    "redist": {
+      "text": "DSA calls for wealth taxes on the richest individuals and corporations to fund public goods and infrastructure.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "reg": {
+      "text": "DSA backs strict regulation of investment properties, universal rent control and a right to legal counsel for tenants.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "owner": {
+      "text": "DSA wants the largest corporations and essential industries brought under public ownership and democratic control.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "welfare": {
+      "text": "DSA calls for free universal health care, public education through college and new publicly owned housing.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "labor": {
+      "text": "DSA wants workers in every industry to have the right to form unions and strike. It also supports members organizing to make their unions more democratic.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "protect": {
+      "text": "DSA campaigned against NAFTA and took part in protests at the World Trade Organization meeting in Seattle in 1999.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
+    },
+    "immig": {
+      "text": "DSA calls for abolishing ICE, ending detention and deportations, granting amnesty and removing visa caps.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "lgbt": {
+      "text": "DSA supports queer liberation, freedom of gender expression and access to gender-affirming care at no cost.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "abort": {
+      "text": "DSA opposes restrictions on abortion and wants universal health care to cover reproductive services at no cost.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "race": {
+      "text": "DSA calls for reparations, stronger anti-discrimination laws and investment in communities affected by slavery and colonialism.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "relig": {
+      "text": "DSA’s vision of a society where no one suffers because of religion puts equal treatment ahead of religious privilege.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "guns": {
+      "text": "A New York DSA member writing in Democratic Left called for a ban on arms sales at home and abroad. The publication cautions that signed articles do not necessarily represent DSA policy.",
+      "source": "https://www.dsausa.org/blog/gun_violence_is_a_global_commodity/",
+      "inferred": true
+    },
+    "police": {
+      "text": "DSA calls for redirecting police funding to public services as a step toward abolishing police and prisons.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "hawk": {
+      "text": "DSA wants to end foreign wars, close overseas bases and cut military spending.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "multi": {
+      "text": "DSA advocates US withdrawal from NATO. Its position on the alliance’s role in Ukraine has drawn disagreement within the organization.",
+      "source": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
+    },
+    "nation": {
+      "text": "DSA’s opposition to US interference abroad and support for self-determination put solidarity across borders ahead of American dominance.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "DSA calls for ending qualified immunity for police, giving civilians oversight powers and ending immigration detention.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "central": {
+      "text": "A federal jobs guarantee and a stronger Congress would give national institutions a major role in DSA’s program.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "popul": {
+      "text": "DSA frames politics as a struggle between workers and billionaires who influence both major parties.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "climate": {
+      "text": "DSA calls for a worker-led Green New Deal, public ownership of energy and transit infrastructure and a phaseout of fossil fuels.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "trad": {
+      "text": "DSA’s socialist feminism challenges restrictions on marriage, divorce, gender expression and decisions about having children.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "radical": {
+      "text": "DSA wants to replace capitalism and draft a new constitution for a democratic socialist republic.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "demo": {
+      "text": "DSA calls for multiparty democracy, proportional representation and ranked-choice voting. It would abolish the Senate and make the executive and judiciary answer to Congress.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "corp": {
+      "text": "DSA argues that private ownership gives large firms too much power and proposes public ownership of the biggest corporations.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/"
+    },
+    "speech": {
+      "text": "DSA’s Afrosocialists and Socialists of Color Caucus defended the right to protest immigration enforcement in a statement approved for publication by the national leadership.",
+      "source": "https://www.dsausa.org/statements/ice-violence-is-state-violence-afrosoc-dsa-condemns-violence-by-ice-in-minneapolis-and-beyond/"
+    },
+    "expert": {
+      "text": "DSA wants workers to lead the energy transition. That places the final political choices with workers rather than technical specialists alone.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "DSA would extend voting rights to all permanent residents, making residence rather than ancestry the test for political participation.",
+      "source": "https://www.dsausa.org/dsa-political-platform-from-2021-convention/",
+      "inferred": true
+    }
+  },
+  "socdem": {
+    "redist": {
+      "text": "The Nordic model combines relatively progressive income taxes with broad benefits to reduce inequality.",
+      "source": "https://en.wikipedia.org/wiki/Nordic_model",
+      "inferred": true
+    },
+    "reg": {
+      "text": "In the Nordic model, governments, employers and unions negotiate workplace rules together.",
+      "source": "https://en.wikipedia.org/wiki/Nordic_model",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Social democrats generally accept a mixed economy, with private enterprise alongside public services and some state ownership.",
+      "source": "https://en.wikipedia.org/wiki/Social_democracy"
+    },
+    "welfare": {
+      "text": "Nordic welfare states illustrate the social democratic commitment to universal benefits and public services.",
+      "source": "https://en.wikipedia.org/wiki/Nordic_model",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Social democracy has close ties to trade unions and supports collective bargaining and worker participation in company decisions.",
+      "source": "https://en.wikipedia.org/wiki/Social_democracy"
+    },
+    "protect": {
+      "text": "Nordic social democracies combine free trade with protections for workers at home.",
+      "source": "https://en.wikipedia.org/wiki/Nordic_model",
+      "inferred": true
+    },
+    "immig": {
+      "text": "Britain’s Labour Party proposed a new Border Security Command to target smuggling networks, an example of enforcement within a social democratic program.",
+      "source": "https://labour.org.uk/change/strong-foundations/",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "British Labour’s platform calls for stronger hate crime protections for LGBT people.",
+      "source": "https://labour.org.uk/change/break-down-barriers-to-opportunity/",
+      "inferred": true
+    },
+    "abort": {
+      "text": "Sweden illustrates one approach in a Nordic welfare state. Abortion is available on request through the eighteenth week, with approval required later.",
+      "source": "https://en.wikipedia.org/wiki/Abortion_in_Sweden",
+      "inferred": true
+    },
+    "race": {
+      "text": "British Labour proposed a Race Equality Act to strengthen equal pay rights for ethnic minorities.",
+      "source": "https://labour.org.uk/change/break-down-barriers-to-opportunity/",
+      "inferred": true
+    },
+    "relig": {
+      "text": "The Socialist International’s defense of freedom of belief allows for religious diversity and rejects fundamentalism.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "guns": {
+      "text": "Britain’s Labour government introduced the 1997 law extending restrictions on handguns to small-caliber pistols.",
+      "source": "https://en.wikipedia.org/wiki/Firearms_(Amendment)_(No._2)_Act_1997",
+      "inferred": true
+    },
+    "police": {
+      "text": "British Labour’s plan combines more neighborhood officers with a commitment to rebuild public trust in policing.",
+      "source": "https://labour.org.uk/change/take-back-our-streets/",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "British Labour supports retaining a nuclear deterrent, illustrating that social democratic parties can favor a strong defense.",
+      "source": "https://labour.org.uk/change/strong-foundations/",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Britain’s Labour Party emphasizes its role in founding NATO and its continued support for the alliance.",
+      "source": "https://labour.org.uk/change/strong-foundations/",
+      "inferred": true
+    },
+    "nation": {
+      "text": "The Socialist International sees solidarity as extending beyond national borders, even when parties pursue reforms at home.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "The Socialist International treats civil liberties and social security as complementary rights.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "central": {
+      "text": "Universal public services require common standards, while bargaining over wages can be more decentralized, as in Sweden.",
+      "source": "https://en.wikipedia.org/wiki/Nordic_model",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Negotiations among established unions, employers and governments favor institutional bargaining over direct appeals against elites.",
+      "source": "https://en.wikipedia.org/wiki/Nordic_model",
+      "inferred": true
+    },
+    "climate": {
+      "text": "British Labour proposed clean power by 2030 and a publicly owned energy company to accelerate the transition.",
+      "source": "https://labour.org.uk/change/make-britain-a-clean-energy-superpower/",
+      "inferred": true
+    },
+    "trad": {
+      "text": "British Labour’s emphasis on women’s equality and LGBT rights challenges traditional limits on gender roles.",
+      "source": "https://labour.org.uk/change/break-down-barriers-to-opportunity/",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Social democracy is deliberately reformist, having broken with revolutionary Marxism in the early 20th century. Change comes incrementally through elections, legislation and negotiated compromises between labor and capital.",
+      "source": "https://en.wikipedia.org/wiki/Social_democracy"
+    },
+    "demo": {
+      "text": "Commitment to parliamentary democracy, pluralism and the rule of law defines the tradition, which split from communism largely over this question.",
+      "source": "https://en.wikipedia.org/wiki/Social_democracy"
+    },
+    "corp": {
+      "text": "Social democrats accept private firms but favor balancing management power with collective bargaining and worker representation.",
+      "source": "https://en.wikipedia.org/wiki/Social_democracy"
+    },
+    "speech": {
+      "text": "The Socialist International lists freedom of expression among the individual rights that socialists should protect.",
+      "source": "https://www.socialistinternational.org/about-us/declaration-of-principles/",
+      "inferred": true
+    },
+    "expert": {
+      "text": "British Labour proposed strengthening independent scrutiny of fiscal decisions by the Office for Budget Responsibility.",
+      "source": "https://labour.org.uk/change/strong-foundations/",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "British Labour’s proposal to secure equal pay across ethnic groups reflects an emphasis on equal rights regardless of ancestry.",
+      "source": "https://labour.org.uk/change/break-down-barriers-to-opportunity/",
+      "inferred": true
+    }
   }
 }
