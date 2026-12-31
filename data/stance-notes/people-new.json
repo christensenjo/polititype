@@ -477,7 +477,7 @@
     },
     "police": {
       "text": "Buckley argued that the costs of drug prohibition justified abandoning the war on drugs.",
-      "source": "https://www.nationalreview.com/2014/07/war-drugs-lost-nro-staff"
+      "source": "https://www.nationalreview.com/articles/war-drugs-lost-nro-staff"
     },
     "hawk": {
       "text": "National Review’s founding statement rejected coexistence with communism and called for victory in the Cold War.",
@@ -850,7 +850,7 @@
       "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
     },
     "multi": {
-      "text": "El-Sayed defended U.S. military aid to Ukraine as \"enforcing the rules of the rules-based international order in accordance with our allies\" through multinational institutions, and praised the Iran nuclear agreement.",
+      "text": "El-Sayed defended U.S. military aid to Ukraine as \"enforcing the rules of the rules-based international order in accordance with our allies\" through multinational organizations, contrasting it with unilateral U.S. military aid to Israel.",
       "source": "https://en.wikipedia.org/wiki/Abdul_El-Sayed"
     },
     "nation": {
@@ -925,7 +925,7 @@
       "source": "https://jamestalarico.com/issue/immigration-border-security"
     },
     "lgbt": {
-      "text": "Talarico backs the Equality Act and marriage equality and voted against Texas restrictions on transgender youth, though in 2026 he said he opposed transgender athletes in girls' sports if safety or fairness is affected and supported banning gender-affirming surgery for minors.",
+      "text": "In the Texas House, Talarico opposed Republican bills barring transgender student-athletes from teams aligned with their gender identity, though during his 2026 Senate campaign he shifted to saying he opposed transgender athletes competing in girls' sports if it endangers safety or fairness.",
       "source": "https://www.texastribune.org/2026/09/22/james-talarico-trans-climate-policy-changes-election-2026"
     },
     "abort": {
@@ -1056,7 +1056,7 @@
       "source": "https://en.wikipedia.org/wiki/Christopher_Rufo"
     },
     "immig": {
-      "text": "Rufo argues that the scale and speed of recent migration strain local housing, schools and assimilation, calling for tighter limits and selecting newcomers based on skills, language proficiency and cultural compatibility.",
+      "text": "Rufo argues that the scale and speed of recent migration strain local housing, medical care, schools and assimilation, calling for tighter limits and selecting newcomers based on educational attainment, employment history, language skills and cultural values.",
       "source": "https://www.city-journal.org/article/the-real-questions-of-the-immigration-debate"
     },
     "lgbt": {
@@ -1160,7 +1160,7 @@
       "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
     },
     "demo": {
-      "text": "Yarvin calls American democracy a failed experiment, told The New York Times \"I don't believe in voting at all,\" and advocates replacing representative government with a corporate-style monarchy.",
+      "text": "Yarvin argues that democracy cannot solve major problems and advocates replacing American representative government with an all-powerful monarchy led by a \"CEO,\" contending that concentrated authority is necessary to run an integrated system efficiently.",
       "source": "https://www.cnn.com/2025/05/30/politics/curtis-yarvin-wants-to-replace-american-democracy-with-a-form-of-monarchy-led-by-a-ceo"
     },
     "expert": {
@@ -1389,32 +1389,32 @@
   "hazony": {
     "reg": {
       "text": "Hazony defends private enterprise as the driver of prosperity while breaking with pure libertarianism, arguing that the public sphere and state policy may curb market excesses when national cohesion or family life is threatened.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "owner": {
       "text": "He praises Ronald Reagan and Margaret Thatcher for defeating socialism and favors private property and market-driven economic growth within traditional religious and national guardrails.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "welfare": {
       "text": "Hazony's national-conservative framework emphasizes strengthening families and social cohesion over purely libertarian individualism, suggesting openness to targeted pro-family public support.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism",
       "inferred": true
     },
     "protect": {
       "text": "Breaking with postwar free-market fusionism, Hazony and the national-conservative movement he chairs argue that trade and industrial policy should prioritize domestic resilience and strategic independence, especially against China.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "immig": {
       "text": "Hazony argues that a sovereign nation must strictly control its borders and keep immigration small and selective enough for newcomers to assimilate into the country's inherited language, culture and traditions.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "lgbt": {
       "text": "He attributes modern confusion over sex and gender to the removal of God and scripture from public life and calls for restoring traditional biblical family norms in the public square.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "abort": {
       "text": "His advocacy for restoring traditional biblical morality as the basis of public life and his leadership in national conservatism point to strong opposition to abortion rights.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism",
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism",
       "inferred": true
     },
     "race": {
@@ -1423,7 +1423,7 @@
     },
     "relig": {
       "text": "In Conservatism: A Rediscovery, Hazony argues that \"a conservative approach to politics and morals cannot be made to work without the God of scripture,\" calling to discard the post-1945 doctrine of strict church-state separation so states may restore Christianity and scripture in public life.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "police": {
       "text": "He stresses social order, authority, national defense and public decency—including calling for the return of mandatory military service in Britain—reflecting a strong emphasis on law and public order.",
@@ -1432,7 +1432,7 @@
     },
     "hawk": {
       "text": "Hazony criticizes post-Cold War U.S. \"world's policeman\" interventions in Iraq, Afghanistan and Somalia, while viewing China as a major strategic rival and praising Reagan-era strength and Benjamin Netanyahu's leadership.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "multi": {
       "text": "In The Virtue of Nationalism he opposes supranational governance such as the European Union and UN courts as modern empires, and he argues European states must handle their own security rather than relying on the United States.",
@@ -1444,7 +1444,7 @@
     },
     "central": {
       "text": "Hazony calls for reviving American federalism so individual states can reflect their own religious and cultural traditions rather than being governed by federal courts and national bureaucracy, while defending a strong national constitutional framework.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "popul": {
       "text": "He challenges postwar globalist, academic and bureaucratic elites and has influenced nationalist-populist leaders including Viktor Orbán, Giorgia Meloni and JD Vance.",
@@ -1452,19 +1452,19 @@
     },
     "trad": {
       "text": "Drawing on Edmund Burke, John Selden and Hebrew scripture, Hazony defines conservatism as conserving and transmitting a nation's inherited religious, familial and constitutional traditions.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "radical": {
       "text": "Hazony distinguishes conservative \"restoration\" from revolution, arguing that while conservatives must fight vigorously to reverse cultural decay, their aim is to restore inherited institutions rather than start over from scratch.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "demo": {
       "text": "He praises representative self-government and the U.S. Constitution, yet rejects postwar \"liberal democracy\" as an ideological imposition and has been embraced by illiberal nationalist leaders such as Viktor Orbán.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "corp": {
       "text": "While valuing free enterprise, Hazony warns that pursuing economic growth without religious and national guardrails erodes social order and backs state limits on corporate and technological excesses.",
-      "source": "https://www.hoover.org/research/yoram-hazony-rediscovers-conservatism"
+      "source": "https://www.hoover.org/plus/research/yoram-hazony-rediscovers-conservatism"
     },
     "expert": {
       "text": "He criticizes the rule of unelected bureaucracies, courts and academic orthodoxy, warning in both American politics and religious scholarship against credentialed echo chambers detached from inherited tradition.",
