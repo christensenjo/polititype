@@ -118,3 +118,40 @@ fn out_of_range_scores_and_duplicate_ids_are_rejected() {
     files.people.as_array_mut().unwrap().push(copy);
     assert!(files.load().unwrap_err().contains("people.json: duplicate id \"left\""));
 }
+
+/// Every linked form in data/vocabulary.json points at a real entry, and no form points at two.
+#[test]
+fn vocabulary_links_name_real_entries() {
+    let vocab: Value = serde_json::from_str(include_str!("../data/vocabulary.json")).unwrap();
+    let ds = dataset();
+    let mut targets = std::collections::HashMap::<String, String>::new();
+    let mut claim = |form: &str, to: &str| {
+        assert!(!form.trim().is_empty(), "empty form for {to}");
+        if let Some(other) = targets.insert(form.to_owned(), to.to_owned()) {
+            panic!("“{form}” links to both {other} and {to}");
+        }
+    };
+    for (id, forms) in vocab["links"].as_object().unwrap() {
+        assert!(ds.entity(id).is_some(), "vocabulary links to unknown entry {id}");
+        for f in forms.as_array().unwrap() {
+            claim(f.as_str().unwrap(), id);
+        }
+    }
+    for term in vocab["terms"].as_array().unwrap() {
+        let id = term["id"].as_str().unwrap();
+        assert!(
+            id.starts_with("term-") && ds.entity(id).is_none(),
+            "glossary term id {id} must start with term- and not reuse an entry id"
+        );
+        assert!(
+            !term["label"].as_str().unwrap().is_empty() && !term["summary"].as_str().unwrap().is_empty(),
+            "{id} needs a label and summary"
+        );
+        for f in term["forms"].as_array().unwrap() {
+            claim(f.as_str().unwrap(), id);
+        }
+    }
+    for f in vocab["plain"].as_array().unwrap() {
+        claim(f.as_str().unwrap(), "(plain)");
+    }
+}

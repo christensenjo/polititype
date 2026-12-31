@@ -14,6 +14,7 @@ import { ExploreView, YouDetails } from './Explore';
 import { useExplore } from './useExplore';
 import { onPagePop, pageAt, PAGES, pushPage, queryParam, setQuery as setUrlQuery, type Page } from '../lib/pages';
 import { useTheme } from '../lib/theme';
+import { TERM_BY_ID, VocabContext, type VocabNav } from '../lib/vocab';
 import {
   Button, Checkbox, Dot, HEADINGS, HelpDialog, LayerMarker, Meta, Num, NumberField, SearchInput, SegmentedControl, Select,
   PageNav, Sidebar, SidebarSection, SidebarTrigger, useSidebar,
@@ -60,6 +61,8 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const [page, setPage] = useState<Page>(initialPage);
   /** An entry id from the URL (/compare?a=…&b=…), or null when it names nothing. */
   const urlEntity = (name: string) => { const v = queryParam(name); return v && BY_ID.has(v) ? v : null; };
+  /** The glossary entry the URL names: a glossary-only term or any entry. */
+  const urlTerm = () => { const v = queryParam('term'); return v && (TERM_BY_ID.has(v) || BY_ID.has(v)) ? v : null; };
   const sidebar = useSidebar('polititype:sidebar');
   const [sections, setSections] = useState({ layers: true, projection: true, advanced: false, color: true, examples: false });
   const [detailOpen, setDetailOpen] = useState(true);
@@ -70,9 +73,16 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const [seed, setSeed] = useState(() => (initialPage() === 'map' ? urlSeed() : DEFAULT_SEED));
   const [joint, setJoint] = useState(false);
   const [colorBy, setColorBy] = useState<'family' | number>('family');
-  const [layers, setLayers] = useState<Record<Overlay, boolean>>({ ideology: true, descriptor: true, person: false, intl: false, policy: false, group: false });
+  // A map link names its selection (/map?select=…); its layer starts on so the point shows.
+  const [initialSelect] = useState(() => (initialPage() === 'map' ? urlEntity('select') : null));
+  const [layers, setLayers] = useState<Record<Overlay, boolean>>(() => {
+    const on = { ideology: true, descriptor: true, person: false, intl: false, policy: false, group: false };
+    return initialSelect ? { ...on, [overlayOf(BY_ID.get(initialSelect)!)]: true } : on;
+  });
   const [labelOverlays, setLabelOverlays] = useState(false);
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(initialSelect);
+  // The glossary entry a link opened (/glossary?term=…), outlined and scrolled to.
+  const [glossTerm, setGlossTerm] = useState<string | null>(() => (initialPage() === 'glossary' ? urlTerm() : null));
   const [query, setQuery] = useState('');
   const [cmpA, setCmpA] = useState(() => (initialPage() === 'compare' && urlEntity('a')) || 'obama');
   const [cmpB, setCmpB] = useState(() => (initialPage() === 'compare' && urlEntity('b')) || 'neoliberal');
@@ -121,6 +131,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const navigate = (p: Page) => {
     if (sidebar.sheet) sidebar.setOpen(false);
     setPicking(null);
+    setGlossTerm(null);
     if (p === page) return;
     pushPage(p);
     setPage(p);
@@ -129,19 +140,28 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   useEffect(() => onPagePop((p) => {
     setPicking(null);
     setPage(p);
-    if (p === 'map') setSeed(urlSeed());
+    const valid = (name: string) => { const v = queryParam(name); return v && BY_ID.has(v) ? v : null; };
+    if (p === 'map') {
+      setSeed(urlSeed());
+      const s = valid('select');
+      if (s) setSelected(s);
+    }
     if (p === 'compare') {
-      const valid = (name: string) => { const v = queryParam(name); return v && BY_ID.has(v) ? v : null; };
       setCmpA((cur) => valid('a') ?? cur);
       setCmpB((cur) => valid('b') ?? cur);
     }
+    if (p === 'glossary') {
+      const t = queryParam('term');
+      setGlossTerm(t && (TERM_BY_ID.has(t) || BY_ID.has(t)) ? t : null);
+    }
   }), [BY_ID]);
-  // The page's settings live in its URL, on the current history entry: the map's seed (left out at the default),
-  // and the pair Compare shows. Other query parameters are kept.
+  // The page's settings live in its URL, on the current history entry: the map's seed (left out at the default) and
+  // selection, the pair Compare shows, and the glossary entry a link opened. Other query parameters are kept.
   useEffect(() => {
-    if (page === 'map') setUrlQuery({ seed: seed === DEFAULT_SEED ? null : String(seed) });
+    if (page === 'map') setUrlQuery({ seed: seed === DEFAULT_SEED ? null : String(seed), select: selected && BY_ID.has(selected) ? selected : null });
     else if (page === 'compare') setUrlQuery({ a: cmpA, b: cmpB });
-  }, [page, seed, cmpA, cmpB]);
+    else if (page === 'glossary') setUrlQuery({ term: glossTerm });
+  }, [page, seed, selected, cmpA, cmpB, glossTerm, BY_ID]);
   // Escape leaves the "Compare with…" pick.
   useEffect(() => {
     if (!picking) return;
@@ -172,6 +192,16 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     setLayers((l) => ({ ...l, [overlayOf(e)]: true }));
     select(id);
     navigate('map');
+  };
+  /** Opens a glossary entry, outlined and scrolled into view. */
+  const openTerm = (id: string) => {
+    navigate('glossary');
+    setGlossTerm(id);
+  };
+  // Vocabulary in descriptions: a map entry selects its point, a glossary-only term opens the Glossary.
+  const vocabNav: VocabNav = {
+    href: (to) => (TERM_BY_ID.has(to) ? `/glossary?term=${to}` : `/map?select=${to}`),
+    open: (to) => (TERM_BY_ID.has(to) ? openTerm(to) : showOnMap(to)),
   };
   /** A link to another page: a real link, so it opens in a new tab as usual, that switches pages in place on a plain click. */
   const pageLink = (p: Page, children: ReactNode) => (
@@ -249,6 +279,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   );
 
   return (
+    <VocabContext value={vocabNav}>
     <div className="app" ref={appRef} data-page={page} data-headings={HEADINGS} data-picking={picking ? '' : undefined}
       data-sidebar={page !== 'map' ? 'none' : sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
       {page === 'map' && (
@@ -399,7 +430,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
           <main className={`page page--${page}`} key={page}>
             <div className="page-body">
               {page === 'compare' && <CompareView aId={cmpA} bId={cmpB} setA={setCmpA} setB={setCmpB} />}
-              {page === 'glossary' && <Glossary onShow={showOnMap} />}
+              {page === 'glossary' && <Glossary key={glossTerm ?? ''} onShow={showOnMap} focus={glossTerm} />}
               {page === 'electorate' && <Electorate onShow={showOnMap} />}
               {page === 'method' && <MethodPage />}
               <SiteFooter />
@@ -408,5 +439,6 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
         )}
       </div>
     </div>
+    </VocabContext>
   );
 }

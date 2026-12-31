@@ -1,10 +1,11 @@
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { useDataset } from '../data';
 import type { Electorate as ElectorateData, Entity, Family, Layer } from '../data/types';
 import { affinity, dimDiffs, distance, rankAgainst, CORE_WEIGHT, coreMatch } from '../lib/vectors';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER, LAYER_LABEL } from '../lib/colors';
 import { Badges, ProfileChart } from './Profile';
 import { groupDimensions } from '../lib/axes';
+import { GLOSSARY_TERMS, useVocabNav, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Card, Dot, Meta, Num, SearchInput, Select, Text } from './ui';
 
 // ───────────────────────────────────────── Entity picker
@@ -57,6 +58,7 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
   const differ = diffs.filter((d) => d.diff >= 0.75).reverse().slice(0, 8);
   const cmA = coreMatch(b, a), cmB = coreMatch(a, b);
   const fmt = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 2).toFixed(v * 2 % 1 ? 1 : 0);
+  const nav = useVocabNav();
   return (
     <div className="compare">
       <div className="cmp-head">
@@ -115,7 +117,7 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
           {[a, b].map((e, i) => (
             <div key={e.id} className="mini">
               <div className="mini-name"><Dot color={i === 0 ? 'var(--a)' : 'var(--b)'} size="sm" /><b>{e.label}</b></div>
-              <Badges e={e} /><p>{e.summary}</p>
+              <Badges e={e} /><p>{vocabLinker(nav, e.id)(e.summary)}</p>
             </div>
           ))}
         </Card>
@@ -126,43 +128,66 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
 }
 
 // ───────────────────────────────────────── Glossary
-const KIND_OPTIONS: { value: Layer | 'terms'; label: string }[] = [
-  { value: 'terms', label: 'Ideologies & terms' }, { value: 'person', label: 'People' }, { value: 'policy', label: 'Policies' }, { value: 'group', label: 'Electorate groups' },
+type Kind = Layer | 'terms' | 'vocab';
+const KIND_OPTIONS: { value: Kind; label: string }[] = [
+  { value: 'terms', label: 'Ideologies & terms' }, { value: 'person', label: 'People' }, { value: 'policy', label: 'Policies' },
+  { value: 'group', label: 'Electorate groups' }, { value: 'vocab', label: 'Other political terms' },
 ];
+const kindOf = (e: Entity): Kind => (e.layer === 'ideology' || e.layer === 'descriptor' ? 'terms' : e.layer);
 const FAMILY_OPTIONS: { value: Family | 'all'; label: string }[] = [{ value: 'all', label: 'All families' }, ...FAMILY_ORDER.map((f) => ({ value: f, label: FAMILY_LABEL[f] }))];
-export function Glossary({ onShow }: { onShow: (id: string) => void }) {
+const matchesQuery = (q: string, ...texts: (string | undefined)[]) => !q || texts.join(' ').toLowerCase().includes(q.toLowerCase());
+
+/**
+ * Every entry, filtered by kind, family and a search. `focus` is an entry opened from a link elsewhere
+ * (/glossary?term=…): the page starts on its kind with no other filter, scrolls to it and outlines it.
+ * Give the component a new key when `focus` changes, so the filters start over.
+ */
+export function Glossary({ onShow, focus }: { onShow: (id: string) => void; focus: string | null }) {
+  const { all, byId, ideologies } = useDataset();
+  const focused = focus ? byId.get(focus) : undefined;
   const [q, setQ] = useState('');
   const [fam, setFam] = useState<Family | 'all'>('all');
-  const [layer, setLayer] = useState<Layer | 'terms'>('terms');
-  const { all, ideologies } = useDataset();
-  const items = all.filter((e) =>
+  const [layer, setLayer] = useState<Kind>(focused ? kindOf(focused) : focus ? 'vocab' : 'terms');
+  const nav = useVocabNav();
+  useEffect(() => {
+    if (focus) document.getElementById(`gloss-${focus}`)?.scrollIntoView({ block: 'center' });
+  }, [focus]);
+  const items = layer === 'vocab' ? [] : all.filter((e) =>
     (layer === 'terms' ? e.layer === 'ideology' || e.layer === 'descriptor' : e.layer === layer) &&
-    (fam === 'all' || e.family === fam) &&
-    (!q || (e.label + ' ' + e.summary + ' ' + (e.usage ?? '') + ' ' + (e.aka ?? []).join(' ')).toLowerCase().includes(q.toLowerCase())),
+    (fam === 'all' || e.family === fam) && matchesQuery(q, e.label, e.summary, e.usage, ...(e.aka ?? [])),
   ).sort((a, b) => FAMILY_ORDER.indexOf(a.family) - FAMILY_ORDER.indexOf(b.family) || a.label.localeCompare(b.label));
+  const terms = layer === 'vocab' && fam === 'all' ? GLOSSARY_TERMS.filter((t) => matchesQuery(q, t.label, t.summary)) : [];
   return (
     <div>
       <div className="toolbar">
         <SearchInput className="toolbar-search" label="Search the glossary" placeholder="Search terms, definitions, usage…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <Select<Layer | 'terms'> className="toolbar-select" label="Kind of entry" value={layer} onChange={setLayer} options={KIND_OPTIONS} />
+        <Select<Kind> className="toolbar-select" label="Kind of entry" value={layer} onChange={setLayer} options={KIND_OPTIONS} />
         <Select<Family | 'all'> className="toolbar-select" label="Ideological family" value={fam} onChange={setFam} options={FAMILY_OPTIONS} />
-        <Meta as="span"><Num>{items.length}</Num> entries</Meta>
+        <Meta as="span"><Num>{items.length + terms.length}</Num> entries</Meta>
       </div>
       <div className="gloss-grid">
         {items.map((e) => {
           const near = rankAgainst(e, ideologies).slice(0, 3);
+          const link = vocabLinker(nav, e.id);
           return (
-            <Card as="article" key={e.id} className="gcard">
+            <Card as="article" key={e.id} id={`gloss-${e.id}`} className="gcard" selected={e.id === focus}>
               <h3>{e.label}</h3>
               {e.role && <div className="role">{e.role}</div>}
               <Badges e={e} />
-              <p>{e.summary}</p>
-              {e.usage && <p className="usage"><b>Usage:</b> {e.usage}</p>}
+              <p>{link(e.summary)}</p>
+              {e.usage && <p className="usage"><b>Usage:</b> {link(e.usage)}</p>}
               <Meta>Nearest: {near.map((n) => `${n.a.label} ${Math.round(n.s * 100)}%`).join(' · ')}</Meta>
               <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>
             </Card>
           );
         })}
+        {terms.map((t) => (
+          <Card as="article" key={t.id} id={`gloss-${t.id}`} className="gcard" selected={t.id === focus}>
+            <h3>{t.label}</h3>
+            <p>{vocabLinker(nav, t.id)(t.summary)}</p>
+            <Meta>Background term. It has no point on the map.</Meta>
+          </Card>
+        ))}
       </div>
     </div>
   );
@@ -228,12 +253,13 @@ function GroupCard({ g, slices, on, onHover, onShow }: {
   g: Entity; slices: { g: Entity; left: number; width: number }[]; on: boolean; onHover: (id: string | null) => void; onShow: (id: string) => void;
 }) {
   const near = rankAgainst(g, useDataset().ideologies).slice(0, 4);
+  const nav = useVocabNav();
   return (
     <Card as="article" className="gcard" selected={on} onMouseEnter={() => onHover(g.id)} onMouseLeave={() => onHover(null)}>
       <Locator g={g} slices={slices} />
       <h3 className="gcard-title"><span>{g.label}</span><Num className="gcard-share">{g.share}%</Num></h3>
       <Text as="div" size="sm"><b>{g.extra}</b></Text>
-      <p>{g.summary}</p>
+      <p>{vocabLinker(nav, g.id)(g.summary)}</p>
       <Meta>Closest ideologies: {near.map((n) => `${n.a.label} ${Math.round(n.s * 100)}%`).join(' · ')}</Meta>
       <Button size="sm" onClick={() => onShow(g.id)}>Show on map</Button>
     </Card>

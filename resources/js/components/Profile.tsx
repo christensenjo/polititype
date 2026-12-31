@@ -4,6 +4,7 @@ import { useDataset } from '../data';
 import { coreMatch, rankAgainst } from '../lib/vectors';
 import { groupDimensions } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
+import { useVocabNav, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Checkbox, Dot, Meta, Num, SectionLabel } from './ui';
 
 export function Badges({ e }: { e: Entity }) {
@@ -24,14 +25,15 @@ export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: 
   const ranked = rankAgainst(e, pool);
   const top = ranked.slice(0, 8);
   const bottom = ranked.slice(-3).reverse();
+  const link = vocabLinker(useVocabNav(), e.id);
   return (
     <div className="profile">
       <h2>{e.label}</h2>
       {(e.role || e.years) && <div className="role">{[e.role, e.years].filter(Boolean).join(' · ')}</div>}
       <Badges e={e} />
       {e.share != null && <div className="share"><b><Num>{e.share}%</Num></b> of U.S. adults · {e.extra}</div>}
-      <p className="summary">{e.summary}</p>
-      {e.usage && (<><SectionLabel>How the word is used</SectionLabel><p className="usage">{e.usage}</p></>)}
+      <p className="summary">{link(e.summary)}</p>
+      {e.usage && (<><SectionLabel>How the word is used</SectionLabel><p className="usage">{link(e.usage)}</p></>)}
       {e.aka && <p className="meta"><b>Also:</b> {e.aka.join(', ')}</p>}
       {e.figures && <p className="meta"><b>Associated:</b> {e.figures.join(', ')}</p>}
       <Button onClick={() => onCompare(e.id)}>Compare with…</Button>

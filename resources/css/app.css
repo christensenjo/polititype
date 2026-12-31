@@ -12,6 +12,9 @@ body {
 button, select, input { font: inherit; color: inherit; }
 a { color: var(--ink); text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: .2em; }
 @media (hover: hover) { a:hover { text-decoration-thickness: var(--border-strong); } }
+/* Vocabulary in descriptions: a quiet dashed underline, like the map's help triggers, that turns solid on hover. */
+a.vocab-link { color: inherit; text-decoration: underline dashed var(--muted); text-decoration-thickness: var(--border-hairline); text-underline-offset: var(--space-0-5); }
+@media (hover: hover) { a.vocab-link:hover { text-decoration-style: solid; text-decoration-color: var(--ink); text-decoration-thickness: var(--border-hairline); } }
 h1, h2, h3 { font-family: var(--font-display); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-title); line-height: var(--leading-tight); text-wrap: balance; }
 p, li, dd { text-wrap: pretty; }
 h2 { font-size: var(--text-xl); font-stretch: var(--stretch-display); }
