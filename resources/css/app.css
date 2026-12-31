@@ -391,6 +391,21 @@ b { font-weight: var(--weight-semibold); }
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; min-height: var(--control-h-sm);
   height: auto; margin: 0; padding: 0; border: 0; border-radius: var(--radius); background: none; box-shadow: none; white-space: normal; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer;
 }
+/* Glossary layer headers: underline the title only; no hover band and no press movement. */
+.ds-btn.ds-btn--ghost.gloss-section-toggle { transition: none; transform: none; }
+.ds-btn.ds-btn--ghost.gloss-section-toggle:not(:disabled):hover,
+.ds-btn.ds-btn--ghost.gloss-section-toggle:not(:disabled):active {
+  background: none; border-color: transparent; box-shadow: none; cursor: pointer; transform: none; scale: none; translate: none;
+}
+.ds-btn.ds-btn--ghost.gloss-section-toggle:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: var(--focus-offset); }
+@media (hover: hover) {
+  .ds-btn.gloss-section-toggle:hover > span:first-child {
+    text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: .2em;
+  }
+}
+.ds-btn.gloss-section-toggle:focus-visible > span:first-child {
+  text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: .2em;
+}
 .gloss-section-end { display: inline-flex; align-items: center; gap: var(--space-2); }
 .gloss-section-toggle .ds-icon { transition: transform var(--motion-micro); }
 .gloss-section-toggle[aria-expanded="false"] .ds-icon { transform: rotate(-90deg); }
