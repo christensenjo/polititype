@@ -2867,5 +2867,233 @@
       "text": "Deep distrust of scientific and medical authority defines the movement, especially around vaccines, COVID policy and nutrition guidelines. Supporters argue that experts have been bought by industry and that alternative views have been suppressed.",
       "source": "https://en.wikipedia.org/wiki/Make_America_Healthy_Again"
     }
+  },
+  "antiimperialist": {
+    "hawk": {
+      "text": "Anti-imperialists generally oppose military interventions by great powers, such as the Vietnam and Iraq wars, as tools of domination. Some support armed resistance by colonized peoples, so the stance is anti-war mainly toward imperial powers.",
+      "source": "https://en.wikipedia.org/wiki/Anti-imperialism"
+    },
+    "multi": {
+      "text": "Many anti-imperialists view NATO and Western-led financial institutions like the IMF and World Bank as instruments of great-power control. They may support international bodies when those empower weaker nations, keeping the stance a lean.",
+      "source": "https://en.wikipedia.org/wiki/Anti-imperialism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "Anti-imperialism often allies with national self-determination, supporting independence and sovereignty for nations resisting foreign control. Figures like Nasser and Mosaddegh combined it with nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Anti-imperialism"
+    },
+    "popul": {
+      "text": "The outlook frames global politics as ordinary peoples versus powerful imperial elites, corporations and governments. That framing often carries an anti-establishment tone at home as well.",
+      "source": "https://en.wikipedia.org/wiki/Anti-imperialism",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Ending imperial domination is seen as requiring deep structural change to the global order, not mere reform. Historically this has ranged from peaceful decolonization to revolutionary liberation movements.",
+      "source": "https://en.wikipedia.org/wiki/Anti-imperialism",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Multinational corporations are often seen as agents of economic imperialism, extracting resources and profits from poorer nations. Examples cited include oil companies, United Fruit in Central America, and mining firms in Africa.",
+      "source": "https://en.wikipedia.org/wiki/United_Fruit_Company"
+    }
+  },
+  "panafrican": {
+    "redist": {
+      "text": "Pan-Africanism has often been paired with socialist or social-democratic economics, as in Nkrumah’s Ghana and Nyerere’s Tanzania, aiming to redistribute wealth extracted under colonialism. Some strands, like Garvey’s, emphasized Black enterprise instead.",
+      "source": "https://en.wikipedia.org/wiki/Pan-Africanism",
+      "inferred": true
+    },
+    "owner": {
+      "text": "Many Pan-Africanist leaders pursued state or collective ownership of key industries and land to break colonial economic control, as with Nyerere’s ujamaa villages. Capitalist and Black-business strands keep this a lean.",
+      "source": "https://en.wikipedia.org/wiki/Ujamaa"
+    },
+    "welfare": {
+      "text": "Post-independence Pan-Africanist governments invested in public education, healthcare and social services as part of nation-building. Universal provision was seen as reversing colonial neglect.",
+      "source": "https://en.wikipedia.org/wiki/Kwame_Nkrumah",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Pan-Africanists often favor protecting African industries and markets from Western economic dominance, along with regional trade blocs like the African Continental Free Trade Area. The aim is economic independence rather than reliance on raw-material exports.",
+      "source": "https://en.wikipedia.org/wiki/African_Continental_Free_Trade_Area",
+      "inferred": true
+    },
+    "race": {
+      "text": "Race consciousness is central: Pan-Africanism unites African peoples and the diaspora around a shared experience of slavery, colonialism and racism. It frames liberation as requiring collective Black political and economic power.",
+      "source": "https://en.wikipedia.org/wiki/Pan-Africanism"
+    },
+    "hawk": {
+      "text": "The movement has opposed Western military interventions in Africa and favored non-alignment during the Cold War. Support for armed liberation struggles, as in southern Africa, keeps this a lean rather than pacifism.",
+      "source": "https://en.wikipedia.org/wiki/Non-Aligned_Movement",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Continental institutions are a major Pan-Africanist achievement, from the Organisation of African Unity to the African Union. Support for global bodies is more conditional, given their Western dominance.",
+      "source": "https://en.wikipedia.org/wiki/African_Union"
+    },
+    "nation": {
+      "text": "A strong sense of shared African identity and solidarity underlies the movement, expressed as continental rather than single-state nationalism. Self-determination for African peoples is a guiding principle.",
+      "source": "https://en.wikipedia.org/wiki/Pan-Africanism"
+    },
+    "central": {
+      "text": "Nkrumah and others called for a United States of Africa with a strong continental government to overcome colonial borders. Strong national governments were also seen as necessary for development.",
+      "source": "https://en.wikipedia.org/wiki/Kwame_Nkrumah"
+    },
+    "popul": {
+      "text": "Pan-Africanism frames African peoples against colonial powers and complicit local elites, giving it an anti-establishment edge. Leaders like Thomas Sankara invoked this against neocolonial governments.",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Sankara",
+      "inferred": true
+    },
+    "radical": {
+      "text": "The movement sought a fundamental break with colonial rule and the global order that sustained it. Approaches ranged from peaceful independence campaigns to revolutionary liberation movements.",
+      "source": "https://en.wikipedia.org/wiki/Pan-Africanism",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Western multinational corporations are often seen as agents of neocolonialism, a term Nkrumah popularized, extracting Africa’s resources for foreign profit. Nationalizing mines and oil fields was a common response.",
+      "source": "https://en.wikipedia.org/wiki/Neocolonialism"
+    },
+    "ethno": {
+      "text": "Shared African descent and heritage form the basis of Pan-African solidarity, linking the continent and the diaspora. Most versions emphasize political unity and anti-colonialism rather than exclusive racial nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Pan-Africanism"
+    }
+  },
+  "arabnat": {
+    "redist": {
+      "text": "Paired with Arab socialism, Arab nationalist governments broke up large estates through land reform and redistributed wealth from old landowning and merchant elites. Nasser’s Egypt and Ba’athist Syria and Iraq pursued these policies in the 1950s and 1960s.",
+      "source": "https://en.wikipedia.org/wiki/Arab_socialism"
+    },
+    "reg": {
+      "text": "Arab nationalist states directed their economies through central planning, price controls and state oversight of private business. Economic sovereignty was seen as requiring close state management of development.",
+      "source": "https://en.wikipedia.org/wiki/Arab_socialism"
+    },
+    "owner": {
+      "text": "Key industries, banks and foreign-owned assets were often nationalized, most famously Nasser’s seizure of the Suez Canal in 1956 and the 1961 socialist decrees. Private property survived in smaller sectors, keeping this a lean rather than full collectivization.",
+      "source": "https://en.wikipedia.org/wiki/Nasserism"
+    },
+    "welfare": {
+      "text": "Free education, subsidized food and guaranteed public-sector jobs for graduates were hallmarks of Nasserist and Ba’athist social policy. These programs were meant to build loyalty and modernize society.",
+      "source": "https://en.wikipedia.org/wiki/Nasserism"
+    },
+    "protect": {
+      "text": "Import substitution and protection of infant domestic industries were standard policies, aimed at ending dependence on Western economies. Self-reliance was framed as part of real independence.",
+      "source": "https://en.wikipedia.org/wiki/Arab_socialism",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Arab nationalism was largely secular, defining identity by language and culture rather than Islam, and Christian Arabs like Michel Aflaq helped found Ba’athism. Regimes still used Islamic symbols and often clashed with Islamist movements like the Muslim Brotherhood.",
+      "source": "https://en.wikipedia.org/wiki/Ba%27athism"
+    },
+    "police": {
+      "text": "Arab nationalist regimes relied on strong security services, the mukhabarat, to maintain order and suppress opponents. Stability and unity were prioritized over restraint in policing.",
+      "source": "https://en.wikipedia.org/wiki/Nasserism",
+      "inferred": true
+    },
+    "nation": {
+      "text": "The defining aim is the unity and revival of a single Arab nation stretching from the Atlantic to the Gulf, overcoming colonial borders. The short-lived United Arab Republic of Egypt and Syria (1958–61) was its boldest attempt.",
+      "source": "https://en.wikipedia.org/wiki/United_Arab_Republic"
+    },
+    "central": {
+      "text": "Arab nationalist states concentrated power in a central government and ruling party, viewing strong centralized authority as necessary for modernization and unity. Regional or sectarian autonomy was discouraged.",
+      "source": "https://en.wikipedia.org/wiki/Arab_nationalism",
+      "inferred": true
+    },
+    "popul": {
+      "text": "The movement cast itself as the voice of the Arab masses against colonial powers, monarchies and feudal elites. Nasser’s radio speeches mobilized ordinary people across borders against existing rulers.",
+      "source": "https://en.wikipedia.org/wiki/Nasserism"
+    },
+    "radical": {
+      "text": "Arab nationalists sought a sharp break with colonial-era monarchies and social hierarchies, often taking power through military coups such as Egypt’s 1952 Free Officers revolution. Revolutionary rhetoric framed the project.",
+      "source": "https://en.wikipedia.org/wiki/Egyptian_revolution_of_1952"
+    },
+    "demo": {
+      "text": "In power, Arab nationalism mostly produced one-party or military-led states that restricted opposition parties and press freedom. Leaders justified this as necessary for unity and development.",
+      "source": "https://en.wikipedia.org/wiki/Arab_nationalism",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Foreign companies and the local business class tied to them were viewed as instruments of colonial influence, and many were nationalized. Economic independence from Western corporate interests was a core theme.",
+      "source": "https://en.wikipedia.org/wiki/Arab_socialism",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "The nation is defined by shared Arab language, culture and history rather than religion. That ethnolinguistic definition sometimes marginalized non-Arab groups such as Kurds and Berbers.",
+      "source": "https://en.wikipedia.org/wiki/Arab_nationalism"
+    }
+  },
+  "gaddafism": {
+    "redist": {
+      "text": "The Green Book rejected wage labor and profit, and Gaddafi’s Libya used oil revenues to fund housing, subsidies and payments to citizens. The slogan “partners, not wage-workers” expressed a goal of sharing national wealth broadly.",
+      "source": "https://en.wikipedia.org/wiki/The_Green_Book_(Muammar_Gaddafi)"
+    },
+    "reg": {
+      "text": "The state controlled nearly all economic activity, including bans on private retail trade in the late 1970s. Markets were treated as exploitative and subordinated to revolutionary planning.",
+      "source": "https://en.wikipedia.org/wiki/History_of_Libya_under_Muammar_Gaddafi"
+    },
+    "owner": {
+      "text": "Collective ownership is central: the Green Book held that housing should belong to its occupants and enterprises to their workers, abolishing landlords and employers. In practice, the state nationalized oil, industry and most commerce.",
+      "source": "https://en.wikipedia.org/wiki/The_Green_Book_(Muammar_Gaddafi)"
+    },
+    "welfare": {
+      "text": "Oil wealth funded free healthcare, education, subsidized housing and basic goods for Libyans. Gaddafi presented these as the people’s share of national resources.",
+      "source": "https://en.wikipedia.org/wiki/History_of_Libya_under_Muammar_Gaddafi"
+    },
+    "labor": {
+      "text": "The doctrine called for workers to become partners in production rather than wage-earners, with committees taking over workplaces. Independent unions, however, were not permitted, keeping worker power under state control.",
+      "source": "https://en.wikipedia.org/wiki/The_Green_Book_(Muammar_Gaddafi)"
+    },
+    "protect": {
+      "text": "Libya pursued self-sufficiency and state control of trade, limiting foreign economic influence. Oil exports remained the economic base, so protection focused on domestic production and imports.",
+      "source": "https://en.wikipedia.org/wiki/History_of_Libya_under_Muammar_Gaddafi",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Gaddafi declared the Quran the law of society and drew on Islam in his doctrine, while also clashing with Islamist movements and clerics. Religion was used as a source of legitimacy under state control.",
+      "source": "https://en.wikipedia.org/wiki/Third_International_Theory"
+    },
+    "police": {
+      "text": "Revolutionary committees and security services enforced order, monitored citizens and punished dissent harshly. Public executions and the killing of exiled opponents were part of the record.",
+      "source": "https://en.wikipedia.org/wiki/History_of_Libya_under_Muammar_Gaddafi"
+    },
+    "multi": {
+      "text": "Gaddafi’s Libya was hostile to Western-led institutions and NATO, though it championed African unity and helped launch the African Union. It often acted alone or through ad hoc alliances, including support for armed groups abroad.",
+      "source": "https://en.wikipedia.org/wiki/History_of_Libya_under_Muammar_Gaddafi"
+    },
+    "nation": {
+      "text": "Gaddafi began as an Arab nationalist inspired by Nasser and later shifted to Pan-Africanism. Libyan sovereignty and resistance to Western influence remained recurring themes.",
+      "source": "https://en.wikipedia.org/wiki/Third_International_Theory"
+    },
+    "civlib": {
+      "text": "Individual freedoms were sharply curtailed through surveillance, arbitrary detention, bans on political parties and torture of opponents. The security state penetrated everyday life.",
+      "source": "https://en.wikipedia.org/wiki/History_of_Libya_under_Muammar_Gaddafi"
+    },
+    "central": {
+      "text": "Despite the theory of local popular congresses, real power was concentrated in Gaddafi, his family and the security apparatus in Tripoli. The decentralized structure served mostly as a façade.",
+      "source": "https://en.wikipedia.org/wiki/History_of_Libya_under_Muammar_Gaddafi"
+    },
+    "popul": {
+      "text": "The doctrine rejects parties, parliaments and representation as tools of elites, claiming that “the people” should rule directly through congresses and committees. Anti-establishment rhetoric was central to Gaddafi’s self-image as a revolutionary leader.",
+      "source": "https://en.wikipedia.org/wiki/The_Green_Book_(Muammar_Gaddafi)"
+    },
+    "trad": {
+      "text": "Gaddafi drew on Bedouin and tribal values, family structure and Islamic morality, banning alcohol and celebrating desert heritage. He also promoted some women’s roles in education and the military, keeping this a lean.",
+      "source": "https://en.wikipedia.org/wiki/The_Green_Book_(Muammar_Gaddafi)",
+      "inferred": true
+    },
+    "radical": {
+      "text": "The 1969 coup and the 1977 proclamation of the Jamahiriya aimed to abolish existing political and economic structures entirely. Gaddafi framed his rule as a permanent revolution against both capitalism and communism.",
+      "source": "https://en.wikipedia.org/wiki/Third_International_Theory"
+    },
+    "demo": {
+      "text": "Representative democracy, elections and political parties were explicitly rejected in the Green Book. In practice, Libya was a dictatorship with no legal opposition or independent institutions.",
+      "source": "https://en.wikipedia.org/wiki/The_Green_Book_(Muammar_Gaddafi)"
+    },
+    "corp": {
+      "text": "Private business and foreign oil companies were seen as exploitative, and most enterprises were nationalized or turned over to workers’ committees. Profit-making itself was treated as a form of exploitation.",
+      "source": "https://en.wikipedia.org/wiki/The_Green_Book_(Muammar_Gaddafi)"
+    },
+    "speech": {
+      "text": "Free expression was severely restricted, with state-controlled media, bans on independent press and harsh punishment for criticism of the leader. Dissidents abroad were targeted as “stray dogs.”",
+      "source": "https://en.wikipedia.org/wiki/History_of_Libya_under_Muammar_Gaddafi"
+    }
   }
 }
