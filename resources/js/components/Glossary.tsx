@@ -7,7 +7,7 @@ import { formsOf, GLOSSARY_TERMS, TERM_BY_ID, useVocabNav, vocabLinker, type Glo
 import readMoreJson from '../../../data/read-more.json';
 import { clearNames, morph, vtName } from '../lib/morph';
 import { Badges, Figures, ProfileChart, Ranking } from './Profile';
-import { EntityVisual, PhotoCredit } from './EntityVisual';
+import { CreditedVisual } from './EntityVisual';
 import { Badge, Button, Card, Checkbox, Icon, Meta, Num, SearchInput, SectionLabel, Select } from './ui';
 
 /** Verified "Read more" pages by entry id. data/read-more.json says how each was checked. */
@@ -83,7 +83,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
   const card = (subject: Entity | GlossaryTerm, children: ReactNode) => (
     <Card as="article" key={subject.id} id={`gloss-${subject.id}`} className="gcard gcard--link">
       <div className="gcard-head">
-        <EntityVisual subject={subject} />
+        <CreditedVisual subject={subject} />
         <div>
           <h3><a className="gcard-open" href={`/glossary/${slugOf.get(subject.id)}`} onClick={(ev) => open(subject.id, ev)}>{subject.label}</a></h3>
           {'role' in subject && subject.role && <div className="role">{subject.role}</div>}
@@ -101,7 +101,6 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
         <p>{link(e.summary)}</p>
         {e.usage && <p className="usage"><b>Usage:</b> {link(e.usage)}</p>}
         <Meta>Nearest: {near}</Meta>
-        <PhotoCredit id={e.id} />
         <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>
       </>
     ));
@@ -174,14 +173,13 @@ export function GlossaryEntry({ id, onBack, onOpen, onShow, onCompare }: {
       </div>
       <Card as="article" className="gentry" style={{ viewTransitionName: vtName(slugOf.get(id) ?? id) } as CSSProperties} aria-labelledby="gentry-title">
         <header className="gentry-head">
-          {(e ?? term) && <EntityVisual subject={(e ?? term)!} size="lg" className="gentry-visual" />}
+          {(e ?? term) && <CreditedVisual key={id} subject={(e ?? term)!} size="lg" className="gentry-visual" />}
           <div className="gentry-heading">
             <h2 id="gentry-title">{label}</h2>
             {e && (e.role || e.years) && <div className="role">{[e.role, e.years].filter(Boolean).join(' · ')}</div>}
             {e ? <Badges e={e} /> : <div className="badges"><Badge>Other political term</Badge></div>}
           </div>
         </header>
-        <PhotoCredit id={id} />
         <div className={e ? 'gentry-body gentry-body--split' : 'gentry-body'}>
           <div className="gentry-main">
             {e?.share != null && <div className="share"><b><Num>{e.share}%</Num></b> of U.S. adults · {e.extra}</div>}
