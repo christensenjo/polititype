@@ -321,9 +321,21 @@
       "url": "https://en.wikipedia.org/wiki/Ilhan_Omar",
       "label": "Ilhan Omar"
     },
+    "tlaib": {
+      "url": "https://en.wikipedia.org/wiki/Rashida_Tlaib",
+      "label": "Rashida Tlaib"
+    },
+    "elsayed": {
+      "url": "https://en.wikipedia.org/wiki/Abdul_El-Sayed",
+      "label": "Abdul El-Sayed"
+    },
     "khanna": {
       "url": "https://en.wikipedia.org/wiki/Ro_Khanna",
       "label": "Ro Khanna"
+    },
+    "talarico": {
+      "url": "https://en.wikipedia.org/wiki/James_Talarico",
+      "label": "James Talarico"
     },
     "newsom": {
       "url": "https://en.wikipedia.org/wiki/Gavin_Newsom",
@@ -352,6 +364,10 @@
     "manchin": {
       "url": "https://en.wikipedia.org/wiki/Joe_Manchin",
       "label": "Joe Manchin"
+    },
+    "golden": {
+      "url": "https://en.wikipedia.org/wiki/Jared_Golden",
+      "label": "Jared Golden"
     },
     "sinema": {
       "url": "https://en.wikipedia.org/wiki/Kyrsten_Sinema",
@@ -384,6 +400,10 @@
     "rubio": {
       "url": "https://en.wikipedia.org/wiki/Marco_Rubio",
       "label": "Marco Rubio"
+    },
+    "colby": {
+      "url": "https://en.wikipedia.org/wiki/Elbridge_Colby",
+      "label": "Elbridge Colby"
     },
     "romney": {
       "url": "https://en.wikipedia.org/wiki/Mitt_Romney",
@@ -540,6 +560,18 @@
     "diazcanel": {
       "url": "https://en.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel",
       "label": "Miguel Díaz-Canel"
+    },
+    "milei": {
+      "url": "https://en.wikipedia.org/wiki/Javier_Milei",
+      "label": "Javier Milei"
+    },
+    "merkel": {
+      "url": "https://en.wikipedia.org/wiki/Angela_Merkel",
+      "label": "Angela Merkel"
+    },
+    "blair": {
+      "url": "https://en.wikipedia.org/wiki/Tony_Blair",
+      "label": "Tony Blair"
     },
     "batista": {
       "url": "https://en.wikipedia.org/wiki/Fulgencio_Batista",
@@ -917,10 +949,6 @@
       "url": "https://en.wikipedia.org/wiki/American_Anti-Imperialist_League",
       "label": "American Anti-Imperialist League"
     },
-    "term-angela-merkel": {
-      "url": "https://en.wikipedia.org/wiki/Angela_Merkel",
-      "label": "Angela Merkel"
-    },
     "term-antonin-scalia": {
       "url": "https://en.wikipedia.org/wiki/Antonin_Scalia",
       "label": "Antonin Scalia"
@@ -949,10 +977,6 @@
       "url": "https://en.wikipedia.org/wiki/Derek_Thompson_(journalist)",
       "label": "Derek Thompson (journalist)"
     },
-    "term-elbridge-colby": {
-      "url": "https://en.wikipedia.org/wiki/Elbridge_Colby",
-      "label": "Elbridge Colby"
-    },
     "term-emma-goldman": {
       "url": "https://en.wikipedia.org/wiki/Emma_Goldman",
       "label": "Emma Goldman"
@@ -968,14 +992,6 @@
     "term-frantz-fanon": {
       "url": "https://en.wikipedia.org/wiki/Frantz_Fanon",
       "label": "Frantz Fanon"
-    },
-    "term-jared-golden": {
-      "url": "https://en.wikipedia.org/wiki/Jared_Golden",
-      "label": "Jared Golden"
-    },
-    "term-javier-milei": {
-      "url": "https://en.wikipedia.org/wiki/Javier_Milei",
-      "label": "Javier Milei"
     },
     "term-jerry-falwell": {
       "url": "https://en.wikipedia.org/wiki/Jerry_Falwell",
@@ -1049,10 +1065,6 @@
       "url": "https://en.wikipedia.org/wiki/Quincy_Institute_for_Responsible_Statecraft",
       "label": "Quincy Institute for Responsible Statecraft"
     },
-    "term-rashida-tlaib": {
-      "url": "https://en.wikipedia.org/wiki/Rashida_Tlaib",
-      "label": "Rashida Tlaib"
-    },
     "term-richard-spencer": {
       "url": "https://en.wikipedia.org/wiki/Richard_B._Spencer",
       "label": "Richard B. Spencer"
@@ -1084,10 +1096,6 @@
     "term-the-bulwark": {
       "url": "https://en.wikipedia.org/wiki/The_Bulwark_(website)",
       "label": "The Bulwark (website)"
-    },
-    "term-tony-blair": {
-      "url": "https://en.wikipedia.org/wiki/Tony_Blair",
-      "label": "Tony Blair"
     },
     "term-vladimir-lenin": {
       "url": "https://en.wikipedia.org/wiki/Vladimir_Lenin",

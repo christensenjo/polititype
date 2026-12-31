@@ -100,6 +100,26 @@
     "confidence": "medium"
   },
   {
+    "id": "tlaib",
+    "label": "Rashida Tlaib",
+    "layer": "us-officeholder",
+    "family": "far-left",
+    "role": "US Rep. (MI)",
+    "v": "2 2 1 2 2 | . -2 2 2 2 | -1 . -2 -2 -1 | -2 1 1 2 2 | -2 2 2 2 . -1 | -2",
+    "summary": "DSA member and one of the first two Muslim women in Congress. Backs Medicare for All and abolishing ICE, supports BDS and an arms embargo on Israel, and says policing “can’t be reformed.” Censured by the House in 2023 over Israel remarks; re-elected in 2026.",
+    "confidence": "medium"
+  },
+  {
+    "id": "elsayed",
+    "label": "Abdul El-Sayed",
+    "layer": "us-officeholder",
+    "family": "left",
+    "role": "US Senator-elect (MI, 2027–)",
+    "v": "2 2 0 2 2 | 1 -2 2 2 1 | -1 . . -2 2 | -1 2 1 2 2 | -1 1 2 2* . 2 | -2",
+    "summary": "Physician and former Detroit and Wayne County health director who beat Rep. Haley Stevens in the 2026 primary and Mike Rogers in November. Ran on Medicare for All, banning corporate money in politics, a billionaire tax and abolishing ICE, and backs an arms embargo on Israel. Not a democratic socialist.",
+    "confidence": "medium"
+  },
+  {
     "id": "khanna",
     "label": "Ro Khanna",
     "layer": "us-officeholder",
@@ -107,6 +127,16 @@
     "role": "US Rep. (CA)",
     "v": "2 1 0 2 1 | 1 -1 2 2 1 | 0 -1 -1 -2 0 | 0 1 1 1 2 | -1 1 2 1 1 0 | -2",
     "summary": "Silicon Valley progressive and “economic patriotism” populist. Co-chaired Sanders 2020, works with libertarian Republicans on war powers and Epstein files transparency.",
+    "confidence": "medium"
+  },
+  {
+    "id": "talarico",
+    "label": "James Talarico",
+    "layer": "us-officeholder",
+    "family": "center-left",
+    "role": "US Senator-elect (TX, 2027–)",
+    "v": "1 0 -1 1 1 | . 0 1 2 . | 1 -1 . -1 1 | . . . 1 1 | 0 -1 2 1 . . | -2",
+    "summary": "Former teacher and Presbyterian seminarian who beat Ken Paxton in 2026, Texas Democrats’ first statewide win since 1994. Frames politics as “top vs. bottom”: taxing billionaires, banning super PACs, a Medicare public option and a “welcome mat and a lock” border plan. Moderated on trans issues during the race.",
     "confidence": "medium"
   },
   {
@@ -178,6 +208,16 @@
     "v": "0 0 -1 -1 0 | 0 1 0 -1 0 | 1 2 1 1 1 | 1 0 -1 -1 -2 | 1 -2 1 0 0 1 | -1",
     "summary": "Coal-state Blue Dog. Single-handedly cut Build Back Better down to the IRA. Pro-life-leaning and pro-gun. Left the Democratic Party in 2024.",
     "confidence": "high"
+  },
+  {
+    "id": "golden",
+    "label": "Jared Golden",
+    "layer": "us-officeholder",
+    "family": "center",
+    "role": "US Rep. (ME, 2019–27)",
+    "v": "0 . . 0 2 | 2* 1 1 2 . | . 0 . . . | . . . 1 . | . -1 . 1 . . | .",
+    "summary": "Marine veteran and Blue Dog who held a Trump district by breaking with his party: against the American Rescue Plan, for the Laken Riley Act, and sponsor of a 10% universal tariff. Led the 2025 discharge petition restoring federal workers’ union rights. Reversed to back an assault weapons ban after the Lewiston shooting. Retiring in January 2027.",
+    "confidence": "medium"
   },
   {
     "id": "sinema",
@@ -259,6 +299,16 @@
     "v": "-1 -1 -1 -1 0 | 0 1 -1 -2 -1 | 1 2 1 2 1 | 1 -1 -1 0 -1 | 1 -1 1 0 0 0 | -1",
     "summary": "Former Gang of Eight immigration reformer and neocon-leaning hawk who adapted to MAGA. Leads the hard line on Venezuela, Cuba, and China.",
     "confidence": "medium"
+  },
+  {
+    "id": "colby",
+    "label": "Elbridge Colby",
+    "layer": "us-officeholder",
+    "family": "right",
+    "role": "Under Secretary of Defense for Policy (2025–)",
+    "v": ". . . . . | . . . . . | . . . 1 -1 | 1 . . . . | . . . . . . | .",
+    "summary": "Realist “prioritizer” and author of The Strategy of Denial. Wants US forces shifted from Europe and the Middle East to deterring China over Taiwan, presses allies to spend far more on defense, and has opposed direct war with Iran and long-term aid to Ukraine.",
+    "confidence": "low"
   },
   {
     "id": "romney",
@@ -763,6 +813,39 @@
     "summary": "President since 2018 (2019 under the new constitution) and Communist Party first secretary since 2021, the first Cuban leader born after the revolution. Continued one-party rule, answered the July 2021 protests with mass arrests, and oversaw the 2022 family code that legalized same-sex marriage.",
     "confidence": "low",
     "years": "1960–"
+  },
+  {
+    "id": "milei",
+    "label": "Javier Milei",
+    "layer": "intl-leader",
+    "family": "libertarian",
+    "role": "President of Argentina (2023–)",
+    "v": "-2* -2* -2 -2 -1 | -2 1 -1 -2 . | . 2 2 . -1 | . -1 . 2 -2 | 1 2* 0 -2 . . | .",
+    "summary": "Self-described anarcho-capitalist economist who took a “chainsaw” to the state: deep spending cuts, deregulation and privatization, cutting inflation from about 300% to 30%. Opposes abortion, attacks “gender ideology,” denies man-made climate change and backs gun deregulation. Closely aligned with Trump.",
+    "confidence": "medium",
+    "years": "1970–"
+  },
+  {
+    "id": "merkel",
+    "label": "Angela Merkel",
+    "layer": "intl-leader",
+    "family": "center-right",
+    "role": "Chancellor of Germany (2005–21)",
+    "v": "0 0 . 1 . | -1 -1 0 . . | 1 . . 0 2* | -1 . . -2 1 | 0 -2 2 -1 . . | .",
+    "summary": "Christian Democrat who led Germany for 16 years through pragmatic consensus: euro-crisis austerity, the Energiewende nuclear phase-out, keeping borders open to refugees in 2015, and close trade ties with Russia and China. Voted against same-sex marriage in 2017 but allowed the vote.",
+    "confidence": "medium",
+    "years": "1954–"
+  },
+  {
+    "id": "blair",
+    "label": "Tony Blair",
+    "layer": "intl-leader",
+    "family": "center-left",
+    "role": "Prime Minister of the UK (1997–2007)",
+    "v": "0 -1 -1 1 0 | -1 -1 1 . . | . . 2 2* 1 | -1 -2 -1 -1 . | -1 -1 2 -1 . . | .",
+    "summary": "Third Way “New Labour” leader who dropped Clause IV’s nationalization pledge, kept fiscal prudence while raising NHS and school spending, introduced the minimum wage and civil partnerships, and devolved power to Scotland and Wales. Liberal interventionist abroad: Kosovo, Sierra Leone and the Iraq War.",
+    "confidence": "medium",
+    "years": "1953–"
   },
   {
     "id": "batista",

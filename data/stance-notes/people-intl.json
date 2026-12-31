@@ -1,1 +1,1898 @@
-{}
+{
+  "gaddafi": {
+    "redist": {
+      "text": "After taking power, his government doubled the minimum wage, imposed rent cuts of 30 to 40 percent, and spent oil revenue on housing, healthcare and education.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "reg": {
+      "text": "Libya ran on statutory price controls and subsidies, and the state took over all import, export and distribution, replacing private shops with state supermarkets.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "owner": {
+      "text": "He nationalized the oil industry and largely eliminated private enterprise in favor of a centrally controlled economy, calling his approach \"Islamic socialism.\"",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "welfare": {
+      "text": "Oil money funded a welfare state with free education, universal healthcare, free housing, and free water and electricity.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "labor": {
+      "text": "His government raised wages but banned trade unions and, in 1972, outlawed strikes; worker organization was allowed only inside state-run structures.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "protect": {
+      "text": "The state took control of all foreign trade and launched a \"Green Revolution\" in agriculture to reduce Libya's reliance on imported food.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "lgbt": {
+      "text": "In 1973–74 his government deepened its reliance on sharia, introducing flogging as a punishment for homosexual activity.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "relig": {
+      "text": "He introduced sharia into the legal system and framed his program as Islamic socialism, though he later clashed with clerics and the Muslim Brotherhood over his reading of Islam.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "police": {
+      "text": "Revolutionary Committees in schools, workplaces and the police dispensed arbitrary \"revolutionary justice,\" known as the Green Terror, and dissidents were publicly hanged in 1977.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "hawk": {
+      "text": "Libya fought border conflicts with Egypt and Chad and armed foreign militant groups, including the Provisional IRA.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "multi": {
+      "text": "Libya came under UN sanctions in 1992 over the Lockerbie bombing, and Gaddafi condemned the WTO as neocolonial, though he chaired the African Union in 2009–10.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "nation": {
+      "text": "He began as an Arab nationalist pushing for pan-Arab union and from 1999 turned to pan-Africanism; his nationalism was transnational rather than narrowly Libyan.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "civlib": {
+      "text": "His government kept the monarchy's ban on political parties, suspended newspapers, and banned all non-authorized groups.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "central": {
+      "text": "Although he presented the People's Congresses as direct democracy, Gaddafi kept personal control over major decisions and ran a centrally controlled economy.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "popul": {
+      "text": "He cast his \"Popular Revolution\" as a way to remove bureaucracy and the bourgeoisie and to give power directly to the people through local congresses.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "trad": {
+      "text": "He grounded law in sharia and stressed Islam, but also changed some social norms, such as a 1972 law that required women's consent to marriage.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "radical": {
+      "text": "His 1973 Cultural Revolution annulled all existing laws, and his Third International Theory set out to replace both capitalism and communism.",
+      "source": "https://en.wikipedia.org/wiki/Cultural_Revolution_(Libya)"
+    },
+    "demo": {
+      "text": "The Green Book rejected representative democracy, and his system banned parties while he kept personal control behind the forms of direct democracy.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "corp": {
+      "text": "In 1973 Libya nationalized 51 percent of every foreign oil producer's operation, and state supermarkets later replaced privately owned businesses.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "speech": {
+      "text": "His government suspended newspapers in 1972, and from 1980 the Revolutionary Committees took control of the press.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    },
+    "expert": {
+      "text": "A 1970 seminar was held to bring intellectuals into line with the revolution, and he later removed the technocrat Shukri Ghanem and turned against the WTO.",
+      "source": "https://en.wikipedia.org/wiki/Muammar_Gaddafi"
+    }
+  },
+  "nasser": {
+    "redist": {
+      "text": "He launched far-reaching land reform in 1952–53, and his laws gave workers a minimum wage, profit shares and shorter hours, as part of a program aimed at social justice.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "reg": {
+      "text": "His government folded nationalized companies into a state economic development organization and, through the 1962 socialist measures, brought business under state direction.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "owner": {
+      "text": "He nationalized the Suez Canal Company in 1956, and after the 1962 socialist measures the government owned 51 percent of Egyptian business.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "welfare": {
+      "text": "His laws provided free education and free health care, and the 1962 National Charter called for universal health care and affordable housing.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "labor": {
+      "text": "He gave workers seats on company boards and guaranteed workers and peasants half the seats in parliament, but independent labor action was not allowed, and the army crushed a 1952 textile strike at Kafr el-Dawwar.",
+      "source": "https://en.wikipedia.org/wiki/Arab_Socialist_Union_(Egypt)"
+    },
+    "protect": {
+      "text": "Egypt's economy under Nasser grew through import substitution and state-led industry such as the Helwan steel works, shielding domestic production from foreign competition.",
+      "source": "https://en.wikipedia.org/wiki/Economy_of_Egypt"
+    },
+    "relig": {
+      "text": "He saw the Muslim Brotherhood's religious agenda as incompatible with his nationalism, cracked down on it, and brought al-Azhar under state-led modernization.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "police": {
+      "text": "After a 1954 assassination attempt he ordered one of the largest political crackdowns in modern Egyptian history, arresting thousands of Brotherhood members and communists.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "hawk": {
+      "text": "He sent Egyptian forces into the North Yemen Civil War and, after the 1967 defeat, launched the War of Attrition to retake Sinai.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "multi": {
+      "text": "A leading figure at the 1955 Bandung Conference and a founder of non-alignment, he avoided both Cold War blocs' alliances while taking Soviet aid for the Aswan Dam.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "nation": {
+      "text": "Pan-Arab nationalism was the core of his politics: he spoke of a single \"Arab nation\" and joined Egypt with Syria in the United Arab Republic (1958–61).",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "civlib": {
+      "text": "In 1953 he banned all political parties and created a one-party system, and he later imprisoned and executed Muslim Brotherhood leaders such as Sayyid Qutb.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "central": {
+      "text": "He concentrated power in the presidency and a single ruling party, and later named himself prime minister as well, directing the economy from the center.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "popul": {
+      "text": "He resented Egypt's wealthy elite and drew mass popular support, returning to office after crowds demonstrated against his 1967 resignation.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "trad": {
+      "text": "He sought to merge Islam with his modernizing program, reforming al-Azhar while the 1956 constitution granted women's suffrage and banned sex discrimination.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "radical": {
+      "text": "He led the 1952 revolution that overthrew the monarchy and followed it with land reform and sweeping socialist measures that remade Egypt's economy and society.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "demo": {
+      "text": "He ruled through a single party, banned the others, and was confirmed in referendums with near-unanimous support rather than in contested elections.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "corp": {
+      "text": "He nationalized the Suez Canal Company and, when tax incentives failed to draw investment, nationalized more companies.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    },
+    "speech": {
+      "text": "Placement inferred from his one-party rule and mass arrests of critics; the sources checked here do not detail his press laws.",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Placement inferred from his broader record as a state-led modernizer who also ruled by personal and party authority; no direct source on his view of experts was found.",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "His nationalism defined the nation as Arab, and after the Suez Crisis his government expelled many British and French nationals and Jews with foreign nationality.",
+      "source": "https://en.wikipedia.org/wiki/Gamal_Abdel_Nasser"
+    }
+  },
+  "mao": {
+    "redist": {
+      "text": "His Land Reform Movement confiscated landlords' land and redistributed it to the peasantry, breaking the power of the old rural elite.",
+      "source": "https://en.wikipedia.org/wiki/Land_Reform_Movement"
+    },
+    "reg": {
+      "text": "The Great Leap Forward ran the economy by state command, setting grain procurement quotas and ordering peasants into iron and steel production.",
+      "source": "https://en.wikipedia.org/wiki/Great_Leap_Forward"
+    },
+    "owner": {
+      "text": "He collectivized agriculture, merging farm cooperatives into vast people's communes during the Great Leap Forward (1958–62).",
+      "source": "https://en.wikipedia.org/wiki/Mao_Zedong"
+    },
+    "welfare": {
+      "text": "His era is credited with gains in basic healthcare, literacy and life expectancy, including \"barefoot doctors\" sent to bring basic care to rural areas, though at a low level of provision.",
+      "source": "https://en.wikipedia.org/wiki/Mao_Zedong"
+    },
+    "labor": {
+      "text": "In the 1920s he set up trade unions and night schools for manual laborers; the neutral placement reflects that, in power, workers were organized through the party rather than as independent unions.",
+      "source": "https://en.wikipedia.org/wiki/Mao_Zedong"
+    },
+    "protect": {
+      "text": "Placement inferred from the Mao-era planned economy, in which the state rather than markets governed foreign trade; the US trade embargo of the period also kept China's trade limited.",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "Placement inferred from the socially conservative norms of the Mao era; no direct statement or policy of his on homosexuality was found in the sources checked.",
+      "inferred": true
+    },
+    "relig": {
+      "text": "During the Cultural Revolution he launched, Red Guards attacked the \"Four Olds\" and destroyed temples and other religious sites.",
+      "source": "https://en.wikipedia.org/wiki/Cultural_Revolution"
+    },
+    "police": {
+      "text": "His rule is described as a totalitarian regime responsible for mass repression, with political persecution, prison labor and executions.",
+      "source": "https://en.wikipedia.org/wiki/Mao_Zedong"
+    },
+    "hawk": {
+      "text": "He sent Chinese forces into the Korean War in 1950 and launched China's nuclear weapons program.",
+      "source": "https://en.wikipedia.org/wiki/Mao_Zedong"
+    },
+    "multi": {
+      "text": "He broke with the Soviet Union in the Sino-Soviet split, leaving China outside both Cold War blocs until his 1972 rapprochement with Nixon.",
+      "source": "https://en.wikipedia.org/wiki/Sino-Soviet_split"
+    },
+    "nation": {
+      "text": "He was shaped early by Chinese nationalism and anti-imperialism, though he framed his program mainly in Marxist and class terms.",
+      "source": "https://en.wikipedia.org/wiki/Mao_Zedong"
+    },
+    "civlib": {
+      "text": "His government suppressed political opponents, and the Cultural Revolution persecuted tens of millions of people.",
+      "source": "https://en.wikipedia.org/wiki/Cultural_Revolution"
+    },
+    "central": {
+      "text": "He pushed the party to run mass campaigns to remake society and extend its control, and the Great Leap Forward set production targets from the center.",
+      "source": "https://en.wikipedia.org/wiki/Mao_Zedong"
+    },
+    "popul": {
+      "text": "In 1966 he urged young people to \"Bombard the Headquarters\" and declared that \"to rebel is justified,\" turning mass movements against party officials.",
+      "source": "https://en.wikipedia.org/wiki/Cultural_Revolution"
+    },
+    "trad": {
+      "text": "Red Guards he mobilized set out to destroy the \"Four Olds\": old ideas, old culture, old customs and old habits.",
+      "source": "https://en.wikipedia.org/wiki/Four_Olds"
+    },
+    "radical": {
+      "text": "He launched the Cultural Revolution to purge \"capitalist and traditional elements\" from society and government through violent class struggle.",
+      "source": "https://en.wikipedia.org/wiki/Cultural_Revolution"
+    },
+    "demo": {
+      "text": "China under his leadership has been described as an autocratic and totalitarian one-party regime.",
+      "source": "https://en.wikipedia.org/wiki/Mao_Zedong"
+    },
+    "corp": {
+      "text": "He claimed in 1966 that bourgeois elements had infiltrated the government with the aim of restoring capitalism.",
+      "source": "https://en.wikipedia.org/wiki/Cultural_Revolution"
+    },
+    "speech": {
+      "text": "The 1956–57 Hundred Flowers Campaign invited criticism of the party, but as criticism grew the party treated it as a threat and punished critics in the Anti-Rightist Campaign.",
+      "source": "https://en.wikipedia.org/wiki/Hundred_Flowers_Campaign"
+    },
+    "expert": {
+      "text": "During the Cultural Revolution, intellectuals and scientists were persecuted as class enemies, universities were closed, and the national college entrance exams were cancelled.",
+      "source": "https://en.wikipedia.org/wiki/Cultural_Revolution"
+    }
+  },
+  "deng": {
+    "redist": {
+      "text": "He accepted that some people and regions would get rich first, arguing this would bring common prosperity faster, which moved China away from Mao-era egalitarianism.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "reg": {
+      "text": "His reform and opening up brought in market incentives within what he called \"socialism with Chinese characteristics,\" mixing markets with continued state direction.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "owner": {
+      "text": "Under his reforms private enterprises were allowed to grow and some state firms were scaled down, but a large share of industry stayed state-owned.",
+      "source": "https://en.wikipedia.org/wiki/Reform_and_opening_up"
+    },
+    "welfare": {
+      "text": "He set up a nine-year compulsory education system, while his push to make state firms efficient led, under his successors, to mass layoffs that ended many guaranteed jobs.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "labor": {
+      "text": "His market reforms improved enterprise efficiency but were followed by a significant deterioration of labor rights and rising inequality.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "protect": {
+      "text": "He opened China to foreign trade and investment through special economic zones and integrated it into the global economy.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "lgbt": {
+      "text": "Placement inferred from the socially conservative norms of his era; no direct statement or policy of his on homosexuality was found in the sources checked.",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Placement inferred from his insistence on Marxism and Communist Party leadership as fixed principles of the state; no direct source on his religious policy was checked.",
+      "inferred": true
+    },
+    "police": {
+      "text": "In 1983 he launched the \"Strike Hard\" anti-crime campaign, in which some 1.77 million people were arrested and an estimated 24,000 or more were executed.",
+      "source": "https://en.wikipedia.org/wiki/Strike_Hard_Against_Crime_Campaign_(1983)"
+    },
+    "hawk": {
+      "text": "He sought US approval for, and launched, China's 1979 invasion of Vietnam, while saying China's foreign policy aimed for a peaceful environment for growth.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "multi": {
+      "text": "He made opening up to the outside world a priority, normalized relations with the US, and said China's foreign strategy was \"to seek a peaceful environment\" for modernization.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "nation": {
+      "text": "He negotiated the return of Hong Kong and Macau under \"one country, two systems\"; historian Mobo Gao argues that Deng's generation joined communism largely as a route to Chinese nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "civlib": {
+      "text": "As economic freedom grew, his government cracked down on dissent, and he ordered the 1989 crackdown on the Tiananmen Square protests.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "central": {
+      "text": "He kept power within the party center but governed with a small collective of party elders, and the 1982 constitution added term limits.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "popul": {
+      "text": "He ruled as part of an established circle of party elders and set aside Mao's mass campaigns against the party establishment.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "trad": {
+      "text": "He ended the Cultural Revolution's campaigns while also pushing policies that broke with custom, such as the one-child policy; the neutral placement reflects this mix.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "radical": {
+      "text": "He favored gradual, experimental reform, telling the party to \"seek truth from facts\" and scaling up local trials such as the household responsibility system.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "demo": {
+      "text": "He required the Four Cardinal Principles, including party leadership and the dictatorship of the proletariat, to be upheld throughout reform, and ended his political reforms after Tiananmen.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "corp": {
+      "text": "His reforms let private enterprises grow, encouraged foreign investment and later privatized or contracted out much state industry.",
+      "source": "https://en.wikipedia.org/wiki/Reform_and_opening_up"
+    },
+    "speech": {
+      "text": "When the Democracy Wall movement produced critics such as Wei Jingsheng, who called democracy the \"fifth modernization,\" his government cracked down on them.",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    },
+    "expert": {
+      "text": "In 1977 he reinstated the national college entrance exam halted for a decade, and he based his modernization program on science, technology and \"seeking truth from facts.\"",
+      "source": "https://en.wikipedia.org/wiki/Deng_Xiaoping"
+    }
+  },
+  "castro": {
+    "redist": {
+      "text": "Within a year of taking power his government halved low rents and redistributed about 15 percent of the nation's wealth, calling the revolution \"the dictatorship of the exploited against the exploiters.\"",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "reg": {
+      "text": "His government introduced central economic planning, with the state directing production, prices and trade.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "owner": {
+      "text": "He made Cuba a one-party communist state in which industry and business were nationalized, including US-owned banks and sugar mills.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "welfare": {
+      "text": "He expanded healthcare and education, and his 1961 literacy campaign set out to abolish illiteracy across the country.",
+      "source": "https://en.wikipedia.org/wiki/Cuban_literacy_campaign"
+    },
+    "labor": {
+      "text": "His government drew strong support from workers and peasants, and unions such as the printers' union acted on its behalf; the neutral placement reflects that unions served the one-party state rather than bargaining independently.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "protect": {
+      "text": "Cuba's economy relied on favorable trade with the Soviet bloc, and after it ended in 1991 he embraced anti-globalization ideas.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "lgbt": {
+      "text": "He considered same-sex activity a bourgeois trait, and from 1965 gay men were forced into UMAP labor camps; the camps closed in 1967, but gay men continued to be imprisoned.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "abort": {
+      "text": "Cuba liberalized abortion in 1965 so that public doctors performed it free of charge, and it is now legal and available on request.",
+      "source": "https://en.wikipedia.org/wiki/Abortion_in_Cuba"
+    },
+    "race": {
+      "text": "He named racism one of the central battles of the revolution, and Cubans of color benefited disproportionately from its 1959 reforms.",
+      "source": "https://en.wikipedia.org/wiki/Racism_in_Cuba"
+    },
+    "relig": {
+      "text": "He long regarded religious belief as backward, and only later softened his approach and allow religious people to join the Communist Party.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "police": {
+      "text": "His government paired its social programs with the suppression of internal dissent and the persecution of political opponents.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "hawk": {
+      "text": "He backed Marxist movements abroad and sent troops to aid allies, with about 370,000 Cuban troops serving in Angola between 1979 and 1991.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "multi": {
+      "text": "He aligned Cuba with the Soviet Union, and the US pushed the Organization of American States to expel Cuba; he also led the Non-Aligned Movement from 1979 to 1983.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "nation": {
+      "text": "A Marxist–Leninist and Cuban nationalist, he framed the revolution as securing Cuba's independence from American hegemony.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "civlib": {
+      "text": "Cuba under his rule became a one-party state with state control of the press and the persecution of political opponents and perceived \"social deviants.\"",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "central": {
+      "text": "He ran Cuba through central economic planning and the Communist Party, serving as prime minister, president and party first secretary for decades.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "popul": {
+      "text": "He cast the revolution as the exploited against the exploiters; his support came mainly from workers, peasants and students, and opposition mainly from the middle class.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "trad": {
+      "text": "He described religion as backward and suggested Cuba could move straight to pure communism, setting the revolution against older social norms.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "radical": {
+      "text": "He led the 1959 revolution that overthrew Batista and remade Cuba's economy and society, even suggesting it could skip straight to pure communism.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "demo": {
+      "text": "He converted Cuba into a one-party socialist state under Communist Party rule, the first in the Western Hemisphere.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "corp": {
+      "text": "In 1960 his government seized and nationalized 166 US companies and hundreds of private businesses.",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "speech": {
+      "text": "His government took control of the press, and after a film was banned he set the limits of artistic freedom in his \"Words to the Intellectuals.\"",
+      "source": "https://en.wikipedia.org/wiki/Fidel_Castro"
+    },
+    "expert": {
+      "text": "Placement inferred from his broader record: he expanded education and medicine while subordinating professionals to revolutionary goals; no direct source on his view of experts was found.",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "He defined Cuba's nation in revolutionary and anti-imperialist terms rather than by race, and made fighting racism a central aim of the revolution.",
+      "source": "https://en.wikipedia.org/wiki/Racism_in_Cuba"
+    }
+  },
+  "guevara": {
+    "redist": {
+      "text": "In Cuba's revolutionary government he helped carry out agrarian land reform, after being shaped by Guatemala's reform giving uncultivated estates to landless peasants.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "reg": {
+      "text": "As Minister of Industries, Finance Minister and President of the National Bank, he was described as the \"virtual czar\" of Cuba's planned economy.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "owner": {
+      "text": "He argued that Third World poverty came from imperialism and monopoly capitalism, and he ran Cuban industry after its nationalization.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "welfare": {
+      "text": "He helped lead the Cuban literacy campaign and, as a guerrilla commander, had his fighters teach peasants to read and write.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "labor": {
+      "text": "He rallied workers against US \"economic aggression,\" but as a minister he set up a labor camp to \"rehabilitate\" employees who broke workplace rules; the neutral placement reflects that he valued worker discipline over independent unions.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "protect": {
+      "text": "Placement inferred from his support for a state-run economy that redirected Cuba's trade toward the Soviet bloc. No direct source on his trade views was found.",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Placement inferred from his Marxist–Leninist worldview; no direct statement of his on religion in public life was found in the sources checked.",
+      "inferred": true
+    },
+    "police": {
+      "text": "During the guerrilla war he carried out summary executions of suspected informers and deserters, and after victory he reviewed appeals and death sentences from the revolutionary tribunals.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "hawk": {
+      "text": "He urged developing countries to take up arms and create \"many Vietnams,\" and he left Cuba to start revolutions in Congo and Bolivia.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "multi": {
+      "text": "At the UN in 1964 he attacked the body's failure to act against apartheid, and he looked to armed revolution and alliances with the Soviet bloc rather than to the existing international order.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "nation": {
+      "text": "An Argentine who fought in Cuba, Congo and Bolivia, he called for proletarian internationalism rather than loyalty to any one nation.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "civlib": {
+      "text": "He set up the Guanahacabibes labor camp in 1960 to \"rehabilitate\" workers who had committed infractions, and oversaw revolutionary tribunals.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "central": {
+      "text": "He held the posts of Minister of Industries, Finance Minister and President of the National Bank at once, concentrating economic power at the center.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "popul": {
+      "text": "He addressed mass rallies of workers against US \"economic aggression\" and cast revolution as the people's fight against imperialism and the class distinctions money created.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "trad": {
+      "text": "He sought to create a \"new man\" driven by moral rather than material incentives, a break with existing social habits.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "radical": {
+      "text": "He left Cuba in 1965 to foment continental revolutions in Africa and South America and was killed in Bolivia trying to start one.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "demo": {
+      "text": "He argued that a small armed guerrilla vanguard, the foco, was necessary for socialist revolution, putting armed struggle ahead of electoral politics.",
+      "source": "https://en.wikipedia.org/wiki/Foco"
+    },
+    "corp": {
+      "text": "He blamed monopoly capitalism and US corporate power for Latin America's poverty, and the 1954 overthrow of Árbenz confirmed his view of the US as an imperialist power.",
+      "source": "https://en.wikipedia.org/wiki/Che_Guevara"
+    },
+    "speech": {
+      "text": "Placement inferred from his role in Cuba's revolutionary one-party government; the sources checked do not detail his own views on press freedom.",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Placement inferred from his preference for revolutionary will and moral incentives over technical planning; no direct source on his view of experts was found.",
+      "inferred": true
+    }
+  },
+  "raulcastro": {
+    "redist": {
+      "text": "Placement inferred from his continuation of Cuba's socialist system of state wages and subsidized goods; no direct source on his tax or transfer policy was found.",
+      "inferred": true
+    },
+    "reg": {
+      "text": "His reforms moved away from Soviet-style central planning: the 2011 Sixth Party Congress approved an expansion of the internal market under what was dubbed the \"New Cuban Economy.\"",
+      "source": "https://en.wikipedia.org/wiki/Economy_of_Cuba"
+    },
+    "owner": {
+      "text": "From 2010 his government legalized and began to regulate self-employment, while most of the economy stayed in state hands.",
+      "source": "https://en.wikipedia.org/wiki/Cuentapropista"
+    },
+    "welfare": {
+      "text": "Placement inferred from his keeping Cuba's universal state services while trimming the state's economic role; no direct source on his welfare policy was found.",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Placement inferred from Cuba's system, in which unions are tied to the party-state; no direct source on his labor policy was found.",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Placement inferred from Cuba's continued state control of foreign trade, even as he opened the Mariel special economic zone to foreign investment; no direct source on his tariff policy was found.",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "His daughter Mariela Castro led LGBTQ education campaigns, and a same-sex marriage clause passed the National Assembly in 2018 but was then removed from the draft constitution.",
+      "source": "https://en.wikipedia.org/wiki/LGBTQ_rights_in_Cuba"
+    },
+    "abort": {
+      "text": "Abortion stayed legal and available on request during his rule, as it had been since Cuba liberalized it in 1965.",
+      "source": "https://en.wikipedia.org/wiki/Abortion_in_Cuba"
+    },
+    "relig": {
+      "text": "He led an officially Marxist–Leninist party but warmed to the Catholic Church, saying that if Pope Francis continued as he was, he might go back to praying.",
+      "source": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Castro"
+    },
+    "police": {
+      "text": "Rights groups report that Cuba's government has continued to punish dissent through arbitrary detention and the harassment and intimidation of critics.",
+      "source": "https://en.wikipedia.org/wiki/Human_rights_in_Cuba"
+    },
+    "hawk": {
+      "text": "Placement inferred from his record as president, which involved no new foreign military interventions; no direct source on his views on the use of force was found.",
+      "inferred": true
+    },
+    "multi": {
+      "text": "He normalized relations with the United States in the 2015–17 thaw, which ended a 54-year break, with help from Pope Francis.",
+      "source": "https://en.wikipedia.org/wiki/Cuban_thaw"
+    },
+    "nation": {
+      "text": "Placement inferred from his lifelong role as a revolutionary commander defending Cuba's sovereignty against the United States; no direct source on his nationalism was found.",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "He led a one-party state in which jailed dissidents, such as those arrested in the 2003 Black Spring, were freed only under international pressure.",
+      "source": "https://en.wikipedia.org/wiki/Cuban_dissident_movement"
+    },
+    "central": {
+      "text": "He served as first secretary of the Communist Party, the most senior post in Cuba's one-party state, alongside the presidency, from 2011 to 2021.",
+      "source": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Castro"
+    },
+    "popul": {
+      "text": "Described as a methodical organizer rather than a charismatic leader like his brother, he ruled through the party and military establishment.",
+      "source": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Castro"
+    },
+    "trad": {
+      "text": "Placement inferred from his mix of keeping the revolution's social system while making modest social and economic changes; no direct source on his cultural views was found.",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Observers saw him as more pragmatic than Fidel, and he introduced gradual market-oriented reforms rather than new revolutionary upheaval.",
+      "source": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Castro"
+    },
+    "demo": {
+      "text": "He kept Cuba a one-party communist state, and his successor Miguel Díaz-Canel was chosen by the National Assembly rather than in a contested popular vote.",
+      "source": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Castro"
+    },
+    "corp": {
+      "text": "Large enterprises stayed state-run; the military, his political base, controls about 60 percent of Cuba's economy.",
+      "source": "https://en.wikipedia.org/wiki/Cuban_dissident_movement"
+    },
+    "speech": {
+      "text": "Rights groups report that Cuba's government has continued to repress and punish dissent and public criticism.",
+      "source": "https://en.wikipedia.org/wiki/Human_rights_in_Cuba"
+    },
+    "expert": {
+      "text": "Placement inferred from his pragmatic, managerial style of reform; no direct source on his view of experts was found.",
+      "inferred": true
+    }
+  },
+  "diazcanel": {
+    "redist": {
+      "text": "Placement inferred from his continuation of Cuba's socialist system of state wages and rationed, subsidized goods; no direct source on his tax or transfer policy was found.",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Analysts note that his government controls the prices of food, internet access and wages.",
+      "source": "https://en.wikipedia.org/wiki/2021_Cuban_protests"
+    },
+    "owner": {
+      "text": "The 2019 constitution adopted under him recognized private property and foreign direct investment, while keeping the state at the center of the economy.",
+      "source": "https://en.wikipedia.org/wiki/2019_Cuban_constitutional_referendum"
+    },
+    "welfare": {
+      "text": "Cuba under his government has been praised for providing primary care and basic needs, even as shortages deepened.",
+      "source": "https://en.wikipedia.org/wiki/2021_Cuban_protests"
+    },
+    "labor": {
+      "text": "Placement inferred from Cuba's system, in which unions are tied to the party-state; no direct source on his labor policy was found.",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Placement inferred from Cuba's continued state control of foreign trade; no direct source on his tariff policy was found.",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "His government's 2022 Family Code, approved by referendum, legalized same-sex marriage and adoption, and his reforms banned discrimination based on sexual orientation and gender identity.",
+      "source": "https://en.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel"
+    },
+    "abort": {
+      "text": "Abortion remains legal and available on request in Cuba under his government.",
+      "source": "https://en.wikipedia.org/wiki/Abortion_in_Cuba"
+    },
+    "relig": {
+      "text": "Placement inferred from his leadership of an officially Marxist–Leninist party in a constitutionally secular state; no direct source on his religious views was found.",
+      "inferred": true
+    },
+    "police": {
+      "text": "His government answered the July 2021 protests with a crackdown, making hundreds of arrests.",
+      "source": "https://en.wikipedia.org/wiki/2021_Cuban_protests"
+    },
+    "hawk": {
+      "text": "Placement inferred from his record, which involves no new foreign military interventions; no direct source on his views on the use of force was found.",
+      "inferred": true
+    },
+    "multi": {
+      "text": "He has centered Cuba's diplomacy on allies such as Venezuela, Russia, China and Vietnam rather than on Western-led institutions.",
+      "source": "https://en.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel"
+    },
+    "nation": {
+      "text": "He frames Cuba's crises as the product of US hostility, blaming the US embargo for the conditions behind the 2021 protests and for the 2024 blackouts.",
+      "source": "https://en.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel"
+    },
+    "civlib": {
+      "text": "After the 2021 protests, at least 710 people were charged with crimes, including sedition, and some protesters received lengthy prison sentences.",
+      "source": "https://en.wikipedia.org/wiki/2021_Cuban_protests"
+    },
+    "central": {
+      "text": "He holds both the party's top post, first secretary since 2021, and the presidency.",
+      "source": "https://en.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel"
+    },
+    "popul": {
+      "text": "A career party official chosen to succeed the Castros, he defends the established revolutionary leadership; during the 2021 protests he told \"revolutionaries\" to take to the streets.",
+      "source": "https://en.wikipedia.org/wiki/Miguel_D%C3%ADaz-Canel"
+    },
+    "trad": {
+      "text": "The 2022 Family Code passed under his government made Cuba's family policies among the most progressive in Latin America.",
+      "source": "https://en.wikipedia.org/wiki/2022_Cuban_Family_Code_referendum"
+    },
+    "radical": {
+      "text": "Placement inferred from his role as the chosen successor continuing the Castros' system with gradual reforms; no direct source on his view of revolutionary change was found.",
+      "inferred": true
+    },
+    "demo": {
+      "text": "He leads a one-party state; the 2019 constitution added a two-term presidential limit, but the president is chosen by the National Assembly rather than by a contested popular vote.",
+      "source": "https://en.wikipedia.org/wiki/2019_Cuban_constitutional_referendum"
+    },
+    "corp": {
+      "text": "Placement inferred from his continuation of a state-run economy that allows only limited private and foreign business; no direct source on his view of corporations was found.",
+      "inferred": true
+    },
+    "speech": {
+      "text": "At least 710 people were charged with crimes including sedition after the 2021 protests, and critics note that Cuba lacks freedom of assembly and expression.",
+      "source": "https://en.wikipedia.org/wiki/2021_Cuban_protests"
+    },
+    "expert": {
+      "text": "Placement inferred from his background as an engineer and career administrator; no direct source on his view of experts was found.",
+      "inferred": true
+    }
+  },
+  "batista": {
+    "redist": {
+      "text": "After his 1952 coup he aligned with the wealthiest sugar landowners and presided over a stagnating economy that widened the gap between rich and poor Cubans.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "reg": {
+      "text": "His 1940s term brought many economic regulations, but his 1950s dictatorship profited from relationships with the American Mafia and large US multinationals rather than regulating them.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "owner": {
+      "text": "Under his rule most of the sugar industry came to be in US hands, and foreigners owned 70 percent of Cuba's arable land.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "welfare": {
+      "text": "His 1940–44 term brought major social reforms, but critics of his 1950s rule pointed to the government's indifference to the people's needs for education, medical care and housing.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "labor": {
+      "text": "He backed pro-union policies in his first term and unions supported him to the end, but after his 1952 coup he revoked the right to strike.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "protect": {
+      "text": "His Cuba was open to US capital, with most of the sugar industry and much of the land in foreign hands.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "relig": {
+      "text": "Placement inferred from his broader record; the sources checked show no distinctive policy of his on religion in public life.",
+      "inferred": true
+    },
+    "police": {
+      "text": "His Bureau for the Repression of Communist Activities secret police carried out wide-scale violence against opponents, and killings mounted in 1957.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "multi": {
+      "text": "His 1950s government received financial, military and logistical support from the United States and kept Cuba in the US-led Cold War camp.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "nation": {
+      "text": "Placement inferred from his US-aligned record; the sources checked show no strong nationalist program of his.",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "After returning to power he suspended the 1940 Constitution and revoked most political liberties.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "central": {
+      "text": "He rose through the 1933 Sergeants' Revolt and ruled Cuba directly or through puppet presidents for much of the period from 1934 until 1959.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "popul": {
+      "text": "Though first elected in 1940 on a populist platform, after his 1952 coup he never regained his former popular support.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "trad": {
+      "text": "Placement inferred from his alliance with Cuba's established landowning elite; no direct source on his cultural views was found.",
+      "inferred": true
+    },
+    "radical": {
+      "text": "He took power in 1952 by a military coup that pre-empted an election he was expected to lose, aiming to keep the existing order rather than transform it.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "demo": {
+      "text": "Facing certain electoral defeat in 1952, he led a military coup against President Carlos Prío Socarrás that pre-empted the election.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "corp": {
+      "text": "His government built lucrative relationships with large US-based multinational companies and with the American Mafia, which ran Havana's gambling businesses.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    },
+    "speech": {
+      "text": "To quell student riots and demonstrations, he imposed tighter censorship of the media.",
+      "source": "https://en.wikipedia.org/wiki/Fulgencio_Batista"
+    }
+  },
+  "allende": {
+    "redist": {
+      "text": "He expanded the land seizure and redistribution begun under his predecessor and sought to raise the living standards of the working class.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "reg": {
+      "text": "His government relied on expansive monetary policy and price controls; by 1972 inflation reached 140 percent and black markets spread.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "owner": {
+      "text": "He nationalized large-scale industries, notably copper mining and banking, as part of his \"Chilean Path to Socialism.\"",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "welfare": {
+      "text": "His government put the healthcare and education systems under state administration and started a free-milk program for schoolchildren and shantytowns.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "labor": {
+      "text": "He raised wages several times in 1970–71, and earlier, as health minister, he passed safety laws protecting factory workers.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "protect": {
+      "text": "Placement inferred from his program of state-led national development and his clashes with foreign capital; no direct source on his tariff policy was found.",
+      "inferred": true
+    },
+    "relig": {
+      "text": "A Freemason from a family of secular reformers, he faced opposition from the Catholic Church, which by 1973 objected to his education policy.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "police": {
+      "text": "He hesitated to call on the national police, suspecting their loyalty, and the opposition accused his government of protecting socialist armed groups.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "hawk": {
+      "text": "Placement inferred from his civilian, socialist record and absence of foreign military ventures; no direct source on his views on the use of force abroad was found.",
+      "inferred": true
+    },
+    "multi": {
+      "text": "In 1971 Chile restored diplomatic relations with Cuba, rejecting an Organization of American States convention against doing so, while staying within the inter-American system.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "nation": {
+      "text": "His government presented the 1971 nationalization of copper as an \"act of sovereignty\" against foreign ownership.",
+      "source": "https://en.wikipedia.org/wiki/Chilean_nationalization_of_copper"
+    },
+    "civlib": {
+      "text": "He governed within Chile's constitutional system, although in 1973 the opposition-controlled Chamber of Deputies accused his government of disregarding the separation of powers.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "central": {
+      "text": "His government brought healthcare and education under state administration and tried to steer the economy through national planning tools such as Project Cybersyn.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "popul": {
+      "text": "Placement inferred from his appeal to workers and peasants against Chile's economic elite and foreign interests; no direct source on his anti-establishment views was found.",
+      "inferred": true
+    },
+    "trad": {
+      "text": "His government sought to transform Chilean popular culture through changes to the school curriculum, which drew opposition from the Catholic Church.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "radical": {
+      "text": "He pursued \"The Chilean Path to Socialism,\" an attempt to transform Chile's economy into a socialist one through its existing institutions.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "demo": {
+      "text": "Elected in 1970 and confirmed by Congress in a run-off, he was committed to pursuing socialism by democratic means, though he clashed with Congress and the judiciary.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "corp": {
+      "text": "His nationalizations caused growing tensions with foreign multinationals such as ITT and the US copper firms, and the US cut off support after copper was nationalized.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    },
+    "speech": {
+      "text": "Placement inferred from his record of governing while opposition newspapers kept publishing; no direct source on his speech policy was found.",
+      "inferred": true
+    },
+    "expert": {
+      "text": "He launched Project Cybersyn, a computer-aided economic planning system built with British cybernetics expert Stafford Beer.",
+      "source": "https://en.wikipedia.org/wiki/Salvador_Allende"
+    }
+  },
+  "pinochet": {
+    "redist": {
+      "text": "His economic team simplified and cut the corporate tax, and his reforms shifted social security from public transfers to private accounts.",
+      "source": "https://en.wikipedia.org/wiki/Military_dictatorship_of_Chile"
+    },
+    "reg": {
+      "text": "Advised by the free-market \"Chicago Boys,\" his government carried out neoliberal economic liberalization.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "owner": {
+      "text": "His government privatized hundreds of state-owned enterprises, though the main copper mines stayed in state hands under Codelco.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "welfare": {
+      "text": "In 1980 he replaced the pay-as-you-go pension system with private pension funds, and healthcare and education were partly privatized.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "labor": {
+      "text": "His government banned trade unions, and repression later reached even labor leaders who had supported the coup.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "protect": {
+      "text": "His economic policy removed tariff protections for local industry and opened Chile to free trade.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "abort": {
+      "text": "In 1989, shortly before leaving power, he banned abortion in all cases, including rape and risk to the mother's life, saying it was \"no longer justifiable.\"",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "relig": {
+      "text": "Placement inferred from his regime's alliance with conservative, Catholic-influenced social values; no direct source on his religious policy was found.",
+      "inferred": true
+    },
+    "police": {
+      "text": "According to the Chilean government, his regime carried out at least 3,095 executions and forced disappearances.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "hawk": {
+      "text": "His regime joined Operation Condor, which linked South American dictatorships against opponents abroad, including against Chilean exiles in Argentina.",
+      "source": "https://en.wikipedia.org/wiki/Military_dictatorship_of_Chile"
+    },
+    "multi": {
+      "text": "Chile was officially neutral in the Falklands War but quietly helped Britain, and in 1991 it sold weapons to Croatia in violation of a UN embargo.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "nation": {
+      "text": "He justified military rule as necessary to \"save the country from communism,\" within the framework of the National Security Doctrine.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "civlib": {
+      "text": "His regime interned as many as 80,000 people and tortured tens of thousands of leftists and critics.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "central": {
+      "text": "His 1980 constitution, partly drafted by adviser Jaime Guzmán, gave great power to the president.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "popul": {
+      "text": "He presented himself as \"above politics,\" ruling through the armed forces and technocrats rather than through popular movements.",
+      "source": "https://en.wikipedia.org/wiki/Military_dictatorship_of_Chile"
+    },
+    "trad": {
+      "text": "His 1980 constitution banned spreading doctrines that \"attack the family,\" and his regime promoted women's role in society from a socially conservative perspective.",
+      "source": "https://en.wikipedia.org/wiki/Military_dictatorship_of_Chile"
+    },
+    "radical": {
+      "text": "He overthrew Chile's elected government in 1973 and imposed a sweeping free-market restructuring and a new constitution, a deep break with the prior order.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "demo": {
+      "text": "His junta suspended the constitution and Congress and banned all parties; he left the presidency after losing the 1988 plebiscite, with 56 percent voting against him.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "corp": {
+      "text": "His government privatized hundreds of state firms and in 1982 opened new mineral deposits to private investment.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "speech": {
+      "text": "His junta imposed strict censorship and a curfew, and the regime used censorship of entertainment to reward supporters and punish opponents.",
+      "source": "https://en.wikipedia.org/wiki/Augusto_Pinochet"
+    },
+    "expert": {
+      "text": "He relied on the Chicago Boys, free-market economists trained in the United States, whose technocratic standing fit his self-image of being above politics.",
+      "source": "https://en.wikipedia.org/wiki/Military_dictatorship_of_Chile"
+    }
+  },
+  "mosaddegh": {
+    "redist": {
+      "text": "His 1952 Land Reform Act made landlords pay a 20 percent tax on their revenue, with part going to sharecropping tenants and part to a development fund.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "reg": {
+      "text": "His government ordered factory owners to pay benefits to sick and injured workers and freed peasants from forced labor on landlords' estates.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "owner": {
+      "text": "In March 1951 he nationalized the Anglo-Iranian Oil Company, cancelling its concession and expropriating its assets, while leaving the rest of the economy largely private.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "welfare": {
+      "text": "His government introduced social security and unemployment compensation.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "labor": {
+      "text": "He introduced sick and injury benefits for workers, but his alliance with the left-wing Tudeh Party was often strained.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "protect": {
+      "text": "Placement inferred from his economic nationalism and drive to end foreign control of Iran's oil; no direct source on his tariff policy was found.",
+      "inferred": true
+    },
+    "relig": {
+      "text": "He led a secular nationalist movement, though he relied for a time on cleric Ayatollah Kashani as an ally before their relationship broke down.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "police": {
+      "text": "Placement inferred from his record as a constitutional reformer, who neither built up nor dismantled the security forces; no direct source on his policing views was found.",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "He answered Britain's naval build-up and embargo over oil nationalization by defending Iran's case at the UN Security Council rather than by force.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "multi": {
+      "text": "When Britain took the oil dispute to the UN Security Council in 1951, he argued Iran's case there himself.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "nation": {
+      "text": "He founded the National Front to establish democracy and end the foreign presence in Iranian politics, above all British control of Iran's oil.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "civlib": {
+      "text": "He sought emergency powers to pass laws on his own authority; the neutral placement balances this against his National Front's founding aim of establishing democracy.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "central": {
+      "text": "In 1952–53 he won emergency powers to pass \"any law he felt necessary\" and had them extended for a further 12 months, concentrating power in the premiership.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "popul": {
+      "text": "He drew mass support against the royal court and foreign oil interests, and crowds rallied in Tehran for his election and reinstatement.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "trad": {
+      "text": "Placement inferred from his record as an aristocrat-born constitutionalist focused on sovereignty rather than social or cultural change; no direct source on his cultural views was found.",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Placement inferred from his focus on constitutional and legal reform within Iran's existing system; no direct source on his view of revolutionary change was found.",
+      "inferred": true
+    },
+    "demo": {
+      "text": "Elected by parliament as prime minister in 1951, he championed constitutional government, but in 1953 he held a referendum to dissolve parliament that passed with 99 percent approval.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "corp": {
+      "text": "He nationalized the British-owned Anglo-Iranian Oil Company, arguing at the UN that the oil industry had contributed nothing to Iranians' well-being.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Mosaddegh"
+    },
+    "expert": {
+      "text": "Placement inferred from his background as a European-trained lawyer and veteran official; no direct source on his view of experts was found.",
+      "inferred": true
+    }
+  },
+  "arbenz": {
+    "redist": {
+      "text": "His Decree 900 redistributed unused land on estates over 90 hectares to peasants, with land from up to 1,700 estates going to about 500,000 people.",
+      "source": "https://en.wikipedia.org/wiki/Decree_900"
+    },
+    "reg": {
+      "text": "He believed in a capitalist society regulated to ensure that its benefits went to the entire population.",
+      "source": "https://en.wikipedia.org/wiki/Jacobo_%C3%81rbenz"
+    },
+    "owner": {
+      "text": "His land reform expropriated only uncultivated portions of large estates, paying owners in government bonds.",
+      "source": "https://en.wikipedia.org/wiki/Decree_900"
+    },
+    "welfare": {
+      "text": "He continued the Guatemalan Revolution's program of social reform begun under Arévalo, aimed at the poverty of rural laborers.",
+      "source": "https://en.wikipedia.org/wiki/Jacobo_%C3%81rbenz"
+    },
+    "labor": {
+      "text": "Labor unions campaigned heavily for his election, and the revolution he helped lead secured workers' right to organize.",
+      "source": "https://en.wikipedia.org/wiki/Jacobo_%C3%81rbenz"
+    },
+    "protect": {
+      "text": "Placement inferred from his program of national economic development; no direct source on his tariff policy was found.",
+      "inferred": true
+    },
+    "police": {
+      "text": "Placement inferred from his record as an elected president who governed without large-scale repression; no direct source on his policing views was found.",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Placement inferred from his record: he made no foreign military moves; no direct source on his views on force abroad was found.",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Placement inferred from his reliance on international law and diplomacy when facing US pressure in 1954; no direct source on his views of international institutions was found.",
+      "inferred": true
+    },
+    "nation": {
+      "text": "He shared the fierce nationalism of his ally José Manuel Fortuny, and looked for answers to Guatemala's poverty in national reform.",
+      "source": "https://en.wikipedia.org/wiki/Jacobo_%C3%81rbenz"
+    },
+    "civlib": {
+      "text": "He was part of the revolution that expanded voting rights, legalized political parties and allowed public debate, and the communist party was legalized under his government.",
+      "source": "https://en.wikipedia.org/wiki/Jacobo_%C3%81rbenz"
+    },
+    "central": {
+      "text": "Placement inferred from his use of national laws such as Decree 900 to drive economic change from the capital; no direct source on his views of centralization was found.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "His promise of land reform helped win him the presidency, and his policies challenged the landed elite and the United Fruit Company.",
+      "source": "https://en.wikipedia.org/wiki/Jacobo_%C3%81rbenz"
+    },
+    "trad": {
+      "text": "Placement inferred from his focus on economic rather than cultural change; no direct source on his cultural views was found.",
+      "inferred": true
+    },
+    "radical": {
+      "text": "He promised to turn Guatemala from \"a backward country with a predominantly feudal economy into a modern capitalist state,\" a deep reform within a capitalist framework.",
+      "source": "https://en.wikipedia.org/wiki/Jacobo_%C3%81rbenz"
+    },
+    "demo": {
+      "text": "He was Guatemala's second democratically elected president, part of a revolution that brought some of the few years of representative democracy in the country's history.",
+      "source": "https://en.wikipedia.org/wiki/Jacobo_%C3%81rbenz"
+    },
+    "corp": {
+      "text": "His land reform expropriated unused holdings of the United Fruit Company, which then lobbied the US government to have him overthrown.",
+      "source": "https://en.wikipedia.org/wiki/Jacobo_%C3%81rbenz"
+    },
+    "speech": {
+      "text": "The new constitution of the revolution he helped lead guaranteed freedom of the press, which drew attention to harsh working conditions.",
+      "source": "https://en.wikipedia.org/wiki/Guatemalan_Revolution"
+    },
+    "expert": {
+      "text": "Placement inferred from his technical military education and reform-minded administration; no direct source on his view of experts was found.",
+      "inferred": true
+    }
+  },
+  "franco": {
+    "redist": {
+      "text": "Placement inferred from his regime's mix of state intervention and support for the propertied classes, with no major program to tax the rich or redistribute income; no direct source on his tax policy was found.",
+      "inferred": true
+    },
+    "reg": {
+      "text": "Historian Julián Sanz Hoya notes that in its first twenty years the regime sought control over the economy, with strong state intervention.",
+      "source": "https://en.wikipedia.org/wiki/Francoist_Spain"
+    },
+    "owner": {
+      "text": "In 1941 his government created the INI, a state-owned industrial holding company, while most of the economy stayed in private hands.",
+      "source": "https://en.wikipedia.org/wiki/Instituto_Nacional_de_Industria"
+    },
+    "welfare": {
+      "text": "Placement inferred from his regime's limited social provision, with large regional gaps in schooling and health care; no direct source on his welfare policy was found.",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Independent unions were banned, and the state-run \"Vertical Union,\" subordinate to the ruling party, was the sole legal trade union.",
+      "source": "https://en.wikipedia.org/wiki/Spanish_Syndical_Organization"
+    },
+    "protect": {
+      "text": "After the civil war his regime pursued autarky, and the state's INI was set up to make the Spanish economy self-sufficient.",
+      "source": "https://en.wikipedia.org/wiki/Instituto_Nacional_de_Industria"
+    },
+    "lgbt": {
+      "text": "His regime's 1970 Law on Social Danger and Rehabilitation specifically criminalized homosexuality and set a range of punishments for homosexual acts.",
+      "source": "https://en.wikipedia.org/wiki/1970_Law_on_dangerousness_and_social_rehabilitation"
+    },
+    "abort": {
+      "text": "Under his regime divorce, contraception and abortion were forbidden.",
+      "source": "https://en.wikipedia.org/wiki/Francoist_Spain"
+    },
+    "relig": {
+      "text": "Under his National Catholic state the Church gained what historian Julián Casanova calls \"a hegemony and monopoly beyond its wildest dreams\" and a central role in policing citizens.",
+      "source": "https://en.wikipedia.org/wiki/Francoist_Spain"
+    },
+    "police": {
+      "text": "His government's forced labor, concentration camps and executions after the civil war caused at least 30,000 deaths, with some estimates above 200,000.",
+      "source": "https://en.wikipedia.org/wiki/Francisco_Franco"
+    },
+    "hawk": {
+      "text": "He kept Spain formally neutral in World War II while supporting the Axis, and did not take Spain into the war.",
+      "source": "https://en.wikipedia.org/wiki/Francisco_Franco"
+    },
+    "multi": {
+      "text": "In 1953 his government signed the Pact of Madrid, allowing US military bases on Spanish soil in exchange for economic and military aid.",
+      "source": "https://en.wikipedia.org/wiki/Pact_of_Madrid"
+    },
+    "nation": {
+      "text": "His regime's ideology centered on anti-communist Spanish ultranationalism, National Catholicism and the myth of the civil war as national rebirth.",
+      "source": "https://en.wikipedia.org/wiki/Francoist_Spain"
+    },
+    "civlib": {
+      "text": "After the civil war, by the regime's own figures, more than 270,000 people were held in prisons.",
+      "source": "https://en.wikipedia.org/wiki/Francoist_Spain"
+    },
+    "central": {
+      "text": "He abolished the regional autonomy granted by the Republic and the historic fiscal privileges of two Basque provinces.",
+      "source": "https://en.wikipedia.org/wiki/Francoist_Spain"
+    },
+    "popul": {
+      "text": "He kept the Falange's role limited and relied instead on established institutions, especially the Catholic Church and the army.",
+      "source": "https://en.wikipedia.org/wiki/Francoist_Spain"
+    },
+    "trad": {
+      "text": "Enforcing traditional Catholic values was a stated aim of his regime, enforced at first through the Republic-era Vagrancy Act.",
+      "source": "https://en.wikipedia.org/wiki/Francisco_Franco"
+    },
+    "radical": {
+      "text": "He led a revolt against the Republic but held views more conservative than the socio-economic radicals of the pre-war Falange.",
+      "source": "https://en.wikipedia.org/wiki/Francisco_Franco"
+    },
+    "demo": {
+      "text": "His regime rested on the legal concentration of all powers in Franco himself, \"Caudillo of Spain by the Grace of God,\" responsible only \"before God and History.\"",
+      "source": "https://en.wikipedia.org/wiki/Francoist_Spain"
+    },
+    "corp": {
+      "text": "Placement inferred from his later economic record: the 1959 stabilization decrees opened Spain to massive foreign investment and rapid growth, alongside state firms; no direct source on his view of big business was found.",
+      "inferred": true
+    },
+    "speech": {
+      "text": "The Press Law of 1938 imposed prior censorship on publications, and all cultural activity was subject to censorship until the 1966 Press Law eased it.",
+      "source": "https://en.wikipedia.org/wiki/Francoist_Spain"
+    },
+    "ethno": {
+      "text": "His Spanish nationalism promoted a Castilian-centered national identity, revoking official status for the Basque, Galician and Catalan languages.",
+      "source": "https://en.wikipedia.org/wiki/Francoist_Spain"
+    }
+  },
+  "suharto": {
+    "redist": {
+      "text": "He prioritized growth over redistribution: poverty fell sharply by some measures, while wealth concentrated in large conglomerates.",
+      "source": "https://en.wikipedia.org/wiki/New_Order_(Indonesia)"
+    },
+    "reg": {
+      "text": "Alongside market reforms, favored conglomerates were given lucrative government contracts and shielded from competition by monopolies, a mix of liberalization and state favoritism.",
+      "source": "https://en.wikipedia.org/wiki/New_Order_(Indonesia)"
+    },
+    "owner": {
+      "text": "His 1968 Domestic Investment Law sought to build a domestic capitalist class alongside existing state-owned enterprises.",
+      "source": "https://en.wikipedia.org/wiki/New_Order_(Indonesia)"
+    },
+    "welfare": {
+      "text": "His government expanded education and ran a national family planning program, but did not build a broad welfare state; the neutral placement reflects this.",
+      "source": "https://en.wikipedia.org/wiki/Suharto"
+    },
+    "labor": {
+      "text": "Placement inferred from his New Order's corporatist control of social organizations and repression of the left; no direct source on his labor policy was found.",
+      "inferred": true
+    },
+    "protect": {
+      "text": "He reversed Sukarno's self-sufficiency policies and opened selected sectors to foreign investment, while domestic firms grew in import-substitution manufacturing; the neutral placement reflects this mix.",
+      "source": "https://en.wikipedia.org/wiki/Suharto"
+    },
+    "relig": {
+      "text": "He promoted Pancasila as the national ideology, glorifying it as the key to harmony with God and fellow humans, while opposing political Islam.",
+      "source": "https://en.wikipedia.org/wiki/New_Order_(Indonesia)"
+    },
+    "police": {
+      "text": "From 1983 to 1985 army squads killed up to 10,000 suspected criminals in the \"Petrus\" killings.",
+      "source": "https://en.wikipedia.org/wiki/Suharto"
+    },
+    "hawk": {
+      "text": "He ordered the 1975 invasion of East Timor, followed by a 23-year occupation.",
+      "source": "https://en.wikipedia.org/wiki/Suharto"
+    },
+    "multi": {
+      "text": "He made Indonesia a founding member of ASEAN in 1967 and of APEC in 1989, and chaired the Non-Aligned Movement from 1992.",
+      "source": "https://en.wikipedia.org/wiki/Suharto"
+    },
+    "nation": {
+      "text": "He promoted Pancasila as a unifying national ideology and pushed the forced assimilation of Chinese Indonesians, including limits on Chinese-language publications.",
+      "source": "https://en.wikipedia.org/wiki/New_Order_(Indonesia)"
+    },
+    "civlib": {
+      "text": "He was central to the 1965–66 mass killings of alleged communists and later persecution of ethnic Chinese, Islamists and other opponents, and his dictatorship is counted among the most brutal of the 20th century.",
+      "source": "https://en.wikipedia.org/wiki/Suharto"
+    },
+    "central": {
+      "text": "To keep strict control over the country, he extended the army's territorial system down to the village level and appointed officers as regional heads.",
+      "source": "https://en.wikipedia.org/wiki/New_Order_(Indonesia)"
+    },
+    "popul": {
+      "text": "He ruled through the army and bureaucracy, and Indonesians still use \"New Order\" to describe the elite corruption, collusion and nepotism of his era.",
+      "source": "https://en.wikipedia.org/wiki/New_Order_(Indonesia)"
+    },
+    "trad": {
+      "text": "His New Order drew on Javanese priyayi culture and was officially patriarchal, defined as \"familyism.\"",
+      "source": "https://en.wikipedia.org/wiki/New_Order_(Indonesia)"
+    },
+    "radical": {
+      "text": "He favored order and stability over change, building a regime prized by Western backers for maintaining political stability across the archipelago.",
+      "source": "https://en.wikipedia.org/wiki/Suharto"
+    },
+    "demo": {
+      "text": "His laws let the government appoint 100 of the 460 members of parliament directly, with the rest allocated by election results.",
+      "source": "https://en.wikipedia.org/wiki/Suharto"
+    },
+    "corp": {
+      "text": "Industrialization under him was led by ethnic-Chinese conglomerates such as the Salim Group, which came to dominate the economy with government contracts.",
+      "source": "https://en.wikipedia.org/wiki/New_Order_(Indonesia)"
+    },
+    "speech": {
+      "text": "A 1984 law required every media outlet to hold a press license that the Ministry of Information could revoke at any time.",
+      "source": "https://en.wikipedia.org/wiki/New_Order_(Indonesia)"
+    },
+    "expert": {
+      "text": "He handed economic policy to US-trained economists from the University of Indonesia, known as the \"Berkeley Mafia.\"",
+      "source": "https://en.wikipedia.org/wiki/Suharto"
+    }
+  },
+  "pahlavi": {
+    "redist": {
+      "text": "His White Revolution included land reform and profit-sharing for industrial workers, alongside privatization of state industries; the neutral placement reflects this mix.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "reg": {
+      "text": "His government's aggressive interference in the economy, including the bazaar, antagonized merchants in the 1970s.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "owner": {
+      "text": "He nationalized forests and pastures and, through a 1973 agreement, Iran's petroleum operations, while privatizing other state industries.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "welfare": {
+      "text": "The White Revolution created a literacy corps, and surging oil revenues after 1973 paid for an expansion of public investment.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "labor": {
+      "text": "Unions were illegal under his rule, though he introduced labor laws described as \"surprisingly fair to workers.\"",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "protect": {
+      "text": "Placement inferred from his mix of state-led industrialization and openness to Western trade and investment; no direct source on his tariff policy was found.",
+      "inferred": true
+    },
+    "relig": {
+      "text": "He clashed with the Shiite clergy over his reforms, and he replaced the Islamic calendar's starting point with the founding of the Persian Empire.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "police": {
+      "text": "His SAVAK secret police became notorious for extensive surveillance, repression and torture of political dissidents.",
+      "source": "https://en.wikipedia.org/wiki/SAVAK"
+    },
+    "hawk": {
+      "text": "With American support he built Iran into the preeminent military power in the Persian Gulf and sought to extend its influence into the Indian Ocean.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "multi": {
+      "text": "He kept Iran closely aligned with Western powers and the United States through the Cold War.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "nation": {
+      "text": "In 1971 he staged lavish celebrations at Persepolis of 2,500 years of Persian monarchy, honoring the empire founded by Cyrus the Great.",
+      "source": "https://en.wikipedia.org/wiki/2,500-year_celebration_of_the_Persian_Empire"
+    },
+    "civlib": {
+      "text": "He used SAVAK to arrest, imprison, exile and torture opponents of the state.",
+      "source": "https://en.wikipedia.org/wiki/SAVAK"
+    },
+    "central": {
+      "text": "In 1975 he replaced Iran's party system with a single national party, Rastakhiz, aligned with the state.",
+      "source": "https://en.wikipedia.org/wiki/Rastakhiz_Party"
+    },
+    "popul": {
+      "text": "Placement inferred from his rule as a hereditary monarch governing through the court, army and state elite; no direct source on his view of elites was found.",
+      "inferred": true
+    },
+    "trad": {
+      "text": "He styled himself a progressive Shah who would modernize Iran, attacking its \"reactionary\" and \"feudal\" social system, and the White Revolution gave women the vote.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "radical": {
+      "text": "In 1963 he launched the White Revolution, a broad program of economic and social reforms aimed at his vision of a \"Great Civilization,\" imposed from the throne.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "demo": {
+      "text": "In 1975 he created a single-party political monopoly, the Rastakhiz Party, with compulsory membership and dues.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "corp": {
+      "text": "His White Revolution privatized state industries, leaving more of the economy to private business while the state kept oil.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    },
+    "speech": {
+      "text": "SAVAK had the power to censor the media and used any means, including torture, to hunt down dissidents.",
+      "source": "https://en.wikipedia.org/wiki/SAVAK"
+    },
+    "expert": {
+      "text": "He appointed technocrats such as Prime Minister Hossein Ala' and pursued planned modernization, though he never gave university-trained technocrats the elite status of his court.",
+      "source": "https://en.wikipedia.org/wiki/Mohammad_Reza_Pahlavi"
+    }
+  },
+  "lky": {
+    "redist": {
+      "text": "He shared with Margaret Thatcher an \"ideological convergence\" on low taxation and trimming the excesses of the welfare state.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "reg": {
+      "text": "His government chose to grow the economy by attracting foreign multinationals while the state kept a strong hand in development; the neutral placement reflects this mix.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "owner": {
+      "text": "He paired a market economy built on foreign multinationals with a large state role, such as the Housing and Development Board, which built public housing on a mass scale.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "welfare": {
+      "text": "Rather than a European-style welfare state, Singapore relied on the Central Provident Fund, a compulsory savings scheme that workers use for housing, healthcare and retirement.",
+      "source": "https://en.wikipedia.org/wiki/Central_Provident_Fund"
+    },
+    "labor": {
+      "text": "The NTUC union federation kept a close, symbiotic relationship with his ruling party, in a system of state corporatism that kept labor in step with government priorities.",
+      "source": "https://en.wikipedia.org/wiki/National_Trades_Union_Congress"
+    },
+    "protect": {
+      "text": "He built Singapore's economy on foreign multinationals and exports, and urged the US Congress not to turn toward protectionism.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "lgbt": {
+      "text": "Section 377A, criminalizing sex between men, stayed in force while he was prime minister, though later in life he questioned the rationale for criminalization.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "abort": {
+      "text": "Singapore legalized abortion in 1974 under his government, one of the first countries in Asia to do so.",
+      "source": "https://en.wikipedia.org/wiki/Abortion_in_Singapore"
+    },
+    "relig": {
+      "text": "His government stressed religious tolerance and racial harmony and was ready to use the law against anything that might incite religious tension.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "police": {
+      "text": "He believed in harsh punishment to deter crime, and caning, used only a handful of times a year under the British, became common, with 602 canings in 1987.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "hawk": {
+      "text": "Placement inferred from his foreign policy as leader of a small state, which relied on deterrence and alliances rather than military intervention; no direct source on his use of force abroad was found.",
+      "inferred": true
+    },
+    "multi": {
+      "text": "Singapore joined the UN in 1965 and co-founded ASEAN in 1967 under his leadership.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "nation": {
+      "text": "Placement inferred from his project of building a Singaporean national identity after independence in 1965; no direct source on his nationalism was found.",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Although Singapore kept formal democratic institutions, he used defamation laws and detention without trial against opponents, starting with the 113 arrests of Operation Coldstore in 1963.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "central": {
+      "text": "His government is often described as a \"nanny state\" that closely regulated citizens' behavior.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "popul": {
+      "text": "He built a government of elite officials, arguing that ministers' and civil servants' pay should match top private-sector salaries to recruit talent.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "trad": {
+      "text": "He co-invented the idea of \"Asian values,\" arguing that communitarianism and limited rights were needed for social cohesion.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "radical": {
+      "text": "He favored pragmatic, gradual development under stable one-party dominance over sweeping ideological change.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "demo": {
+      "text": "Singapore kept elections and a parliament, but from 1968 to 1981 it was a de facto one-party state, and his rule is described as an illiberal democracy.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "corp": {
+      "text": "He decided the best way to grow Singapore's economy was to attract multinationals such as Texas Instruments and Hewlett-Packard.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "speech": {
+      "text": "His administration restricted press freedom and public assembly, and he used defamation suits against critics.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "expert": {
+      "text": "He instituted policies promoting meritocracy and built a professional, well-paid civil service.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    },
+    "ethno": {
+      "text": "He promoted multiracialism and, in Malaysia, campaigned for a \"Malaysian Malaysia\" and race-blind society.",
+      "source": "https://en.wikipedia.org/wiki/Lee_Kuan_Yew"
+    }
+  },
+  "adenauer": {
+    "redist": {
+      "text": "Placement inferred from the social market economy he built, which kept capitalism while adding welfare elements, without major new taxes on the rich; no direct source on his tax policy was found.",
+      "inferred": true
+    },
+    "reg": {
+      "text": "With economics minister Ludwig Erhard he built West Germany's \"social market economy,\" a mixed economy of capitalism moderated by social welfare and Catholic social teaching.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "owner": {
+      "text": "His social market economy rested on private enterprise and capitalism, moderated by social policy rather than state ownership.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "welfare": {
+      "text": "He is closely linked to an enhanced pension system that brought unparalleled prosperity to retirees.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "labor": {
+      "text": "In 1951 West Germany's Coal, Steel and Mining Codetermination Act gave workers' representatives half the supervisory board seats in large firms in those industries.",
+      "source": "https://en.wikipedia.org/wiki/Codetermination_in_Germany"
+    },
+    "protect": {
+      "text": "A proponent of European unity, he signed the 1957 Treaty of Rome creating the European common market among the original six members.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "lgbt": {
+      "text": "West Germany under his government kept the Nazi-era version of Paragraph 175, which criminalized homosexuality, and had it upheld by its Constitutional Court.",
+      "source": "https://en.wikipedia.org/wiki/Paragraph_175"
+    },
+    "relig": {
+      "text": "A devout Catholic, he led the Christian Democratic Union, the dominant party of West Germany under his leadership.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "police": {
+      "text": "Placement inferred from his support for rebuilding West Germany's security services, including the BND intelligence agency; no direct source on his views on crime and policing was found.",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "He pushed for German rearmament from the start of his chancellorship and was a driving force in reestablishing the Bundeswehr in 1955–56 against the Soviet threat.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "multi": {
+      "text": "Under him West Germany joined NATO and signed the Treaty of Rome, and he is considered a founding father of the European Union.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "nation": {
+      "text": "He favored integrating West Germany with the West, especially France and the United States, even if the price was the continued division of Germany.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "civlib": {
+      "text": "West Germany's Constitutional Court banned the Communist Party as extremist in 1956, during his chancellorship; the neutral placement weighs this against the liberal constitutional order he governed under.",
+      "source": "https://en.wikipedia.org/wiki/Communist_Party_of_Germany"
+    },
+    "central": {
+      "text": "Placement inferred from his governing within West Germany's federal system, while his strong personal leadership created the image of a \"chancellor democracy\"; no direct source on his view of federalism was found.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "He led the CDU from 1946 to 1966, building it into the dominant establishment party of West Germany.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "trad": {
+      "text": "His social market economy drew on Catholic social teaching, and his politics were rooted in Christian democracy.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "radical": {
+      "text": "His re-election campaign ran on the slogan \"Keine Experimente\" (\"No Experiments\"), against reforms proposed by his opponents.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "demo": {
+      "text": "He led West Germany's new parliamentary democracy for 14 years, a period historian Frederick Taylor sees as a transition away from Germany's earlier authoritarianism.",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "corp": {
+      "text": "Placement inferred from the business-friendly social market economy his government built with Ludwig Erhard; no direct source on his view of big corporations was found.",
+      "inferred": true
+    },
+    "speech": {
+      "text": "In the 1962 Spiegel affair police arrested five journalists over a defense memo; he did not order the arrests but called the memo an \"abyss of treason.\"",
+      "source": "https://en.wikipedia.org/wiki/Konrad_Adenauer"
+    },
+    "expert": {
+      "text": "Placement inferred from his reliance on economist Ludwig Erhard and on rebuilt professional institutions; no direct source on his view of experts was found.",
+      "inferred": true
+    }
+  },
+  "degaulle": {
+    "redist": {
+      "text": "Placement inferred from his state-led but not redistributive economic program; no direct source on his tax policy was found.",
+      "inferred": true
+    },
+    "reg": {
+      "text": "From 1944 he pursued a dirigiste economic policy of substantial state direction over a capitalist economy, followed by the 30-year boom of the Trente Glorieuses.",
+      "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    "owner": {
+      "text": "His 1944–46 provisional government created large state-owned companies, nationalizing Renault and founding the electricity company EDF and Air France.",
+      "source": "https://en.wikipedia.org/wiki/Provisional_Government_of_the_French_Republic"
+    },
+    "welfare": {
+      "text": "His provisional government laid the foundations of France's social security system.",
+      "source": "https://en.wikipedia.org/wiki/Provisional_Government_of_the_French_Republic"
+    },
+    "labor": {
+      "text": "He often spoke of \"participation\" as a way to end class struggle between capital and labor, though he let his associates ignore it in practice.",
+      "source": "https://en.wikipedia.org/wiki/Gaullism"
+    },
+    "protect": {
+      "text": "Placement inferred from his state-led economic nationalism; no direct source on his trade or tariff policy was found.",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Placement inferred from his devout personal Catholicism combined with governing within France's secular republic; no direct source on his religious policy was found.",
+      "inferred": true
+    },
+    "police": {
+      "text": "During his presidency, Paris police under prefect Maurice Papon attacked a 1961 demonstration of 30,000 pro-FLN Algerians, killing many in what became known as the Paris massacre.",
+      "source": "https://en.wikipedia.org/wiki/1961_Paris_massacre"
+    },
+    "hawk": {
+      "text": "He built an independent nuclear strike force that made France the world's fourth nuclear power, while also ending the Algerian War.",
+      "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    "multi": {
+      "text": "He pulled France out of NATO's integrated military command and twice vetoed Britain's entry into the European Economic Community.",
+      "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    "nation": {
+      "text": "The founding principle of Gaullism is a \"certain idea of France\" as a strong state, and he pursued a foreign policy of \"national independence.\"",
+      "source": "https://en.wikipedia.org/wiki/Gaullism"
+    },
+    "civlib": {
+      "text": "Placement inferred from his record of governing within a liberal constitution while using strong state powers during the Algerian crisis; no direct source on his civil liberties record was found.",
+      "inferred": true
+    },
+    "central": {
+      "text": "He founded the Fifth Republic with a strong presidency, and Gaullism stressed founding state institutions on a strong executive.",
+      "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    "popul": {
+      "text": "He sought authority through direct votes and referendums and by speaking directly to the nation over radio and in trips to the provinces, bypassing the parties.",
+      "source": "https://en.wikipedia.org/wiki/Gaullism"
+    },
+    "trad": {
+      "text": "His movement stood on the right, though scholars note Gaullism kept to the republican values of the Revolution rather than the traditional right's causes.",
+      "source": "https://en.wikipedia.org/wiki/Gaullism"
+    },
+    "radical": {
+      "text": "He replaced the Fourth Republic with a new 1958 constitution, approved by referendum, but did so as an alternative to collapse rather than revolution.",
+      "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    "demo": {
+      "text": "He won power through elections and referendums, introduced direct presidential elections in 1962, and resigned in 1969 after losing a referendum.",
+      "source": "https://en.wikipedia.org/wiki/Charles_de_Gaulle"
+    },
+    "corp": {
+      "text": "Placement inferred from his mix of state ownership and support for private industry; no direct source on his view of big corporations was found.",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Placement inferred from his record of governing within a free press system; no direct source on his speech policy was found.",
+      "inferred": true
+    },
+    "expert": {
+      "text": "His provisional government founded the École nationale d'administration to train France's senior civil servants.",
+      "source": "https://en.wikipedia.org/wiki/Provisional_Government_of_the_French_Republic"
+    }
+  },
+  "thatcher": {
+    "redist": {
+      "text": "Her governments cut income tax for top earners, a reform later endorsed even by Labour leader Ed Miliband.",
+      "source": "https://en.wikipedia.org/wiki/Thatcherism"
+    },
+    "reg": {
+      "text": "Her government abolished exchange controls in 1979 and oversaw the 1986 \"Big Bang\" deregulation of UK financial markets.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "owner": {
+      "text": "Her economic policies emphasized the privatization of state-owned companies, which has been called a crucial ingredient of Thatcherism.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "welfare": {
+      "text": "Before taking office she became the face of the ideological movement opposing the British welfare state, and she later defended ending subsidies that she said created \"the culture of dependency.\"",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "labor": {
+      "text": "She set out to reduce the power of trade unions and defeated the National Union of Mineworkers in the 1984–85 miners' strike.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "protect": {
+      "text": "Her government abolished the UK's exchange controls in 1979, letting more capital flow to foreign markets.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "immig": {
+      "text": "In a 1978 interview she said that if people feared British character \"might be swamped,\" they would react with hostility to those coming in, though she also said minorities added to the country's richness.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "lgbt": {
+      "text": "Her government enacted Section 28 in 1988, barring local authorities from \"intentionally promoting\" homosexuality.",
+      "source": "https://en.wikipedia.org/wiki/Section_28"
+    },
+    "race": {
+      "text": "She said she favored \"peaceful negotiations\" to end apartheid but opposed the sanctions on South Africa backed by the Commonwealth and the EEC.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "relig": {
+      "text": "Placement inferred from her Methodist upbringing combined with a largely secular governing record; no direct source on her views of religion in public life was found.",
+      "inferred": true
+    },
+    "police": {
+      "text": "She equipped police with riot gear during the miners' strike and, refusing political status to Irish republican prisoners, declared \"crime is crime is crime.\"",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "hawk": {
+      "text": "She fought the 1982 Falklands War, backed deployment of US cruise missiles in Britain, and bought the Trident nuclear system.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "multi": {
+      "text": "She backed NATO's decision to deploy US nuclear missiles in Western Europe and kept a close alliance with Reagan, while growing more skeptical of the European Community.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "nation": {
+      "text": "In her 1988 Bruges speech she opposed plans for a federal European structure, saying Britain had not rolled back the state only to see it reimposed from Europe.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "civlib": {
+      "text": "Placement inferred from her strong-state approach to trade unions, public order and Northern Ireland; no direct source on her civil liberties record was found.",
+      "inferred": true
+    },
+    "central": {
+      "text": "She centralized much power in the prime minister, and political scientist Andrew Gamble summarized Thatcherism as \"the free economy and the strong state,\" especially toward unions and local authorities.",
+      "source": "https://en.wikipedia.org/wiki/Thatcherism"
+    },
+    "popul": {
+      "text": "Placement inferred from her record as a Conservative leader who challenged the postwar consensus while governing through established institutions; no direct source on her anti-establishment views was found.",
+      "inferred": true
+    },
+    "climate": {
+      "text": "As prime minister she backed active climate protection, helping found the Hadley Centre and the IPCC and calling for a global climate treaty in 1989, but by 2003 she had revised her view.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "trad": {
+      "text": "Placement inferred from her mix of socially conservative policy, such as Section 28, and earlier liberal votes as an MP on abortion and homosexuality; no direct source on her broader cultural views was found.",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Breaking with previous government policy, her monetarist program put controlling inflation ahead of controlling unemployment.",
+      "source": "https://en.wikipedia.org/wiki/Thatcherism"
+    },
+    "demo": {
+      "text": "She won three general elections, in 1979, 1983 and 1987, and resigned in 1990 after a party leadership challenge.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "corp": {
+      "text": "Her governments combined privatization of public assets with financial deregulation to fuel economic growth.",
+      "source": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+    },
+    "speech": {
+      "text": "Placement inferred from her broader record; no direct source on her views on free speech was found.",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Placement inferred from her background as a research chemist; no direct source on her view of experts was found.",
+      "inferred": true
+    }
+  },
+  "nehru": {
+    "redist": {
+      "text": "His government's land reform abolished giant landholdings, though efforts to redistribute land through ownership ceilings failed.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "reg": {
+      "text": "Under the \"Licence Raj\" that began with a 1951 law, businesses needed government licenses to set up, expand or change production.",
+      "source": "https://en.wikipedia.org/wiki/Licence_Raj"
+    },
+    "owner": {
+      "text": "He advocated a mixed economy in which a government-controlled public sector led heavy industry such as steel, coal and power alongside the private sector.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "welfare": {
+      "text": "He was a passionate advocate of education, and health, literacy and life expectancy improved after independence, but his government did not build a broad welfare state; the neutral placement reflects this.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "labor": {
+      "text": "Political theorist Bhikhu Parekh argues that his policies benefited public-sector workers as well as industrial houses and the middle peasantry.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "protect": {
+      "text": "He pursued import-substitution industrialization, supporting key industries with subsidies and protectionist policies.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "relig": {
+      "text": "A self-described scientific humanist, he wrote that organized religion \"almost always\" stood for \"blind belief and reaction,\" and he built a secular state.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "police": {
+      "text": "Placement inferred from his record as leader of a parliamentary democracy without a distinctive law-and-order agenda; no direct source on his policing views was found.",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "He hoped that popular protest and world opinion would end Portuguese rule in Goa, and turned to military action there only in 1961.",
+      "source": "https://en.wikipedia.org/wiki/Indian_annexation_of_Goa"
+    },
+    "multi": {
+      "text": "He led the founding of the Non-Aligned Movement of nations that stayed out of both Cold War blocs.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "nation": {
+      "text": "An anti-colonial nationalist and a principal leader of the independence movement, he was also a secular humanist.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "civlib": {
+      "text": "He led a democracy with constitutional fundamental rights, but in 1951 he moved the First Amendment, which provided means to restrict freedom of speech and expression.",
+      "source": "https://en.wikipedia.org/wiki/First_Amendment_of_the_Constitution_of_India"
+    },
+    "central": {
+      "text": "His government integrated the princely states into the Indian Union alongside Sardar Patel, and India's economy was steered by national planning.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "popul": {
+      "text": "Placement inferred from his role as the leader of the governing Congress establishment who also kept a strong mass following; no direct source on his anti-elite views was found.",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Under him Parliament passed the Hindu code bills, which criminalized caste discrimination and expanded women's legal rights.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "radical": {
+      "text": "Placement inferred from his preference for transforming India through parliamentary democracy and planning rather than revolution; no direct source on his view of revolutionary change was found.",
+      "inferred": true
+    },
+    "demo": {
+      "text": "He promoted parliamentary democracy and secularism through the 1950s, shaping India's path as a modern nation.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "corp": {
+      "text": "His 1956 Industrial Policy Resolution reserved some industries exclusively for the state and limited private enterprise in others to supplementing the state.",
+      "source": "https://en.wikipedia.org/wiki/Industrial_Policy_Resolution_of_1956"
+    },
+    "speech": {
+      "text": "His government's 1951 First Amendment provided means to restrict freedom of speech and expression.",
+      "source": "https://en.wikipedia.org/wiki/First_Amendment_of_the_Constitution_of_India"
+    },
+    "expert": {
+      "text": "He listed the development of the \"scientific temper\" among India's national goals and promoted science and technology through the 1950s.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    },
+    "ethno": {
+      "text": "He promoted the idea of a secular nation-state rather than one defined by religion.",
+      "source": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
+    }
+  },
+  "mandela": {
+    "redist": {
+      "text": "His government introduced measures to encourage land reform and combat poverty, though it kept its predecessor's liberal economic framework.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    "reg": {
+      "text": "Placement inferred from his government's mix of a liberal economic framework with new social programs; no direct source on his regulatory policy was found.",
+      "inferred": true
+    },
+    "owner": {
+      "text": "He had backed the Freedom Charter's call for nationalization, but he later played down that support to avoid scaring off foreign investment.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    "welfare": {
+      "text": "Under the Reconstruction and Development Programme his government began, more than 1.1 million subsidized houses were built and about 1.75 million homes connected to electricity by 2001.",
+      "source": "https://en.wikipedia.org/wiki/Reconstruction_and_Development_Programme"
+    },
+    "labor": {
+      "text": "Placement inferred from the ANC's governing alliance with the COSATU trade union federation during his presidency; no direct source on his labor policy was found.",
+      "inferred": true
+    },
+    "lgbt": {
+      "text": "He promulgated the 1996 constitution, whose equality clause bans discrimination based on sexual orientation.",
+      "source": "https://en.wikipedia.org/wiki/Constitution_of_South_Africa"
+    },
+    "abort": {
+      "text": "During his presidency Parliament passed the Choice on Termination of Pregnancy Act of 1996, which allows abortion on demand up to the twelfth week.",
+      "source": "https://en.wikipedia.org/wiki/Choice_on_Termination_of_Pregnancy_Act,_1996"
+    },
+    "race": {
+      "text": "His government focused on dismantling the legacy of apartheid by tackling institutionalized racism and fostering racial reconciliation.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    "relig": {
+      "text": "Raised a Methodist, he counted Christianity a significant part of his life, but he governed a pluralist state that bans discrimination by religion; the neutral placement reflects this.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    "police": {
+      "text": "He was criticized for not doing enough against crime, as South Africa had one of the world's highest crime rates in the 1990s.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    "hawk": {
+      "text": "The 1998 South African-led military intervention in Lesotho was launched while he was out of the country, with Mangosuthu Buthelezi serving as acting president.",
+      "source": "https://en.wikipedia.org/wiki/South_African_intervention_in_Lesotho"
+    },
+    "multi": {
+      "text": "He mediated in the Pan Am Flight 103 bombing trial and served as secretary-general of the Non-Aligned Movement in 1998–99.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    "nation": {
+      "text": "Ideologically an African nationalist, as president he stressed a shared South African identity, urging black South Africans to back the Springbok rugby team at the 1995 World Cup.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    "civlib": {
+      "text": "He led a broad coalition government that promulgated a new constitution, and he created the Truth and Reconciliation Commission to investigate apartheid-era abuses.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    "central": {
+      "text": "Placement inferred from his leadership of a national unity government within a new constitution that kept provincial governments; no direct source on his view of centralization was found.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Placement inferred from his role as a liberation leader who negotiated a settlement with the established order; no direct source on his anti-elite views was found.",
+      "inferred": true
+    },
+    "trad": {
+      "text": "Placement inferred from his mix of respect for his Thembu heritage and support for a socially liberal constitution; no direct source on his cultural views was found.",
+      "inferred": true
+    },
+    "radical": {
+      "text": "He co-founded the armed group Umkhonto we Sizwe and led a sabotage campaign in 1961, but as president he pursued a negotiated transition and reconciliation.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    "demo": {
+      "text": "Negotiations he led produced South Africa's first multiracial general election and a five-year coalition government of national unity.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    "corp": {
+      "text": "He met with big business figures and kept a liberal economic framework despite his socialist beliefs.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    "speech": {
+      "text": "Placement inferred from his government's adoption of a constitution protecting freedom of expression; no direct source on his own speech policy was found.",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Placement inferred from his broader record; no direct source on his view of experts was found.",
+      "inferred": true
+    },
+    "ethno": {
+      "text": "He helped create the 1955 Freedom Charter, which called for a democratic, non-racialist state.",
+      "source": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    }
+  }
+}
