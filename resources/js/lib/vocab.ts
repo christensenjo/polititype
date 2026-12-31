@@ -6,12 +6,16 @@ import vocabJson from '../../../data/vocabulary.json';
  * forms that link to it ("neocon" and "neocons" to Neoconservative), phrases that stay plain ("liberal capitalism"),
  * and glossary-only terms for vocabulary with no point on the map. Only listed forms link: nothing is guessed.
  */
-export interface GlossaryTerm { id: string; label: string; summary: string; forms: string[] }
+export interface GlossaryTerm { id: string; label: string; slug: string; summary: string; forms: string[]; read_more?: string }
 interface Vocabulary { links: Record<string, string[]>; plain: string[]; terms: GlossaryTerm[] }
 const VOCAB = vocabJson as Vocabulary;
 
 export const GLOSSARY_TERMS: GlossaryTerm[] = [...VOCAB.terms].sort((a, b) => a.label.localeCompare(b.label));
 export const TERM_BY_ID = new Map(GLOSSARY_TERMS.map((t) => [t.id, t]));
+export const TERM_BY_SLUG = new Map(GLOSSARY_TERMS.map((t) => [t.slug, t]));
+
+/** The forms of a word that link to an entry in descriptions ("neocon", "neocons"). */
+export const formsOf = (id: string): string[] => VOCAB.links[id] ?? TERM_BY_ID.get(id)?.forms ?? [];
 
 // Each form also matches with its first letter capitalized, as at the start of a sentence. null marks plain phrases.
 const TARGET = new Map<string, string | null>();

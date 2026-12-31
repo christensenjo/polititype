@@ -1,4 +1,5 @@
 use app::domain::dataset::dataset;
+use app::domain::glossary::glossary;
 use laravel::testing::prelude::*;
 
 const PAGES: [(&str, &str); 6] = [
@@ -79,4 +80,48 @@ async fn unknown_pages_are_not_found(app: Application) {
     app.get("/nope").await.assert_status(404);
     app.get("/nope?tab=nope").await.assert_status(404);
     app.get("/map/extra").await.assert_status(404);
+}
+
+#[laravel::test]
+async fn every_glossary_entry_has_its_own_page(app: Application) {
+    let entries = glossary().entries();
+    // Every entry on the map and every glossary-only term.
+    let terms: serde_json::Value = serde_json::from_str(include_str!("../data/vocabulary.json")).unwrap();
+    assert_eq!(
+        entries.len(),
+        dataset().entities.len() + terms["terms"].as_array().unwrap().len()
+    );
+    for e in entries {
+        let response = app.get(format!("/glossary/{}", e.slug)).await;
+        response.assert_ok().assert_head().title("Glossary · Polititype");
+        response.assert_inertia().component("home").has("entities");
+    }
+    app.get("/glossary/marco-rubio").await.assert_ok();
+    app.get("/glossary/the-squad").await.assert_ok();
+}
+
+#[laravel::test]
+async fn old_glossary_links_open_the_entry_page(app: Application) {
+    // An entry's id, in the path or as an old ?term= link, leads to its page.
+    app.get("/glossary/rubio")
+        .await
+        .assert_redirect_to("/glossary/marco-rubio");
+    app.get("/glossary?term=rubio")
+        .await
+        .assert_redirect_to("/glossary/marco-rubio");
+    app.get("/glossary?term=term-squad")
+        .await
+        .assert_redirect_to("/glossary/the-squad");
+    app.get("/glossary?term=marco-rubio")
+        .await
+        .assert_redirect_to("/glossary/marco-rubio");
+    // An unknown term leaves the list as it is.
+    app.get("/glossary?term=nope").await.assert_ok();
+}
+
+#[laravel::test]
+async fn unknown_glossary_entries_are_not_found(app: Application) {
+    app.get("/glossary/nope").await.assert_status(404);
+    app.get("/glossary/Marco-Rubio").await.assert_status(404);
+    app.get("/glossary/marco-rubio/extra").await.assert_status(404);
 }

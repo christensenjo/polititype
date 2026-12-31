@@ -45,9 +45,19 @@ Pending: UI SDK holds the button pending while a Promise returned from `onClick`
 | `onClick` | `(event, { source }) => unknown` | | Return a Promise to hold the button pending |
 | ...rest | native button props | | `disabled`, `title`, pointer and focus handlers |
 
+## LinkButton
+
+Navigation that looks like a Button: a real `<a href>`, so it opens in a new tab or window as usual. A plain click calls `onNavigate` instead of loading the page, so moving between the app's pages keeps its state. `external` opens another site in a new tab and adds the external icon after the text. Variants `default`, `primary` and `ghost`, and both sizes, look the same as Button's.
+
+```tsx
+<LinkButton size="sm" href={`/glossary/${e.slug}`} onNavigate={() => openEntry(e.slug)}>See more</LinkButton>
+<LinkButton variant="ghost" icon="arrow-left" label="Back" href="/glossary" onNavigate={back} />
+<LinkButton size="sm" href={e.read_more} external>Read more</LinkButton>
+```
+
 ## Usage
 
-- Use for actions. Use an `<a href>` for navigation.
+- Use for actions. Use an `<a href>` for navigation: LinkButton when it should look like a button.
 - Do not style a Button with a className that sets padding, background, radius or shadow; add a variant instead.
 
 ## Keyboard

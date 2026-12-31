@@ -2,36 +2,43 @@
   {
     "id": "left",
     "label": "Left",
+    "slug": "left",
     "layer": "ideology",
     "family": "left",
     "v": "1 1 . 1 1 | . -1 1 1 1 | -1 -1 -1 . . | -1 . 1 . 1 | -1 . . 1 . . | -1",
     "summary": "The broad pole favoring equality, collective action, and change. In the US it is roughly “Democrats and everyone further left.”",
     "usage": "Comes from the seating of the 1789 French National Assembly. In America it lumps together moderate Democrats and revolutionary communists, which is why it hides so much. In the US “the left” sometimes means only the part to the left of liberals (see Leftist).",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Left-wing_politics"
   },
   {
     "id": "right",
     "label": "Right",
+    "slug": "right",
     "layer": "ideology",
     "family": "right",
     "v": "-1 -1 . -1 -1 | . 1 -1 -1 -1 | 1 1 1 . . | 1 . -1 . -1 | 1 . . -1 . . | .",
     "summary": "The broad pole favoring order, tradition, hierarchy or markets, and continuity. In the US it is roughly “Republicans and everyone further right.”",
     "usage": "It mixes groups that conflict: free-market libertarians against tariff nationalists, hawks against America Firsters. Much of today’s right-wing infighting runs along those lines.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Right-wing_politics"
   },
   {
     "id": "moderate",
     "label": "Moderate",
+    "slug": "moderate",
     "layer": "ideology",
     "family": "center",
     "v": "0 0 -1 0 0 | 0 0 0 0 0 | 0 0 0 0 1 | 0 0 0 -1 0 | 0 -2* 1 0 0 1 | -1",
     "summary": "Takes positions between the parties issue by issue, often mixing a left view on one issue with a right view on another.",
     "usage": "About a third of Americans call themselves this (Gallup 2025: 33%). Political scientists note that many “moderates” are not centrist at all. They hold strong views that happen to cross party lines.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Political_moderate"
   },
   {
     "id": "centrist",
     "label": "Centrist",
+    "slug": "centrist",
     "layer": "ideology",
     "family": "center",
     "v": "0 0 -1 0 0 | -1 0 0 0 0 | 0 0 0 0 1 | 0 0 0 -2 0 | 0 -2* 2 0 0 1 | -1",
@@ -41,31 +48,37 @@
       "No Labels",
       "Joe Lieberman"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Centrism"
   },
   {
     "id": "far-left",
     "label": "Far-left",
+    "slug": "far-left",
     "layer": "ideology",
     "family": "far-left",
     "v": "2 2 2 2 2 | 1 -2 2 2 2 | -2 -1 -2 -2 -1 | -2 0 1 2 2 | -2 2* 0 2 -1 -1 | -2",
     "summary": "The revolutionary or anti-capitalist edge of the left: communists, anarchists, and militant anti-capitalists.",
     "usage": "Opponents often apply it loosely to mainstream progressives. In scholarly use it means groups that reject liberal capitalism itself, not just a particular policy.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Far-left_politics"
   },
   {
     "id": "far-right",
     "label": "Far-right",
+    "slug": "far-right",
     "layer": "ideology",
     "family": "far-right",
     "v": "-1 -1 -1 -1 -1 | 2 2* -2 -2 -2 | 1 2 2 0 -2 | 2* -1 -1 2 -2 | 2 2 -2* 0 1 -2 | 1*",
     "summary": "The ethno-nationalist and anti-pluralist edge of the right. It puts the nation, often defined by ethnicity or religion, above democratic norms.",
     "usage": "Scholars (e.g. Cas Mudde) separate the “radical right,” which works within democracy but is illiberal, from the “extreme right,” which rejects democracy. Many on the right dispute how widely the label is used, and it is applied very unevenly in media.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Far-right_politics"
   },
   {
     "id": "progressive",
     "label": "Progressive",
+    "slug": "progressive",
     "layer": "ideology",
     "family": "left",
     "v": "2 2 0 2 2 | 0 -1 2 2 2 | -1 -2 -1 -1 1 | -1 1 1 1 2 | -2 1 2 2 -1 1 | -2",
@@ -75,11 +88,13 @@
       "Elizabeth Warren",
       "Congressional Progressive Caucus"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Progressivism_in_the_United_States"
   },
   {
     "id": "liberal",
     "label": "Liberal (US)",
+    "slug": "liberal-us",
     "layer": "ideology",
     "family": "center-left",
     "v": "1 1 -1 1 1 | -1 -1 2 2 1 | -1 -1 0 0 2 | -1 1 1 -1 2 | -1 -1 2 1 -1 2 | -2",
@@ -89,21 +104,25 @@
       "Libs",
       "Mainstream Democrat"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Modern_liberalism_in_the_United_States"
   },
   {
     "id": "leftist",
     "label": "Leftist",
+    "slug": "leftist",
     "layer": "ideology",
     "family": "far-left",
     "v": "2* 2 2 2 2 | 0 -2 2 2 2 | -2 -1 -2 -2 -1 | -2 1 1 2 2 | -2 2* 1 2* -1 -1 | -2",
     "summary": "A left identity defined against liberalism. It is anti-capitalist, not just “more progressive.”",
     "usage": "In US online discourse, “leftist” is a statement that you are NOT a liberal. Leftists see liberals as defenders of capitalism. Right-wing media use the word as a pejorative for all Democrats.",
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/American_Left"
   },
   {
     "id": "socialist",
     "label": "Socialist",
+    "slug": "socialist",
     "layer": "ideology",
     "family": "far-left",
     "v": "2* 2 2* 2 2 | 1 -1 1 1 1 | -1 . -1 -1 0 | -1 1 1 1 1 | -1 1 1 2* . 0 | -1",
@@ -113,11 +132,13 @@
       "Eugene Debs",
       "Bernie Sanders"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Socialism"
   },
   {
     "id": "demsoc",
     "label": "Democratic socialist",
+    "slug": "democratic-socialist",
     "layer": "ideology",
     "family": "far-left",
     "v": "2* 2 1* 2 2* | 1 -1 2 2 2 | -1 -1 -1 -1 0 | -1 1 1 1 2 | -1 1 2* 2* 0 0 | -2",
@@ -128,11 +149,13 @@
       "AOC",
       "Zohran Mamdani"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Democratic_socialism"
   },
   {
     "id": "dsa",
     "label": "DSA",
+    "slug": "dsa",
     "layer": "ideology",
     "family": "far-left",
     "v": "2 2 2* 2 2* | 1 -2 2 2 2 | -2 -1 -2 -2 -1 | -2 1 1 2 2 | -2 2 1 2* -1 -1 | -2",
@@ -146,21 +169,25 @@
       "Rashida Tlaib",
       "Zohran Mamdani"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Democratic_Socialists_of_America"
   },
   {
     "id": "socdem",
     "label": "Social democrat",
+    "slug": "social-democrat",
     "layer": "ideology",
     "family": "left",
     "v": "2 2 0 2* 2 | 0 0 1 1 1 | -1 -1 0 0 1 | 0 0 1 0 2 | -1 -1 2* 1 0 1 | -1",
     "summary": "Keeps capitalism but tames it with high taxes, universal welfare, strong unions, and regulation, as in the Nordic model.",
     "usage": "Often confused with democratic socialism. Social democrats want to keep a market economy, while democratic socialists ultimately want to replace it. Most Western European center-left parties are social democratic.",
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Social_democracy"
   },
   {
     "id": "communist",
     "label": "Communist",
+    "slug": "communist",
     "layer": "ideology",
     "family": "far-left",
     "v": "2 2 2* 2 2 | 1 -1 0 . 1 | -2 0 0 -1 -1 | -1 -1 2 2 . | -1 2* -2 2* -1 -1 | -1",
@@ -170,22 +197,26 @@
       "Karl Marx",
       "CPUSA"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Communism"
   },
   {
     "id": "ml",
     "label": "Marxist-Leninist (“tankie”)",
+    "slug": "marxist-leninist",
     "layer": "ideology",
     "family": "far-left",
     "v": "2 2 2* 2 1 | 1 0 -1 0 0 | -2 0 1 -1 -2 | 0 -2 2* 1 0 | 0 2 -2* 2 -2 -1 | .",
     "summary": "Communism following the Soviet model: a vanguard party, state control, and support for anti-Western states.",
     "usage": "“Tankie” is a pejorative from other leftists, named for defenders of Soviet tanks crushing Hungary in 1956. It now refers to leftists who defend authoritarian regimes such as the USSR, China, or Russia.",
     "pejorative": true,
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Marxism%E2%80%93Leninism"
   },
   {
     "id": "anarchist",
     "label": "Anarchist",
+    "slug": "anarchist",
     "layer": "ideology",
     "family": "far-left",
     "v": "1 0 1 1 1 | -1 -2* 2 2 2 | -2 1 -2* -2 -1 | -2* 2* -2* 2 1 | -2 2* 1 2 1 -2 | -2",
@@ -195,11 +226,13 @@
       "Emma Goldman",
       "Noam Chomsky (libertarian socialist)"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Anarchism"
   },
   {
     "id": "green",
     "label": "Environmentalist / Green",
+    "slug": "environmentalist-green",
     "layer": "ideology",
     "family": "left",
     "v": "1 2 0 1 1 | 0 -1 1 1 1 | -1 -1 -1 -1 1 | -1 1 1 1 2* | -1 1 1 2 0 1 | -1",
@@ -208,11 +241,13 @@
       "Jill Stein",
       "Sunrise Movement"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Green_politics"
   },
   {
     "id": "leftpop",
     "label": "Left-populist",
+    "slug": "left-populist",
     "layer": "ideology",
     "family": "left",
     "v": "2 2 1 2 2* | 1 0 1 1 1 | -1 0 -1 -1 0 | 0 1 1 2* 1 | -1 1 1 2* 0 -1 | -1",
@@ -222,11 +257,13 @@
       "Bernie Sanders",
       "William Jennings Bryan"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Left-wing_populism"
   },
   {
     "id": "neoliberal",
     "label": "Neoliberal",
+    "slug": "neoliberal",
     "layer": "ideology",
     "family": "center",
     "v": "-1 -2* -2* -1 -1 | -2* -1 1 1 0 | 0 . 0 1 2* | -1 0 0 -2 1 | -1 -1 2 -1 0 2 | -2",
@@ -238,11 +275,13 @@
       "Bill Clinton"
     ],
     "pejorative": true,
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Neoliberalism"
   },
   {
     "id": "thirdway",
     "label": "Third Way / New Democrat",
+    "slug": "third-way-new-democrat",
     "layer": "ideology",
     "family": "center-left",
     "v": "0 -1 -1 0 -1 | -2 0 1 1 0 | 0 0 1 1 2 | 0 0 0 -2 1 | 0 -2 2 -1 0 2 | -1",
@@ -252,11 +291,13 @@
       "Tony Blair",
       "New Democrat Coalition"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/New_Democrats_(United_States)"
   },
   {
     "id": "abundance",
     "label": "Abundance liberal",
+    "slug": "abundance-liberal",
     "layer": "ideology",
     "family": "center-left",
     "v": "0 -1* . 1 -1 | -1 -1 1 1 0 | . . 0 . 1 | 0 . 1 -1 2 | . 0 2 -1 . 2* | -1",
@@ -267,11 +308,13 @@
       "Derek Thompson",
       "YIMBY groups"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Supply-side_progressivism"
   },
   {
     "id": "bluedog",
     "label": "Blue Dog Democrat",
+    "slug": "blue-dog-democrat",
     "layer": "ideology",
     "family": "center",
     "v": "-1 0 -1 0 0 | 0 1 0 0 -1 | 1 1 1 1 1 | 1 0 -1 0 0 | 1 -2 1 0 0 1 | 0",
@@ -281,42 +324,50 @@
       "Jared Golden",
       "Blue Dog Coalition"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Blue_Dog_Coalition"
   },
   {
     "id": "classlib",
     "label": "Classical liberal",
+    "slug": "classical-liberal",
     "layer": "ideology",
     "family": "libertarian",
     "v": "-2 -2 -2 -2 -1 | -2 -1 1 1 -1 | -1 1 0 0 1 | 0 2* -1 0 0 | 0 -1 2* 0 2 1 | -2",
     "summary": "The original liberalism of Locke, Smith, and Mill: individual rights, free markets, limited government, and the rule of law.",
     "usage": "Today it is used by libertarian-leaning centrists and by the “heterodox” crowd who feel left behind by the progressive left. It is closer to what “liberal” means in Europe.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Classical_liberalism"
   },
   {
     "id": "technocrat",
     "label": "Technocrat",
+    "slug": "technocrat",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . -1 . . | -1 . . . . | . . . . 1 | . . 1 -2 1 | . -1 1 -1 . 2* | .",
     "summary": "Rule by experts and evidence-based policy. A temperament more than an agenda.",
     "usage": "A compliment among policy wonks and an insult among populists on both sides.",
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/Technocracy"
   },
   {
     "id": "establishment",
     "label": "Establishment",
+    "slug": "establishment",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | -1 . . . . | . . . 1 2 | . . . -2* . | . -2* 2 -1 . 2* | .",
     "summary": "Party leaders, donors, and institutions that defend the existing order in either party.",
     "usage": "Almost always used by outsiders as an accusation. Bernie and Trump voters share contempt for it.",
     "pejorative": true,
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/The_Establishment"
   },
   {
     "id": "libertarian",
     "label": "Libertarian",
+    "slug": "libertarian",
     "layer": "ideology",
     "family": "libertarian",
     "v": "-2* -2* -2 -2* -1 | -2 -1 1 1 -1 | -1 2 -1 -2 -1 | 0 2* -2 1 -1 | 0 1 1 0 2 -1 | -2",
@@ -327,11 +378,13 @@
       "Rand Paul",
       "Libertarian Party"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Libertarianism_in_the_United_States"
   },
   {
     "id": "ancap",
     "label": "Anarcho-capitalist",
+    "slug": "anarcho-capitalist",
     "layer": "ideology",
     "family": "libertarian",
     "v": "-2* -2* -2* -2* -2 | -2 0 0 1 -2 | -1 2 -1 -2 -2 | 0 2* -2* 2 -2 | 0 2* 0 0 2 -2 | -1",
@@ -340,40 +393,48 @@
       "Murray Rothbard",
       "Javier Milei (self-described)"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Anarcho-capitalism"
   },
   {
     "id": "conservative",
     "label": "Conservative",
+    "slug": "conservative",
     "layer": "ideology",
     "family": "right",
     "v": "-1 -1 -1 -1 -1 | 0 1 -1 -2 -1 | 1 2 1 1 0 | 1 0 -1 0 -1 | 2* -1 1 -1 1 0 | -1",
     "summary": "Preserve inherited institutions such as family, faith, and the Constitution, and favor limited government, markets, a strong defense, and gradual change.",
     "usage": "It is the most common self-label in America (Gallup 2025: 35%). It now covers very different camps, from Reagan-era fusionists to nationalist populists, who often disagree about what is being conserved.",
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Conservatism_in_the_United_States"
   },
   {
     "id": "fiscalcon",
     "label": "Fiscal conservative",
+    "slug": "fiscal-conservative",
     "layer": "descriptor",
     "family": "center-right",
     "v": "-2* -1 -1 -1* -1 | -1 . . . . | . . . . . | . . -1 . . | . -1 1 . . 0 | .",
     "summary": "Prioritizes balanced budgets, low taxes, and spending restraint, and is agnostic on social issues.",
     "usage": "Often paired with “socially liberal.” It is a common self-description among suburban moderates and libertarian-leaning voters.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Fiscal_conservatism"
   },
   {
     "id": "socialcon",
     "label": "Social conservative",
+    "slug": "social-conservative",
     "layer": "descriptor",
     "family": "right",
     "v": ". . . . . | . 1 -2* -2* -1 | 2* 1 1 . . | 1 . . . . | 2* 0 0 . 0 -1 | 0",
     "summary": "Prioritizes traditional morality: opposes abortion and same-sex marriage, defends religious liberty, and puts family values first.",
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Social_conservatism"
   },
   {
     "id": "relright",
     "label": "Religious / Christian right",
+    "slug": "religious-christian-right",
     "layer": "ideology",
     "family": "right",
     "v": "-1 -1 -1 -1 -1 | 0 1 -2* -2* -1 | 2* 2 1 1 0 | 1 0 -1 1 -1 | 2* 0 0 0 1 -1 | 0",
@@ -383,21 +444,25 @@
       "Mike Pence",
       "Mike Johnson"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Christian_right"
   },
   {
     "id": "christnat",
     "label": "Christian nationalist",
+    "slug": "christian-nationalist",
     "layer": "ideology",
     "family": "far-right",
     "v": "-1 -1 -1 -1 -1 | 0 2 -2 -2 -2 | 2* 2 2 0 -1 | 2* -1 0 2 -2 | 2* 1 -1 0 1 -2 | 1*",
     "summary": "Holds that America is, or should be, a Christian nation, with law and culture explicitly shaped by Christianity.",
     "usage": "Mostly used by critics. Some on the right have adopted it since about 2022. Pew 2026 finds that 82% of “Faith First Conservatives” call a Christian-based culture extremely or very important.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Christian_nationalism"
   },
   {
     "id": "compcon",
     "label": "Compassionate conservative",
+    "slug": "compassionate-conservative",
     "layer": "ideology",
     "family": "center-right",
     "v": "-1 -1 -1 0 -1 | -1 0 -1 -2 -1 | 1 1 1 1 1 | 0 0 0 -1 0 | 1 -1 2 -1 0 1 | -1",
@@ -405,11 +470,13 @@
     "figures": [
       "George W. Bush"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Compassionate_conservatism"
   },
   {
     "id": "reaganite",
     "label": "Reagan / fusionist conservative",
+    "slug": "reagan-fusionist-conservative",
     "layer": "ideology",
     "family": "right",
     "v": "-2* -2 -2 -1 -2 | -2 0 -1 -2 -1 | 1 2 1 2 1 | 1 0 -2 0 -1 | 1 -1 1 -1 0 0 | -1",
@@ -419,11 +486,13 @@
       "Ronald Reagan",
       "William F. Buckley"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Fusionism"
   },
   {
     "id": "neocon",
     "label": "Neoconservative",
+    "slug": "neoconservative",
     "layer": "ideology",
     "family": "center-right",
     "v": "-1 -1 -1 -1 -1 | -1 0 0 -1 -1 | 0 1 1 2* 1 | 1 -1 0 -2 0 | 1 -1 2* -1 0 1 | -2",
@@ -435,11 +504,13 @@
       "Bill Kristol"
     ],
     "pejorative": true,
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Neoconservatism"
   },
   {
     "id": "paleocon",
     "label": "Paleoconservative",
+    "slug": "paleoconservative",
     "layer": "ideology",
     "family": "right",
     "v": "-1 -1 -1 -1 -1 | 2* 2* -2 -2 -2 | 2 2 2 -2* -2 | 2* 0 -2 2 -1 | 2* 0 -1 0 1 -2 | 1",
@@ -448,21 +519,25 @@
       "Pat Buchanan",
       "Sam Francis"
     ],
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Paleoconservatism"
   },
   {
     "id": "teaparty",
     "label": "Tea Party",
+    "slug": "tea-party",
     "layer": "ideology",
     "family": "right",
     "v": "-2* -2 -2 -2 -2 | 0 1 -1 -2 -2 | 1 2 1 0 -1 | 1 1 -2* 2* -2 | 1 1 0 0 1 -2 | 0",
     "summary": "The 2009–2014 grassroots revolt against bailouts, Obamacare, and deficits. It was anti-tax and constitutionalist, and hostile to the GOP establishment.",
     "usage": "It served as the bridge between Reagan-style conservatism and MAGA populism.",
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/Tea_Party_movement"
   },
   {
     "id": "maga",
     "label": "MAGA / Trumpism",
+    "slug": "maga-trumpism",
     "layer": "ideology",
     "family": "right",
     "v": "0 -1 -1 0 0 | 2* 2* -2 -1 -2 | 1 2 2 -1 -2 | 2* -1 0 2* -2 | 1 2 -1 0 2 -2* | 1",
@@ -477,11 +552,13 @@
       "JD Vance",
       "Steve Bannon"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Trumpism"
   },
   {
     "id": "natcon",
     "label": "National conservative",
+    "slug": "national-conservative",
     "layer": "ideology",
     "family": "right",
     "v": "0 0 -1 0 1 | 2* 2* -2 -2 -1 | 2 1 1 -1 -1 | 2* -1 1 1 -1 | 2* 1 -1 1* 0 -1 | 1",
@@ -491,11 +568,13 @@
       "Josh Hawley",
       "JD Vance"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/National_conservatism"
   },
   {
     "id": "postliberal",
     "label": "Postliberal / Integralist",
+    "slug": "postliberal-integralist",
     "layer": "ideology",
     "family": "far-right",
     "v": "1 1 0 1 1 | 1 1 -2 -2 -1 | 2* 0 1 -1 -1 | 1 -2 2 1 0 | 2* 2* -2* 1 -1 -1 | 0",
@@ -505,11 +584,13 @@
       "Adrian Vermeule",
       "Sohrab Ahmari"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Postliberalism"
   },
   {
     "id": "techright",
     "label": "Tech right",
+    "slug": "tech-right",
     "layer": "ideology",
     "family": "right",
     "v": "-1 -2* -2 -1 -2 | 0 1 -1 . -2 | . 1 1 0 -1 | 1 0 0 1 -1 | 0 2 -1 -1 2* -2 | -1",
@@ -525,6 +606,7 @@
   {
     "id": "nrx",
     "label": "Neoreactionary (Dark Enlightenment)",
+    "slug": "neoreactionary",
     "layer": "ideology",
     "family": "far-right",
     "v": "-1 -2 -2 -2 -2 | 0 2 -2 -1 -2 | 0 1 2 0 -2 | 1 -2 1 1 -1 | 2 2* -2* -1 1 -2 | 1",
@@ -533,21 +615,25 @@
       "Curtis Yarvin",
       "Nick Land"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Dark_Enlightenment"
   },
   {
     "id": "reactionary",
     "label": "Reactionary",
+    "slug": "reactionary",
     "layer": "descriptor",
     "family": "far-right",
     "v": ". . . . . | . 2 -2 -2 -2 | 2 . 2 . . | 1 -1 . . -1 | 2* 2 -1 . . -1 | 1",
     "summary": "Wants to restore a past social order, not just slow change.",
     "usage": "Used by the left as an insult. Some new-right figures have adopted it with pride.",
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/Reactionary"
   },
   {
     "id": "rightpop",
     "label": "Right-populist",
+    "slug": "right-populist",
     "layer": "ideology",
     "family": "right",
     "v": "0 0 -1 0 0 | 2 2* -1 -1 -2 | 1 2 2 -1 -1 | 2 0 -1 2* -2 | 1 1 0 1 1 -2 | 0.5",
@@ -557,11 +643,13 @@
       "Steve Bannon",
       "Marjorie Taylor Greene"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Right-wing_populism"
   },
   {
     "id": "altright",
     "label": "Alt-right",
+    "slug": "alt-right",
     "layer": "ideology",
     "family": "far-right",
     "v": "0 -1 -1 -1 -1 | 2 2* -2 -1 -2* | 0 2 2 -2 -2 | 2* 0 -1 2 -1 | 1 2 -2 0 2 -2 | 2*",
@@ -570,41 +658,49 @@
     "figures": [
       "Richard Spencer"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Alt-right"
   },
   {
     "id": "whitenat",
     "label": "White nationalist",
+    "slug": "white-nationalist",
     "layer": "ideology",
     "family": "far-right",
     "v": "0 0 -1 0 0 | 2 2* -2 -1 -2* | 0 2 2 -1 -2 | 2* -1 -1 2 -1 | 2 2 -2* 1 1 -2 | 2*",
     "summary": "Defines the nation racially and seeks a white-majority or white-only state.",
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/White_nationalism"
   },
   {
     "id": "fascist",
     "label": "Fascist",
+    "slug": "fascist",
     "layer": "ideology",
     "family": "far-right",
     "v": "0 1 0 0 -2 | 2 2 -2 -2 -2 | 1 0 2* 2 -2 | 2* -2* 2* 2 -1 | 2 2 -2* 0 -2 -1 | 2",
     "summary": "Ultranationalist, authoritarian mass politics: a cult of the leader and the nation, suppression of opposition and unions, glorification of violence, and myths of national rebirth.",
     "usage": "Historically refers to Mussolini’s Italy and Nazi Germany. In US discourse it is used constantly and loosely, and scholars disagree about applying it to Trumpism (Robert Paxton changed his view after Jan 6; others reject the label). Its overuse as an insult makes it hard to discuss.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Fascism"
   },
   {
     "id": "woke",
     "label": "Woke",
+    "slug": "woke",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | . -1 2* 1 2* | -1 . -1 . . | -1 . . . 1 | -2* 1 . . -2* 1 | -2",
     "summary": "Originally AAVE for “alert to racial injustice.” It now refers to identity-focused progressivism on race, gender, and LGBTQ issues and the speech norms around them.",
     "usage": "Almost never used for oneself anymore. It became the right’s catch-all pejorative around 2020 (“anti-woke,” “go woke go broke”). The meaning has moved from “aware” to “progressive excess.”",
     "pejorative": true,
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Woke"
   },
   {
     "id": "antiwoke",
     "label": "Anti-woke",
+    "slug": "anti-woke",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | . 1 -2 . -2* | . . 1 . . | 1 . . 1 . | 1 . . . 2* -1 | .",
@@ -618,67 +714,80 @@
   {
     "id": "antifa",
     "label": "Antifa",
+    "slug": "antifa",
     "layer": "descriptor",
     "family": "far-left",
     "v": ". . . . . | . -2 2 . 2 | -1 . -2 . . | -2* . . 1 . | -2 2 . 1 . -1 | -2",
     "summary": "Short for anti-fascist. A decentralized militant movement, without a formal organization, that confronts far-right groups, sometimes physically.",
     "usage": "Trump designated it a “domestic terrorist organization” in Sept 2025, although there is no central organization to designate. The right uses it as shorthand for left-wing street violence.",
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/Antifa_(United_States)"
   },
   {
     "id": "populist",
     "label": "Populist",
+    "slug": "populist",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | 1 . . . . | . . . . . | . . . 2* . | . 1 . 1 . -2* | .",
     "summary": "A style rather than an ideology: “the pure people” against “the corrupt elite.” It can attach to left or right economics.",
     "usage": "Cas Mudde calls it a “thin-centered ideology.” Sanders and Trump are both populists, which is why their voters sometimes overlap.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Populism"
   },
   {
     "id": "nationalist",
     "label": "Nationalist",
+    "slug": "nationalist",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | 2 2 . . . | . . . . -2 | 2* . . . . | 1 . . . . . | .",
     "summary": "Puts the nation’s interests and identity first, and is skeptical of supranational bodies and of globalization.",
     "usage": "Trump said “I’m a nationalist” in 2018. “Civic” nationalism (shared creed) is very different from “ethnic” nationalism (shared blood), and the word alone doesn’t say which.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Nationalism"
   },
   {
     "id": "globalist",
     "label": "Globalist",
+    "slug": "globalist",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | -2* -2 . . . | . . . . 2* | -2* . 1 -2 1 | . . . -1 . 2 | -2",
     "summary": "Favors global integration: free trade, open migration, and international institutions.",
     "usage": "Almost entirely a pejorative, from both the populist right and the anti-capitalist left. Watch out: it has a long antisemitic history (“rootless cosmopolitan,” Soros conspiracy theories). The neutral terms are “internationalist” or “pro-globalization.”",
     "pejorative": true,
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Globalism"
   },
   {
     "id": "americafirst",
     "label": "America First",
+    "slug": "america-first",
     "layer": "descriptor",
     "family": "right",
     "v": ". . . . . | 2* 2 . . . | . . . -2* -2* | 2* . . 1 . | . . . . . . | .",
     "summary": "Nation-first foreign and trade policy: tariffs, burden-shifting onto allies, and avoiding foreign wars.",
     "usage": "Revived from the 1940–41 anti-interventionist America First Committee, which was tainted by antisemitism, and adopted as Trump’s slogan in 2016.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/America_First"
   },
   {
     "id": "hawk",
     "label": "Hawk",
+    "slug": "hawk",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | . . . . . | . . . 2* 1 | 1 -1 . . . | . . . . . . | .",
     "summary": "Favors military strength and readiness to use force. “Deficit hawk” and “China hawk” are variations.",
     "usage": "A one-axis term. Hawks exist in both parties, from Hillary Clinton to Lindsey Graham, so it cuts across left and right.",
-    "confidence": "high"
+    "confidence": "high",
+    "read_more": "https://en.wikipedia.org/wiki/War_hawk"
   },
   {
     "id": "dove",
     "label": "Dove",
+    "slug": "dove",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | . . . . . | . . . -2* 1 | . 1 . . . | . . . . . . | .",
@@ -688,17 +797,20 @@
   {
     "id": "isolationist",
     "label": "Isolationist",
+    "slug": "isolationist",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | 1 1 . . . | . . . -2* -2* | 1 . . . . | . . . . . . | .",
     "summary": "Avoid foreign entanglements, alliances, and wars altogether.",
     "usage": "Few accept the label. Critics use it against restrainers and America Firsters, who prefer “non-interventionist” or “realist.”",
     "pejorative": true,
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Isolationism"
   },
   {
     "id": "restrainer",
     "label": "Restrainer / Realist",
+    "slug": "restrainer-realist",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | . . . . . | . . . -2* 0 | 0 1 . . . | . -1 . . . . | .",
@@ -708,11 +820,13 @@
       "Quincy Institute",
       "Elbridge Colby"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Realism_(international_relations)"
   },
   {
     "id": "interventionist",
     "label": "Liberal internationalist",
+    "slug": "liberal-internationalist",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | -1 . . . . | . . . 2* 2* | -1 . . -1 . | . . 2 . . 1 | -1",
@@ -722,20 +836,24 @@
       "Joe Biden",
       "Samantha Power"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Liberal_internationalism"
   },
   {
     "id": "authoritarian",
     "label": "Authoritarian",
+    "slug": "authoritarian",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | . . . . . | . . 2 . . | 1 -2* 2 . . | . . -2* . -2 . | .",
     "summary": "Concentrated power, weakened checks and balances, and suppression of dissent. It can come from the left (communist states) or the right.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Authoritarianism"
   },
   {
     "id": "constitutionalist",
     "label": "Constitutionalist / Originalist",
+    "slug": "constitutionalist-originalist",
     "layer": "descriptor",
     "family": "right",
     "v": ". . . . . | . . . -1 . | . 2 . . . | . 1 -2* . . | 1 -1 1 . 1 . | -1",
@@ -744,21 +862,25 @@
       "Antonin Scalia",
       "Federalist Society"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Originalism"
   },
   {
     "id": "rino",
     "label": "RINO",
+    "slug": "rino",
     "layer": "descriptor",
     "family": "center-right",
     "v": ". . . . . | -1 . . . . | . . . 1 1 | . . . -2* . | . -2 1 . . 1 | .",
     "summary": "“Republican In Name Only.” Used against Republicans seen as too moderate, too establishment, or insufficiently loyal to Trump.",
     "pejorative": true,
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/Republican_in_name_only"
   },
   {
     "id": "nevertrump",
     "label": "Never Trumper",
+    "slug": "never-trumper",
     "layer": "ideology",
     "family": "center-right",
     "v": "-1 -1 -1 -1 -1 | -2 0 0 -1 -1 | 1 1 1 1 2 | 0 0 0 -2 0 | 1 -2 2* -1 0 1 | -2",
@@ -768,11 +890,13 @@
       "Mitt Romney",
       "The Bulwark"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Never_Trump_movement"
   },
   {
     "id": "maha",
     "label": "MAHA",
+    "slug": "maha",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". 1 . . . | . . . . . | . . . . . | . 1 -1 2* . | . 1 . 2* . -2* | .",
@@ -781,11 +905,13 @@
     "figures": [
       "Robert F. Kennedy Jr."
     ],
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/Make_America_Healthy_Again"
   },
   {
     "id": "antiimperialist",
     "label": "Anti-imperialist",
+    "slug": "anti-imperialist",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | . . . . . | . . . -1 -1 | 1 . . 1 . | . 1 . 1 . . | .",
@@ -796,11 +922,13 @@
       "Kwame Nkrumah",
       "Noam Chomsky"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Anti-imperialism"
   },
   {
     "id": "panafrican",
     "label": "Pan-Africanism",
+    "slug": "pan-africanism",
     "layer": "ideology",
     "family": "left",
     "v": "1 . 1 1 . | 1 . . . 2* | . . . -1 1 | 1 . 1 1 . | . 1 . 1 . . | 1",
@@ -811,11 +939,13 @@
       "W. E. B. Du Bois",
       "Marcus Garvey"
     ],
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/Pan-Africanism"
   },
   {
     "id": "arabnat",
     "label": "Arab nationalism",
+    "slug": "arab-nationalism",
     "layer": "ideology",
     "family": "cross-cutting",
     "v": "1 1 1 1 . | 1 . . . . | -1 . 1 . . | 2* . 2 1 . | . 1 -1 1 . . | 1",
@@ -829,11 +959,13 @@
       "Michel Aflaq",
       "Muammar Gaddafi"
     ],
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/Arab_nationalism"
   },
   {
     "id": "gaddafism",
     "label": "Third International Theory",
+    "slug": "third-international-theory",
     "layer": "ideology",
     "family": "cross-cutting",
     "v": "2 2 2* 2 1 | 1 . . . . | 1 . 2 . -1 | 1 -2 2 2* . | 1 2 -2* 2 -2 . | .",
@@ -846,11 +978,13 @@
     "figures": [
       "Muammar Gaddafi"
     ],
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/Third_International_Theory"
   },
   {
     "id": "revsoc",
     "label": "Revolutionary socialist",
+    "slug": "revolutionary-socialist",
     "layer": "ideology",
     "family": "far-left",
     "v": "2 2 2* 2 2 | . -1 . . 1 | -1 . -1 -1 -1 | -1 . 1 2 . | -1 2* -1 2* . -1 | -1",
@@ -861,11 +995,13 @@
       "Rosa Luxemburg",
       "Che Guevara"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Revolutionary_socialism"
   },
   {
     "id": "maoist",
     "label": "Maoist",
+    "slug": "maoist",
     "layer": "ideology",
     "family": "far-left",
     "v": "2 2 2* 2 1 | 1 . . . 1 | -2 . 1 0 -2 | 0 -2 2 2* . | -2 2* -2* 2 -2 -2 | .",
@@ -876,11 +1012,13 @@
       "Shining Path",
       "Naxalite movement"
     ],
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Maoism"
   },
   {
     "id": "thirdworld",
     "label": "Third Worldism",
+    "slug": "third-worldism",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": "1 . . . . | 1 . . . 1 | . . . -1 . | 1 . . 1 . | . 1 . 1 . . | .",
@@ -891,22 +1029,26 @@
       "Gamal Abdel Nasser",
       "Non-Aligned Movement"
     ],
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/Third-worldism"
   },
   {
     "id": "campism",
     "label": "Campism",
+    "slug": "campism",
     "layer": "descriptor",
     "family": "cross-cutting",
     "v": ". . . . . | . . . . . | . . . . -2* | . . . 1 . | . . -1 . . -1 | .",
     "summary": "Views world politics mainly as a contest between geopolitical blocs, so states that oppose one’s main adversary get sympathy regardless of their domestic conduct.",
     "usage": "A critical term from the left, originally from Trotskyists who backed a “third camp” against both the US and the USSR. It is now used for leftists who defend Russia, China, or Iran because they oppose the US, and sometimes for right-wingers sympathetic to Russia. Overlaps with “tankie.”",
     "pejorative": true,
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/Campism"
   },
   {
     "id": "christdem",
     "label": "Christian democrat",
+    "slug": "christian-democrat",
     "layer": "ideology",
     "family": "center-right",
     "v": "0 1 -1 1 1 | . . -1 -1 . | 2* . 1 . 2 | -1 . -1 -1 . | 2* -1 2 0 . 1 | -1",
@@ -917,6 +1059,7 @@
       "Alcide De Gasperi",
       "Angela Merkel"
     ],
-    "confidence": "low"
+    "confidence": "low",
+    "read_more": "https://en.wikipedia.org/wiki/Christian_democracy"
   }
 ]

@@ -4,6 +4,7 @@ use serde::Serialize;
 
 use crate::ai::keys::operator_key_configured;
 use crate::domain::dataset::{Payload, dataset};
+use crate::domain::glossary::{Lookup, glossary};
 
 /// The app's pages, each at `/{page}`, with their titles. Keep in step with `PAGES` in `resources/js/lib/pages.ts`.
 pub const PAGES: [(&str, &str); 6] = [
@@ -38,6 +39,32 @@ pub async fn show(request: Request) -> Response {
         },
     )
     .into_response()
+}
+
+/// The glossary's list. An old `/glossary?term=…` link opens that entry's own page.
+pub async fn glossary_list(request: Request) -> Response {
+    let term = request
+        .uri()
+        .query()
+        .and_then(|q| q.split('&').find_map(|pair| pair.strip_prefix("term=")))
+        .and_then(|key| glossary().lookup(key));
+    match term {
+        Some(Lookup::Page(slug) | Lookup::Moved(slug)) => Redirect::to(format!("/glossary/{slug}")).into_response(),
+        None => show(request).await,
+    }
+}
+
+/// One glossary entry's page. An entry's id leads to its page; anything else is not found.
+pub async fn glossary_entry(request: Request) -> Response {
+    let key = request
+        .current_route()
+        .and_then(|route| route.param("slug"))
+        .unwrap_or_default();
+    match glossary().lookup(key) {
+        Some(Lookup::Page(_)) => show(request).await,
+        Some(Lookup::Moved(slug)) => Redirect::to(format!("/glossary/{slug}")).into_response(),
+        None => laravel::abort(404).into_response(),
+    }
 }
 
 /// `/` opens the map. An old `/?tab=explore` link opens that page instead.

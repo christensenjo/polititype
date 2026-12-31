@@ -13,7 +13,7 @@ An enamel panel with a hairline edge.
 
 - No colour option. A card gets colour only from data inside it: a family badge (Glossary) or the locator bar (Electorate), which shows the group's slice of the stacked bar in its family colour. A coloured rule on every card is decoration, so the old `accent` prop was removed.
 - `elevation`: `flat` (default) or `pop` (floats over the map with `--shadow-pop`).
-- `inset`: `md` (16px, default) or `sm` (8 by 12, for map overlays).
+- `inset`: `md` (16px, default), `sm` (8 by 12, for map overlays) or `lg` (24px, 16px on phones, for a page's one large container, such as a glossary entry).
 - `selected`: 2px ink outline.
 
 ## Props

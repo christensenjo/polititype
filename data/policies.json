@@ -2,66 +2,79 @@
   {
     "id": "m4a",
     "label": "Medicare for All",
+    "slug": "medicare-for-all",
     "layer": "policy",
     "family": "far-left",
     "role": "Proposed (Sanders/Jayapal bills)",
     "v": "1 1 2* 2* 1 | . . . . . | . . . . . | . . 2 . . | . 1 . 2 . . | .",
     "summary": "Single-payer national health insurance that replaces private insurance.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Single-payer_healthcare"
   },
   {
     "id": "publicoption",
     "label": "Public option",
+    "slug": "public-option",
     "layer": "policy",
     "family": "center-left",
     "role": "Proposed; dropped from ACA in 2009",
     "v": "1 1 1 1* . | . . . . . | . . . . . | . . 1 . . | . -1 . 1 . 1 | .",
     "summary": "A government insurance plan that competes alongside private plans.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Public_health_insurance_option"
   },
   {
     "id": "aca",
     "label": "Affordable Care Act",
+    "slug": "affordable-care-act",
     "layer": "policy",
     "family": "center-left",
     "role": "Law since 2010; enhanced subsidies expired end of 2025",
     "v": "1 1 0 1* . | . . . . . | . . . . . | . . 1 . . | . -1 . . . 1 | .",
     "summary": "Regulated private insurance marketplaces, subsidies, Medicaid expansion, and protections for pre-existing conditions.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Affordable_Care_Act"
   },
   {
     "id": "drugneg",
     "label": "Medicare drug-price negotiation",
+    "slug": "medicare-drug-price-negotiation",
     "layer": "policy",
     "family": "center-left",
     "role": "Law (IRA 2022)",
     "v": ". 2* . 1 . | . . . . . | . . . . . | . . 1 1 . | . . . 2 . . | .",
     "summary": "Lets Medicare negotiate prices with drugmakers.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Medicare_Drug_Price_Negotiation_Program"
   },
   {
     "id": "minwage",
     "label": "$15+ federal minimum wage",
+    "slug": "15-dollar-minimum-wage",
     "layer": "policy",
     "family": "left",
     "role": "Proposed (federal minimum still $7.25)",
     "v": "1 2* . 1 2 | . . . . . | . . . . . | . . 1 1 . | . . . 1 . . | .",
     "summary": "Raises the federal wage floor from $7.25.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Fight_for_%2415"
   },
   {
     "id": "wealthtax",
     "label": "Wealth tax",
+    "slug": "wealth-tax",
     "layer": "policy",
     "family": "left",
     "role": "Proposed (Warren, Sanders)",
     "v": "2* 1 . 1 . | . . . . . | . . . . . | . . 1 2 . | . 1 . 2 . . | .",
     "summary": "An annual tax on fortunes above $50M.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Wealth_tax"
   },
   {
     "id": "ssexpand",
     "label": "Expand Social Security",
+    "slug": "expand-social-security",
     "layer": "policy",
     "family": "left",
     "role": "Proposed",
@@ -72,16 +85,19 @@
   {
     "id": "ctc",
     "label": "Expanded Child Tax Credit",
+    "slug": "expanded-child-tax-credit",
     "layer": "policy",
     "family": "center-left",
     "role": "Expanded in 2021, then lapsed",
     "v": "1 . . 2* . | . . . . . | . . . . . | . . 1 . . | 1 . . . . . | .",
     "summary": "A near-universal child allowance. Some national conservatives support it too.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Child_tax_credit_(United_States)"
   },
   {
     "id": "studentdebt",
     "label": "Student-debt cancellation",
+    "slug": "student-debt-cancellation",
     "layer": "policy",
     "family": "left",
     "role": "Biden plan struck down by SCOTUS in 2023",
@@ -92,176 +108,211 @@
   {
     "id": "ubi",
     "label": "Universal Basic Income",
+    "slug": "universal-basic-income",
     "layer": "policy",
     "family": "cross-cutting",
     "role": "Proposed (Yang 2020)",
     "v": "1 -1 . 2* -1 | . . . . . | . . . . . | . . 1 1 . | . 1 . . . . | .",
     "summary": "Unconditional cash for everyone. Supporters come from the left, from libertarians (via Milton Friedman’s negative income tax), and from tech.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Universal_basic_income"
   },
   {
     "id": "proact",
     "label": "PRO Act (labor law)",
+    "slug": "pro-act",
     "layer": "policy",
     "family": "left",
     "role": "Passed House 2021, stalled",
     "v": ". 1 . . 2* | . . . . . | . . . . . | . . 1 . . | . . . 1 . . | .",
     "summary": "Makes union organizing easier and overrides state right-to-work laws.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Protecting_the_Right_to_Organize_Act"
   },
   {
     "id": "obbba",
     "label": "2025 “One Big Beautiful Bill”",
+    "slug": "one-big-beautiful-bill",
     "layer": "policy",
     "family": "right",
     "role": "Law (July 2025)",
     "v": "-2* -1 . -2 . | . 1 . . . | . . 1 . . | . . . . -2 | . . . . . . | .",
     "summary": "Extended the 2017 tax cuts, cut Medicaid and SNAP, repealed clean-energy credits, and funded deportations.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/One_Big_Beautiful_Bill_Act"
   },
   {
     "id": "doge",
     "label": "DOGE federal workforce cuts",
+    "slug": "doge-federal-workforce-cuts",
     "layer": "policy",
     "family": "right",
     "role": "Executed 2025",
     "v": "-1 -2 -2 -2 -2 | . . . . . | . . . . . | . . -2 2 . | . 2 -1 . . -2* | .",
     "summary": "Musk-led mass layoffs and agency shutdowns (USAID, CFPB) to shrink the “administrative state.”",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Department_of_Government_Efficiency"
   },
   {
     "id": "vouchers",
     "label": "School choice / vouchers",
+    "slug": "school-choice-vouchers",
     "layer": "policy",
     "family": "right",
     "role": "Federal tax-credit scholarship in 2025 law; many states",
     "v": ". -1 -2 -1 -2 | . . -1 . . | 1 . . . . | . . -2* . . | 1 . . . . -1 | .",
     "summary": "Public money follows students to private and religious schools.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/School_choice"
   },
   {
     "id": "yimby",
     "label": "Permitting reform / YIMBY zoning",
+    "slug": "permitting-reform-yimby-zoning",
     "layer": "policy",
     "family": "center-left",
     "role": "State laws (CA, MT…); federal bills",
     "v": ". -2* . . -1 | . . . . . | . . . . . | . . 1 . 1 | . . . -1 . 1 | .",
     "summary": "Legalize more housing and speed up energy and transit permits. The core “abundance” policy.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/YIMBY"
   },
   {
     "id": "nuclear",
     "label": "Nuclear power expansion",
+    "slug": "nuclear-power-expansion",
     "layer": "policy",
     "family": "center",
     "role": "Bipartisan (ADVANCE Act 2024)",
     "v": ". -1 . . . | . . . . . | . . . . . | . . . . 1 | . . . -1 . 2* | .",
     "summary": "Clean firm power. Splits greens and unites abundance liberals with the right.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Nuclear_power_in_the_United_States"
   },
   {
     "id": "gnd",
     "label": "Green New Deal",
+    "slug": "green-new-deal",
     "layer": "policy",
     "family": "left",
     "role": "Resolution (2019)",
     "v": "1 2 1 2 2 | . . . . 1 | . . . . . | . . 2 1 2* | . 1 . 1 . . | .",
     "summary": "Rapid decarbonization through a federal jobs guarantee and green industrial policy.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Green_New_Deal"
   },
   {
     "id": "carbontax",
     "label": "Carbon tax (fee & dividend)",
+    "slug": "carbon-tax",
     "layer": "policy",
     "family": "center",
     "role": "Proposed (economists’ consensus)",
     "v": "0 1 . . . | . . . . . | . . . . . | . . . . 2* | . -1 . . . 2 | .",
     "summary": "A market-based carbon price favored by economists, the classic technocratic climate policy.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Carbon_fee_and_dividend"
   },
   {
     "id": "tariffs",
     "label": "Universal tariffs",
+    "slug": "universal-tariffs",
     "layer": "policy",
     "family": "right",
     "role": "Imposed 2025 (IEEPA; SCOTUS reviewing)",
     "v": ". . . . 1 | 2* 1 . . . | . . . . -2 | 2 . 1 1 . | . 1 . . . -1 | .",
     "summary": "A 10%+ baseline tariff on all imports, plus “reciprocal” rates.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Tariffs_in_the_second_Trump_administration"
   },
   {
     "id": "freetrade",
     "label": "Free-trade agreements (NAFTA/TPP)",
+    "slug": "free-trade-agreements",
     "layer": "policy",
     "family": "center",
     "role": "NAFTA 1994; US quit TPP 2017",
     "v": ". -1 . . -1 | -2* . . . . | . . . . 2 | -1 . . -2 . | . -1 . -1 . 2 | .",
     "summary": "Cut tariffs and integrate supply chains. The core of the “neoliberal” consensus.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Free_trade_agreement"
   },
   {
     "id": "wall",
     "label": "Border wall",
+    "slug": "border-wall",
     "layer": "policy",
     "family": "right",
     "role": "Partially built",
     "v": ". . . . . | . 2* . . . | . . 1 . . | 2 . . 1 . | . . . . . . | .",
     "summary": "A physical barrier on the southern border.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Mexico%E2%80%93United_States_border_wall"
   },
   {
     "id": "deport",
     "label": "Mass deportation",
+    "slug": "mass-deportation",
     "layer": "policy",
     "family": "right",
     "role": "Underway 2025– (ICE expansion)",
     "v": ". . . . . | . 2* . . -1 | . . 2 . . | 2 -1 1 1 . | . 1 -1 . . . | 1",
     "summary": "Nationwide removal campaign against undocumented immigrants.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Deportation_in_the_second_Trump_presidency"
   },
   {
     "id": "abolishice",
     "label": "Abolish ICE",
+    "slug": "abolish-ice",
     "layer": "policy",
     "family": "far-left",
     "role": "Slogan (2018–)",
     "v": ". . . . . | . -2* . . 1 | . . -1 . . | -1 . . . . | . 2 . . . . | -2",
     "summary": "Dismantle Immigration and Customs Enforcement.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Abolish_ICE"
   },
   {
     "id": "sanctuary",
     "label": "Sanctuary cities",
+    "slug": "sanctuary-cities",
     "layer": "policy",
     "family": "left",
     "role": "Local policy",
     "v": ". . . . . | . -2* . . . | . . -1 . . | . 1 -1 . . | . . . . . . | -1",
     "summary": "Limit local cooperation with federal immigration enforcement.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Sanctuary_city"
   },
   {
     "id": "h1b",
     "label": "Expand H-1B visas",
+    "slug": "expand-h-1b-visas",
     "layer": "policy",
     "family": "center",
     "role": "Contested (2025 $100k fee imposed)",
     "v": ". . . . -1 | -1 -1* . . . | . . . . . | -1 . . -1 . | . . . -1 . 1 | -1",
     "summary": "More high-skill visas. Splits the tech right from MAGA nationalists.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/H-1B_visa"
   },
   {
     "id": "codifyroe",
     "label": "Codify Roe v. Wade",
+    "slug": "codify-roe-v-wade",
     "layer": "policy",
     "family": "center-left",
     "role": "Proposed",
     "v": ". . . . . | . . 1 2* . | -1 . . . . | . 1 1 . . | -1 . . . . . | .",
     "summary": "A federal right to abortion.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Women's_Health_Protection_Act"
   },
   {
     "id": "abortionban",
     "label": "National abortion ban",
+    "slug": "national-abortion-ban",
     "layer": "policy",
     "family": "right",
     "role": "Proposed (15-week bills)",
@@ -272,16 +323,19 @@
   {
     "id": "ssm",
     "label": "Same-sex marriage",
+    "slug": "same-sex-marriage",
     "layer": "policy",
     "family": "center-left",
     "role": "Obergefell 2015; Respect for Marriage Act 2022",
     "v": ". . . . . | . . 2* . . | -1 . . . . | . 1 . . . | -1 . . . . . | .",
     "summary": "Marriage equality, now supported by about 70% of Americans.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Same-sex_marriage_in_the_United_States"
   },
   {
     "id": "gacban",
     "label": "Ban gender-affirming care for minors",
+    "slug": "ban-gender-affirming-care-for-minors",
     "layer": "policy",
     "family": "right",
     "role": "Law in ~27 states; upheld (Skrmetti 2025)",
@@ -292,16 +346,19 @@
   {
     "id": "affaction",
     "label": "Affirmative action",
+    "slug": "affirmative-action",
     "layer": "policy",
     "family": "left",
     "role": "Struck down in college admissions (SFFA 2023)",
     "v": ". . . . . | . . 1 . 2* | . . . . . | . . 1 . . | -1 . . . . 1 | .",
     "summary": "Race-conscious admissions and hiring.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Affirmative_action_in_the_United_States"
   },
   {
     "id": "enddei",
     "label": "End DEI programs",
+    "slug": "end-dei-programs",
     "layer": "policy",
     "family": "right",
     "role": "Federal orders 2025",
@@ -312,131 +369,157 @@
   {
     "id": "tencomm",
     "label": "Ten Commandments in classrooms",
+    "slug": "ten-commandments-in-classrooms",
     "layer": "policy",
     "family": "right",
     "role": "LA & TX laws, litigated",
     "v": ". . . . . | . . -1 . . | 2* . . . . | 1 -1 -1 . . | 2 . . . . . | .",
     "summary": "Required displays in public school classrooms.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/House_Bill_71"
   },
   {
     "id": "marijuana",
     "label": "Legalize marijuana",
+    "slug": "legalize-marijuana",
     "layer": "policy",
     "family": "cross-cutting",
     "role": "Legal in 24 states",
     "v": ". . . . . | . . . . 1 | -1 . -1 . . | . 2* -1 . . | -2* . . . . . | .",
     "summary": "End cannabis prohibition. Popular with progressives and libertarians.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Legality_of_cannabis_by_U.S._jurisdiction"
   },
   {
     "id": "awban",
     "label": "Assault weapons ban",
+    "slug": "assault-weapons-ban",
     "layer": "policy",
     "family": "center-left",
     "role": "Expired 2004; state laws",
     "v": ". 1 . . . | . . . . . | . -2* . . . | . -1 1 . . | . . . . . 1 | .",
     "summary": "Ban on semi-automatic rifles such as the AR-15.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Federal_Assault_Weapons_Ban"
   },
   {
     "id": "concarry",
     "label": "Constitutional (permitless) carry",
+    "slug": "constitutional-carry",
     "layer": "policy",
     "family": "right",
     "role": "Law in 29 states",
     "v": ". . . . . | . . . . . | . 2* . . . | . 1 -1 . . | 1 . . . . . | .",
     "summary": "Carry a handgun without a permit.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Constitutional_carry"
   },
   {
     "id": "defund",
     "label": "Defund the police",
+    "slug": "defund-the-police",
     "layer": "policy",
     "family": "far-left",
     "role": "Slogan (2020)",
     "v": ". . 1 1 . | . . . . 2 | . . -2* . . | -1 1 . 1 . | -1 2 . . . -1 | .",
     "summary": "Shift police budgets to social services. Abolitionists want to eliminate police entirely.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Defund_the_police"
   },
   {
     "id": "surveil",
     "label": "Mass surveillance (Patriot Act / FISA 702)",
+    "slug": "mass-surveillance",
     "layer": "policy",
     "family": "center-right",
     "role": "Reauthorized 2024",
     "v": ". . . . . | . . . . . | . . 1 1 . | 1 -2* 2 . . | . . -1 . . . | .",
     "summary": "Bulk and warrantless intelligence collection.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Mass_surveillance_in_the_United_States"
   },
   {
     "id": "ukraineaid",
     "label": "Military aid to Ukraine",
+    "slug": "military-aid-to-ukraine",
     "layer": "policy",
     "family": "center",
     "role": "About $175B (2022–24); curtailed 2025",
     "v": ". . . . . | . . . . . | . . . 2* 2 | -1 . . -1 . | . . 1 . . 1 | .",
     "summary": "Weapons and funding against Russia’s invasion.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Military_aid_to_Ukraine_during_the_Russo-Ukrainian_war"
   },
   {
     "id": "iraq",
     "label": "Iraq War (2003)",
+    "slug": "iraq-war",
     "layer": "policy",
     "family": "center-right",
     "role": "Historical",
     "v": ". . . . . | . . . . . | . . . 2* 0 | 1 -1 1 -1 . | . . 1 . . . | .",
     "summary": "Preemptive invasion to topple Saddam Hussein. The defining neocon project.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Iraq_War"
   },
   {
     "id": "nato",
     "label": "Strengthen NATO",
+    "slug": "strengthen-nato",
     "layer": "policy",
     "family": "center",
     "role": "Allies agreed to 5% GDP target (2025)",
     "v": ". . . . . | . . . . . | . . . 1 2* | -1 . . -1 . | . . 1 . . 1 | .",
     "summary": "Collective defense alliance.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/NATO"
   },
   {
     "id": "israelaid",
     "label": "Unconditional military aid to Israel",
+    "slug": "unconditional-military-aid-to-israel",
     "layer": "policy",
     "family": "center-right",
     "role": "Ongoing; a growing split in both parties",
     "v": ". . . . . | . . . . . | 1 . . 2* 0 | . . . -1 . | . . . . . . | .",
     "summary": "Weapons support without conditions. Divides the Democratic left from leadership and the “America First” right from hawks.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Israel%E2%80%93United_States_military_relations"
   },
   {
     "id": "citizensunited",
     "label": "Overturn Citizens United",
+    "slug": "overturn-citizens-united",
     "layer": "policy",
     "family": "left",
     "role": "Proposed amendment",
     "v": ". 2 . . 1 | . . . . . | . . . . . | . . . 1 . | . . 1 2* . . | .",
     "summary": "Limit corporate and dark-money election spending.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Citizens_United_v._FEC"
   },
   {
     "id": "voterid",
     "label": "Strict voter ID",
+    "slug": "strict-voter-id",
     "layer": "policy",
     "family": "right",
     "role": "Law in 36 states",
     "v": ". . . . . | . 1 . . -1 | . . . . . | 1 . -1 1 . | 1 . . . . . | .",
     "summary": "Photo ID required to vote.",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Voter_identification_laws_in_the_United_States"
   },
   {
     "id": "section230",
     "label": "Repeal Section 230",
+    "slug": "repeal-section-230",
     "layer": "policy",
     "family": "cross-cutting",
     "role": "Proposed by both parties",
     "v": ". 1 . . . | . . . . . | . . . . . | . . 1 1 . | . . . 2* . . | .",
     "summary": "End platforms’ liability shield, from the left (harms) and the right (censorship).",
-    "confidence": "medium"
+    "confidence": "medium",
+    "read_more": "https://en.wikipedia.org/wiki/Section_230"
   }
 ]

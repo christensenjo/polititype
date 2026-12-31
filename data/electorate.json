@@ -4,6 +4,7 @@
     {
       "id": "pew-nar",
       "label": "No Apologies Right",
+      "slug": "no-apologies-right",
       "layer": "group",
       "family": "right",
       "share": 9,
@@ -15,6 +16,7 @@
     {
       "id": "pew-ffc",
       "label": "Faith First Conservatives",
+      "slug": "faith-first-conservatives",
       "layer": "group",
       "family": "right",
       "share": 12,
@@ -26,6 +28,7 @@
     {
       "id": "pew-ur",
       "label": "Unconventional Right",
+      "slug": "unconventional-right",
       "layer": "group",
       "family": "center-right",
       "share": 12,
@@ -37,6 +40,7 @@
     {
       "id": "pew-ppr",
       "label": "Pragmatic and Polite Right",
+      "slug": "pragmatic-and-polite-right",
       "layer": "group",
       "family": "center-right",
       "share": 11,
@@ -48,6 +52,7 @@
     {
       "id": "pew-tom",
       "label": "Tuned-Out Middle",
+      "slug": "tuned-out-middle",
       "layer": "group",
       "family": "center",
       "share": 9,
@@ -59,6 +64,7 @@
     {
       "id": "pew-ool",
       "label": "Order and Opportunity Left",
+      "slug": "order-and-opportunity-left",
       "layer": "group",
       "family": "center-left",
       "share": 18,
@@ -70,6 +76,7 @@
     {
       "id": "pew-lol",
       "label": "Left-Out Left",
+      "slug": "left-out-left",
       "layer": "group",
       "family": "left",
       "share": 12,
@@ -81,6 +88,7 @@
     {
       "id": "pew-ll",
       "label": "Loyal Liberals",
+      "slug": "loyal-liberals",
       "layer": "group",
       "family": "center-left",
       "share": 11,
@@ -92,6 +100,7 @@
     {
       "id": "pew-lp",
       "label": "Leftward Progressives",
+      "slug": "leftward-progressives",
       "layer": "group",
       "family": "far-left",
       "share": 7,

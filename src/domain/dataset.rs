@@ -70,6 +70,8 @@ pub enum Confidence {
 pub struct RawEntity {
     pub id: String,
     pub label: String,
+    /// The entry's glossary page, `/glossary/{slug}`. Links depend on it, so it stays when the label changes.
+    pub slug: String,
     pub layer: Layer,
     pub family: Family,
     /// One score per axis, in `data/dimensions.json` order: -2..2 (decimals OK), "." for no
@@ -100,6 +102,9 @@ pub struct RawEntity {
     /// Electorate groups: party lean and other stats.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub extra: Option<String>,
+    /// An outside page about the entry, checked to exist when it was added (Wikipedia, for most).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub read_more: Option<String>,
 }
 
 /// The sources and charts on the Electorate page.

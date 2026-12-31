@@ -5,7 +5,7 @@ import { coreMatch, rankAgainst } from '../lib/vectors';
 import { groupDimensions } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
 import { useVocabNav, vocabLinker } from '../lib/vocab';
-import { Badge, Button, Checkbox, Dot, Meta, Num, SectionLabel } from './ui';
+import { Badge, Button, Checkbox, Dot, LinkButton, Meta, Num, SectionLabel } from './ui';
 
 export function Badges({ e }: { e: Entity }) {
   return (
@@ -18,7 +18,7 @@ export function Badges({ e }: { e: Entity }) {
   );
 }
 
-export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: string) => void; onCompare: (id: string) => void }) {
+export function Profile({ e, onSelect, onCompare, onSeeMore }: { e: Entity; onSelect: (id: string) => void; onCompare: (id: string) => void; onSeeMore?: (slug: string) => void }) {
   const { anchors, ideologies, dimensions } = useDataset();
   const [withDesc, setWithDesc] = useState(false);
   const pool = withDesc ? anchors : ideologies;
@@ -62,6 +62,7 @@ export function Profile({ e, onSelect, onCompare }: { e: Entity; onSelect: (id: 
 
       <SectionLabel>Stance profile</SectionLabel>
       <ProfileChart a={e} />
+      {onSeeMore && <LinkButton className="profile-more" href={`/glossary/${e.slug}`} onNavigate={() => onSeeMore(e.slug)}>See more</LinkButton>}
     </div>
   );
 }

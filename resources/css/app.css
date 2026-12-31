@@ -326,6 +326,35 @@ b { font-weight: var(--weight-semibold); }
 .locator span:last-child { border-right: 0; }
 .locator .locator-here { background: var(--mark); }
 .gcard p { margin: var(--space-1-5) 0; }
+/* Each card opens its entry's page; the title is the link, and the rest of the card takes the same click. */
+.gcard--open { cursor: pointer; }
+.gcard h3 a { color: inherit; text-decoration: none; }
+@media (hover: hover) { .gcard--open:hover { border-color: var(--muted); } .gcard--open:hover h3 a { text-decoration: underline; } }
+/* "All layers": one heading per layer over its cards. */
+.gloss-section > .ds-section { display: flex; align-items: baseline; gap: var(--space-2); margin-bottom: var(--space-3); }
+.gloss-section:first-child > .ds-section { margin-top: 0; }
+.gloss-section-count { color: var(--muted); font-weight: var(--weight-regular); }
+/* An entry's page: one large container. The heading row and the text column leave room for a picture and longer
+   writing later. */
+.gentry { display: flex; flex-direction: column; gap: var(--space-4); }
+.gentry-head h2 { margin: 0 0 var(--space-1); font-size: var(--text-display); letter-spacing: var(--tracking-display); line-height: var(--leading-tight); }
+.gentry-head .badges { margin-bottom: 0; }
+.gentry-text { max-width: var(--measure-prose); }
+.gentry-text > p { margin: var(--space-2) 0; }
+.gentry-lede { font-size: var(--text-base); line-height: var(--leading-relaxed); }
+.gentry-actions { flex-wrap: wrap; margin-top: var(--space-4); }
+.gentry-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.gentry-grid > section > .ds-section:first-child { margin-top: 0; }
+.gentry-rank .rank-row { padding: var(--space-1); }
+.gentry-rank a { color: inherit; text-decoration: none; }
+@media (hover: hover) { .gentry-rank a:hover { text-decoration: underline; } }
+.gentry-core { margin-bottom: var(--space-3); font-size: var(--text-md); }
+.gentry-core ul { margin: var(--space-1) 0 0; padding-left: var(--space-5); }
+.gentry-sources .ds-section { margin-top: 0; }
+.profile-more { margin-top: var(--space-4); }
+/* The card that grows into its entry's page, and shrinks back (GLOSS_MORPH, Views.tsx). */
+::view-transition-group(gloss-morph) { animation-duration: var(--duration-panel); animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+::view-transition-old(gloss-morph), ::view-transition-new(gloss-morph) { height: 100%; object-fit: cover; object-position: top left; }
 .card h3, .ds-card > h3:first-child { margin: 0 0 var(--space-0-5); }
 .cmp-head { display: flex; gap: var(--space-2-5); align-items: end; flex-wrap: wrap; margin-bottom: var(--space-4); }
 .picker { display: flex; flex-direction: column; gap: var(--space-1); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); min-width: var(--size-picker); }
@@ -394,6 +423,7 @@ table.dims .dims-group th {
     border: 0; border-top: var(--border-hairline) solid var(--line); border-radius: 0; box-shadow: none;
   }
   .cmp-grid { grid-template-columns: 1fr; }
+  .gentry-grid { grid-template-columns: 1fr; }
   /* Explore stacks: the conversation, then the map, then the profile, in one scrolling column under the header. */
   .explore-page { position: static; flex: 1; min-height: 0; overflow-y: auto; }
   .explore { position: static; display: flex; flex-direction: column; }
@@ -442,4 +472,7 @@ table.dims .dims-group th {
 .explore-confirm h3 { margin: 0; font-size: var(--text-md); font-weight: var(--weight-semibold); }
 .explore-confirm p { margin: 0; line-height: var(--leading-relaxed); }
 .explore-confirm .row { flex-wrap: wrap; }
-@media (prefers-reduced-motion: reduce) { .page-header, .detail { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-header, .detail { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}

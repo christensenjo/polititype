@@ -1,4 +1,4 @@
-export { Button, type ButtonProps } from './Button';
+export { Button, LinkButton, type ButtonProps, type LinkButtonProps } from './Button';
 export { Icon, LayerMarker, type IconName } from './Icon';
 export { SegmentedControl, type SegmentOption } from './SegmentedControl';
 export { Sidebar, SidebarSection, SidebarTrigger, useSidebar, type SidebarState } from './Sidebar';

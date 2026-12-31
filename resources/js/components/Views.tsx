@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useLayoutEffect, useMemo, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { useDataset } from '../data';
 import type { Electorate as ElectorateData, Entity, Family, Layer } from '../data/types';
 import { affinity, dimDiffs, distance, rankAgainst, CORE_WEIGHT, coreMatch } from '../lib/vectors';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER, LAYER_LABEL } from '../lib/colors';
 import { Badges, ProfileChart } from './Profile';
 import { groupDimensions } from '../lib/axes';
-import { GLOSSARY_TERMS, useVocabNav, vocabLinker } from '../lib/vocab';
-import { Badge, Button, Card, Dot, Meta, Num, SearchInput, Select, Text } from './ui';
+import { formsOf, GLOSSARY_TERMS, TERM_BY_SLUG, useVocabNav, vocabLinker, type GlossaryTerm } from '../lib/vocab';
+import { Badge, Button, Card, Dot, LinkButton, Meta, Num, SearchInput, SectionLabel, Select, Text } from './ui';
 
 // ───────────────────────────────────────── Entity picker
 const pickerGroups = (all: Entity[]) => (['ideology', 'descriptor', 'person', 'policy', 'group'] as Layer[]).map((l) => ({
@@ -128,68 +128,186 @@ export function CompareView({ aId, bId, setA, setB }: { aId: string; bId: string
 }
 
 // ───────────────────────────────────────── Glossary
-type Kind = Layer | 'terms' | 'vocab';
+type Kind = 'all' | 'terms' | 'person' | 'policy' | 'group' | 'vocab';
 const KIND_OPTIONS: { value: Kind; label: string }[] = [
-  { value: 'terms', label: 'Ideologies & terms' }, { value: 'person', label: 'People' }, { value: 'policy', label: 'Policies' },
-  { value: 'group', label: 'Electorate groups' }, { value: 'vocab', label: 'Other political terms' },
+  { value: 'all', label: 'All layers' }, { value: 'terms', label: 'Ideologies & terms' }, { value: 'person', label: 'People' },
+  { value: 'policy', label: 'Policies' }, { value: 'group', label: 'Electorate groups' }, { value: 'vocab', label: 'Other political terms' },
 ];
 const kindOf = (e: Entity): Kind => (e.layer === 'ideology' || e.layer === 'descriptor' ? 'terms' : e.layer);
 const FAMILY_OPTIONS: { value: Family | 'all'; label: string }[] = [{ value: 'all', label: 'All families' }, ...FAMILY_ORDER.map((f) => ({ value: f, label: FAMILY_LABEL[f] }))];
 const matchesQuery = (q: string, ...texts: (string | undefined)[]) => !q || texts.join(' ').toLowerCase().includes(q.toLowerCase());
+/** The view-transition-name a list card and the entry page share, so the card grows into the page and back. */
+export const GLOSS_MORPH = 'gloss-morph';
+
+/** A plain left click, which the app handles in place; any other click opens the link as usual. */
+const plainClick = (ev: MouseEvent) => ev.button === 0 && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey;
 
 /**
- * Every entry, filtered by kind, family and a search. `focus` is an entry opened from a link elsewhere
- * (/glossary?term=…): the page starts on its kind with no other filter, scrolls to it and outlines it.
- * Give the component a new key when `focus` changes, so the filters start over.
+ * Every entry, filtered by layer, family and a search. "All layers" groups the entries under one heading per layer,
+ * each ordered by family. Each card opens the entry's own page; `returnTo` is the card the visitor came back from,
+ * which shares the page's view-transition name and is scrolled into view.
  */
-export function Glossary({ onShow, focus }: { onShow: (id: string) => void; focus: string | null }) {
-  const { all, byId, ideologies } = useDataset();
-  const focused = focus ? byId.get(focus) : undefined;
+export function Glossary({ onShow, onOpen, returnTo }: {
+  onShow: (id: string) => void; onOpen: (slug: string, card: HTMLElement) => void; returnTo: string | null;
+}) {
+  const { all, ideologies } = useDataset();
   const [q, setQ] = useState('');
   const [fam, setFam] = useState<Family | 'all'>('all');
-  const [layer, setLayer] = useState<Kind>(focused ? kindOf(focused) : focus ? 'vocab' : 'terms');
+  const [layer, setLayer] = useState<Kind>('all');
   const nav = useVocabNav();
-  useEffect(() => {
-    if (focus) document.getElementById(`gloss-${focus}`)?.scrollIntoView({ block: 'center' });
-  }, [focus]);
-  const items = layer === 'vocab' ? [] : all.filter((e) =>
-    (layer === 'terms' ? e.layer === 'ideology' || e.layer === 'descriptor' : e.layer === layer) &&
-    (fam === 'all' || e.family === fam) && matchesQuery(q, e.label, e.summary, e.usage, ...(e.aka ?? [])),
+  useLayoutEffect(() => {
+    if (returnTo) document.querySelector(`[data-slug="${returnTo}"]`)?.scrollIntoView({ block: 'center' });
+  }, [returnTo]);
+  const items = all.filter((e) =>
+    (layer === 'all' || kindOf(e) === layer) && (fam === 'all' || e.family === fam) && matchesQuery(q, e.label, e.summary, e.usage, ...(e.aka ?? [])),
   ).sort((a, b) => FAMILY_ORDER.indexOf(a.family) - FAMILY_ORDER.indexOf(b.family) || a.label.localeCompare(b.label));
-  const terms = layer === 'vocab' && fam === 'all' ? GLOSSARY_TERMS.filter((t) => matchesQuery(q, t.label, t.summary)) : [];
+  const terms = (layer === 'all' || layer === 'vocab') && fam === 'all' ? GLOSSARY_TERMS.filter((t) => matchesQuery(q, t.label, t.summary)) : [];
+  // The card grows into the entry's page; a click on its own buttons and links does what they do instead.
+  const open = (slug: string) => (ev: MouseEvent<HTMLElement>) => {
+    if (!plainClick(ev) || (ev.target as HTMLElement).closest('a, button')) return;
+    onOpen(slug, ev.currentTarget);
+  };
+  const title = (slug: string, label: string) => (
+    <h3><a href={`/glossary/${slug}`} onClick={(ev) => {
+      if (!plainClick(ev)) return;
+      ev.preventDefault();
+      onOpen(slug, ev.currentTarget.closest('article')!);
+    }}>{label}</a></h3>
+  );
+  const morph = (slug: string): CSSProperties | undefined => (slug === returnTo ? { viewTransitionName: GLOSS_MORPH } : undefined);
+  const entryCard = (e: Entity) => {
+    const near = rankAgainst(e, ideologies).slice(0, 3);
+    const link = vocabLinker(nav, e.id);
+    return (
+      <Card as="article" key={e.id} id={`gloss-${e.id}`} data-slug={e.slug} className="gcard gcard--open" style={morph(e.slug)} onClick={open(e.slug)}>
+        {title(e.slug, e.label)}
+        {e.role && <div className="role">{e.role}</div>}
+        <Badges e={e} />
+        <p>{link(e.summary)}</p>
+        {e.usage && <p className="usage"><b>Usage:</b> {link(e.usage)}</p>}
+        <Meta>Nearest: {near.map((n) => `${n.a.label} ${Math.round(n.s * 100)}%`).join(' · ')}</Meta>
+        <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>
+      </Card>
+    );
+  };
+  const termCard = (t: GlossaryTerm) => (
+    <Card as="article" key={t.id} id={`gloss-${t.id}`} data-slug={t.slug} className="gcard gcard--open" style={morph(t.slug)} onClick={open(t.slug)}>
+      {title(t.slug, t.label)}
+      <p>{vocabLinker(nav, t.id)(t.summary)}</p>
+      <Meta>Background term. It has no point on the map.</Meta>
+    </Card>
+  );
+  const sections = layer !== 'all' ? null : KIND_OPTIONS.slice(1).map(({ value, label }) => ({
+    value, label, cards: value === 'vocab' ? terms.map(termCard) : items.filter((e) => kindOf(e) === value).map(entryCard),
+  })).filter((sec) => sec.cards.length);
   return (
     <div>
       <div className="toolbar">
         <SearchInput className="toolbar-search" label="Search the glossary" placeholder="Search terms, definitions, usage…" value={q} onChange={(e) => setQ(e.target.value)} />
-        <Select<Kind> className="toolbar-select" label="Kind of entry" value={layer} onChange={setLayer} options={KIND_OPTIONS} />
+        <Select<Kind> className="toolbar-select" label="Layer" value={layer} onChange={setLayer} options={KIND_OPTIONS} />
         <Select<Family | 'all'> className="toolbar-select" label="Ideological family" value={fam} onChange={setFam} options={FAMILY_OPTIONS} />
         <Meta as="span"><Num>{items.length + terms.length}</Num> entries</Meta>
       </div>
-      <div className="gloss-grid">
-        {items.map((e) => {
-          const near = rankAgainst(e, ideologies).slice(0, 3);
-          const link = vocabLinker(nav, e.id);
-          return (
-            <Card as="article" key={e.id} id={`gloss-${e.id}`} className="gcard" selected={e.id === focus}>
-              <h3>{e.label}</h3>
-              {e.role && <div className="role">{e.role}</div>}
-              <Badges e={e} />
-              <p>{link(e.summary)}</p>
-              {e.usage && <p className="usage"><b>Usage:</b> {link(e.usage)}</p>}
-              <Meta>Nearest: {near.map((n) => `${n.a.label} ${Math.round(n.s * 100)}%`).join(' · ')}</Meta>
-              <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>
-            </Card>
-          );
-        })}
-        {terms.map((t) => (
-          <Card as="article" key={t.id} id={`gloss-${t.id}`} className="gcard" selected={t.id === focus}>
-            <h3>{t.label}</h3>
-            <p>{vocabLinker(nav, t.id)(t.summary)}</p>
-            <Meta>Background term. It has no point on the map.</Meta>
-          </Card>
-        ))}
-      </div>
+      {sections ? sections.map((sec) => (
+        <section key={sec.value} className="gloss-section" aria-label={sec.label}>
+          <SectionLabel as="h2">{sec.label} <Num className="gloss-section-count">{sec.cards.length}</Num></SectionLabel>
+          <div className="gloss-grid">{sec.cards}</div>
+        </section>
+      )) : <div className="gloss-grid">{items.map(entryCard)}{terms.map(termCard)}</div>}
     </div>
+  );
+}
+
+/**
+ * One glossary entry's page: everything the dataset holds about it, in one large container. The heading row keeps
+ * room for a picture beside the title, and the body for longer writing, neither of which exists yet.
+ */
+export function GlossaryEntry({ slug, onBack, onShow, onCompare, onOpen }: {
+  slug: string; onBack: () => void; onShow: (id: string) => void; onCompare: (id: string) => void; onOpen: (slug: string) => void;
+}) {
+  const { all, ideologies, dimensions, electorate } = useDataset();
+  const nav = useVocabNav();
+  const e = all.find((x) => x.slug === slug);
+  const term = e ? undefined : TERM_BY_SLUG.get(slug);
+  const back = <div className="toolbar"><LinkButton variant="ghost" icon="arrow-left" label="Back" title="Back" href="/glossary" onNavigate={onBack} /></div>;
+  if (!e && !term) return <>{back}<p>This entry is not in the glossary.</p></>;
+  const id = e?.id ?? term!.id;
+  const label = e?.label ?? term!.label;
+  const link = vocabLinker(nav, id);
+  const aliases = [...new Set([...(e?.aka ?? []), ...formsOf(id)])].filter((f) => f.toLowerCase() !== label.toLowerCase());
+  const entryLink = (x: Entity, children: ReactNode) => (
+    <a href={`/glossary/${x.slug}`} onClick={(ev) => { if (!plainClick(ev)) return; ev.preventDefault(); onOpen(x.slug); }}>{children}</a>
+  );
+  const people = all.filter((x) => x.layer === 'person');
+  const rankList = (pool: Entity[], n: number) => (
+    <ul className="rank gentry-rank">
+      {rankAgainst(e!, pool).slice(0, n).map(({ a, s }) => {
+        const cm = coreMatch(e!, a);
+        return (
+          <li key={a.id} className="rank-row">
+            <span className="rk-label"><Dot color={FAMILY_COLOR[a.family]} />{entryLink(a, a.label)}</span>
+            <span className="rk-bar"><span style={{ width: `${s * 100}%`, background: FAMILY_COLOR[a.family] }} /></span>
+            <Num className="rk-val">{Math.round(s * 100)}%</Num>
+            {cm.total > 0 ? <Badge tone={cm.hit === cm.total ? 'ok' : 'default'}><Num>{cm.hit}/{cm.total}</Num> core</Badge> : <span />}
+          </li>
+        );
+      })}
+    </ul>
+  );
+  const core = e ? dimensions.map((d, i) => ({ d, v: e.vals[i] })).filter((_, i) => e.w[i] > 1) : [];
+  return (
+    <>
+      {back}
+      <Card as="article" inset="lg" className="gentry" style={{ viewTransitionName: GLOSS_MORPH }} aria-labelledby="gentry-title">
+        <header className="gentry-head">
+          <h2 id="gentry-title">{label}</h2>
+          {e && (e.role || e.years) && <div className="role">{[e.role, e.years].filter(Boolean).join(' · ')}</div>}
+          {e ? <Badges e={e} /> : <div className="badges"><Badge>Glossary term</Badge></div>}
+        </header>
+        <div className="gentry-body">
+          <div className="gentry-text">
+            {e?.share != null && <div className="share"><b><Num>{e.share}%</Num></b> of U.S. adults · {e.extra}</div>}
+            <p className="gentry-lede">{link(e?.summary ?? term!.summary)}</p>
+            {e?.usage && <><SectionLabel>How the word is used</SectionLabel><p className="usage">{link(e.usage)}</p></>}
+            {aliases.length > 0 && <p className="meta"><b>Also called:</b> {aliases.join(', ')}</p>}
+            {e?.figures && <p className="meta"><b>Associated:</b> {e.figures.join(', ')}</p>}
+            {!e && <Meta>Background term. It has no point on the map.</Meta>}
+            <div className="row gentry-actions">
+              {e && <LinkButton size="sm" variant="primary" href={`/map?select=${e.id}`} onNavigate={() => onShow(e.id)}>Find on the map</LinkButton>}
+              {e && <Button size="sm" onClick={() => onCompare(e.id)}>Compare with…</Button>}
+              {(e?.read_more ?? term?.read_more) && <LinkButton size="sm" variant="ghost" href={(e?.read_more ?? term?.read_more)!} external>Read more on Wikipedia</LinkButton>}
+            </div>
+          </div>
+        </div>
+        {e && (
+          <div className="gentry-grid">
+            <section>
+              <SectionLabel>Closest ideologies</SectionLabel>
+              {rankList(ideologies, 8)}
+              <SectionLabel>Closest figures</SectionLabel>
+              {rankList(people, 5)}
+              <Meta>Affinity measures how much two stance profiles overlap. It is not a label or membership claim. “Core” counts how many of that ideology’s defining tenets this entry shares.</Meta>
+            </section>
+            <section>
+              <SectionLabel>Stance profile</SectionLabel>
+              {core.length > 0 && (
+                <div className="gentry-core">
+                  <b>Core beliefs:</b>
+                  <ul>{core.map(({ d, v }) => <li key={d.key}>{d.label}: {v === null || v === 0 ? 'neutral' : v > 0 ? d.pos : d.neg}</li>)}</ul>
+                </div>
+              )}
+              <ProfileChart a={e} />
+            </section>
+          </div>
+        )}
+        {e?.layer === 'group' && (
+          <footer className="gentry-sources">
+            <SectionLabel>Sources</SectionLabel>
+            <p className="meta"><a href={electorate.source} target="_blank" rel="noopener noreferrer">Pew Research Center, “Beyond Red vs. Blue: The Political Typology” (June 2026)</a>. The share of U.S. adults and the figures above come from this report.</p>
+          </footer>
+        )}
+      </Card>
+    </>
   );
 }
 

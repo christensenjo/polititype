@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
+import { flushSync } from 'react-dom';
 import { useDataset } from '../data';
 import type { Entity, Layer } from '../data/types';
 import { distance, distanceMatrix } from '../lib/vectors';
@@ -8,13 +9,13 @@ import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER } from '../lib/colors';
 import { SiteFooter } from './SiteFooter';
 import { AxisColorLegend, AxisKey, MapView, YOU_ID, YouMarker, type Frame, type Placed, type YouOverlay } from './MapView';
 import { Profile } from './Profile';
-import { CompareView, Electorate, Glossary, Method as MethodPage } from './Views';
+import { CompareView, Electorate, Glossary, GlossaryEntry, GLOSS_MORPH, Method as MethodPage } from './Views';
 import { Logo } from './Logo';
 import { ExploreView, YouDetails } from './Explore';
 import { useExplore } from './useExplore';
-import { onPagePop, pageAt, PAGES, pushPage, queryParam, setQuery as setUrlQuery, type Page } from '../lib/pages';
+import { cameFromApp, glossarySlugAt, onPagePop, pageAt, PAGES, pushPage, pushPath, queryParam, setQuery as setUrlQuery, type Page } from '../lib/pages';
 import { useTheme } from '../lib/theme';
-import { TERM_BY_ID, VocabContext, type VocabNav } from '../lib/vocab';
+import { TERM_BY_ID, TERM_BY_SLUG, VocabContext, type VocabNav } from '../lib/vocab';
 import {
   Button, Checkbox, Dot, HEADINGS, HelpDialog, LayerMarker, Meta, Num, NumberField, ScoreSlider, SearchInput, SegmentedControl, Select,
   PageNav, Sidebar, SidebarSection, SidebarTrigger, useSidebar,
@@ -49,6 +50,17 @@ const initialPage = (): Page => (typeof window === 'undefined' ? 'map' : pageAt(
 /** The map's projection seed. The same seed always gives the same map; /map?seed=N names any other. */
 const DEFAULT_SEED = 7;
 const SEED_MAX = 99999;
+/**
+ * Runs `update`, a move between the glossary list and an entry's page, as a view transition: the card that shares
+ * GLOSS_MORPH with the page grows into it, or shrinks back. `card` is the list card to name for the move. Without the
+ * View Transitions API, or when the visitor asks for less motion, the page just changes.
+ */
+function morph(update: () => void, card?: Element | null) {
+  if (typeof document.startViewTransition !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return update();
+  if (card instanceof HTMLElement) card.style.viewTransitionName = GLOSS_MORPH;
+  return document.startViewTransition(() => flushSync(update)).finished;
+}
+
 const urlSeed = (): number => {
   const raw = queryParam('seed'), n = Number(raw);
   return raw !== null && raw !== '' && Number.isInteger(n) && n >= 0 && n <= SEED_MAX ? n : DEFAULT_SEED;
@@ -61,8 +73,6 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const [page, setPage] = useState<Page>(initialPage);
   /** An entry id from the URL (/compare?a=…&b=…), or null when it names nothing. */
   const urlEntity = (name: string) => { const v = queryParam(name); return v && BY_ID.has(v) ? v : null; };
-  /** The glossary entry the URL names: a glossary-only term or any entry. */
-  const urlTerm = () => { const v = queryParam('term'); return v && (TERM_BY_ID.has(v) || BY_ID.has(v)) ? v : null; };
   const sidebar = useSidebar('polititype:sidebar');
   const [sections, setSections] = useState({ layers: true, projection: true, advanced: false, color: true, examples: false });
   const [detailOpen, setDetailOpen] = useState(true);
@@ -85,8 +95,11 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   });
   const [labelOverlays, setLabelOverlays] = useState(false);
   const [selected, setSelected] = useState<string | null>(initialSelect);
-  // The glossary entry a link opened (/glossary?term=…), outlined and scrolled to.
-  const [glossTerm, setGlossTerm] = useState<string | null>(() => (initialPage() === 'glossary' ? urlTerm() : null));
+  // The glossary entry whose page is open (/glossary/{slug}), and the list card the visitor came back from.
+  const [glossSlug, setGlossSlug] = useState<string | null>(() => (typeof window === 'undefined' ? null : glossarySlugAt(window.location.pathname)));
+  const [glossReturn, setGlossReturn] = useState<string | null>(null);
+  const glossSlugRef = useRef(glossSlug);
+  glossSlugRef.current = glossSlug;
   const [query, setQuery] = useState('');
   const [cmpA, setCmpA] = useState(() => (initialPage() === 'compare' && urlEntity('a')) || 'obama');
   const [cmpB, setCmpB] = useState(() => (initialPage() === 'compare' && urlEntity('b')) || 'neoliberal');
@@ -135,14 +148,40 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const navigate = (p: Page) => {
     if (sidebar.sheet) sidebar.setOpen(false);
     setPicking(null);
-    setGlossTerm(null);
-    if (p === page) return;
+    if (p === page && !(p === 'glossary' && glossSlug)) return;
+    setGlossSlug(null);
     pushPage(p);
     setPage(p);
+  };
+  /** Opens a glossary entry's page. From the list, `card` is the entry's card, which grows into the page. */
+  const openEntry = (slug: string, card?: HTMLElement) => {
+    if (sidebar.sheet) sidebar.setOpen(false);
+    setPicking(null);
+    morph(() => {
+      pushPath(`/glossary/${slug}`);
+      setPage('glossary');
+      setGlossSlug(slug);
+      setGlossReturn(null);
+    }, card);
+  };
+  /** Leaves an entry's page: back in history when the visitor came from inside the app, otherwise to the list. */
+  const leaveEntry = () => {
+    if (cameFromApp()) return window.history.back();
+    const from = glossSlug;
+    morph(() => { pushPage('glossary'); setGlossSlug(null); setGlossReturn(from); })?.finally(() => setGlossReturn(null));
   };
   // Back and forward restore the page and the settings its URL names.
   useEffect(() => onPagePop((p) => {
     setPicking(null);
+    if (p === 'glossary') {
+      // Between the list and an entry's page the card grows or shrinks, as it did on the way.
+      const next = glossarySlugAt(window.location.pathname), prev = glossSlugRef.current;
+      const card = next && !prev ? document.querySelector(`[data-slug="${next}"]`) : null;
+      const update = () => { setPage(p); setGlossSlug(next); setGlossReturn(!next ? prev : null); };
+      const done = (prev && !next) || card ? morph(update, card) : update();
+      done?.finally(() => setGlossReturn(null));
+      return;
+    }
     setPage(p);
     const valid = (name: string) => { const v = queryParam(name); return v && BY_ID.has(v) ? v : null; };
     if (p === 'map') {
@@ -154,18 +193,13 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
       setCmpA((cur) => valid('a') ?? cur);
       setCmpB((cur) => valid('b') ?? cur);
     }
-    if (p === 'glossary') {
-      const t = queryParam('term');
-      setGlossTerm(t && (TERM_BY_ID.has(t) || BY_ID.has(t)) ? t : null);
-    }
   }), [BY_ID]);
   // The page's settings live in its URL, on the current history entry: the map's seed (left out at the default) and
-  // selection, the pair Compare shows, and the glossary entry a link opened. Other query parameters are kept.
+  // selection and the pair Compare shows. Other query parameters are kept.
   useEffect(() => {
     if (page === 'map') setUrlQuery({ seed: seed === DEFAULT_SEED ? null : String(seed), select: selected && BY_ID.has(selected) ? selected : null });
     else if (page === 'compare') setUrlQuery({ a: cmpA, b: cmpB });
-    else if (page === 'glossary') setUrlQuery({ term: glossTerm });
-  }, [page, seed, selected, cmpA, cmpB, glossTerm, BY_ID]);
+  }, [page, seed, selected, cmpA, cmpB, BY_ID]);
   // Escape leaves the "Compare with…" pick.
   useEffect(() => {
     if (!picking) return;
@@ -174,8 +208,9 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [picking]);
   const title = PAGES.find((p) => p.value === page)!.label;
+  const entryLabel = page === 'glossary' && glossSlug ? (ALL.find((e) => e.slug === glossSlug) ?? TERM_BY_SLUG.get(glossSlug))?.label : undefined;
   // The server titles the first page; this keeps the title in step as pages change.
-  useEffect(() => { document.title = `${title} · Polititype`; }, [title]);
+  useEffect(() => { document.title = `${entryLabel ? `${entryLabel} · ` : ''}${title} · Polititype`; }, [title, entryLabel]);
 
   /**
    * Selects a point (or clears the selection); selecting opens the detail panel if it was hidden. While a
@@ -197,15 +232,10 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     select(id);
     navigate('map');
   };
-  /** Opens a glossary entry, outlined and scrolled into view. */
-  const openTerm = (id: string) => {
-    navigate('glossary');
-    setGlossTerm(id);
-  };
-  // Vocabulary in descriptions: a map entry selects its point, a glossary-only term opens the Glossary.
+  // Vocabulary in descriptions: a map entry selects its point, a glossary-only term opens its glossary page.
   const vocabNav: VocabNav = {
-    href: (to) => (TERM_BY_ID.has(to) ? `/glossary?term=${to}` : `/map?select=${to}`),
-    open: (to) => (TERM_BY_ID.has(to) ? openTerm(to) : showOnMap(to)),
+    href: (to) => { const t = TERM_BY_ID.get(to); return t ? `/glossary/${t.slug}` : `/map?select=${to}`; },
+    open: (to) => { const t = TERM_BY_ID.get(to); return t ? openEntry(t.slug) : showOnMap(to); },
   };
   /** A link to another page: a real link, so it opens in a new tab as usual, that switches pages in place on a plain click. */
   const pageLink = (p: Page, children: ReactNode) => (
@@ -416,7 +446,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                 <YouDetails session={explore} onShow={showOnMap}
                   onOpenExplore={<p className="meta">{pageLink('explore', 'Continue in Explore')} to refine it.</p>} />
               ) : sel ? (
-                <Profile e={sel} onSelect={select} onCompare={(id) => { setPicking(id); if (sidebar.sheet) sidebar.setOpen(false); }} />
+                <Profile e={sel} onSelect={select} onCompare={(id) => { setPicking(id); if (sidebar.sheet) sidebar.setOpen(false); }} onSeeMore={openEntry} />
               ) : (
                 <div className="empty">
                   <h2>How to use Polititype</h2>
@@ -450,10 +480,13 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
           </main>
         )}
         {page !== 'map' && page !== 'explore' && (
-          <main className={`page page--${page}`} key={page}>
+          <main className={`page page--${page}`} key={glossSlug && page === 'glossary' ? `glossary/${glossSlug}` : page}>
             <div className="page-body">
               {page === 'compare' && <CompareView aId={cmpA} bId={cmpB} setA={setCmpA} setB={setCmpB} />}
-              {page === 'glossary' && <Glossary key={glossTerm ?? ''} onShow={showOnMap} focus={glossTerm} />}
+              {page === 'glossary' && (glossSlug
+                ? <GlossaryEntry slug={glossSlug} onBack={leaveEntry} onShow={showOnMap} onOpen={openEntry}
+                  onCompare={(id) => compare(id, id === cmpB ? cmpA : cmpB)} />
+                : <Glossary onShow={showOnMap} onOpen={openEntry} returnTo={glossReturn} />)}
               {page === 'electorate' && <Electorate onShow={showOnMap} />}
               {page === 'method' && <MethodPage />}
               <SiteFooter />

@@ -25,6 +25,8 @@ export interface Dimension {
 export interface RawEntity {
   id: string;
   label: string;
+  /** The entry's glossary page: /glossary/{slug}. */
+  slug: string;
   layer: Layer;
   family: Family;
   /**
@@ -44,6 +46,8 @@ export interface RawEntity {
   international?: boolean;
   share?: number; // electorate groups: % of US adults
   extra?: string; // group: party lean / stats
+  /** An outside page about the entry (Wikipedia, for most), checked to exist when it was added. */
+  read_more?: string;
 }
 
 export interface Entity extends RawEntity {

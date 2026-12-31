@@ -8,7 +8,14 @@ export const PAGES: { value: Page; label: string; href: string }[] = (
   [['map', 'Map'], ['explore', 'Explore'], ['compare', 'Compare'], ['glossary', 'Glossary'], ['electorate', 'Electorate'], ['method', 'Method']] as const
 ).map(([value, label]) => ({ value, label, href: `/${value}` }));
 
-export const pageAt = (path: string): Page | null => PAGES.find((p) => p.href === path.replace(/\/+$/, ''))?.value ?? null;
+const GLOSSARY_ENTRY = /^\/glossary\/([a-z0-9-]+)\/?$/;
+
+/** The page a path shows. A glossary entry's page, /glossary/{slug}, is the Glossary. */
+export const pageAt = (path: string): Page | null =>
+  GLOSSARY_ENTRY.test(path) ? 'glossary' : PAGES.find((p) => p.href === path.replace(/\/+$/, ''))?.value ?? null;
+
+/** The glossary entry a path opens, by slug, or null. The server answers unknown slugs with 404. */
+export const glossarySlugAt = (path: string): string | null => GLOSSARY_ENTRY.exec(path)?.[1] ?? null;
 
 /** The history state for `href`: Inertia's page state with the new URL, so a reload or a return from another site restores the page. */
 const stateFor = (href: string) => {
@@ -16,11 +23,15 @@ const stateFor = (href: string) => {
   return st?.page && typeof st.page === 'object' ? { ...st, page: { ...st.page, url: href } } : st;
 };
 
-/** Adds a history entry for `page`, without the last page's query; the page sets its own with `setQuery`. */
-export function pushPage(page: Page) {
-  const href = `/${page}`;
-  window.history.pushState(stateFor(href), '', href);
+/** Adds a history entry for `href`, a page's path without the last page's query; the page sets its own with `setQuery`. */
+export function pushPath(href: string) {
+  // Marks the entry as reached from inside the app, so going back stays on this site (see `cameFromApp`).
+  window.history.pushState({ ...stateFor(href), polititypeInApp: true }, '', href);
 }
+export const pushPage = (page: Page) => pushPath(`/${page}`);
+
+/** Whether the current history entry was reached from another of the app's pages, so going back stays in the app. */
+export const cameFromApp = () => window.history.state?.polititypeInApp === true;
 
 // On the first load Inertia writes the history entry itself, after the page has rendered, and announces it with
 // its first navigate event. Query changes made before then wait for it, or Inertia's write would undo them.

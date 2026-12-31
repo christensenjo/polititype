@@ -155,3 +155,15 @@ fn vocabulary_links_name_real_entries() {
         claim(f.as_str().unwrap(), "(plain)");
     }
 }
+
+/// Read more links are full https addresses, and slugs name one entry each (checked when the glossary loads).
+#[test]
+fn glossary_slugs_and_links_are_well_formed() {
+    let entries = app::domain::glossary::glossary().entries();
+    assert!(entries.iter().any(|e| e.id == "rubio" && e.slug == "marco-rubio"));
+    for e in &dataset().entities {
+        if let Some(url) = &e.raw.read_more {
+            assert!(url.starts_with("https://") && !url.contains(' '), "{}: {url}", e.raw.id);
+        }
+    }
+}

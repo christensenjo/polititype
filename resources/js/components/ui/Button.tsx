@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, CSSProperties, MouseEvent, ReactNode } from 'react';
 import { Button as SdkButton, type ButtonProps as SdkButtonProps } from '@ui-sdk/react/button';
 import { Icon, type IconName } from './Icon';
 
@@ -31,5 +31,39 @@ export function Button({ variant = 'default', size = 'md', icon, label, color, c
       {icon && <Icon name={icon} size={size === 'sm' ? 'sm' : 'md'} />}
       {children}
     </SdkButton>
+  );
+}
+
+export interface LinkButtonProps {
+  href: string;
+  variant?: 'default' | 'primary' | 'ghost';
+  size?: 'sm' | 'md';
+  icon?: IconName;
+  /** Accessible name. Required when there are no children. */
+  label?: string;
+  /** Opens another site in a new tab, marked with the external icon after the text. */
+  external?: boolean;
+  /** A plain click calls this instead of loading `href`; a click that opens a new tab or window still loads it. */
+  onNavigate?: () => void;
+  title?: string;
+  className?: string;
+  children?: ReactNode;
+}
+
+/** Navigation drawn as a Button: a real link, so it opens in a new tab as usual. Use Button for actions. */
+export function LinkButton({ href, variant = 'default', size = 'md', icon, label, external, onNavigate, title, className, children }: LinkButtonProps) {
+  const cls = ['ds-btn', `ds-btn--${variant}`, `ds-btn--${size}`, !children && icon ? 'ds-btn--icon' : '', className].filter(Boolean).join(' ');
+  const click = (ev: MouseEvent<HTMLAnchorElement>) => {
+    if (!onNavigate || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    onNavigate();
+  };
+  return (
+    <a href={href} className={cls} aria-label={label} title={title} onClick={click}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      {icon && <Icon name={icon} size={size === 'sm' ? 'sm' : 'md'} />}
+      {children}
+      {external && <Icon name="external" size="sm" label="(opens in a new tab)" />}
+    </a>
   );
 }

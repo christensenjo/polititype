@@ -3,12 +3,13 @@ import { Tooltip, TooltipContent } from '@ui-sdk/react/tooltip';
 
 /**
  * Enamel panel with a hairline edge.
- * `elevation="pop"` floats it over the map; `inset="sm"` is the tight padding for map overlays; `selected` outlines it in ink.
+ * `elevation="pop"` floats it over the map; `inset="sm"` is the tight padding for map overlays, `inset="lg"` the roomy one for a
+ * page's one large container; `selected` outlines it in ink.
  */
 export function Card({ as: As = 'div', elevation = 'flat', inset = 'md', selected, className, children, ...rest }: HTMLAttributes<HTMLElement> & {
-  as?: ElementType; elevation?: 'flat' | 'pop'; inset?: 'sm' | 'md'; selected?: boolean; open?: boolean; children?: ReactNode;
+  as?: ElementType; elevation?: 'flat' | 'pop'; inset?: 'sm' | 'md' | 'lg'; selected?: boolean; open?: boolean; children?: ReactNode;
 }) {
-  const cls = ['ds-card', inset === 'sm' ? 'ds-card--inset-sm' : '', elevation === 'pop' ? 'ds-card--pop' : '', selected ? 'ds-card--selected' : '', className].filter(Boolean).join(' ');
+  const cls = ['ds-card', inset !== 'md' ? `ds-card--inset-${inset}` : '', elevation === 'pop' ? 'ds-card--pop' : '', selected ? 'ds-card--selected' : '', className].filter(Boolean).join(' ');
   return <As {...rest} className={cls}>{children}</As>;
 }
 

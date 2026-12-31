@@ -260,6 +260,7 @@ pub fn profile_entity(ds: &Dataset, stances: &Stances) -> Entity {
     let raw = RawEntity {
         id: "you".to_owned(),
         label: "You (approximate)".to_owned(),
+        slug: String::new(),
         layer: Layer::Person,
         family: Family::CrossCutting,
         v: v.join(" "),
@@ -274,6 +275,7 @@ pub fn profile_entity(ds: &Dataset, stances: &Stances) -> Entity {
         international: None,
         share: None,
         extra: None,
+        read_more: None,
     };
     parse_entity(raw, ds.dimensions.len()).expect("stances are checked before placement")
 }
