@@ -3,6 +3,7 @@ import { useDataset } from '../data';
 import type { Entity, Family, Layer } from '../data/types';
 import { rankAgainst } from '../lib/vectors';
 import { FAMILY_LABEL, FAMILY_ORDER } from '../lib/colors';
+import { expandLegacyLayers, PERSON_LAYER_LABEL, PERSON_LAYERS } from '../lib/layers';
 import { formsOf, GLOSSARY_TERMS, TERM_BY_ID, useVocabNav, vocabLinker, type GlossaryTerm } from '../lib/vocab';
 import readMoreJson from '../../../data/read-more.json';
 import { clearNames, morph, vtName } from '../lib/morph';
@@ -24,25 +25,25 @@ const memory: { q: string; fam: Family | 'all'; kind: Kind; scroll: number | nul
 // ───────────────────────────────────────── The list
 type Kind = 'all' | Layer | 'terms' | 'vocab';
 const KIND_OPTIONS: { value: Kind; label: string }[] = [
-  { value: 'all', label: 'All layers' }, { value: 'terms', label: 'Ideologies & terms' }, { value: 'person', label: 'People' },
-  { value: 'policy', label: 'Policies' }, { value: 'group', label: 'Electorate groups' }, { value: 'vocab', label: 'Other political terms' },
+  { value: 'all', label: 'All layers' }, { value: 'terms', label: 'Ideologies & terms' },
+  ...PERSON_LAYERS.map((l) => ({ value: l, label: PERSON_LAYER_LABEL[l] })), { value: 'policy', label: 'Policies' }, { value: 'group', label: 'Electorate groups' }, { value: 'vocab', label: 'Other political terms' },
 ];
 const FAMILY_OPTIONS: { value: Family | 'all'; label: string }[] = [{ value: 'all', label: 'All families' }, ...FAMILY_ORDER.map((f) => ({ value: f, label: FAMILY_LABEL[f] }))];
 /** The groups "All layers" shows, in order. */
 const SECTIONS: { key: Layer | 'vocab'; label: string }[] = [
-  { key: 'ideology', label: 'Ideologies' }, { key: 'descriptor', label: 'Descriptor terms' }, { key: 'person', label: 'People' },
-  { key: 'policy', label: 'Policies' }, { key: 'group', label: 'Electorate groups (Pew 2026)' }, { key: 'vocab', label: 'Other political terms' },
+  { key: 'ideology', label: 'Ideologies' }, { key: 'descriptor', label: 'Descriptor terms' },
+  ...PERSON_LAYERS.map((l) => ({ key: l, label: PERSON_LAYER_LABEL[l] })), { key: 'policy', label: 'Policies' }, { key: 'group', label: 'Electorate groups (Pew 2026)' }, { key: 'vocab', label: 'Other political terms' },
 ];
 const matchesQuery = (q: string, ...texts: (string | undefined)[]) => !q || texts.join(' ').toLowerCase().includes(q.toLowerCase());
 const byFamily = (a: Entity, b: Entity) => FAMILY_ORDER.indexOf(a.family) - FAMILY_ORDER.indexOf(b.family) || a.label.localeCompare(b.label);
 
-/** Layer ids whose Glossary sections the visitor collapsed. */
+/** Layer ids whose Glossary sections the visitor collapsed. Lists saved before the people layers split keep their old keys. */
 const COLLAPSED_KEY = 'polititype:glossary-collapsed';
 function readCollapsed(): string[] {
   try {
     if (typeof window === 'undefined') return [];
     const saved: unknown = JSON.parse(window.localStorage.getItem(COLLAPSED_KEY) ?? '[]');
-    return Array.isArray(saved) ? saved.filter((x): x is string => typeof x === 'string') : [];
+    return Array.isArray(saved) ? expandLegacyLayers(saved.filter((x): x is string => typeof x === 'string')) : [];
   } catch { return []; }
 }
 

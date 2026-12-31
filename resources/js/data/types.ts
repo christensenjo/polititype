@@ -9,7 +9,15 @@ export type Family =
   | 'libertarian'
   | 'cross-cutting';
 
-export type Layer = 'ideology' | 'descriptor' | 'person' | 'policy' | 'group';
+export type Layer =
+  | 'ideology'
+  | 'descriptor'
+  | 'us-officeholder'
+  | 'us-commentator'
+  | 'intl-leader'
+  | 'historical'
+  | 'policy'
+  | 'group';
 
 /** One stance axis. Every entity is scored on these, -2..+2, in order. "+" is the `pos` pole. */
 export interface Dimension {
@@ -40,8 +48,6 @@ export interface RawEntity {
   confidence?: 'high' | 'medium' | 'low';
   role?: string; // people: role; policies: status
   years?: string;
-  /** people: a non-US figure. Absent means a US figure. */
-  international?: boolean;
   share?: number; // electorate groups: % of US adults
   extra?: string; // group: party lean / stats
 }

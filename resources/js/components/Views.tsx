@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { useDataset } from '../data';
-import type { Electorate as ElectorateData, Entity, Layer } from '../data/types';
+import type { Electorate as ElectorateData, Entity } from '../data/types';
 import { affinity, dimDiffs, distance, rankAgainst, CORE_WEIGHT, coreMatch } from '../lib/vectors';
 import { FAMILY_COLOR, LAYER_LABEL } from '../lib/colors';
 import { Badges, ProfileChart } from './Profile';
@@ -9,10 +9,11 @@ import { useVocabNav, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Card, Dot, Meta, Num, Select, Text } from './ui';
 import { EntityVisual } from './EntityVisual';
 import { HEADSHOTS } from '../lib/headshots';
+import { isPerson, LAYERS } from '../lib/layers';
 import { GLYPH_HOW, GLYPH_STYLE } from '../lib/glyph';
 
 // ───────────────────────────────────────── Entity picker
-const pickerGroups = (all: Entity[]) => (['ideology', 'descriptor', 'person', 'policy', 'group'] as Layer[]).map((l) => ({
+const pickerGroups = (all: Entity[]) => LAYERS.map((l) => ({
   label: LAYER_LABEL[l],
   options: all.filter((e) => e.layer === l).sort((a, b) => a.label.localeCompare(b.label)).map((e) => ({ value: e.id, label: e.label })),
 }));
@@ -243,7 +244,7 @@ function Ext({ href, children }: { href: string; children: ReactNode }) {
 export function Method() {
   const { all, dimensions, electorate } = useDataset();
   const groups = useMemo(() => groupDimensions(dimensions), [dimensions]);
-  const people = all.filter((e) => e.layer === 'person');
+  const people = all.filter((e) => isPerson(e.layer));
   // The photo popover links straight to the full list of credits.
   useEffect(() => {
     if (window.location.hash !== '#photo-credits') return;
@@ -253,7 +254,7 @@ export function Method() {
   return (
     <div className="prose">
       <h2>How this map is built</h2>
-      <p>Every ideology, descriptor, politician, policy, and electorate group is a point in a <b>{dimensions.length}-dimensional stance space</b>. Each axis runs from −2 to +2. A score can be marked <b>“no stance”</b>: “hawk” says nothing about taxes, and the math respects that. A score can also be marked a <b>defining tenet</b> (weighted {CORE_WEIGHT}×). For example, public ownership is what makes socialism socialism.</p>
+      <p>Every ideology, descriptor, person, policy, and electorate group is a point in a <b>{dimensions.length}-dimensional stance space</b>. Each axis runs from −2 to +2. A score can be marked <b>“no stance”</b>: “hawk” says nothing about taxes, and the math respects that. A score can also be marked a <b>defining tenet</b> (weighted {CORE_WEIGHT}×). For example, public ownership is what makes socialism socialism.</p>
       <h3>1. The axes</h3>
       <table className="dims">
         <thead><tr><th scope="col">Axis</th><th scope="col">−2 pole</th><th scope="col">+2 pole</th></tr></thead>
@@ -278,11 +279,12 @@ export function Method() {
         <li><b><Ext href={WIKI.tsne}>t-SNE</Ext></b> separates clusters even more aggressively. Use it to see families, not global geometry.</li>
         <li><b><Ext href={WIKI.mds}>Classical MDS</Ext></b> (multidimensional scaling) is deterministic and preserves global distances as well as a flat projection can. It is the most “honest” view of the overall layout, and the first axis usually lines up with left–right.</li>
       </ul>
-      <p>Only <b>ideologies and descriptor terms</b> define the map. In <i>anchored</i> mode (the default), politicians, policies, and Pew groups are placed at the weighted average position of their 4 nearest ideologies in the full space, so adding a layer never warps the ideology map. <i>Joint</i> mode embeds everything together instead. Change the seed to check which structure is stable: real clusters survive re-seeding.</p>
+      <p>Only <b>ideologies and descriptor terms</b> define the map. In <i>anchored</i> mode (the default), people, policies, and Pew groups are placed at the weighted average position of their 4 nearest ideologies in the full space, so adding a layer never warps the ideology map. <i>Joint</i> mode embeds everything together instead. Change the seed to check which structure is stable: real clusters survive re-seeding.</p>
       <p>Colors show conventional family labels. <b>Position</b> comes only from stance similarity across {dimensions.length} axes. When a point sits far from others of its color, that is the interesting part.</p>
       <h3>4. Where the numbers come from, and what to distrust</h3>
       <ul>
         <li>Ideology scores are an <b>editorial synthesis</b> of standard political-science definitions, party platforms, and how each word is used in current US discourse. They are not survey data. Each entry carries a confidence rating.</li>
+        <li>People sit in four layers: <b>US officeholders</b> (current and recent elected or appointed officials), <b>US commentators & thinkers</b> (pundits, intellectuals, activists, tech figures and candidates who have not held office), <b>international leaders</b> (current and recent political figures outside the US), and <b>historical figures</b> (people whose influence is mainly historical, in the US or abroad).</li>
         <li>People are scored from voting records, platforms, and public statements, weighted toward their recent stances. For members of Congress, <Ext href={VOTEVIEW_URL}>Voteview</Ext>’s DW-NOMINATE scores, built from every roll-call vote, are a useful outside benchmark: they place each member on one or two dimensions, so you can check our placements against them.</li>
         <li>Pew groups translate <Ext href={electorate.source}>Pew’s reported attitude percentages</Ext> onto the axes. The group shares come directly from Pew.</li>
         <li>In Explore, <b>confidence</b> is the weighted share of axes you have scored. Every axis counts 1, and an axis you call a top priority counts 2. A score counts in full when it rests on your own words or you set it yourself, and half otherwise. It says how much of your profile is pinned down, not how right the placement is.</li>

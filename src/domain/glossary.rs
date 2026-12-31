@@ -59,7 +59,7 @@ impl Glossary {
         let kind = |layer: Layer| match layer {
             Layer::Ideology => "ideology",
             Layer::Descriptor => "descriptor",
-            Layer::Person => "person",
+            Layer::UsOfficeholder | Layer::UsCommentator | Layer::IntlLeader | Layer::Historical => "person",
             Layer::Policy => "policy",
             Layer::Group => "group",
         };

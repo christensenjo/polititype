@@ -223,12 +223,7 @@ fn matches_explain_agreements_differences_and_defining_tenets() {
     );
     let core = first.core_match.as_ref().unwrap();
     assert!(core.total > 0 && core.hit <= core.total);
-    assert!(
-        placement
-            .closest_figures
-            .iter()
-            .all(|m| m.layer == app::domain::dataset::Layer::Person)
-    );
+    assert!(placement.closest_figures.iter().all(|m| m.layer.is_person()));
     assert!(
         placement
             .closest_figures
