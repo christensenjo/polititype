@@ -280,6 +280,7 @@ export function Method() {
         <li><b>Classical MDS</b> is deterministic and preserves global distances as well as a flat projection can. It is the most “honest” view of the overall layout, and the first axis usually lines up with left–right.</li>
       </ul>
       <p>Only <b>ideologies and descriptor terms</b> define the map. In <i>anchored</i> mode (the default), politicians, policies, and Pew groups are placed at the weighted average position of their 4 nearest ideologies in the full space, so adding a layer never warps the ideology map. <i>Joint</i> mode embeds everything together instead. Change the seed to check which structure is stable: real clusters survive re-seeding.</p>
+      <p>Colors show conventional family labels. <b>Position</b> comes only from stance similarity across {dimensions.length} axes. When a point sits far from others of its color, that is the interesting part.</p>
       <h3>4. Where the numbers come from, and what to distrust</h3>
       <ul>
         <li>Ideology scores are an <b>editorial synthesis</b> of standard political-science definitions, party platforms, and how each word is used in current US discourse. They are not survey data. Each entry carries a confidence rating.</li>

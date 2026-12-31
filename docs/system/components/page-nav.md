@@ -1,6 +1,6 @@
 # PageNav
 
-Links between the app's pages, in the page header next to the sidebar trigger (or the logo on pages without a sidebar). Wider screens show a row of link tabs drawn like segments; at 768px and below the same pages are a Select.
+Links between the app's pages, in the floating page header, after the logo when `BRAND` in `lib/layout.ts` is `header`. Wider screens show a row of plain link tabs on the header's own background; at 768px and below the same pages are a Select.
 
 Built on: native links for the tabs, and [Select](select.md) (`@ui-sdk/react/select`) for the phone menu.
 
@@ -8,7 +8,7 @@ Built on: native links for the tabs, and [Select](select.md) (`@ui-sdk/react/sel
 
 ```tsx
 <header className="page-header">
-  <SidebarTrigger controls="sidebar" state={sidebar} />
+  <Logo />
   <span className="page-header-sep" aria-hidden />
   <PageNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
 </header>
@@ -16,7 +16,7 @@ Built on: native links for the tabs, and [Select](select.md) (`@ui-sdk/react/sel
 
 ## States
 
-A link rests muted on the `--chip` track and turns ink on hover. The current page is an ink label on `--thumb` with `--shadow-raise`, like a selected segment, and carries `aria-current="page"`. Focus is an inset square ring.
+A link rests muted and turns ink on hover. The current page is an ink label underlined by a `--border-strong` ink rule, with no fill, so the header has one background; it carries `aria-current="page"`. Focus is an inset square ring.
 
 ## Props
 
@@ -25,7 +25,7 @@ A link rests muted on the `--chip` track and turns ink on hover. The current pag
 ## Usage
 
 - Each tab is a real link, so Ctrl, Cmd or Shift with a click, or a middle click, opens the page in a new tab or window. A plain click calls `onNavigate` and the page changes without a reload.
-- Keep page names short: at most six fit beside the trigger.
+- Keep page names short: six fit beside the logo.
 
 ## Keyboard
 
@@ -41,4 +41,4 @@ A `nav` landmark named by `label`, holding a list of links; the current one has 
 
 ## Tokens
 
-`--chip`, `--thumb`, `--shadow-raise`, `--line`, `--ink`, `--muted`, `--radius`, `--control-h-sm`, `--text-sm`, `--weight-medium`, `--space-*`, `--focus-width`.
+`--ink`, `--muted`, `--border-strong`, `--radius`, `--control-h-md`, `--text-md`, `--weight-medium`, `--space-*`, `--focus-width`.

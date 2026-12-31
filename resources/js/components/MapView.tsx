@@ -200,7 +200,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   }, [dims, spin]);
 
   // The visible plot: the svg less what floating panels cover. The points centre in it; the dot grid fills the whole svg.
-  const x0 = Math.min(frame.left, size.w / 2), y0 = frame.top, x1 = Math.max(x0 + 1, size.w - frame.right), y1 = size.h - frame.bottom;
+  const x0 = Math.max(0, Math.min(frame.left, size.w - 320)), y0 = frame.top, x1 = Math.max(x0 + 1, size.w - frame.right), y1 = size.h - frame.bottom;
   const R = Math.max(10, Math.min(x1 - x0, y1 - y0) / 2 - 40);
   const cx = x0 + (x1 - x0) / 2, cy = y0 + (y1 - y0) / 2;
 
@@ -249,6 +249,17 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     d3.select(svgRef.current!).transition().duration(500).call(zoomRef.current.transform, d3.zoomIdentity.translate(tx, ty).scale(zt.k));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedId, byId]);
+
+  // Keep the visitor's rough area in the visible plot as it moves, or when the panels around the map change.
+  const youKey = you ? you.p.join(',') : '';
+  useEffect(() => {
+    if (!you || !zoomRef.current) return;
+    const at = project(you.p), r = Math.max(10, you.radius * R * zt.k) + 24;
+    if (at.x - r > x0 && at.x + r < x1 && at.y - r > y0 && at.y + r < y1) return;
+    const tx = zt.x + (cx - at.x), ty = zt.y + (cy - at.y);
+    d3.select(svgRef.current!).transition().duration(500).call(zoomRef.current.transform, d3.zoomIdentity.translate(tx, ty).scale(zt.k));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [youKey, x0, y0, x1, y1]);
 
   const q = highlight.trim().toLowerCase();
   const matches = (e: Entity) => !q || e.label.toLowerCase().includes(q) || (e.aka ?? []).some((a) => a.toLowerCase().includes(q));
@@ -355,13 +366,14 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
         )}
         {measuring && <Measure a={sel!} b={measuring} unit={unit} />}
       </svg>
-      <div className="map-btns">
-        {actions}
-        <Button size="sm" icon="recenter" onClick={resetView} title="Reset pan & zoom (or double-click empty space)">Recenter</Button>
+      {actions && <div className="map-btns">{actions}</div>}
+      {/* View controls sit at the bottom right, under the scale bar, apart from the page's own buttons at the top. */}
+      <div className="map-ctrls">
         {dims === 3 && <Button size="sm" icon={spin ? 'pause' : 'rotate'} onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</Button>}
+        <Button size="sm" icon="recenter" onClick={resetView} title="Reset pan & zoom (or double-click empty space)">Recenter</Button>
       </div>
-      {/* The hint needs one line, or it runs into the scale bar; narrow maps (and touch screens, which cannot scroll to zoom) go without it. */}
-      {x1 - x0 >= 760 && (
+      {/* The hint needs one line, or it runs into the view controls; narrow maps (and touch screens, which cannot scroll to zoom) go without it. */}
+      {x1 - x0 >= 900 && (
         <div className="map-hint">
           {dims === 3 ? 'Drag to rotate · shift/right-drag to pan · scroll to zoom' : 'Drag to pan · scroll to zoom'} · double-click to reset · click a point, then hover another to measure · Tab to the points, arrows to move
         </div>
@@ -385,9 +397,10 @@ function Grid2D({ box: [x0, y0, w, h], size, zt, cx, cy, R, unit, axes }: { box:
   const toV = (sy: number) => ((sy - zt.y) / zt.k - cy) / R;
   const toX = (u: number) => zt.applyX(cx + u * R);
   const toY = (v: number) => zt.applyY(cy + v * R);
-  // Steps follow the visible plot's width, so zooming spaces the dots the same whatever the panels cover.
-  const step = d3.tickStep(toU(x0), toU(w), Math.max(2, Math.round((w - x0) / 70)));
-  const span = (a: number, b: number) => d3.range(Math.floor(a / step) * step, b + step, step);
+  // Steps follow the whole map's width, so the dots sit about 70px apart whatever the panels cover.
+  const step = d3.tickStep(toU(0), toU(size.w), Math.max(2, Math.round(size.w / 70)));
+  // Before the map is measured the step is 0 or NaN, and there is nothing to draw.
+  const span = (a: number, b: number) => (step > 0 ? d3.range(Math.floor(a / step) * step, b + step, step) : []);
   const xt = span(toU(0), toU(size.w)), yt = span(toV(0), toV(size.h));
   const minor = step / 2;
 
@@ -425,8 +438,8 @@ function Grid2D({ box: [x0, y0, w, h], size, zt, cx, cy, R, unit, axes }: { box:
         );
       })()}
 
-      {/* scale bar, one row above the interaction hint so the two never collide */}
-      <g transform={`translate(${w - 16 - barPx},${h - 52})`} className="scalebar">
+      {/* scale bar, above the view controls at the bottom right */}
+      <g transform={`translate(${w - 16 - barPx},${h - 76})`} className="scalebar">
         <line x1={0} x2={barPx} y1={0} y2={0} />
         <line x1={0} x2={0} y1={-4} y2={4} /><line x1={barPx} x2={barPx} y1={-4} y2={4} />
         <text x={barPx} y={16} textAnchor="end">{barLabel}</text>

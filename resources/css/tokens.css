@@ -150,7 +150,6 @@
   /* ── Shape ──────────────────────────────────────────────── */
   --radius: 0;            /* every UI corner. Data marks stay round */
   --radius-mark: 50%;     /* map dots, legend dots, compare swatches */
-  --radius-panel: 10px;   /* the panels that float over the page: sidebar, map details */
   --panel-gap: 12px;      /* space between a floating panel and the viewport edge */
   --border-hairline: 1px;
   --border-strong: 2px;

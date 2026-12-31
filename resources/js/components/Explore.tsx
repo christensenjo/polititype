@@ -3,6 +3,7 @@ import { useDataset } from '../data';
 import { FAMILY_COLOR } from '../lib/colors';
 import { CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match } from '../lib/explore';
 import { KEY_PATTERN } from '../lib/providerKey';
+import { EXPLORE_LAYOUT } from '../lib/layout';
 import { YouMarker } from './MapView';
 import { SiteFooter } from './SiteFooter';
 import { DEMOS, type ExploreSession } from './useExplore';
@@ -23,9 +24,14 @@ const STARTERS = [
   'Is it better to build more housing or to protect existing neighborhoods?',
 ];
 
+type Tab = 'guided' | 'manual';
+
 /**
- * The conversation, the map with the visitor's rough area, and the scores and write-up. Wide screens show them as
- * three columns, narrower ones put the scores under the map, and phones stack all three.
+ * Explore: the visitor's panels float over a full-bleed map that shows their rough area. EXPLORE_LAYOUT picks how:
+ * - columns: scores and write-up on the far left, the conversation beside them, the map in the rest.
+ * - guided: one panel that switches between the guided conversation and setting the axes by hand (no key needed),
+ *   the placement, write-up and matches in a panel on the right, the map between them.
+ * Narrower screens stack the panels around the map instead.
  */
 export function ExploreView({ session, map, onShowOnMap, onShow }: {
   session: ExploreSession;
@@ -35,45 +41,90 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
   onShow: (id: string) => void;
 }) {
   const s = session;
-  const p = s.placement;
+  const [tab, setTab] = useState<Tab>('guided');
+  const intro = (
+    <>
+      <h2>Find yourself on the map</h2>
+      <p className="lede">Talk through the questions you care about, and see roughly where your views land among the ideologies, figures and voter groups on the map.</p>
+    </>
+  );
+  const canvas = <section className="canvas explore-map" aria-label="Your rough placement on the map">{map}</section>;
+  if (EXPLORE_LAYOUT === 'columns') {
+    return (
+      <div className="explore" data-layout="columns">
+        <ProfilePanel session={s} onShow={onShow} onShowOnMap={onShowOnMap} axes />
+        <section className="explore-panel explore-chat" aria-label="Conversation" data-float="left">
+          <div className="explore-chat-body">
+            {intro}
+            <Conversation session={s} onShowOnMap={onShowOnMap} />
+            <SiteFooter />
+          </div>
+        </section>
+        {canvas}
+      </div>
+    );
+  }
   return (
-    <div className="explore">
-      <section className="explore-chat" aria-label="Conversation">
+    <div className="explore" data-layout="guided">
+      <section className="explore-panel explore-chat" aria-label="Find yourself" data-float="left">
         <div className="explore-chat-body">
-          <h2>Find yourself on the map</h2>
-          <p className="lede">Talk through the questions you care about, and see roughly where your views land among the ideologies, figures and voter groups on the map.</p>
-          <Card className="explore-banner">
-            <b>Approximate and exploratory.</b> A few answers cannot pin down a worldview, so the map shows a rough area, not a point.
-            This session lives only in this browser tab: <b>nothing is saved or logged</b>, and reloading clears it.
-          </Card>
-
-          <SegmentedControl label="Explore mode" value={s.mode} onChange={s.setMode}
-            options={[{ value: 'live', label: 'Live conversation' }, { value: 'demo', label: 'Sample conversations' }]} />
-
-          {s.mode === 'demo' ? <DemoControls session={s} /> : s.liveReady ? (
-            <>
-              {!s.operatorKey && <KeyBar session={s} />}
-              <LiveIntro session={s} />
-            </>
-          ) : s.keyLoaded && <KeySetup session={s} />}
-          <Thread session={s} />
-          {s.mode === 'live' && s.liveReady && (s.finished ? <Finished session={s} onShowOnMap={onShowOnMap} /> : <Composer session={s} />)}
+          {intro}
+          <SegmentedControl<Tab> label="How to place yourself" value={tab} onChange={setTab}
+            options={[{ value: 'guided', label: 'Guided' }, { value: 'manual', label: 'Manual' }]} />
+          {tab === 'guided' ? <Conversation session={s} onShowOnMap={onShowOnMap} /> : <ManualAxes session={s} />}
           <SiteFooter />
         </div>
       </section>
-      <section className="explore-map" aria-label="Your rough placement on the map">
-        <div className="explore-map-head" role="status">
-          <span className="layer-key"><YouMarker /></span>
-          {p
-            ? <Meta as="span">You (approximate): scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes · rough area radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units</Meta>
-            : <Meta as="span">Your rough area appears on the map once you share a view or score an axis yourself.</Meta>}
-          <span className="explore-spacer" />
-          {p && <Button size="sm" icon="recenter" onClick={onShowOnMap}>View on Map</Button>}
-        </div>
-        <div className="canvas">{map}</div>
-      </section>
-      <ProfilePanel session={s} onShow={onShow} />
+      {canvas}
+      <ProfilePanel session={s} onShow={onShow} onShowOnMap={onShowOnMap} axes={false} />
     </div>
+  );
+}
+
+/** The guided conversation: live with a key, or a scripted sample. */
+function Conversation({ session: s, onShowOnMap }: { session: ExploreSession; onShowOnMap: () => void }) {
+  return (
+    <>
+      <Card className="explore-banner">
+        <b>Approximate and exploratory.</b> A few answers cannot pin down a worldview, so the map shows a rough area, not a point.
+        This session lives only in this browser tab: <b>nothing is saved or logged</b>, and reloading clears it.
+      </Card>
+
+      <SegmentedControl label="Explore mode" value={s.mode} onChange={s.setMode}
+        options={[{ value: 'live', label: 'Live conversation' }, { value: 'demo', label: 'Sample conversations' }]} />
+
+      {s.mode === 'demo' ? <DemoControls session={s} /> : s.liveReady ? (
+        <>
+          {!s.operatorKey && <KeyBar session={s} />}
+          <LiveIntro session={s} />
+        </>
+      ) : s.keyLoaded && <KeySetup session={s} />}
+      <Thread session={s} />
+      {s.mode === 'live' && s.liveReady && (s.finished ? <Finished session={s} onShowOnMap={onShowOnMap} /> : <Composer session={s} />)}
+    </>
+  );
+}
+
+/** Every axis with its slider: the visitor places themselves by hand, with no conversation and no key. */
+function ManualAxes({ session: s }: { session: ExploreSession }) {
+  const { dimensions } = useDataset();
+  return (
+    <>
+      <Meta>Set your own view on any axis. Each one starts unset; set it to place it on the map, then move the slider. You need no API key, and the scores carry over to the guided conversation.</Meta>
+      <ul className="explore-axes">
+        {dimensions.map((d) => (s.stances[d.key]
+          ? <AxisItem key={d.key} session={s} axis={d.key} />
+          : (
+            <li key={d.key} className="explore-axis explore-axis--unset">
+              <div className="explore-axis-head">
+                <b>{d.label}</b>
+                <Button size="sm" onClick={() => s.editStance(d.key, { score: 0 })}>Set</Button>
+              </div>
+              <div className="explore-poles"><Meta as="span">{d.neg}</Meta><Meta as="span">{d.pos}</Meta></div>
+            </li>
+          )))}
+      </ul>
+    </>
   );
 }
 
@@ -275,17 +326,24 @@ function Composer({ session: s }: { session: ExploreSession }) {
   );
 }
 
-function ProfilePanel({ session: s, onShow }: { session: ExploreSession; onShow: (id: string) => void }) {
+/** The placement, write-up and matches, and with `axes` the scored axes to edit and the ones not yet covered. */
+function ProfilePanel({ session: s, onShow, onShowOnMap, axes }: {
+  session: ExploreSession; onShow: (id: string) => void; onShowOnMap: () => void; axes: boolean;
+}) {
   const { dimensions } = useDataset();
   const p = s.placement;
   const scored = dimensions.filter((d) => s.stances[d.key]);
   const uncovered = dimensions.filter((d) => !s.stances[d.key]);
   return (
-    <aside className="explore-profile" aria-label="Your profile">
+    <aside className="explore-panel explore-profile" aria-label="Your profile" data-float={axes ? 'left' : 'right'}>
       <SectionLabel as="h3">Your rough placement</SectionLabel>
-      {p
-        ? <Meta>Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes. The map shows your rough area and its closest matches.</Meta>
-        : <Meta>No axes scored yet. Your rough area appears on the map once you share a view or score an axis yourself.</Meta>}
+      <div className="explore-place" role="status">
+        <span className="layer-key"><YouMarker /></span>
+        {p
+          ? <Meta as="span">Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes. The map shows your rough area (radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units) and its closest matches.</Meta>
+          : <Meta as="span">Your rough area appears on the map once you share a view or score an axis yourself.</Meta>}
+      </div>
+      {p && <Button size="sm" icon="recenter" onClick={onShowOnMap}>View on Map</Button>}
 
       <SectionLabel as="h3">Write-up</SectionLabel>
       <TextArea label="Write-up of your agreements and differences" value={s.writeup} onChange={s.setWriteup} rows={3}
@@ -300,32 +358,17 @@ function ProfilePanel({ session: s, onShow }: { session: ExploreSession; onShow:
         </>
       )}
 
-      <SectionLabel as="h3">Scored axes</SectionLabel>
-      {scored.length === 0 && <Meta>None yet.</Meta>}
-      <ul className="explore-axes">
-        {scored.map((d) => {
-          const st = s.stances[d.key];
-          return (
-            <li key={d.key} className="explore-axis">
-              <div className="explore-axis-head">
-                <b>{d.label}</b>
-                <Num>{formatScore(st.score)}</Num>
-                {st.edited && <Badge>Edited by you</Badge>}
-              </div>
-              <ScoreSlider label={`${d.label} score`} value={st.score} onChange={(v) => s.editStance(d.key, { score: v })} />
-              <div className="explore-poles"><Meta as="span">{d.neg}</Meta><Meta as="span">{d.pos}</Meta></div>
-              {st.quote && <blockquote className="explore-quote">“{st.quote}”</blockquote>}
-              {st.rationale && <Meta>{st.rationale}</Meta>}
-              <div className="row">
-                <Checkbox size="sm" checked={st.core} onChange={(on) => s.editStance(d.key, { core: on })}>Core priority</Checkbox>
-                <Button size="sm" variant="ghost" icon="close" onClick={() => s.clearStance(d.key)}>Clear</Button>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      {axes && (
+        <>
+          <SectionLabel as="h3">Scored axes</SectionLabel>
+          {scored.length === 0 && <Meta>None yet.</Meta>}
+          <ul className="explore-axes">
+            {scored.map((d) => <AxisItem key={d.key} session={s} axis={d.key} />)}
+          </ul>
+        </>
+      )}
 
-      {uncovered.length > 0 && (
+      {axes && uncovered.length > 0 && (
         <>
           <SectionLabel as="h3">Not yet covered</SectionLabel>
           <Meta>Add one to score it yourself. It starts at neutral; move the slider to your view.</Meta>
@@ -337,6 +380,30 @@ function ProfilePanel({ session: s, onShow }: { session: ExploreSession; onShow:
         </>
       )}
     </aside>
+  );
+}
+
+/** One scored axis: its score, slider, poles, the visitor's quote and the guide's reason, with core and clear. */
+function AxisItem({ session: s, axis }: { session: ExploreSession; axis: string }) {
+  const { dimensions } = useDataset();
+  const d = dimensions.find((x) => x.key === axis)!;
+  const st = s.stances[axis];
+  return (
+    <li className="explore-axis">
+      <div className="explore-axis-head">
+        <b>{d.label}</b>
+        <Num>{formatScore(st.score)}</Num>
+        {st.edited && <Badge>Edited by you</Badge>}
+      </div>
+      <ScoreSlider label={`${d.label} score`} value={st.score} onChange={(v) => s.editStance(d.key, { score: v })} />
+      <div className="explore-poles"><Meta as="span">{d.neg}</Meta><Meta as="span">{d.pos}</Meta></div>
+      {st.quote && <blockquote className="explore-quote">“{st.quote}”</blockquote>}
+      {st.rationale && <Meta>{st.rationale}</Meta>}
+      <div className="row">
+        <Checkbox size="sm" checked={st.core} onChange={(on) => s.editStance(d.key, { core: on })}>Core priority</Checkbox>
+        <Button size="sm" variant="ghost" icon="close" onClick={() => s.clearStance(d.key)}>Clear</Button>
+      </div>
+    </li>
   );
 }
 

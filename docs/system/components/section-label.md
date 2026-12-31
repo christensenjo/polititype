@@ -31,4 +31,4 @@ Renders a real heading, so screen reader users can jump between sections.
 
 ## Tokens
 
-`--font-mono`, `--font-sans`, `--text-xs`, `--text-sm`, `--text-base`, `--text-md`, `--weight-medium`, `--weight-semibold`, `--tracking-tag`, `--ink`, `--muted`, `--line`, `--raised`, `--radius-panel`, `--space-*`.
+`--font-mono`, `--font-sans`, `--text-xs`, `--text-sm`, `--text-base`, `--text-md`, `--weight-medium`, `--weight-semibold`, `--tracking-tag`, `--ink`, `--muted`, `--line`, `--raised`, `--radius`, `--space-*`.

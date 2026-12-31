@@ -63,19 +63,16 @@
 .ds-btn:disabled { color: var(--faint); border-color: var(--line); background: var(--raised); box-shadow: none; cursor: not-allowed; }
 .ds-btn--link:disabled { background: none; }
 
-/* ── Page nav: link tabs drawn like segments; a Select at the sidebar's sheet width (keep in step with Sidebar.tsx) ── */
+/* ── Page nav: link tabs, the current one underlined; a Select at the sidebar's sheet width (keep in step with Sidebar.tsx) ── */
 .ds-pagenav { display: flex; min-width: 0; }
-.ds-pagenav-tabs {
-  list-style: none; margin: 0; display: flex; gap: var(--space-0-5); padding: var(--space-0-5);
-  background: var(--chip); border: var(--border-hairline) solid var(--line); border-radius: var(--radius);
-}
+.ds-pagenav-tabs { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-0-5); }
 .ds-pagenav-link {
-  display: inline-flex; align-items: center; min-height: calc(var(--control-h-sm) - 2 * var(--space-0-5) - 2 * var(--border-hairline));
-  padding: 0 var(--space-2-5); border-radius: var(--radius); color: var(--muted); font-size: var(--text-sm); font-weight: var(--weight-medium);
+  display: inline-flex; align-items: center; min-height: var(--control-h-md);
+  padding: 0 var(--space-2-5); border-radius: var(--radius); color: var(--muted); font-size: var(--text-md); font-weight: var(--weight-medium);
   text-decoration: none; white-space: nowrap;
 }
 @media (hover: hover) { .ds-pagenav-link:hover { color: var(--ink); } }
-.ds-pagenav-link[aria-current="page"] { background: var(--thumb); color: var(--ink); box-shadow: var(--shadow-raise); }
+.ds-pagenav-link[aria-current="page"] { color: var(--ink); box-shadow: inset 0 calc(-1 * var(--border-strong)) var(--ink); }
 .ds-pagenav-link:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 .ds-pagenav-menu { display: none; }
 @media (max-width: 768px) {
@@ -243,7 +240,7 @@
   font-family: var(--font-sans); font-size: var(--text-base); font-weight: var(--weight-semibold); letter-spacing: normal; color: var(--ink);
 }
 [data-headings="minimal"] .ds-section { margin-top: var(--space-6); }
-[data-headings="minimal"] .ds-sidebar-group { margin-bottom: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--raised); border: var(--border-hairline) solid var(--line); border-radius: var(--radius-panel); }
+[data-headings="minimal"] .ds-sidebar-group { margin-bottom: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--raised); border: var(--border-hairline) solid var(--line); border-radius: var(--radius); }
 [data-headings="minimal"] .ds-sidebar-group + .ds-sidebar-group { border-top: var(--border-hairline) solid var(--line); }
 
 /* ── Badge & data dot ────────────────────────────────────── */
@@ -297,9 +294,9 @@
 /* ── Sidebar: the app's left column; offcanvas beside the page, a sheet on phones (UI SDK dialog, collapsible) ── */
 /* Beside the page it is an inset panel floating over it; collapsed, it slides off the left edge. */
 .ds-sidebar {
-  position: absolute; top: var(--panel-gap); bottom: var(--panel-gap); left: var(--panel-gap); z-index: 2;
+  position: absolute; top: var(--sidebar-top, var(--panel-gap)); bottom: var(--panel-gap); left: var(--panel-gap); z-index: 2;
   display: flex; flex-direction: column; min-height: 0; width: var(--size-sidebar); overflow: hidden;
-  background: var(--panel); border: var(--border-hairline) solid var(--line); border-radius: var(--radius-panel); box-shadow: var(--shadow-pop); color: var(--ink);
+  background: var(--panel); border: var(--border-hairline) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-pop); color: var(--ink);
   transition: transform var(--motion-panel), visibility 0s;
 }
 .ds-sidebar[data-state="collapsed"] { transform: translateX(calc(-100% - var(--panel-gap))); visibility: hidden; transition: transform var(--motion-panel), visibility 0s linear var(--duration-panel); }
@@ -317,6 +314,13 @@
 .ds-sidebar-section-trigger .ds-icon { transition: transform var(--motion-micro); }
 .ds-sidebar-section-trigger:not([data-open]) .ds-icon { transform: rotate(-90deg); }
 .ds-sidebar-section-panel { padding: var(--space-1) 0 var(--space-1); }
+/* A nested section, such as advanced settings: a small muted title with no rule, whatever HEADINGS picks. */
+.ds-sidebar-section--nested { padding: 0; }
+.ds-sidebar-section--nested > .ds-sidebar-group-title {
+  font-family: var(--font-sans); font-size: var(--text-sm); font-weight: var(--weight-medium); letter-spacing: normal; color: var(--muted);
+  margin: 0; padding: 0; border: 0;
+}
+.ds-sidebar-section--nested > .ds-sidebar-section-panel { padding: var(--space-2) 0 0; }
 /* The sheet: a modal dialog in the top layer, from the left edge, full height. */
 .ds-sidebar--sheet {
   position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0; height: 100dvh; max-height: none;

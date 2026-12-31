@@ -13,6 +13,7 @@ import { Logo } from './Logo';
 import { ExploreView } from './Explore';
 import { useExplore } from './useExplore';
 import { onPagePop, pageAt, PAGES, pushPage, type Page } from '../lib/pages';
+import { BRAND } from '../lib/layout';
 import {
   Button, Checkbox, Dot, HEADINGS, HelpDialog, LayerMarker, Meta, Num, SearchInput, SegmentedControl, Select,
   PageNav, Sidebar, SidebarSection, SidebarTrigger, useSidebar,
@@ -50,7 +51,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const OVERLAY_COUNT = useMemo(() => Object.fromEntries(OVERLAYS.map(({ key }) => [key, ALL.filter((e) => overlayOf(e) === key).length])) as Record<Overlay, number>, [ALL]);
   const [page, setPage] = useState<Page>(initialPage);
   const sidebar = useSidebar('polititype:sidebar');
-  const [sections, setSections] = useState({ layers: true, projection: true, color: true, examples: false });
+  const [sections, setSections] = useState({ layers: true, projection: true, advanced: false, color: true, examples: false });
   const [detailOpen, setDetailOpen] = useState(true);
   const detailFloats = useSyncExternalStore(subscribeDetail, () => window.matchMedia(FLOATING_DETAIL).matches, () => true);
   const detailShown = detailOpen || !detailFloats;
@@ -135,29 +136,36 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     }}>{children}</a>
   );
 
-  // The left sidebar and the detail panel float over the map. Measure what they cover, so the map centres in
-  // the rest and places its labels and buttons there. Layout boxes ignore the panels' slide transforms; open state decides.
+  // Panels float over the map on the Map and Explore pages: each marks itself data-float="left", "right" or "top".
+  // Measure what the open ones cover, so the map centres in the rest and places its labels and buttons there.
+  // Offsets ignore the panels' slide transforms, and a closed or collapsed panel covers nothing.
   const appRef = useRef<HTMLDivElement>(null);
-  const detailRef = useRef<HTMLElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
   const [frame, setFrame] = useState<Frame>({ left: 0, right: 0, top: 0, bottom: 0 });
   useLayoutEffect(() => {
-    const app = appRef.current, side = document.getElementById('sidebar'), detail = detailRef.current, header = headerRef.current;
-    if (page !== 'map' || !app) return;
-    const floats = (el: HTMLElement | null): el is HTMLElement => !!el && getComputedStyle(el).position === 'absolute';
+    const app = appRef.current;
+    if ((page !== 'map' && page !== 'explore') || !app) return;
+    // A panel floats when it, or the row it sits in (the page header's), is positioned over the map.
+    const floats = (el: HTMLElement) => [el, el.parentElement].some((e) => e && getComputedStyle(e).position === 'absolute');
+    const panels = () => [...app.querySelectorAll<HTMLElement>('[data-float]')].filter((el) =>
+      floats(el) && el.dataset.state !== 'closed' && el.dataset.state !== 'collapsed');
+    const offset = (el: HTMLElement) => {
+      let x = 0, y = 0;
+      for (let e: HTMLElement | null = el; e && e !== app; e = e.offsetParent as HTMLElement | null) { x += e.offsetLeft; y += e.offsetTop; }
+      return { x, y };
+    };
     const measure = () => {
-      const next = {
-        left: sidebar.open && floats(side) ? side.offsetLeft + side.offsetWidth + FRAME_GAP : 0,
-        right: detailShown && floats(detail) ? app.clientWidth - detail.offsetLeft + FRAME_GAP : 0,
-        // The page header floats over the map's top edge, so the visible plot starts below it.
-        top: floats(header) ? header.offsetTop + header.offsetHeight : 0,
-        bottom: 0,
-      };
+      const next = { left: 0, right: 0, top: 0, bottom: 0 };
+      for (const el of panels()) {
+        const { x, y } = offset(el);
+        if (el.dataset.float === 'left') next.left = Math.max(next.left, x + el.offsetWidth + FRAME_GAP);
+        else if (el.dataset.float === 'right') next.right = Math.max(next.right, app.clientWidth - x + FRAME_GAP);
+        else next.top = Math.max(next.top, y + el.offsetHeight);
+      }
       setFrame((f) => (sameFrame(f, next) ? f : next));
     };
     measure();
     const ro = new ResizeObserver(measure);
-    [app, side, detail, header].forEach((el) => el && ro.observe(el));
+    [app, ...app.querySelectorAll<HTMLElement>('[data-float]')].forEach((el) => ro.observe(el));
     return () => ro.disconnect();
   }, [page, sidebar.open, sidebar.sheet, detailShown]);
   /** Shows the rough area, with the layers of its closest figures turned on so their highlights are visible. */
@@ -169,10 +177,12 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   };
   const compare = (a: string, b: string) => { setCmpA(a); setCmpB(b); navigate('compare'); };
   const section = (key: keyof typeof sections) => ({ open: sections[key], onOpenChange: (open: boolean) => setSections((s) => ({ ...s, [key]: open })) });
-  const mapView = (you: YouOverlay | null, highlight: string, extra?: { frame: Frame; actions: ReactNode }) => (
+  const mapView = (you: YouOverlay | null, highlight: string, actions?: ReactNode) => (
     <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={highlight} labelOverlays={labelOverlays} unit={unit} axes={axes} you={you} onSelect={select}
-      frame={extra?.frame} actions={extra?.actions} />
+      frame={frame} actions={actions} />
   );
+  // The one control that collapses the sidebar sits inside it; the sheet on phones has its own close button instead.
+  const trigger = !sidebar.sheet && <SidebarTrigger controls="sidebar" state={sidebar} />;
 
   const search = (
     <SearchInput label="Find a term or person" placeholder="Find a term or person…" value={query} onChange={(e) => setQuery(e.target.value)}
@@ -185,9 +195,12 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   );
 
   return (
-    <div className="app" ref={appRef} data-page={page} data-headings={HEADINGS} data-sidebar={page !== 'map' ? 'none' : sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
+    <div className="app" ref={appRef} data-page={page} data-brand={BRAND} data-headings={HEADINGS} data-sidebar={page !== 'map' ? 'none' : sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
       {page === 'map' && (
-        <Sidebar id="sidebar" label="Sidebar" state={sidebar} header={<><Logo />{search}</>}>
+        <Sidebar id="sidebar" label="Sidebar" state={sidebar} float="left"
+          header={BRAND === 'sidebar'
+            ? <><div className="sidebar-brand"><Logo />{trigger}</div>{search}</>
+            : <div className="sidebar-tools">{search}{trigger}</div>}>
             <SidebarSection title="Layers" {...section('layers')}>
               {OVERLAYS.map(({ key, layer, label }) => (
                 <Checkbox key={key} checked={layers[key]} onChange={(on) => setLayers({ ...layers, [key]: on })}
@@ -210,19 +223,24 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                   options={[{ value: 'umap', label: 'UMAP' }, { value: 'tsne', label: 't-SNE' }, { value: 'mds', label: 'MDS' }]} />
                 <SegmentedControl<2 | 3> label="Dimensions" value={dims} onChange={setDims}
                   options={[{ value: 2, label: '2D', ariaLabel: 'Two dimensions' }, { value: 3, label: '3D', ariaLabel: 'Three dimensions' }]} />
-                <div className="row">
-                  <Button size="sm" icon="reseed" disabled={method === 'mds'} onClick={() => setSeed((s) => s + 1)}>Re-seed</Button>
-                  <Meta as="span"><Num>seed {seed}</Num></Meta>
-                </div>
-                <Checkbox size="sm" checked={joint} onChange={setJoint} title="Anchored: overlays are placed relative to the fixed ideology map. Joint: everything is embedded together.">
-                  Joint embedding (overlays shape the map)
-                </Checkbox>
                 {axes && (
                   <HelpDialog trigger="What do the axes represent?" title="What the MDS axes mean"
                     description="MDS keeps distances to scale, so its axes carry meaning. Each dimension is labeled by the stance axes it correlates with most.">
                     <AxisKey axes={axes} />
                   </HelpDialog>
                 )}
+                <SidebarSection nested title="Advanced" {...section('advanced')}>
+                  <div className="control-stack">
+                    <div className="row">
+                      <Button size="sm" icon="reseed" disabled={method === 'mds'} onClick={() => setSeed((s) => s + 1)}>Re-seed</Button>
+                      <Meta as="span"><Num>seed {seed}</Num></Meta>
+                    </div>
+                    <Checkbox size="sm" checked={joint} onChange={setJoint} title="Anchored: overlays are placed relative to the fixed ideology map. Joint: everything is embedded together.">
+                      Joint embedding
+                    </Checkbox>
+                    <Meta className="note">Embeds the people, policy and electorate layers you have on together with the ideologies, so they reshape the map. With those layers off, nothing changes.</Meta>
+                  </div>
+                </SidebarSection>
               </div>
             </SidebarSection>
 
@@ -234,27 +252,26 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                   {FAMILY_ORDER.map((f) => <li key={f}><Dot color={FAMILY_COLOR[f]} />{FAMILY_LABEL[f]}</li>)}
                 </ul>
               ) : <AxisColorLegend i={colorBy} />}
-              <Meta className="note">Colors show conventional family labels. <b>Position</b> comes only from stance similarity across {DIMENSIONS.length} axes. When a point sits far from others of its color, that is the interesting part.</Meta>
             </SidebarSection>
         </Sidebar>
       )}
+      {page === 'map' && !sidebar.open && <div className="sidebar-reopen"><SidebarTrigger controls="sidebar" state={sidebar} /></div>}
 
       <div className="app-main">
-        <header className="page-header" ref={headerRef}>
-          {page === 'map' ? <SidebarTrigger controls="sidebar" state={sidebar} /> : <Logo />}
-          <span className="page-header-sep" aria-hidden />
-          <PageNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
-          <h1 className="visually-hidden">{title}</h1>
-        </header>
+        <div className="app-top">
+          {BRAND === 'sidebar' && page !== 'map' && <div className="brand-panel"><Logo /></div>}
+          <header className="page-header" data-float="top">
+            {BRAND === 'header' && <><Logo /><span className="page-header-sep" aria-hidden /></>}
+            <PageNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
+            <h1 className="visually-hidden">{title}</h1>
+          </header>
+        </div>
         {page === 'map' && (
           <main className="map-layout">
             <section className="canvas" aria-label="Map">
-              {mapView(you, query, {
-                frame,
-                actions: !detailShown && <Button size="sm" icon="panel-right" onClick={() => setDetailOpen(true)} aria-controls="details" aria-expanded={false}>Show details</Button>,
-              })}
+              {mapView(you, query, !detailShown && <Button size="sm" icon="panel-right" onClick={() => setDetailOpen(true)} aria-controls="details" aria-expanded={false}>Show details</Button>)}
             </section>
-            <aside className="detail" id="details" ref={detailRef} aria-label="Details" data-state={detailShown ? 'open' : 'closed'} inert={!detailShown}>
+            <aside className="detail" id="details" aria-label="Details" data-float="right" data-state={detailShown ? 'open' : 'closed'} inert={!detailShown}>
               {detailFloats && (
                 <div className="detail-head">
                   <Button variant="ghost" size="sm" icon="panel-right" label="Hide details" title="Hide details" aria-controls="details" aria-expanded onClick={() => setDetailOpen(false)} />

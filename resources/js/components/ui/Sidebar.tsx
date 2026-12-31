@@ -48,8 +48,11 @@ export function useSidebar(storageKey: string): SidebarState {
  * As a sheet, it is a modal dialog from @ui-sdk/react/dialog sliding over the page: focus is trapped inside,
  * Escape, a press on the backdrop or its own close button close it, and focus returns to the trigger.
  */
-export function Sidebar({ id, label, state, header, children }: {
-  id: string; label: string; state: SidebarState; header?: ReactNode; children?: ReactNode;
+export function Sidebar({ id, label, state, header, float, children }: {
+  id: string; label: string; state: SidebarState; header?: ReactNode;
+  /** Beside the page, marks the column as a panel floating over that edge (`data-float`), for pages that measure them. */
+  float?: 'left' | 'right';
+  children?: ReactNode;
 }) {
   const body = (
     <>
@@ -71,13 +74,13 @@ export function Sidebar({ id, label, state, header, children }: {
     );
   }
   return (
-    <aside id={id} className="ds-sidebar" aria-label={label} data-state={state.open ? 'expanded' : 'collapsed'} inert={!state.open}>
+    <aside id={id} className="ds-sidebar" aria-label={label} data-float={float} data-state={state.open ? 'expanded' : 'collapsed'} inert={!state.open}>
       {body}
     </aside>
   );
 }
 
-/** The one button that shows and hides the sidebar, in the page header: it collapses and reopens it, or opens the sheet. */
+/** The button that shows and hides the sidebar: inside it to collapse it, and outside it to reopen it or open the sheet. */
 export function SidebarTrigger({ controls, state }: { controls: string; state: SidebarState }) {
   return (
     <Button variant="ghost" icon="sidebar" label={state.open ? 'Hide sidebar' : 'Show sidebar'} title={state.open ? 'Hide sidebar' : 'Show sidebar'}
@@ -89,17 +92,21 @@ export function SidebarTrigger({ controls, state }: { controls: string; state: S
  * A sidebar group whose title shows and hides its contents. Built on @ui-sdk/react/collapsible: the title is a
  * button with aria-expanded inside a heading, and a closed panel leaves the page and the tab order.
  */
-export function SidebarSection({ title, open, onOpenChange, children }: {
-  title: string; open: boolean; onOpenChange: (open: boolean) => void; children?: ReactNode;
+export function SidebarSection({ title, open, onOpenChange, nested, children }: {
+  title: string; open: boolean; onOpenChange: (open: boolean) => void;
+  /** A smaller section inside another one, with an h3 title, such as advanced settings. */
+  nested?: boolean;
+  children?: ReactNode;
 }) {
+  const Heading = nested ? 'h3' : 'h2';
   return (
-    <Collapsible className="ds-sidebar-group ds-sidebar-section" open={open} onOpenChange={(next) => onOpenChange(next)}>
-      <h2 className="ds-sidebar-group-title">
+    <Collapsible className={`ds-sidebar-group ds-sidebar-section${nested ? ' ds-sidebar-section--nested' : ''}`} open={open} onOpenChange={(next) => onOpenChange(next)}>
+      <Heading className="ds-sidebar-group-title">
         <CollapsibleTrigger className="ds-sidebar-section-trigger">
           <span>{title}</span>
           <Icon name="chevron-down" size="sm" />
         </CollapsibleTrigger>
-      </h2>
+      </Heading>
       <CollapsiblePanel className="ds-sidebar-section-panel">{children}</CollapsiblePanel>
     </Collapsible>
   );
