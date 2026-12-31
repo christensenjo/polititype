@@ -464,7 +464,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                 <YouDetails session={explore} onShow={showOnMap}
                   onOpenExplore={<p className="meta">{pageLink('explore', 'Continue in Explore')} to refine it.</p>} />
               ) : sel ? (
-                <Profile e={sel} onSelect={select} onCompare={(id) => { setPicking(id); if (sidebar.sheet) sidebar.setOpen(false); }} onSeeMore={openEntry} />
+                <Profile e={sel} onSelect={select} onOpenCompare={compare} onCompare={(id) => { setPicking(id); if (sidebar.sheet) sidebar.setOpen(false); }} onSeeMore={openEntry} />
               ) : (
                 <div className="empty">
                   <h2>How to use Polititype</h2>

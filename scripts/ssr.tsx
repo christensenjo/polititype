@@ -15,6 +15,6 @@ const out = {
   glossaryEntry: render(<GlossaryEntry id="rubio" onBack={noop} onOpen={noop} onShow={noop} onCompare={noop} />),
   electorate: render(<Electorate onShow={noop} />),
   method: render(<Method />),
-  profileTrump: render(<Profile e={BY_ID.get('trump')!} onSelect={noop} onCompare={noop} />),
+  profileTrump: render(<Profile e={BY_ID.get('trump')!} onSelect={noop} onCompare={noop} onOpenCompare={noop} />),
 };
 console.log(out);
