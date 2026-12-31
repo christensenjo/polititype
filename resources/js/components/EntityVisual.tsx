@@ -1,11 +1,12 @@
-import { useMemo, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
+import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover';
 import { useDataset } from '../data';
 import type { Entity } from '../data/types';
 import { FAMILY_COLOR } from '../lib/colors';
 import { GLYPH_STYLE, entityGlyph, glyphLayout, termGlyph, type GlyphData, type GlyphLayout, type GlyphStyle } from '../lib/glyph';
 import { HEADSHOTS } from '../lib/headshots';
 import type { GlossaryTerm } from '../lib/vocab';
-import { Meta } from './ui';
+import { Icon } from './ui';
 
 /** Rendered sizes in px: list cards, compare rows, the detail header. */
 const PX = { sm: 36, md: 44, lg: 72 } as const;
@@ -149,17 +150,32 @@ function Strip({ data, layout }: DrawProps) {
 
 const DRAW: Record<GlyphStyle, (p: DrawProps) => React.JSX.Element> = { petals: Petals, bloom: Bloom, strip: Strip };
 
-/** The credit line under a person's photo: author, license and the Commons file, each linked. */
-export function PhotoCredit({ id }: { id: string }) {
-  const photo = HEADSHOTS.get(id);
-  if (!photo) return null;
+/** The entry's picture, with a small info button on a person's photo that opens its credit. */
+export function CreditedVisual({ subject, size = 'sm', className }: { subject: Entity | GlossaryTerm; size?: VisualSize; className?: string }) {
+  const [open, setOpen] = useState(false);
+  const photo = 'layer' in subject && subject.layer === 'person' ? HEADSHOTS.get(subject.id) : undefined;
+  const visual = <EntityVisual subject={subject} size={size} className={className} />;
+  if (!photo) return visual;
   return (
-    <Meta className="photo-credit">
-      <span className="photo-credit-author" title={photo.attribution}>Photo: {photo.author}</span>
-      <span>
-        {' · '}<a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>
-        {' · '}<a href={photo.source} target="_blank" rel="noreferrer">Commons</a>
-      </span>
-    </Meta>
+    <span className="photo-credited">
+      {visual}
+      <Popover key={subject.id} open={open} onOpenChange={setOpen} openOnHover delay={150} closeDelay={200} modal={false}>
+        <PopoverTrigger className="ds-btn ds-btn--sm ds-btn--icon photo-info" aria-label={"Photo credit for " + subject.label}
+          onFocus={(ev) => { if (ev.currentTarget.matches(':focus-visible')) setOpen(true); }}>
+          <Icon name="info" size="sm" />
+        </PopoverTrigger>
+        <PopoverContent className="ds-tooltip photo-credit-pop" aria-label={"Photo credit for " + subject.label}
+          side="bottom" align="start" sideOffset={6} collisionPadding={8}>
+          <div>Photo: {photo.author}</div>
+          {photo.attribution && photo.attribution !== photo.author && <div>{photo.attribution}</div>}
+          <div>
+            <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>
+            {' · '}<a href={photo.source} target="_blank" rel="noreferrer" title={photo.title}>via Wikimedia Commons</a>
+          </div>
+          <div className="photo-credit-change">Cropped and resized.</div>
+          <div className="photo-credit-all"><a href="/method#photo-credits">All photo credits</a></div>
+        </PopoverContent>
+      </Popover>
+    </span>
   );
 }

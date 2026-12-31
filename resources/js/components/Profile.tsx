@@ -6,7 +6,7 @@ import { groupDimensions } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
 import { figureTarget, useVocabNav, vocabLink, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Checkbox, Dot, Hint, Meta, Num, SectionLabel, Text } from './ui';
-import { EntityVisual, PhotoCredit } from './EntityVisual';
+import { CreditedVisual } from './EntityVisual';
 
 export function Badges({ e }: { e: Entity }) {
   return (
@@ -27,13 +27,12 @@ export function Profile({ e, onSelect, onCompare, onOpenCompare, onSeeMore }: {
   return (
     <div className="profile">
       <div className="entity-head">
-        <EntityVisual subject={e} size="lg" />
+        <CreditedVisual key={e.id} subject={e} size="lg" />
         <div>
           <h2>{e.label}</h2>
           {(e.role || e.years) && <div className="role">{[e.role, e.years].filter(Boolean).join(' · ')}</div>}
         </div>
       </div>
-      <PhotoCredit id={e.id} />
       <Badges e={e} />
       {e.share != null && <div className="share"><b><Num>{e.share}%</Num></b> of U.S. adults · {e.extra}</div>}
       <p className="summary">{link(e.summary)}</p>
@@ -311,13 +310,15 @@ export function ProfileChart({ a, b, onPick }: { a: Entity; b?: Entity; onPick?:
             const body = (
               <>
                 <span className="pc-label">{d.label}</span>
-                <svg width={tw} height={18} viewBox={`-6 0 ${tw + 12} 18`} className="pc-track" aria-hidden>
-                  <line x1={0} x2={tw} y1={9} y2={9} className="pc-axis" />
-                  <line x1={tw / 2} x2={tw / 2} y1={4} y2={14} className="pc-mid" />
+                <svg width={tw} height={18} viewBox={`-6 0 ${tw + 12} 18`} className="pc-track" {...(va === null && !b && !onPick ? { role: 'img', 'aria-label': 'No stance' } : { 'aria-hidden': true })}>
+                  {(va !== null || b) && <>
+                    <line x1={0} x2={tw} y1={9} y2={9} className="pc-axis" />
+                    <line x1={tw / 2} x2={tw / 2} y1={4} y2={14} className="pc-mid" />
+                  </>}
                   {va !== null && vb !== null && <line x1={x(va)} x2={x(vb)} y1={9} y2={9} className="pc-gap" />}
                   {va !== null ? (
                     <circle cx={x(va)} cy={9} r={a.w[i] > 1 ? 6 : 4.5} className={`pc-a ${a.w[i] > 1 ? 'core' : ''}`} />
-                  ) : !b && <text x={tw / 2 + 6} y={13} className="pc-na">no stance</text>}
+                  ) : !b && <text x={tw / 2} y={9} className="pc-na"><title>No stance</title>—</text>}
                   {b && vb !== null && <circle cx={x(vb)} cy={9} r={b.w[i] > 1 ? 6 : 4.5} className={`pc-b ${b.w[i] > 1 ? 'core' : ''}`} />}
                 </svg>
               </>
@@ -326,7 +327,7 @@ export function ProfileChart({ a, b, onPick }: { a: Entity; b?: Entity; onPick?:
               <Hint key={d.key} tip={<PoleTip d={d} />}>
                 {onPick
                   ? <Button variant="row" className="pc-row" data-axis={i} onClick={() => onPick(i)}
-                      aria-label={`${d.label}: ${va === null ? 'no stance' : fmtScore(va)}. Show what this axis means`}>{body}</Button>
+                      aria-label={`${d.label}: ${va === null ? 'No stance' : fmtScore(va)}. Show what this axis means`}>{body}</Button>
                   : <div className="pc-row">{body}</div>}
               </Hint>
             );
@@ -345,7 +346,7 @@ function AxisFocus({ e, d, i, onBack }: { e: Entity; d: Dimension; i: number; on
   const x = (u: number) => ((u + 1) / 2) * W;
   const [strength, side] = v === null ? [null, 1 as const] : lean(v);
   const toward = side === 0 ? d.neg : d.pos, away = side === 0 ? d.pos : d.neg;
-  const label = v === null ? 'No stance recorded' : strength ? `${strength[0].toUpperCase() + strength.slice(1)} toward “${d.short[side]}”` : 'Neutral, between the poles';
+  const label = v === null ? 'No stance on this axis' : strength ? `${strength[0].toUpperCase() + strength.slice(1)} toward “${d.short[side]}”` : 'Neutral, between the poles';
   const description = v === null
     ? `The dataset records no stance for ${e.label} on ${d.label}.`
     : strength

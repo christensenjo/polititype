@@ -240,7 +240,7 @@ b { font-weight: var(--weight-semibold); }
 .pc-a { fill: var(--a); }
 .pc-b { fill: var(--b); }
 .pc-a.core, .pc-b.core { stroke: var(--ink); stroke-width: 1.5; }
-.pc-na { fill: var(--faint); font-size: var(--text-2xs); }
+.pc-na { fill: var(--muted); font-size: var(--text-sm); text-anchor: middle; dominant-baseline: central; }
 .pc-foot { display: flex; justify-content: space-between; color: var(--muted); font-family: var(--font-mono); font-size: var(--text-2xs); margin: var(--space-1) 0 0 var(--size-chart-label); }
 
 /* ── Your placement (on the map, and on Explore's) ─────────── */
@@ -555,9 +555,18 @@ table.dims .dims-group th {
 .entity-head > div { min-width: 0; }
 .gcard-head { display: flex; align-items: flex-start; gap: var(--space-2-5); }
 .gcard-head > div { min-width: 0; flex: 1; }
-.photo-credit { display: flex; white-space: pre; }
-.photo-credit-author { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-.photo-credit a { color: inherit; }
+.photo-credited { position: relative; display: inline-flex; flex: none; align-self: flex-start; }
+.entity-head > .photo-credited { align-self: center; }
+.ds-btn.photo-info, .gcard--link .ds-btn.photo-info {
+  position: absolute; right: 0; bottom: 0; z-index: 1; width: var(--space-5); height: var(--space-5); padding: 0;
+  background: var(--panel); color: var(--muted); border-color: var(--line); border-radius: var(--radius); box-shadow: none;
+}
+.ds-btn.photo-info:hover, .ds-btn.photo-info:focus-visible { color: var(--ink); }
+.gcard--link .photo-info { z-index: 1; }
+.photo-credit-pop { display: grid; gap: var(--space-1); width: max-content; max-width: min(var(--size-tooltip), calc(100vw - 2 * var(--space-4))); pointer-events: auto; overflow-wrap: anywhere; }
+.photo-credit-pop a { color: var(--ink); text-decoration: underline; text-underline-offset: var(--space-0-5); }
+.photo-credit-change { color: var(--muted); font-size: var(--text-sm); }
+.photo-credit-all { margin-top: var(--space-1); padding-top: var(--space-1-5); border-top: var(--border-hairline) solid var(--line); }
 .credits { columns: var(--size-card-min) auto; column-gap: var(--space-6); padding-left: 0; list-style: none; font-size: var(--text-sm); }
 .credits li { break-inside: avoid; margin-bottom: var(--space-1-5); line-height: var(--leading-snug); }
 .legend-row .ev:not(:first-child) { margin-left: var(--space-2); }

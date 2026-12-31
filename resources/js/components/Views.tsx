@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { useDataset } from '../data';
 import type { Electorate as ElectorateData, Entity, Layer } from '../data/types';
 import { affinity, dimDiffs, distance, rankAgainst, CORE_WEIGHT, coreMatch } from '../lib/vectors';
@@ -244,6 +244,12 @@ export function Method() {
   const { all, dimensions, electorate } = useDataset();
   const groups = useMemo(() => groupDimensions(dimensions), [dimensions]);
   const people = all.filter((e) => e.layer === 'person');
+  // The photo popover links straight to the full list of credits.
+  useEffect(() => {
+    if (window.location.hash !== '#photo-credits') return;
+    const frame = requestAnimationFrame(() => document.getElementById('photo-credits')?.scrollIntoView({ block: 'start' }));
+    return () => cancelAnimationFrame(frame);
+  }, []);
   return (
     <div className="prose">
       <h2>How this map is built</h2>
