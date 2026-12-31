@@ -768,5 +768,885 @@
       "text": "A middle position on national identity is inferred from Johnson’s broader record.",
       "inferred": true
     }
+  },
+  "hawley": {
+    "redist": {
+      "text": "Hawley supported a tax credit for workers earning less than $16.50 an hour.",
+      "source": "https://en.wikipedia.org/wiki/Josh_Hawley"
+    },
+    "reg": {
+      "text": "Hawley challenged the constitutionality of the Consumer Financial Protection Bureau but pursued mortgage companies over improper lending.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "owner": {
+      "text": "A leaning toward private enterprise is inferred from Hawley’s broader record.",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "Hawley wanted to repeal the Affordable Care Act while retaining mandatory coverage for people with preexisting conditions.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "labor": {
+      "text": "Hawley opposed public-sector unions but later joined striking auto workers on the picket line and co-sponsored a $15 federal minimum wage.",
+      "source": "https://en.wikipedia.org/wiki/Josh_Hawley"
+    },
+    "protect": {
+      "text": "Hawley supported tariffs on Chinese goods and called for abolishing the World Trade Organization.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "immig": {
+      "text": "Hawley backed a border wall and rejected amnesty for unauthorized immigrants.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "lgbt": {
+      "text": "Hawley urged the NCAA to exclude transgender women from women’s sports.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "abort": {
+      "text": "Hawley opposed Roe v. Wade and supported defunding Planned Parenthood.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "race": {
+      "text": "Hawley accused the government of imposing critical race theory on Americans.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "relig": {
+      "text": "Hawley explicitly endorsed Christian nationalism.",
+      "source": "https://en.wikipedia.org/wiki/Josh_Hawley"
+    },
+    "guns": {
+      "text": "Hawley opposed a ban on assault weapons but supported stronger background checks and a ban on bump stocks.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "police": {
+      "text": "Hawley advocated hiring more police officers and increasing criminal penalties.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "hawk": {
+      "text": "Hawley opposed a $40 billion aid package for Ukraine but voted against limiting presidential war powers over strikes in Venezuela.",
+      "source": "https://en.wikipedia.org/wiki/Josh_Hawley"
+    },
+    "multi": {
+      "text": "Hawley cast the Senate’s only vote against allowing Finland and Sweden to join NATO.",
+      "source": "https://en.wikipedia.org/wiki/Josh_Hawley"
+    },
+    "nation": {
+      "text": "Hawley insisted on American manufacturing requirements for electric vehicle chargers and opposed waiving them.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "civlib": {
+      "text": "A leaning toward wider security powers is inferred from Hawley’s broader record.",
+      "inferred": true
+    },
+    "central": {
+      "text": "A middle position on federal power is inferred from Hawley’s broader record.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Hawley has portrayed cosmopolitan elites as opponents of the interests he champions.",
+      "source": "https://en.wikipedia.org/wiki/Josh_Hawley"
+    },
+    "climate": {
+      "text": "Hawley called for dismantling Obama-era energy regulations and expanding domestic energy production.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "trad": {
+      "text": "Hawley argued that the sexual revolution of the 1960s undermined family life.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "radical": {
+      "text": "Hawley proposed breaking up major technology companies and abolishing the World Trade Organization.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "demo": {
+      "text": "Hawley was the first senator to announce that he would object to certification of the 2020 presidential election.",
+      "source": "https://en.wikipedia.org/wiki/Josh_Hawley"
+    },
+    "corp": {
+      "text": "Hawley advocated breaking up the biggest technology companies and pursued opioid manufacturers over deceptive practices.",
+      "source": "https://www.ontheissues.org/Senate/Josh_Hawley.htm"
+    },
+    "speech": {
+      "text": "Hawley proposed curtailing the protections that internet platforms receive under Section 230.",
+      "source": "https://en.wikipedia.org/wiki/Josh_Hawley"
+    },
+    "expert": {
+      "text": "Hawley called for Anthony Fauci to resign as director of the National Institute of Allergy and Infectious Diseases in 2021.",
+      "source": "https://en.wikipedia.org/wiki/Josh_Hawley"
+    },
+    "ethno": {
+      "text": "Hawley’s endorsement of Christian nationalism gives Christianity a special place in his account of American identity.",
+      "source": "https://en.wikipedia.org/wiki/Josh_Hawley"
+    }
+  },
+  "mtg": {
+    "redist": {
+      "text": "A leaning toward lower taxes is inferred from Greene’s broader record.",
+      "inferred": true
+    },
+    "reg": {
+      "text": "A leaning toward lighter business regulation is inferred from Greene’s broader record.",
+      "inferred": true
+    },
+    "owner": {
+      "text": "A leaning toward private enterprise is inferred from Greene’s broader record.",
+      "inferred": true
+    },
+    "welfare": {
+      "text": "A leaning toward narrower benefits is inferred from Greene’s broader record.",
+      "inferred": true
+    },
+    "labor": {
+      "text": "A middle position on union power is inferred from Greene’s broader record.",
+      "inferred": true
+    },
+    "protect": {
+      "text": "Greene advocated steep trade barriers against China.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "immig": {
+      "text": "Greene voted against increasing the number of special visas for Afghans who had assisted the U.S. military.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "lgbt": {
+      "text": "Greene proposed making the provision of gender-affirming care to transgender minors a felony.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "abort": {
+      "text": "Greene strongly opposed abortion and supported cutting off funding for Planned Parenthood.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "race": {
+      "text": "Greene rejected the Black Lives Matter movement, describing it as Marxist.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "relig": {
+      "text": "Greene described herself as a proud Christian nationalist.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "guns": {
+      "text": "Greene introduced legislation to abolish the federal Bureau of Alcohol, Tobacco, Firearms and Explosives.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "police": {
+      "text": "A strong preference for tougher law enforcement is inferred from Greene’s broader record.",
+      "inferred": true
+    },
+    "hawk": {
+      "text": "Greene sought to bring U.S. troops home from Syria within 180 days.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "multi": {
+      "text": "Greene criticized NATO and voted against supporting the admission of Finland and Sweden.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "nation": {
+      "text": "A strong preference for national priorities is inferred from Greene’s broader record.",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Greene proposed banning vaccine passports to prevent vaccination status from becoming a condition of access.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "central": {
+      "text": "Greene proposed separating Republican-led states from Democratic-led ones.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "popul": {
+      "text": "Greene portrayed Republican leaders and the media as working against her and promised to move her party further right.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "climate": {
+      "text": "Greene argued that warming and additional carbon dioxide would benefit food production.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "trad": {
+      "text": "Greene publicly insisted that there are only two genders and opposed medical transition for minors.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "radical": {
+      "text": "Greene called for what she termed a national divorce between red and blue states.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "demo": {
+      "text": "Greene proposed withholding voting rights for five years from people moving from blue states to red ones.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "corp": {
+      "text": "Greene criticized companies’ participation in vaccine passport initiatives, characterizing it as a form of communism.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "speech": {
+      "text": "A strong preference for fewer speech restrictions is inferred from Greene’s broader record.",
+      "inferred": true
+    },
+    "expert": {
+      "text": "Greene rejected COVID-19 vaccination for herself and introduced legislation to eliminate Anthony Fauci’s salary.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    },
+    "ethno": {
+      "text": "Greene said that Muslims who believe in Sharia law should not serve in the U.S. government.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Marjorie_Taylor_Greene"
+    }
+  },
+  "massie": {
+    "redist": {
+      "text": "Massie favored replacing the federal income and estate taxes with a national sales tax.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "reg": {
+      "text": "Massie sought to limit EPA oversight of mining and opposed mandatory labeling of genetically modified foods.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "owner": {
+      "text": "Massie backed private retirement accounts and wanted markets to determine which domestic energy sources succeed.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "welfare": {
+      "text": "Massie argued that repealing the Affordable Care Act was only a first step toward a market-based health system.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "labor": {
+      "text": "Massie voted to let employees receive time off instead of extra pay for overtime work.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "protect": {
+      "text": "Massie opposed presidential tariffs imposed without Congress but was open to using tariffs in place of income taxes.",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Massie"
+    },
+    "immig": {
+      "text": "Massie voted to bar Dreamers from military service but favored higher caps on skilled and family visas.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "lgbt": {
+      "text": "Massie supported letting states give their own definitions of marriage precedence over federal recognition of same-sex marriages.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "abort": {
+      "text": "Massie said life begins at conception and supported extending constitutional protections to the unborn.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "race": {
+      "text": "A leaning toward race-neutral policy is inferred from Massie’s broader record.",
+      "inferred": true
+    },
+    "relig": {
+      "text": "Massie favored accommodating religious objections to same-sex marriage.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "guns": {
+      "text": "Massie described bearing arms as a God-given right and voted against requiring background checks for every firearm sale.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "police": {
+      "text": "Massie backed easing drug laws for industrial hemp and received a low rating from the National Association of Police Organizations.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "hawk": {
+      "text": "Massie opposed using military force against Iran without congressional authorization.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "multi": {
+      "text": "Massie opposed a resolution supporting Finnish and Swedish membership in NATO, objecting to the cost of defending them.",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Massie"
+    },
+    "nation": {
+      "text": "A leaning toward national priorities is inferred from Massie’s broader record.",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Massie supported ending bulk collection of data under the Patriot Act and restricting domestic phone monitoring.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "central": {
+      "text": "Massie opposed federal grants tied to education reforms and supported letting states opt out of No Child Left Behind.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "popul": {
+      "text": "Massie broke with Trump and Republican leaders over spending and pushed for disclosure of the Epstein files.",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Massie"
+    },
+    "climate": {
+      "text": "Massie opposed regulating greenhouse gas emissions and favored expanding offshore drilling.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "trad": {
+      "text": "A leaning toward traditional social norms is inferred from Massie’s broader record.",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Massie proposed auditing federal agencies with a view to reforming or eliminating them.",
+      "source": "https://www.ontheissues.org/House/Thomas_Massie.htm"
+    },
+    "demo": {
+      "text": "Massie argued that the Constitution gives Congress authority over tariffs and opposed the president imposing them alone.",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Massie"
+    },
+    "corp": {
+      "text": "A middle position on corporate power is inferred from Massie’s broader record.",
+      "inferred": true
+    },
+    "speech": {
+      "text": "Massie joined Tulsi Gabbard in seeking the release of WikiLeaks founder Julian Assange from prison in Britain.",
+      "source": "https://en.wikipedia.org/wiki/Tulsi_Gabbard"
+    },
+    "expert": {
+      "text": "Massie asked the FDA to withdraw its approvals of COVID-19 vaccines.",
+      "source": "https://en.wikipedia.org/wiki/Thomas_Massie"
+    },
+    "ethno": {
+      "text": "A middle position on national identity is inferred from Massie’s broader record.",
+      "inferred": true
+    }
+  },
+  "randpaul": {
+    "redist": {
+      "text": "Paul proposed a flat personal income tax of 14.5% alongside a value-added tax at the same rate.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "reg": {
+      "text": "Paul urged repeal of federal energy rules and argued that the EPA should not regulate greenhouse gases.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "owner": {
+      "text": "Paul favored private retirement accounts and market competition in health care.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "welfare": {
+      "text": "Paul supported raising the retirement age gradually and letting people opt out of Social Security.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "labor": {
+      "text": "Paul backed national right-to-work legislation but also supported letting college athletes unionize.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "protect": {
+      "text": "Paul sponsored an effort to end the emergency tariffs Trump announced on Liberation Day.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "immig": {
+      "text": "Paul supported more border patrols and barriers alongside temporary legal status for undocumented immigrants, without a special route to citizenship.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Rand_Paul"
+    },
+    "lgbt": {
+      "text": "Paul opposed same-sex marriage but supported contracts for same-sex couples and preferred state decisions over national rules.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "abort": {
+      "text": "Paul opposed public funding of abortion and wanted to redirect Planned Parenthood funding to community health centers.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "race": {
+      "text": "Paul opposed affirmative action while rejecting legally imposed racial segregation.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "relig": {
+      "text": "Paul defended faith-based objections to same-sex marriage but warned against imposing religious views through government.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "guns": {
+      "text": "Paul opposed federal gun registration and restrictions on handgun ownership.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "police": {
+      "text": "Paul called for ending the transfer of military equipment to local police departments.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "hawk": {
+      "text": "Paul sought the withdrawal of all U.S. forces from Afghanistan within a year.",
+      "source": "https://en.wikipedia.org/wiki/Rand_Paul"
+    },
+    "multi": {
+      "text": "Paul opposed U.S. participation in the UN Arms Trade Treaty.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "nation": {
+      "text": "A middle position on nationalism is inferred from Paul’s broader record.",
+      "inferred": true
+    },
+    "civlib": {
+      "text": "Paul called for repealing the Patriot Act and ending mass data collection.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "central": {
+      "text": "Paul favored closing the federal Department of Education and leaving marriage policy to the states.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "popul": {
+      "text": "Paul supported the Tea Party movement within Republican politics.",
+      "source": "https://en.wikipedia.org/wiki/Rand_Paul"
+    },
+    "climate": {
+      "text": "Paul opposed the Clean Power Plan and federal limits on greenhouse gas emissions.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "trad": {
+      "text": "Paul argued that changing the definition of marriage would create moral and economic problems.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "radical": {
+      "text": "Paul proposed shutting down both the Department of Education and the Transportation Security Administration.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "demo": {
+      "text": "Paul initially alleged that the 2020 election was stolen but accepted the certified electoral votes for Biden and condemned the Capitol attack.",
+      "source": "https://en.wikipedia.org/wiki/Rand_Paul"
+    },
+    "corp": {
+      "text": "Paul favored cutting corporate tax rates but opposed federal bailouts for private businesses.",
+      "source": "https://www.ontheissues.org/Senate/Rand_Paul.htm"
+    },
+    "speech": {
+      "text": "Paul opposed banning TikTok in the United States on First Amendment grounds.",
+      "source": "https://en.wikipedia.org/wiki/Rand_Paul"
+    },
+    "expert": {
+      "text": "Paul challenged federal health officials over vaccine mandates, arguing against requiring vaccination for people who had already had COVID-19.",
+      "source": "https://en.wikipedia.org/wiki/Rand_Paul"
+    },
+    "ethno": {
+      "text": "A leaning toward a civic definition of nationality is inferred from Paul’s broader record.",
+      "inferred": true
+    }
+  },
+  "ronpaul": {
+    "redist": {
+      "text": "Paul called for repealing the Sixteenth Amendment and eliminating both the income tax and the IRS.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "reg": {
+      "text": "Paul argued that people should be able to hold polluters accountable through private property lawsuits.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ron_Paul"
+    },
+    "owner": {
+      "text": "Paul preferred privately funded arts and personal medical savings accounts to government provision.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "welfare": {
+      "text": "Paul wanted people to be able to opt out of Medicare and invest through personal Social Security accounts.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "labor": {
+      "text": "Paul favored a national right-to-work law, arguing it would reduce outsourcing.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "protect": {
+      "text": "Paul opposed tariffs and embargoes but also rejected NAFTA, seeing formal trade agreements as a threat to sovereignty.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "immig": {
+      "text": "Paul opposed amnesty but considered mass deportation impractical.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "lgbt": {
+      "text": "Paul argued that government should leave marriage to voluntary agreement rather than issue licenses or define eligible couples.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "abort": {
+      "text": "Paul viewed abortion as taking a life but wanted states to decide abortion law.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "race": {
+      "text": "Paul opposed affirmative action for any group.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "relig": {
+      "text": "Paul supported a constitutional amendment permitting school prayer while questioning federal control of the issue.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "guns": {
+      "text": "Paul opposed Washington, D.C.’s handgun ban and defended gun ownership as an individual right.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "police": {
+      "text": "Paul wanted to end the war on drugs, arguing that prohibition had failed.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ron_Paul"
+    },
+    "hawk": {
+      "text": "Paul opposed preventive war and rejected a U.S. role as the world’s police force.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "multi": {
+      "text": "Paul advocated leaving both NATO and the United Nations on sovereignty grounds.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ron_Paul"
+    },
+    "nation": {
+      "text": "Paul defended national sovereignty but argued that appeals to patriotism could be used to justify foreign intervention.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "civlib": {
+      "text": "Paul broke with his party to vote against the Patriot Act.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ron_Paul"
+    },
+    "central": {
+      "text": "Paul proposed eliminating the federal Department of Education and leaving abortion policy to states.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "popul": {
+      "text": "Paul argued that lobbyists favored politically connected corporations at the expense of free markets.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "climate": {
+      "text": "Paul opposed federal greenhouse gas regulation and called for eliminating the EPA.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "trad": {
+      "text": "A leaning toward traditional social norms is inferred from Paul’s broader record.",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Paul proposed closing the departments of Energy, Education and Homeland Security.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "demo": {
+      "text": "A leaning toward democratic safeguards is inferred from Paul’s broader record.",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Paul supported free markets but characterized the Federal Reserve’s activities as corporate welfare.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "speech": {
+      "text": "Paul argued that the First Amendment exists precisely to protect controversial speech.",
+      "source": "https://www.ontheissues.org/Ron_Paul.htm"
+    },
+    "expert": {
+      "text": "Paul rejected the Federal Reserve’s role in managing the economy, arguing that central banking itself caused recessions and depressions.",
+      "source": "https://en.wikipedia.org/wiki/Political_positions_of_Ron_Paul"
+    },
+    "ethno": {
+      "text": "A middle position on national identity is inferred from Paul’s broader record.",
+      "inferred": true
+    }
+  },
+  "ramaswamy": {
+    "redist": {
+      "text": "In his book Nation of Victims, Ramaswamy supported inheritance tax rates as high as 59% to limit the concentration of wealth across generations.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy_2024_presidential_campaign"
+    },
+    "reg": {
+      "text": "Ramaswamy called for dismantling much of the FDA’s regulatory system.",
+      "source": "https://www.ontheissues.org/Vivek_Ramaswamy.htm"
+    },
+    "owner": {
+      "text": "Ramaswamy presented American capitalism as a way to overcome inherited social hierarchies.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "welfare": {
+      "text": "A strong preference for narrower benefits is inferred from Ramaswamy’s broader record.",
+      "inferred": true
+    },
+    "labor": {
+      "text": "Ramaswamy proposed stripping federal civil servants of job protections and dismissing three quarters of the federal workforce.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "protect": {
+      "text": "Ramaswamy wanted the United States to sever economic ties with China, which he saw as a threat to American sovereignty.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy_2024_presidential_campaign"
+    },
+    "immig": {
+      "text": "Ramaswamy proposed deploying the military to secure the border and deporting people in the country illegally.",
+      "source": "https://www.ontheissues.org/Vivek_Ramaswamy.htm"
+    },
+    "lgbt": {
+      "text": "Ramaswamy supported broad restrictions on transgender rights and criticized what he called gender ideology.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "abort": {
+      "text": "Ramaswamy opposed abortion but rejected a national ban, preferring to leave the issue to states.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "race": {
+      "text": "Ramaswamy called for ending affirmative action and opposed diversity initiatives he considered unlawful.",
+      "source": "https://www.ontheissues.org/Vivek_Ramaswamy.htm"
+    },
+    "relig": {
+      "text": "Ramaswamy criticized secularism and said that he shared the Judeo-Christian values he saw as foundational to the United States.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "guns": {
+      "text": "Ramaswamy described himself as a Second Amendment absolutist and supported carrying guns without a permit.",
+      "source": "https://www.ontheissues.org/Vivek_Ramaswamy.htm"
+    },
+    "police": {
+      "text": "Ramaswamy wanted local police to help federal agents enforce immigration law.",
+      "source": "https://www.ontheissues.org/Vivek_Ramaswamy.htm"
+    },
+    "hawk": {
+      "text": "Ramaswamy proposed ending military assistance to Ukraine as part of a settlement with Russia.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "multi": {
+      "text": "Ramaswamy wanted to shift attention from NATO toward a new security arrangement in the Pacific.",
+      "source": "https://www.ontheissues.org/Vivek_Ramaswamy.htm"
+    },
+    "nation": {
+      "text": "Ramaswamy explicitly described himself as an American nationalist.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "civlib": {
+      "text": "Ramaswamy promised to clear Edward Snowden and Julian Assange of charges, arguing that the government had prosecuted them selectively.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy_2024_presidential_campaign"
+    },
+    "central": {
+      "text": "Ramaswamy proposed abolishing the federal Department of Education and leaving abortion law to states.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "popul": {
+      "text": "Ramaswamy accused mainstream media outlets of favoring candidates aligned with corporations.",
+      "source": "https://www.ontheissues.org/Vivek_Ramaswamy.htm"
+    },
+    "climate": {
+      "text": "Ramaswamy rejected the climate policy agenda and urged more drilling, fracking and coal use.",
+      "source": "https://www.ontheissues.org/Vivek_Ramaswamy.htm"
+    },
+    "trad": {
+      "text": "Ramaswamy argued that the country was losing its shared values to new secular belief systems.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "radical": {
+      "text": "Ramaswamy proposed firing 75% of federal employees and abolishing agencies including the FBI and IRS.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "demo": {
+      "text": "Ramaswamy proposed raising the standard voting age to 25, which would require a constitutional change.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "corp": {
+      "text": "Ramaswamy opposed corporate environmental and social initiatives because he believed they mixed business with politics.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy_2024_presidential_campaign"
+    },
+    "speech": {
+      "text": "Ramaswamy opposed government pressure on social media companies to suppress political speech and promised to publicize such requests.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy_2024_presidential_campaign"
+    },
+    "expert": {
+      "text": "Ramaswamy questioned official accounts of the September 11 attacks and proposed dismantling several federal agencies.",
+      "source": "https://en.wikipedia.org/wiki/Vivek_Ramaswamy"
+    },
+    "ethno": {
+      "text": "A leaning toward a civic definition of nationality is inferred from Ramaswamy’s broader record.",
+      "inferred": true
+    }
+  },
+  "rfk": {
+    "redist": {
+      "text": "Kennedy proposed guaranteeing a 3% mortgage rate for first-time homebuyers while arguing that economic growth need not require higher taxes.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "reg": {
+      "text": "Kennedy worked to compel industrial polluters such as General Electric to stop discharges and clean up past contamination.",
+      "source": "https://en.wikipedia.org/wiki/Robert_F._Kennedy_Jr."
+    },
+    "owner": {
+      "text": "Kennedy favored investment in public schools alongside vouchers and parental choice.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "welfare": {
+      "text": "Kennedy called for protecting Social Security and shifting spending from the military to domestic needs.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "labor": {
+      "text": "Kennedy endorsed labor unions and a living wage but opposed a universal basic income.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "protect": {
+      "text": "Kennedy blamed past trade policies for weakening American industry and advocated bringing production back from overseas.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "immig": {
+      "text": "Kennedy called for securing the border and expanding legal immigration at the same time.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "lgbt": {
+      "text": "Kennedy backed same-sex marriage and said transgender people deserve respect, but he opposed participation by transgender women in women’s sports.",
+      "source": "https://en.wikipedia.org/wiki/Robert_F._Kennedy_Jr._2024_presidential_campaign"
+    },
+    "abort": {
+      "text": "Kennedy defended the right to choose an abortion even as he described abortion as a tragedy.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "race": {
+      "text": "Kennedy proposed targeted investments in communities as a means of addressing racial divisions.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "relig": {
+      "text": "Kennedy defended religious exemptions from vaccination requirements.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "guns": {
+      "text": "Kennedy expressed support for gun control while promising that he would not take guns away from their owners.",
+      "source": "https://en.wikipedia.org/wiki/Robert_F._Kennedy_Jr._2024_presidential_campaign"
+    },
+    "police": {
+      "text": "Kennedy wanted police trained in de-escalation and mediation, with incentives to prevent violence rather than make unnecessary arrests.",
+      "source": "https://en.wikipedia.org/wiki/Robert_F._Kennedy_Jr._2024_presidential_campaign"
+    },
+    "hawk": {
+      "text": "Kennedy called for ending proxy wars and bombing campaigns and favored a negotiated settlement in Ukraine.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "multi": {
+      "text": "Kennedy faulted the eastward expansion of NATO for worsening tensions with Russia.",
+      "source": "https://en.wikipedia.org/wiki/Robert_F._Kennedy_Jr._2024_presidential_campaign"
+    },
+    "nation": {
+      "text": "Kennedy argued that the United States should redirect resources from overseas commitments to neglected needs at home.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "civlib": {
+      "text": "Kennedy warned about the potential for widespread surveillance using satellite networks.",
+      "source": "https://en.wikipedia.org/wiki/Robert_F._Kennedy_Jr._2024_presidential_campaign"
+    },
+    "central": {
+      "text": "A middle position on federal power is inferred from Kennedy’s broader record.",
+      "inferred": true
+    },
+    "popul": {
+      "text": "Kennedy made opposition to what he described as a corrupt alliance between corporations and government a campaign priority.",
+      "source": "https://en.wikipedia.org/wiki/Robert_F._Kennedy_Jr._2024_presidential_campaign"
+    },
+    "climate": {
+      "text": "Kennedy favored ending carbon subsidies and giving businesses incentives to adopt cleaner energy and reduce waste.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "trad": {
+      "text": "A middle position on social tradition is inferred from Kennedy’s broader record.",
+      "inferred": true
+    },
+    "radical": {
+      "text": "Kennedy wanted to end the war on drugs and grant amnesty to nonviolent drug offenders.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "demo": {
+      "text": "Kennedy pledged not to use law enforcement against political opponents and called for greater government transparency.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "corp": {
+      "text": "Kennedy and his legal partners sued Monsanto, and his environmental work targeted pollution by large industrial companies.",
+      "source": "https://en.wikipedia.org/wiki/Robert_F._Kennedy_Jr."
+    },
+    "speech": {
+      "text": "Kennedy criticized online platforms for suppressing debate and praised podcasts for giving excluded candidates an audience.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "expert": {
+      "text": "Kennedy challenged mainstream vaccine science and claimed that pharmaceutical interests distorted decisions at the NIH and FDA.",
+      "source": "https://www.ontheissues.org/Robert_F__Kennedy_Jr_.htm"
+    },
+    "ethno": {
+      "text": "A middle position on national identity is inferred from Kennedy’s broader record.",
+      "inferred": true
+    }
+  },
+  "gabbard": {
+    "redist": {
+      "text": "During her presidential campaign, Gabbard proposed taxing the wealthiest 5% to finance Medicare for All.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "reg": {
+      "text": "Gabbard warned that loosening banking rules could encourage discrimination in lending.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "owner": {
+      "text": "Gabbard favored retaining private insurance alongside Medicare for All.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "welfare": {
+      "text": "Gabbard backed Medicare for All and opposed cuts to Social Security and Medicare.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "labor": {
+      "text": "Gabbard supported a $15 federal minimum wage and enforcement against gender-based wage discrimination.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "protect": {
+      "text": "Gabbard opposed the Trans-Pacific Partnership on sovereignty grounds but supported the USMCA and opposed keeping Trump’s China tariffs.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "immig": {
+      "text": "Gabbard joined Republicans in pressing for more screening of refugees from Iraq and Syria.",
+      "source": "https://en.wikipedia.org/wiki/Tulsi_Gabbard"
+    },
+    "lgbt": {
+      "text": "Gabbard moved away from her early opposition to gay rights but later backed reserving women’s sports for biological females.",
+      "source": "https://en.wikipedia.org/wiki/Tulsi_Gabbard"
+    },
+    "abort": {
+      "text": "Gabbard supported legal abortion but favored restricting it in the third trimester except when the mother’s life was at risk.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "race": {
+      "text": "In explaining her departure from the Democratic Party, Gabbard accused its leadership of anti-white racism.",
+      "source": "https://en.wikipedia.org/wiki/Tulsi_Gabbard"
+    },
+    "relig": {
+      "text": "Gabbard cited what she saw as Democratic leaders’ hostility toward people of faith as a reason for leaving the party.",
+      "source": "https://en.wikipedia.org/wiki/Tulsi_Gabbard"
+    },
+    "guns": {
+      "text": "Gabbard affirmed Second Amendment rights while also advocating gun control measures she considered reasonable.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "police": {
+      "text": "Gabbard received a favorable rating from a national police organization but advocated ending cash bail and mandatory minimum sentences.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "hawk": {
+      "text": "Gabbard opposed wars to change foreign governments and wanted to end U.S. support for the Saudi-led war in Yemen.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "multi": {
+      "text": "Gabbard urged the United States to guarantee that Ukraine would not join NATO.",
+      "source": "https://en.wikipedia.org/wiki/Tulsi_Gabbard"
+    },
+    "nation": {
+      "text": "Gabbard argued that ending wars to replace foreign governments would free up money to invest at home.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "civlib": {
+      "text": "Gabbard defended the national security role of Section 702 surveillance while advocating warrants for certain searches involving Americans.",
+      "source": "https://en.wikipedia.org/wiki/Tulsi_Gabbard"
+    },
+    "central": {
+      "text": "Gabbard favored letting states legalize marijuana even as she advocated national changes to health insurance.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "popul": {
+      "text": "Gabbard resigned as Democratic National Committee vice chair and accused the party chair of favoring Hillary Clinton in the primary.",
+      "source": "https://en.wikipedia.org/wiki/Tulsi_Gabbard"
+    },
+    "climate": {
+      "text": "Gabbard introduced the Off Fossil Fuels Act in 2017 to accelerate the transition away from fossil energy.",
+      "source": "https://en.wikipedia.org/wiki/Tulsi_Gabbard"
+    },
+    "trad": {
+      "text": "Gabbard once supported a constitutional amendment defending traditional marriage but later endorsed same-sex marriage.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "radical": {
+      "text": "Gabbard called for ending the war on drugs and treating addiction as a medical issue.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "demo": {
+      "text": "A middle position on democratic checks is inferred from Gabbard’s broader record.",
+      "inferred": true
+    },
+    "corp": {
+      "text": "Gabbard argued that small businesses, rather than large corporations, were the main source of new jobs.",
+      "source": "https://www.ontheissues.org/Tulsi_Gabbard.htm"
+    },
+    "speech": {
+      "text": "Gabbard sought to have charges against Edward Snowden dropped and advocated Julian Assange’s release.",
+      "source": "https://en.wikipedia.org/wiki/Tulsi_Gabbard"
+    },
+    "expert": {
+      "text": "On taking office as national intelligence director, Gabbard said intelligence agencies had become politicized and needed to regain public trust.",
+      "source": "https://en.wikipedia.org/wiki/Tulsi_Gabbard"
+    },
+    "ethno": {
+      "text": "A middle position on national identity is inferred from Gabbard’s broader record.",
+      "inferred": true
+    }
   }
 }
