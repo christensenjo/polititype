@@ -89,7 +89,10 @@ b { font-weight: var(--weight-semibold); }
 .advanced-option .row { flex-wrap: wrap; row-gap: var(--space-1); }
 .advanced-label { font-size: var(--text-md); }
 .advanced-note { margin: 0; font-size: var(--text-sm); }
-.advanced-indent { padding-left: calc(var(--icon-md) + var(--space-2)); }
+.advanced-indent { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1-5); padding-left: calc(var(--icon-md) + var(--space-2)); }
+.advanced-slider { flex-wrap: nowrap; gap: var(--space-3); }
+.advanced-slider .ds-slider { flex: 1; min-width: 0; }
+.advanced-value { min-width: 6ch; text-align: right; }
 /* "Compare with…": both panels dim while the map waits for the second point. */
 .app[data-picking] :is(.ds-sidebar, .detail) { pointer-events: none; }
 .app[data-picking] :is(.ds-sidebar, .detail) > * { opacity: .4; transition: opacity var(--motion-micro); }

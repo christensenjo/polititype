@@ -28,6 +28,8 @@ interface Props {
   onSelect: (id: string | null) => void;
   /** Pixels along each edge that floating panels cover. The map centres in the rest and places its labels and buttons there. */
   frame?: Frame;
+  /** 3D auto-rotation speed, a multiple of the default; 0 keeps the cloud still. */
+  spinSpeed?: number;
 }
 export interface Frame { left: number; right: number; top: number; bottom: number }
 const NO_FRAME: Frame = { left: 0, right: 0, top: 0, bottom: 0 };
@@ -142,7 +144,7 @@ export function colorFor(e: Entity, colorBy: 'family' | number) {
   return v === null ? 'var(--faint)' : getDimScale()(v);
 }
 
-export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, you, onSelect, frame = NO_FRAME }: Props) {
+export function MapView({ points, dims, colorBy, selectedId, highlight, labelOverlays, unit, axes, you, onSelect, frame = NO_FRAME, spinSpeed = 1 }: Props) {
   const { ideologies } = useDataset();
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -198,13 +200,15 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     if (zoomRef.current) d3.select(svgRef.current!).transition().duration(450).call(zoomRef.current.transform, d3.zoomIdentity);
   };
 
+  // A new speed above zero starts the rotation again, even after a drag paused it.
+  useEffect(() => { setSpin(spinSpeed > 0); }, [spinSpeed]);
   useEffect(() => {
-    if (dims !== 3 || !spin) return;
+    if (dims !== 3 || !spin || spinSpeed <= 0) return;
     let raf = 0;
-    const tick = () => { setRot((r) => ({ ...r, yaw: r.yaw + 0.0025 })); raf = requestAnimationFrame(tick); };
+    const tick = () => { setRot((r) => ({ ...r, yaw: r.yaw + 0.0025 * spinSpeed })); raf = requestAnimationFrame(tick); };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [dims, spin]);
+  }, [dims, spin, spinSpeed]);
 
   // The visible plot: the svg less what floating panels cover. The points centre in it; the dot grid fills the whole svg.
   const x0 = Math.max(0, Math.min(frame.left, size.w - 320)), y0 = frame.top, x1 = Math.max(x0 + 1, size.w - frame.right), y1 = size.h - frame.bottom;
@@ -384,7 +388,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       </svg>
       {/* View controls sit at the bottom right, under the scale bar, apart from the page's own buttons at the top. */}
       <div className="map-ctrls">
-        {dims === 3 && <Button size="sm" icon={spin ? 'pause' : 'rotate'} onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</Button>}
+        {dims === 3 && spinSpeed > 0 && <Button size="sm" icon={spin ? 'pause' : 'rotate'} onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</Button>}
         <Button size="sm" icon="recenter" onClick={resetView} title="Reset pan & zoom (or double-click empty space)">Recenter</Button>
       </div>
       {/* The hint needs one line, or it runs into the view controls; narrow maps (and touch screens, which cannot scroll to zoom) go without it. */}

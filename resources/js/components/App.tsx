@@ -16,7 +16,7 @@ import { onPagePop, pageAt, PAGES, pushPage, queryParam, setQuery as setUrlQuery
 import { useTheme } from '../lib/theme';
 import { TERM_BY_ID, VocabContext, type VocabNav } from '../lib/vocab';
 import {
-  Button, Checkbox, Dot, HEADINGS, HelpDialog, LayerMarker, Meta, Num, NumberField, SearchInput, SegmentedControl, Select,
+  Button, Checkbox, Dot, HEADINGS, HelpDialog, LayerMarker, Meta, Num, NumberField, ScoreSlider, SearchInput, SegmentedControl, Select,
   PageNav, Sidebar, SidebarSection, SidebarTrigger, useSidebar,
 } from './ui';
 
@@ -72,6 +72,10 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const [dims, setDims] = useState<2 | 3>(2);
   const [seed, setSeed] = useState(() => (initialPage() === 'map' ? urlSeed() : DEFAULT_SEED));
   const [joint, setJoint] = useState(false);
+  // 3D auto-rotation as a multiple of the default speed; 0 keeps the cloud still.
+  const [spinSpeed, setSpinSpeed] = useState(1);
+  // MDS axes carry meaning, but their labels stay off until asked for, like UMAP and t-SNE.
+  const [labelAxes, setLabelAxes] = useState(false);
   const [colorBy, setColorBy] = useState<'family' | number>('family');
   // A map link names its selection (/map?select=…); its layer starts on so the point shows.
   const [initialSelect] = useState(() => (initialPage() === 'map' ? urlEntity('select') : null));
@@ -254,8 +258,8 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const compare = (a: string, b: string) => { setCmpA(a); setCmpB(b); navigate('compare'); };
   const section = (key: keyof typeof sections) => ({ open: sections[key], onOpenChange: (open: boolean) => setSections((s) => ({ ...s, [key]: open })) });
   const mapView = (you: YouOverlay | null, highlight: string) => (
-    <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={highlight} labelOverlays={labelOverlays} unit={unit} axes={axes} you={you} onSelect={select}
-      frame={frame} />
+    <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={highlight} labelOverlays={labelOverlays} unit={unit} axes={labelAxes ? axes : null} you={you} onSelect={select}
+      frame={frame} spinSpeed={spinSpeed} />
   );
   /** Every layer toggle, and the visitor's placement when there is one, on or off together. */
   const allLayers = (on: boolean) => {
@@ -310,12 +314,6 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                   options={[{ value: 'umap', label: 'UMAP' }, { value: 'tsne', label: 't-SNE' }, { value: 'mds', label: 'MDS' }]} />
                 <SegmentedControl<2 | 3> label="Dimensions" value={dims} onChange={setDims}
                   options={[{ value: 2, label: '2D', ariaLabel: 'Two dimensions' }, { value: 3, label: '3D', ariaLabel: 'Three dimensions' }]} />
-                {axes && (
-                  <HelpDialog trigger="What do the axes represent?" title="What the MDS axes mean"
-                    description="MDS keeps distances to scale, so its axes carry meaning. Each dimension is labeled by the stance axes it correlates with most.">
-                    <AxisKey axes={axes} />
-                  </HelpDialog>
-                )}
                 <SidebarSection nested title="Advanced" {...section('advanced')}>
                   <div className="advanced">
                     <div className="advanced-option">
@@ -336,6 +334,31 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                         <Meta className="advanced-note">Embeds the people, policy and electorate layers you have on together with the ideologies, so they reshape the map. With those layers off, nothing changes.</Meta>
                       </div>
                     </div>
+                    <div className="advanced-option">
+                      <Checkbox size="sm" checked={labelAxes} onChange={setLabelAxes} disabled={method !== 'mds'}>Label MDS axes</Checkbox>
+                      <div className="advanced-indent">
+                        <Meta className="advanced-note">{method === 'mds'
+                          ? 'Names the ends of each axis by the stances it follows.'
+                          : 'Only MDS keeps distances to scale, so only its axes can be labeled.'}</Meta>
+                        {labelAxes && axes && (
+                          <HelpDialog trigger="What do the axes represent?" title="What the MDS axes mean"
+                            description="MDS keeps distances to scale, so its axes carry meaning. Each dimension is labeled by the stance axes it correlates with most.">
+                            <AxisKey axes={axes} />
+                          </HelpDialog>
+                        )}
+                      </div>
+                    </div>
+                    {dims === 3 && (
+                      <div className="advanced-option">
+                        <div className="row advanced-slider">
+                          <span className="advanced-label">Rotation speed</span>
+                          <ScoreSlider label="Rotation speed" value={spinSpeed} onChange={setSpinSpeed} min={0} max={2} step={0.25}
+                            format={{ maximumFractionDigits: 2 }} />
+                          <Meta as="span" className="advanced-value"><Num>{spinSpeed === 0 ? 'Paused' : `${spinSpeed}×`}</Num></Meta>
+                        </div>
+                        <Meta className="advanced-note">Slide to 0 to stop it. Dragging the map also pauses it.</Meta>
+                      </div>
+                    )}
                   </div>
                 </SidebarSection>
               </div>

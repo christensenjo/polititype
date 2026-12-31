@@ -17,7 +17,7 @@ Rest, focus (square ink ring around the thumb), dragging, disabled (faint thumb,
 
 ## Props
 
-`label` (required accessible name for the thumb), `value`, `onChange(value)` while dragging, `onCommit(value)` once on release or after a key press, `min` (-2), `max` (2), `step` (0.5), `disabled`.
+`label` (required accessible name for the thumb), `value`, `onChange(value)` while dragging, `onCommit(value)` once on release or after a key press, `min` (-2), `max` (2), `step` (0.5), `disabled`, `format` (Intl number options for the announced value; signed by default, plain for other scales such as the map's rotation speed, 0 to 2).
 
 ## Keyboard
 
