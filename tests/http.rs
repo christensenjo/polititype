@@ -297,7 +297,7 @@ async fn a_share_link_shows_a_cleaned_name(app: Application) {
 async fn a_share_link_describes_itself_to_link_previews(app: Application) {
     let host = |path: &str| app.get(path).header("Host", "maps.example");
     let html = host("/r/v1-NJ2VS48H35wF?name=Sam%20%26%20Lee").await.text();
-    let image = "http://maps.example/r/v1-NJ2VS48H35wF/og.png?name=Sam+%26+Lee";
+    let image = "https://polititype.xyz/r/v1-NJ2VS48H35wF/og.png?name=Sam+%26+Lee";
     let description = "Closest ideologies: Environmentalist / Green (72%), Social democrat (68%) and Left (67%).";
     // The result's own tags override every page's defaults; its address is on the site, with the name.
     assert_preview(
@@ -331,7 +331,7 @@ async fn a_share_link_describes_itself_to_link_previews(app: Application) {
 
     let html = host("/r/v1-NJ2VS48H35wF").await.text();
     assert!(html.contains(r#"="og:title" content="Shared Polititype result">"#));
-    assert!(html.contains(r#"="og:image" content="http://maps.example/r/v1-NJ2VS48H35wF/og.png">"#));
+    assert!(html.contains(r#"="og:image" content="https://polititype.xyz/r/v1-NJ2VS48H35wF/og.png">"#));
     // A link that cannot be read has no result to show, so it previews as the site.
     let html = app.get("/r/bad").await.text();
     assert!(!html.contains("/og.png"));

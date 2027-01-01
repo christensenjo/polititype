@@ -10,7 +10,7 @@ const noop = () => {};
 const render = (node: ReactNode) => renderToString(<DatasetContext value={DATASET}>{node}</DatasetContext>).length;
 const out = {
   app: renderToString(<Home {...RAW} operator_key={false} slugs={{}} />).length,
-  compare: render(<CompareView a={BY_ID.get('obama')!} b={BY_ID.get('neoliberal')!} stances={{}} setA={noop} setB={noop} onSwap={noop} onShow={noop} onShowResult={async () => {}} />),
+  compare: render(<CompareView a={BY_ID.get('obama')!} b={BY_ID.get('neoliberal')!} setA={noop} setB={noop} onSwap={noop} onShow={noop} onShowResult={async () => {}} />),
   glossary: render(<GlossaryList onShow={noop} onOpen={noop} />),
   glossaryEntry: render(<GlossaryEntry id="rubio" onBack={noop} onOpen={noop} onShow={noop} onCompare={noop} />),
   electorate: render(<Electorate onShow={noop} />),

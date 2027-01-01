@@ -9,7 +9,7 @@ import { useVocabNav, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Card, Dot, Meta, Num, Select, Text } from './ui';
 import { EntityVisual } from './EntityVisual';
 import { ShareResult } from './ShareResult';
-import type { Stances } from '../lib/explore';
+import type { ExploreSession } from './useExplore';
 import { sharePath } from '../lib/share';
 import { HEADSHOTS } from '../lib/headshots';
 import { isPerson, LAYERS } from '../lib/layers';
@@ -61,12 +61,12 @@ function Gauge({ a, b, label }: { a: number; b: number; label: string }) {
 /** Below this share of scored axes a result's matches are marked low confidence, as the server marks people. */
 const LOW_COVERAGE = 0.5;
 
-/** `a` and `b` come from `comparePair`. `stances` is the visitor's own profile, to share when it is one of them. */
-export function CompareView({ a, b, unreadable, stances, setA, setB, onSwap, onShow, onShowResult }: {
+/** `a` and `b` come from `comparePair`. */
+export function CompareView({ a, b, unreadable, session, setA, setB, onSwap, onShow, onShowResult }: {
   a: Entity; b: Entity;
   /** The link named a result whose code cannot be read, so another entry stands in for it. */
   unreadable?: boolean;
-  stances: Stances; setA: (id: string) => void; setB: (id: string) => void; onSwap: () => void;
+  session?: ExploreSession; setA: (id: string) => void; setB: (id: string) => void; onSwap: () => void;
   onShow: (id: string) => void;
   /** Opens a result on the map. Rejects when the site cannot place it. */
   onShowResult: (r: NonNullable<Entity['result']>) => Promise<void>;
@@ -99,12 +99,12 @@ export function CompareView({ a, b, unreadable, stances, setA, setB, onSwap, onS
   };
   return (
     <div className="compare">
-      <h2 className="visually-hidden">Comparing {a.label} and {b.label}</h2>
+      <h2 id="compare-heading" tabIndex={-1} className="visually-hidden">Comparing {a.label} and {b.label}</h2>
       <div className="cmp-head">
         <Picker label="A" value={a.id} onChange={setA} results={results(a, b)} />
         <Button variant="ghost" icon="swap" label="Swap A and B" onClick={onSwap} />
         <Picker label="B" value={b.id} onChange={setB} results={results(b, a)} />
-        {(a.result?.yours || b.result?.yours) && <ShareResult stances={stances} label="Share your result" />}
+        {session && (a.result?.yours || b.result?.yours) && <ShareResult session={session} label="Share your result" />}
       </div>
       {unreadable && <p className="cmp-notice" role="status">A result in this link could not be read, so another entry is shown in its place. The link may be incomplete or mistyped.</p>}
       {problem && <p className="cmp-notice" role="alert">That result could not be opened on the map. Check your connection and try again.</p>}

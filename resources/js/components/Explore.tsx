@@ -516,7 +516,7 @@ function Placement({ session: s, onShowOnMap, compact }: { session: ExploreSessi
       {p && (
         <div className="row">
           {onShowOnMap && <Button size="sm" icon="recenter" onClick={onShowOnMap}>View on Map</Button>}
-          <ShareResult stances={s.stances} />
+          <ShareResult session={s} />
         </div>
       )}
     </>
