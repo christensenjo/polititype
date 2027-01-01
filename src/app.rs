@@ -1,12 +1,15 @@
 use laravel::config::Section;
 use laravel::foundation::ApplicationBuilder;
-use laravel::head::{Head, Icon, ImageType, Media};
+use laravel::head::{Head, Icon, ImageType, Media, OgImage, OgType, TwitterCard};
 use laravel::prelude::*;
 use laravel::rate_limit::TooManyAttempts;
 use laravel::{Application, inertia};
 use serde_json::json;
 
+use crate::domain::share_image;
+use crate::http::handlers::home::SITE;
 use crate::http::middleware::{HandleInertiaRequests, SecurityPolicy};
+use crate::http::site::site_url;
 use crate::routes;
 
 /// The reverse proxies allowed to report the client's address.
@@ -51,16 +54,30 @@ pub fn configure() -> ApplicationBuilder {
                 Some((status, Json(json!({ "message": message, "retry_after": error.retry_after().as_secs() }))).into_response())
             });
         })
-        .with_head(|head, _| {
+        .with_head(|head, config| {
+            // Every page's preview tags. Pages replace the description and picture with their own, and add their
+            // canonical link and `og:url`; `og:title` and the Twitter tags follow from the title and these.
+            let site = SITE.description();
+            let image = format!("{}/og/default.png", site_url(&config.app.url));
             head.defaults(
                 Head::new()
                     .title("Polititype")
-                    .description("An interactive map of American political vocabulary.")
+                    .description(&site)
+                    .og_type(OgType::Website)
+                    .og_site_name(&config.app.name)
+                    .og_image(
+                        OgImage::new(image)
+                            .mime(ImageType::Png)
+                            .size(share_image::WIDTH, share_image::HEIGHT)
+                            .alt(SITE.image_alt()),
+                    )
+                    .twitter_card(TwitterCard::SummaryLargeImage)
                     .theme_color_for(Media::Light, "#fafbfc")
                     .theme_color_for(Media::Dark, "#1a1d22")
                     .icon(Icon::new("/favicon.svg").mime(ImageType::Svg))
                     .icon(Icon::new("/favicon-32.png").mime(ImageType::Png).sizes("32x32"))
-                    .apple_touch_icon(Icon::new("/apple-touch-icon.png")),
+                    .apple_touch_icon(Icon::new("/apple-touch-icon.png"))
+                    .manifest("/site.webmanifest"),
             );
         })
 }

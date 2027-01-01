@@ -43,7 +43,8 @@ for ch in 'polititype':
     cx += hmtx[g][0] + track
 width = x0 + (cx - track)*k
 d = pen.getCommands()
-top, bot = 7.5, 64.5
+# The wordmark's tallest letters (l, t, i's dot) reach y=3.57, above the mark's top at 8.
+top, bot = 3.0, 64.5
 vb = f'0 {top} {width+0.5:.2f} {bot-top}'
 for nm, fill in [('lockup.svg', INK), ('lockup-dark.svg', STEEL), ('lockup-currentcolor.svg', 'currentColor')]:
     write(nm, f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" fill="{fill}"><title>Polititype</title>{rects()}<path d="{d}"/></svg>\n')

@@ -69,6 +69,16 @@ Compare with me, on a shared result, sets it beside the visitor's own.
 - A compared result has rounded scores and no defining tenets, because codes leave core priorities out. One with fewer than half of the axes scored is marked low confidence.
 - When a side's code cannot be read, Compare shows a default entry in its place and says so.
 
+### Link previews
+Every page carries a description, a canonical link and complete Open Graph and Twitter tags (`summary_large_image`), with a 1200×630 picture drawn by the same renderer as share images (`src/domain/share_image.rs`).
+
+- `/og/default.png` is the site's picture, used by any page without its own. `/og/{page}.png` is each page's (`map`, `explore`, `compare`, `glossary`, `electorate`, `method`), and `/og/glossary/{slug}.png` each glossary entry's, with the entry marked on the map when it has a place there. Unknown names are a 404. They share the share pictures' line of one render per CPU, allow 30 pictures per IP per minute in a bucket of their own, and may be cached for a day.
+- Page titles, headings and descriptions live in `PAGES` in `src/http/handlers/home.rs`. A glossary entry's description is its summary, cut to its first sentence or about 160 characters.
+- A share link, `/r/{code}`, keeps its own title, description and result picture, which replace the defaults.
+- `public/site.webmanifest` lists the app icons.
+
+**`APP_URL` sets the public address.** Canonical links, `og:url` and the page pictures' URLs start with `APP_URL`, without its trailing slash (`src/http/site.rs`). When `APP_URL` is unset or local (`localhost`, `*.localhost`, `127.0.0.1`, `0.0.0.0`, `[::1]`), they use `https://polititype.xyz`, so a development server never advertises itself to crawlers. In production set `APP_URL=https://polititype.xyz`; a staging deploy sets its own host. Share pictures still use the request's host, as described above.
+
 ## Layout
 - `data/dimensions.json`: the stance axes (−2..+2 poles). The number of axes comes from this file alone: add one here and a score to every entity.
 - `data/ideologies.json`, `people.json`, `policies.json`, `electorate.json`: one object per entity. Each `v` line has one score per axis; `.` means no stance and `*` marks a defining tenet.
