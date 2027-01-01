@@ -1,3 +1,4 @@
+use laravel::config::Section;
 use laravel::foundation::ApplicationBuilder;
 use laravel::head::{Head, Icon, ImageType, Media};
 use laravel::prelude::*;
@@ -8,6 +9,15 @@ use serde_json::json;
 use crate::http::middleware::{HandleInertiaRequests, SecurityPolicy};
 use crate::routes;
 
+/// The reverse proxies allowed to report the client's address.
+#[derive(Clone, Section)]
+pub struct Proxies {
+    /// Comma-separated addresses or networks, such as `10.0.0.0/8`, or `*` for whatever proxy calls the app.
+    /// Empty trusts none: forwarded headers are dropped and each client is counted by the connecting address.
+    #[env("TRUSTED_PROXIES", separator = ",")]
+    pub trusted: Vec<String>,
+}
+
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_routing(|routing, _| {
@@ -17,7 +27,15 @@ pub fn configure() -> ApplicationBuilder {
                 .api(routes::api::routes)
                 .health("/up");
         })
-        .with_middleware(|middleware, _| {
+        .with_middleware(|middleware, config| {
+            // Rate limits count each client by IP. Behind a reverse proxy every request comes from the proxy, so
+            // the client's address must come from X-Forwarded-For, which only the configured proxies may set.
+            let proxies = &config.section::<Proxies>().trusted;
+            if !proxies.is_empty()
+                && let Err(error) = middleware.try_trust_proxies(proxies)
+            {
+                tracing::warn!("TRUSTED_PROXIES ignored, trusting no proxies: {error}");
+            }
             middleware.web(|web| {
                 web.prepend(SecurityPolicy);
                 web.append(inertia::middleware(HandleInertiaRequests));

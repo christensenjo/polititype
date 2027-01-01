@@ -6,6 +6,7 @@ use std::sync::{Arc, Mutex};
 
 use app::ai::agents::ExplorerTurn;
 use app::ai::keys::VisitorKey;
+use app::http::middleware::ProviderKey;
 use laravel::http::client;
 use laravel::testing::prelude::*;
 use serde_json::Value;
@@ -239,6 +240,173 @@ async fn provider_errors_become_friendly_messages_without_the_key(app: Applicati
         !logs().contains(VISITOR),
         "a log line or span holds the key Anthropic echoed back"
     );
+}
+
+/// An Anthropic error that is not JSON at all, such as a proxy's error page, still becomes a plain
+/// `provider_unavailable`, and whatever it held stays out of the response and the logs.
+#[laravel::test]
+async fn an_upstream_error_page_is_not_passed_along(app: Application) {
+    logs();
+    let page = client::response()
+        .status(500)
+        .header("content-type", "text/html")
+        .body(format!("<html>upstream failed for x-api-key {VISITOR}</html>"));
+    let _http = client::fake().with("api.anthropic.com/*", page);
+    for path in ["/api/explore/chat", "/api/explore/verify-key"] {
+        let body = if path.ends_with("chat") { chat_body() } else { json!({}) };
+        app.post(path)
+            .with_ip([198, 51, 100, 40])
+            .header("X-Provider-Key", VISITOR)
+            .json(body)
+            .await
+            .assert_status(502)
+            .assert_json_path("code", "provider_unavailable")
+            .assert_dont_see(VISITOR)
+            .assert_dont_see("upstream failed")
+            .assert_dont_see("<html>");
+    }
+    assert!(
+        !logs().contains(VISITOR),
+        "a log line or span holds the key the error page echoed"
+    );
+}
+
+/// Every way a request with a key can fail before or around the provider call: invalid input, a body that is
+/// too large, and the rate limit. None of the responses or logs holds the key, even with debug pages on.
+#[laravel::test]
+async fn error_paths_never_carry_the_key(app: Application) {
+    logs();
+    let http = client::fake().prevent_stray_requests();
+    let send = |path: &str, body: Value| {
+        app.post(path)
+            .with_ip([198, 51, 100, 50])
+            .header("X-Provider-Key", VISITOR)
+            .json(body)
+    };
+    let text = send(
+        "/api/explore/chat",
+        json!({ "messages": [], "stances": { "nope": { "score": 9 } } }),
+    )
+    .await
+    .assert_status(422)
+    .text();
+    assert!(!text.contains(VISITOR) && !text.contains("sk-ant-"), "{text}");
+    let big =
+        json!({ "messages": [{ "role": "user", "content": "hi" }], "stances": {}, "writeup": "x".repeat(200_000) });
+    let text = send("/api/explore/chat", big).await.assert_status(413).text();
+    assert!(!text.contains(VISITOR), "{text}");
+
+    let _reply = client::fake().with(MESSAGES, anthropic_reply());
+    for _ in 0..10 {
+        send("/api/explore/verify-key", json!({})).await.assert_ok();
+    }
+    let text = send("/api/explore/verify-key", json!({}))
+        .await
+        .assert_status(429)
+        .text();
+    assert!(!text.contains(VISITOR) && text.contains("Please wait"), "{text}");
+    http.assert_sent_count(0);
+    assert!(!logs().contains(VISITOR), "a log line or span holds the visitor's key");
+}
+
+/// Strings that only look like keys are rejected before any request, in chat and in the key check, without
+/// being repeated. A key anywhere but the header is never read.
+#[laravel::test]
+async fn near_miss_keys_are_rejected_without_being_repeated(app: Application) {
+    logs();
+    let http = client::fake().prevent_stray_requests();
+    let too_long = format!("sk-ant-{}", "a".repeat(301));
+    for (i, raw) in [
+        too_long.as_str(),
+        "SK-ANT-api03-uppercase-prefix-000",
+        "sk-ant-api03-has/a-slash-0000000",
+        "Bearer sk-ant-api03-with-a-scheme-0",
+        "sk-ant-short",
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        for (path, body) in [
+            ("/api/explore/chat", chat_body()),
+            ("/api/explore/verify-key", json!({})),
+        ] {
+            let response = app
+                .post(path)
+                .with_ip([198, 51, 100, 60 + i as u8])
+                .header("X-Provider-Key", raw)
+                .json(body)
+                .await;
+            let text = response.text();
+            response.assert_status(422).assert_json_path("code", "malformed_key");
+            assert!(!text.contains(raw), "{path} repeated {raw}");
+        }
+    }
+    let mut body = chat_body();
+    body["api_key"] = json!(VISITOR);
+    app.post("/api/explore/chat?key=".to_owned() + VISITOR)
+        .header("Authorization", format!("Bearer {VISITOR}"))
+        .json(body)
+        .await
+        .assert_status(401)
+        .assert_json_path("code", "key_required")
+        .assert_dont_see(VISITOR);
+    http.assert_sent_count(0);
+    assert!(
+        !logs().contains("uppercase-prefix"),
+        "a log line or span holds a rejected key"
+    );
+
+    let key = VisitorKey::parse(VISITOR).unwrap();
+    for debug in [format!("{key:?}"), format!("{:#?}", ProviderKey::Visitor(key))] {
+        assert!(!debug.contains(VISITOR) && debug.contains("[redacted]"), "{debug}");
+    }
+}
+
+// ───────────────────────────── Timeouts
+
+/// An endpoint that accepts connections and never answers, as a hung upstream would.
+fn hung_upstream() -> &'static str {
+    static URL: std::sync::OnceLock<String> = std::sync::OnceLock::new();
+    URL.get_or_init(|| {
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/v1", listener.local_addr().unwrap());
+        std::thread::spawn(move || {
+            let held: Vec<_> = listener.incoming().collect();
+            drop(held);
+        });
+        url
+    })
+}
+
+fn app_with_a_hung_upstream() -> Application {
+    app::testing::configure()
+        .with_env("ANTHROPIC_BASE_URL", hung_upstream())
+        .with_env("ANTHROPIC_API_KEY", OPERATOR)
+        .create()
+}
+
+/// A provider that never answers is given up on: the key check after its 15 seconds, a chat turn after the
+/// agent's timeout, which comes before the route's own so the visitor gets the plain message, not a bare 503.
+#[laravel::test(app = app_with_a_hung_upstream)]
+async fn a_hung_provider_times_out_in_plain_words(app: Application) {
+    tokio::time::pause();
+    for (path, body, key) in [
+        ("/api/explore/verify-key", json!({}), Some(VISITOR)),
+        ("/api/explore/chat", chat_body(), Some(VISITOR)),
+        ("/api/explore/chat", chat_body(), None),
+    ] {
+        let request = app.post(path).json(body);
+        let request = match key {
+            Some(key) => request.header("X-Provider-Key", key),
+            None => request,
+        };
+        let text = request
+            .await
+            .assert_status(502)
+            .assert_json_path("code", "provider_unavailable")
+            .text();
+        assert!(!text.contains("sk-ant-"), "{text}");
+    }
 }
 
 // ───────────────────────────── Verification

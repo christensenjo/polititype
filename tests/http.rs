@@ -205,7 +205,7 @@ async fn a_share_image_is_a_cacheable_png_of_the_result(app: Application) {
     response
         .assert_ok()
         .assert_header("content-type", "image/png")
-        .assert_header("cache-control", "public, max-age=3600")
+        .assert_header("cache-control", "public, max-age=86400")
         // A shared cache would hand one visitor's session to the next.
         .assert_header_missing("set-cookie");
     let png = response.bytes().to_vec();
@@ -273,4 +273,78 @@ async fn an_unreadable_share_link_opens_the_app_with_a_notice(app: Application) 
         .assert_inertia()
         .missing("shared_result")
         .missing("shared_error");
+}
+
+#[laravel::test]
+async fn share_images_are_rate_limited_per_client(app: Application) {
+    // An unreadable code is cheap, but it still counts.
+    for _ in 0..30 {
+        app.get("/r/bad/og.png").await.assert_status(404);
+    }
+    app.get("/r/v1-NJ2VS48H35wF/og.png").await.assert_status(429);
+    app.get("/r/v1-NJ2VS48H35wF/og.png")
+        .with_ip([203, 0, 113, 20])
+        .await
+        .assert_ok();
+}
+
+fn app_behind_a_proxy() -> Application {
+    app::testing::configure()
+        .with_env("TRUSTED_PROXIES", "10.0.0.0/8")
+        .create()
+}
+
+/// Behind the configured proxy, each visitor is counted by the address the proxy reports. A visitor cannot pick
+/// their own: the kernel reads the nearest address the proxy did not add, and drops forwarded headers from
+/// anyone else.
+#[laravel::test(app = app_behind_a_proxy)]
+async fn behind_a_trusted_proxy_each_visitor_has_their_own_limit(app: Application) {
+    let proxy = [10, 0, 0, 5];
+    let through_proxy = |forwarded: String| {
+        app.get("/r/bad/og.png")
+            .with_ip(proxy)
+            .header("x-forwarded-for", forwarded)
+    };
+
+    // The visitor makes up a new address each time; the proxy appends the real one.
+    for i in 0..30 {
+        through_proxy(format!("192.0.2.{i}, 203.0.113.1"))
+            .await
+            .assert_status(404);
+    }
+    through_proxy("192.0.2.99, 203.0.113.1".into()).await.assert_status(429);
+    // Another visitor through the same proxy has their own count.
+    through_proxy("203.0.113.2".into()).await.assert_status(404);
+
+    // A client that is not the proxy cannot claim an address at all.
+    let direct = [198, 51, 100, 7];
+    for i in 0..30 {
+        app.get("/r/bad/og.png")
+            .with_ip(direct)
+            .header("x-forwarded-for", format!("203.0.113.{}", 100 + i))
+            .await
+            .assert_status(404);
+    }
+    app.get("/r/bad/og.png")
+        .with_ip(direct)
+        .header("x-forwarded-for", "203.0.113.250")
+        .await
+        .assert_status(429);
+}
+
+/// Without TRUSTED_PROXIES, forwarded headers are ignored: each connecting address is one client.
+#[laravel::test]
+async fn without_trusted_proxies_forwarded_addresses_are_ignored(app: Application) {
+    for i in 0..30 {
+        app.get("/r/bad/og.png")
+            .with_ip([10, 0, 0, 5])
+            .header("x-forwarded-for", format!("203.0.113.{i}"))
+            .await
+            .assert_status(404);
+    }
+    app.get("/r/bad/og.png")
+        .with_ip([10, 0, 0, 5])
+        .header("x-forwarded-for", "203.0.113.200")
+        .await
+        .assert_status(429);
 }
