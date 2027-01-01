@@ -58,6 +58,17 @@ pub struct SharedQuery {
     name: Option<String>,
 }
 
+/// The pair a Compare link names: each side a dataset entry's id, or `r:{code}` for a result with an optional name.
+#[laravel::query]
+pub struct CompareQuery {
+    a: Option<String>,
+    b: Option<String>,
+    #[serde(rename = "aName")]
+    a_name: Option<String>,
+    #[serde(rename = "bName")]
+    b_name: Option<String>,
+}
+
 /// Every page renders the whole app; the browser receives the full dataset, runs the projections itself and
 /// shows the page its URL names.
 pub async fn show(request: Request) -> Response {
@@ -67,7 +78,44 @@ pub async fn show(request: Request) -> Response {
     {
         return Redirect::to(to).into_response();
     }
+    if request.uri().path().trim_end_matches('/') == "/compare"
+        && let Ok(query) = request.query::<CompareQuery>().await
+        && let Some(title) = compared_results(&query)
+    {
+        head::merge(Head::new().title(format!("{title} · Compare")));
+    }
     render(None)
+}
+
+/// The title of a comparison with a shared result in it. `None` when neither side is a result, or when a side is
+/// missing or unreadable: the browser then shows a default entry there. Labels match `comparePair` in
+/// `resources/js/lib/compare.ts`.
+fn compared_results(query: &CompareQuery) -> Option<String> {
+    let result = |id: &Option<String>| id.as_deref().is_some_and(|id| id.starts_with("r:"));
+    if !result(&query.a) && !result(&query.b) {
+        return None;
+    }
+    let label = |id: &Option<String>, name: &Option<String>| {
+        let id = id.as_deref()?;
+        match id.strip_prefix("r:") {
+            Some(code) => share::decode(code)
+                .ok()
+                .map(|_| result_title(name.as_deref().and_then(share::clean_name).as_deref())),
+            None => dataset().entity(id).map(|e| e.raw.label.clone()),
+        }
+    };
+    let a = label(&query.a, &query.a_name)?;
+    let b = label(&query.b, &query.b_name)?;
+    Some(if a == b {
+        format!("{a} (A) and {b} (B)")
+    } else {
+        format!("{a} and {b}")
+    })
+}
+
+/// What a shared result is called, by the display name on its link.
+fn result_title(name: Option<&str>) -> String {
+    name.map_or_else(|| "Shared result".to_owned(), |n| format!("{n}’s result"))
 }
 
 /// One glossary entry's page, `/glossary/{slug}`: the same app, titled with the entry. Unknown slugs are not found.
@@ -85,9 +133,7 @@ pub async fn shared(Params(code): Params<String>, Query(query): Query<SharedQuer
     let (title, shared) = match share::decode(&code) {
         Ok(stances) => {
             let name = query.name.as_deref().and_then(share::clean_name);
-            let title = name
-                .as_ref()
-                .map_or_else(|| "Shared result".to_owned(), |n| format!("{n}’s result"));
+            let title = result_title(name.as_deref());
             let placement = explore::place(dataset(), &stances);
             let result = SharedResult {
                 code,

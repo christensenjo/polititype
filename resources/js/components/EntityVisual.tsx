@@ -36,7 +36,7 @@ export function EntityVisual({ subject, size = 'sm', glyph = GLYPH_STYLE, classN
     }
     return <Initials label={subject.label} color={FAMILY_COLOR[subject.family]} px={px} className={cls('ev--initials')} />;
   }
-  const kind: Kind = isEntity ? subject.layer : 'term';
+  const kind: Kind = isEntity && !subject.result ? subject.layer : 'term';
   const color = data.family ? FAMILY_COLOR[data.family] : 'var(--muted)';
   const layout = glyphLayout(dimensions);
   const Draw = DRAW[glyph];

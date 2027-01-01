@@ -52,8 +52,17 @@ Share, next to the placement in Explore and in the map's "You (approximate)" pan
 
 - A code is `v1-` and 12 base64url characters: 27 base-6 digits, one per axis in a frozen order (0 is no stance, 1 to 5 are −2 to +2), read as one big-endian number with the first axis most significant, in 9 bytes. At least one axis must be scored.
 - The link holds rounded scores and the optional name only. Quotes, the write-up, core priorities, the conversation and the API key are never in it. Because of the rounding and the missing core priorities, the shared placement can differ slightly from the visitor's own.
-- `src/domain/share.rs` reads and writes codes and `resources/js/lib/share.ts` writes them; `tests/fixtures/share-codes.json` holds the codes both must produce. Changing the dataset's axes fails a test: old links depend on the v1 order, so add a new version instead.
+- `src/domain/share.rs` and `resources/js/lib/share.ts` both read and write codes; `tests/fixtures/share-codes.json` holds the codes both must agree on. Changing the dataset's axes fails a test: old links depend on the v1 order, so add a new version instead.
 - A code that cannot be read still opens the app, with a notice in place of the result.
+
+### Compare with me
+Compare with me, on a shared result, sets it beside the visitor's own.
+
+- A visitor whose Explore session already has every axis scored goes straight to Compare. Anyone else goes to `/explore?with={code}` (plus `&withName=`), where a note names the result and offers Compare now once an axis is scored. Dismissing the note removes both parameters.
+- When a guided conversation finishes there, the page moves to Compare and the Explore session stays as it was. Scoring every axis by hand does not move the page, because the last axis starts at neutral and the visitor still has to set it; Compare now becomes the main button instead.
+- `/compare?a=…&b=…` takes a dataset entry's id or `r:{code}` on either side, with optional `aName` and `bName` cleaned like a share link's name. The comparison is only in the URL, so a reload or a sent link restores it. The visitor's own side reads "Your result" while their session lasts and "Shared result" after a reload.
+- A compared result has rounded scores and no defining tenets, because codes leave core priorities out. One with fewer than half of the axes scored is marked low confidence.
+- When a side's code cannot be read, Compare shows a default entry in its place and says so.
 
 ## Layout
 - `data/dimensions.json`: the stance axes (−2..+2 poles). The number of axes comes from this file alone: add one here and a score to every entity.

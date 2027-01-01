@@ -192,3 +192,48 @@ async fn an_unreadable_share_link_opens_the_app_with_a_notice(app: Application) 
         .missing("shared_result")
         .missing("shared_error");
 }
+
+#[laravel::test]
+async fn a_compare_link_with_results_loads_and_names_them(app: Application) {
+    const A: &str = "r:v1-NJ2VS48H35wF";
+    const B: &str = "r:v1-N3vIO_3X____";
+    for (query, title) in [
+        (
+            format!("a={A}&b={B}&bName=%20Sam%00%20Lee%20"),
+            "Shared result and Sam Lee’s result · Compare · Polititype",
+        ),
+        (
+            format!("a={A}&b={B}"),
+            "Shared result (A) and Shared result (B) · Compare · Polititype",
+        ),
+        (
+            format!("a=obama&b={}&bName={}", B.replace(':', "%3A"), "a".repeat(60)),
+            &format!("Barack Obama and {}’s result · Compare · Polititype", "a".repeat(40)),
+        ),
+        // Entries alone keep the page's own title, as does a pair with a side that cannot be read.
+        ("a=obama&b=neoliberal&aName=Sam".to_owned(), "Compare · Polititype"),
+        (format!("a={A}&b=r:bad"), "Compare · Polititype"),
+        (format!("a=r:v9-AAAAAAAAAAAA&b={B}"), "Compare · Polititype"),
+        (format!("a=r:&b={B}"), "Compare · Polititype"),
+        (format!("a={A}&b=nobody"), "Compare · Polititype"),
+        (format!("a={A}"), "Compare · Polititype"),
+    ] {
+        let response = app.get(format!("/compare?{query}")).await;
+        response.assert_ok().assert_head().title(title);
+        response
+            .assert_inertia()
+            .component("home")
+            .has("entities")
+            .missing("shared_result")
+            .missing("shared_error");
+    }
+}
+
+#[laravel::test]
+async fn explore_opens_from_a_compare_with_me_link(app: Application) {
+    for query in ["with=v1-NJ2VS48H35wF&withName=Sam%20Lee", "with=bad", "with="] {
+        let response = app.get(format!("/explore?{query}")).await;
+        response.assert_ok().assert_head().title("Explore · Polititype");
+        response.assert_inertia().component("home").has("entities");
+    }
+}

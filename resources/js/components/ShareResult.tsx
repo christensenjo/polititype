@@ -4,11 +4,11 @@ import { cleanName, encodeShare, MAX_NAME_CHARS, sharedTitle, sharePath } from '
 import { Button, HelpDialog, Meta, TextArea } from './ui';
 
 /** The Share button and its dialog: an optional name, the link as it will be sent, and ways to send it. Nothing until an axis is scored. */
-export function ShareResult({ stances }: { stances: Stances }) {
+export function ShareResult({ stances, label = 'Share' }: { stances: Stances; label?: string }) {
   const code = encodeShare(stances);
   if (!code) return null;
   return (
-    <HelpDialog trigger="Share" icon="share" compact title="Share your result">
+    <HelpDialog trigger={label} icon="share" compact title="Share your result">
       <ShareForm code={code} />
     </HelpDialog>
   );

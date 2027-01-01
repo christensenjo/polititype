@@ -4,10 +4,12 @@ import { formatScore } from '../lib/explore';
 import { sharedTitle, type SharedResult, type ShareError } from '../lib/share';
 import { MatchList } from './Explore';
 import { YouMarker } from './MapView';
-import { Badge, Meta, Num, SectionLabel } from './ui';
+import { Badge, Button, Meta, Num, SectionLabel } from './ui';
 
-/** The detail panel for a share link: whose result it is, its closest matches and its scores, all read-only. `links` leads on from it. */
-export function SharedDetails({ result, onShow, links }: { result: SharedResult; onShow: (id: string) => void; links: ReactNode }) {
+/** The detail panel for a share link: whose result it is, its closest matches and its scores, all read-only. `onCompare` sets it beside the visitor's own; `links` lead on from it. */
+export function SharedDetails({ result, onShow, onCompare, links }: {
+  result: SharedResult; onShow: (id: string) => void; onCompare: () => void; links: ReactNode;
+}) {
   const { dimensions } = useDataset();
   const p = result.placement;
   return (
@@ -18,7 +20,10 @@ export function SharedDetails({ result, onShow, links }: { result: SharedResult;
         <span className="layer-key"><YouMarker /></span>
         <Meta as="span">Opened from a share link, separate from your own Explore session. Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes. The map shows the rough area (radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units) and its closest matches.</Meta>
       </div>
-      {links}
+      <div className="row">
+        <Button size="sm" variant="primary" onClick={onCompare}>Compare with me</Button>
+        {links}
+      </div>
       <MatchList title="Closest ideologies" items={p.closest_ideologies} onShow={onShow} self="this result" />
       <MatchList title="Closest people" items={p.closest_figures} onShow={onShow} self="this result" />
       <SectionLabel as="h3">Stance profile</SectionLabel>

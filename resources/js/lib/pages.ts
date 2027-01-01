@@ -15,8 +15,11 @@ export const pageAt = (path: string): Page | null => (glossarySlugAt(path) ? 'gl
 /** The slug of the glossary entry a path names (/glossary/{slug}), or null. */
 export const glossarySlugAt = (path: string): string | null => /^\/glossary\/([a-z0-9-]+)\/?$/.exec(path)?.[1] ?? null;
 
+/** The code a share link's path names (/r/{code}), readable or not, or null. */
+export const shareCodeAt = (path: string): string | null => /^\/r\/([^/]+)\/?$/.exec(path)?.[1] ?? null;
+
 /** Whether a path is a share link, readable or not. */
-export const isSharePath = (path: string): boolean => /^\/r\/[^/]+\/?$/.test(path);
+export const isSharePath = (path: string): boolean => shareCodeAt(path) !== null;
 
 /** The history state for `href`: Inertia's page state with the new URL, so a reload or a return from another site restores the page. */
 const stateFor = (href: string, extra?: object) => {
@@ -63,7 +66,8 @@ export function setQuery(params: Record<string, string | null>) {
     if (v === null) url.searchParams.delete(k);
     else url.searchParams.set(k, v);
   }
-  const href = url.pathname + url.search + url.hash;
+  // A colon is legal in a query, so a compared result reads ?a=r:{code}.
+  const href = url.pathname + url.search.replace(/%3A/g, ':') + url.hash;
   if (href !== window.location.pathname + window.location.search + window.location.hash) window.history.replaceState(stateFor(href), '', href);
 }
 
