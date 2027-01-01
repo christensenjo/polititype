@@ -295,9 +295,8 @@ b { font-weight: var(--weight-semibold); }
 .explore-note .ds-btn { flex: none; }
 /* The panel grows with the screen, a third of it at least; the conversation keeps a comfortable line length inside. */
 .explore-main .explore-chat-body { padding-top: var(--space-4); width: 100%; max-width: var(--measure-prose); }
-/* Guided fills the panel: the title on top, white space, then the way in, the message box and the key at the bottom. */
+/* Guided fills the panel: the title on top, the way in, and the message box or key at the bottom. */
 .explore-main .explore-chat-body.explore-guided { flex: 1 0 auto; }
-.explore-gap { flex: 1; min-height: var(--space-8); }
 /* Before the first message the way in sits in the middle of the empty chat. */
 .explore-empty { flex: 1; display: flex; align-items: center; justify-content: center; min-height: var(--space-8); padding: var(--space-6) 0; }
 .explore-guided > .explore-thread { flex: 1; }
@@ -547,7 +546,6 @@ table.dims .dims-group th {
   .explore { position: static; display: flex; flex-direction: column; }
   .explore > .canvas { position: relative; inset: auto; order: 2; height: 60vh; height: 60dvh; flex: none; border-top: var(--border-hairline) solid var(--line); }
   .explore[data-layout] .explore-panel { position: static; width: auto; overflow: visible; border: 0; box-shadow: none; }
-  .explore-gap { min-height: var(--space-4); }
   .explore-empty { padding: var(--space-4) 0; }
   .explore-carousel > p { min-height: 4lh; }
   .explore-chat { order: 1; }
@@ -580,12 +578,15 @@ table.dims .dims-group th {
 @media (max-width: 1000px) { .gentry-body--split { grid-template-columns: 1fr; gap: var(--space-2); } }
 
 /* Explore: setup for a visitor's own API key */
-.explore-setup { display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--measure-lede); }
+.explore-setup { flex: 1 0 auto; display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--measure-lede); }
+.explore-setup-instructions, .explore-setup-controls { flex: none; display: flex; flex-direction: column; gap: var(--space-3); }
+/* Center the instructions above the key controls; when space runs out, everything flows normally and the panel scrolls. */
+.explore-setup-instructions { margin-block: auto; }
 .explore-setup h3 { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-semibold); line-height: var(--leading-snug); }
 .explore-setup h3 .ds-btn--link { font: inherit; }
 .explore-setup p { margin: 0; line-height: var(--leading-relaxed); }
 .explore-setup-steps { margin: 0; padding-left: var(--space-5); display: flex; flex-direction: column; gap: var(--space-1-5); line-height: var(--leading-relaxed); }
-.explore-setup > .row { flex-wrap: wrap; }
+.explore-setup-controls > .row { flex-wrap: wrap; }
 .explore-outlink { color: var(--ink); text-underline-offset: var(--space-0-5); }
 .explore-outlink .ds-icon { margin-left: var(--space-0-5); vertical-align: -0.1em; }
 .explore-privacy { font-size: var(--text-md); }
