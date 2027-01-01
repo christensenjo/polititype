@@ -53,6 +53,14 @@ Open http://127.0.0.1:8000. See [Development](docs/DEVELOPMENT.md) for tests, co
 - [Security and cost](docs/SECURITY.md): key handling, rate limits and AI costs.
 - [Design system](docs/system/README.md) and [brand assets](brand/README.md) cover the visual design.
 
+## License
+
+The code is licensed under the [MIT License](LICENSE). Third-party content is excluded from this license:
+
+- Photos of people come from Wikimedia Commons and are public domain or licensed under CC0, CC BY or CC BY-SA. The app shows each photo's author, license and source on the [Method page](https://polititype.xyz/method); the same details are in [data/headshots.json](data/headshots.json).
+- The Mona Sans and IBM Plex Mono fonts use the SIL Open Font License ([Mona Sans](public/fonts/MonaSans-OFL.txt), [IBM Plex Mono](public/fonts/IBMPlexMono-OFL.txt)).
+- Data cited from third-party sources, such as Pew Research Center and Gallup, remains subject to those sources' terms.
+
 ---
 
 Built by [Joel Christensen](https://joelchristensen.dev). If you like Polititype, consider [starring the repository](https://github.com/christensenjo/polititype).
