@@ -5,6 +5,7 @@ import {
   type ChatMessage, type Demo, type Placement, type ResetProposal, type Stance, type Stances, type WrapUpSnapshot,
 } from '../lib/explore';
 import { forgetKey, loadKey, saveKey, type StoredKey } from '../lib/providerKey';
+import { loadResult, saveResult } from '../lib/exploreResult';
 
 export const DEMOS = demosJson as Demo[];
 
@@ -14,7 +15,7 @@ export type ExploreMode = 'live' | 'demo';
 const SETUP_CODES = new Set(['invalid_key', 'key_required', 'malformed_key']);
 
 /**
- * The visitor's Explore session. It lives only in this tab's memory: nothing is stored, and a reload clears it.
+ * Only the placement inputs and display name survive a reload in this tab.
  * Every change to the stances re-asks the server for the deterministic placement; a live chat turn returns one.
  *
  * Live chat needs a key: the operator's (`operatorKey`, kept on the server) or the visitor's own, which stays in
@@ -32,6 +33,18 @@ export function useExplore(operatorKey: boolean, onFinish: RefObject<(stances: S
   const [demoStep, setDemoStep] = useState(0);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [stances, setStances] = useState<Stances>({});
+  const [shareName, setShareName] = useState('');
+  const [resultLoaded, setResultLoaded] = useState(false);
+  useEffect(() => {
+    const saved = loadResult();
+    if (saved) { setStances(saved.stances); setShareName(saved.name); }
+    setResultLoaded(true);
+  }, []);
+  useEffect(() => {
+    if (!resultLoaded) return;
+    if (!Object.keys(stances).length) setShareName('');
+    saveResult(stances, shareName);
+  }, [resultLoaded, stances, shareName]);
   const [writeup, setWriteup] = useState('');
   const [placement, setPlacement] = useState<Placement | null>(null);
   const [pending, setPending] = useState(false);
@@ -184,9 +197,11 @@ export function useExplore(operatorKey: boolean, onFinish: RefObject<(stances: S
     if (!demo || demoStep >= demo.turns.length) return;
     const t = demo.turns[demoStep];
     setMessages((m) => [...m, { role: 'user', content: t.user }, { role: 'assistant', content: t.reply, next: t.next }]);
-    setStances((s) => applyDemoUpdates(s, t.updates));
+    const next = applyDemoUpdates(stances, t.updates);
+    setStances(next);
     if (t.writeup) setWriteup(t.writeup);
     setDemoStep(demoStep + 1);
+    if (demoStep + 1 === demo.turns.length) onFinish.current(next);
   };
 
   /** A visitor's change to one axis. It marks the axis edited, so later AI turns leave it alone. */
@@ -202,6 +217,7 @@ export function useExplore(operatorKey: boolean, onFinish: RefObject<(stances: S
   });
 
   return {
+    shareName, setShareName,
     finished, refining, keepRefining, canReturnToResults, backToResults, mode, setMode, operatorKey, visitorKey, keyLoaded, keyNotice, liveReady, acceptKey, forget, messages, stances, writeup, setWriteup, placement, askReset, setAskReset, pending, error,
     send, reset, proposal, dismissProposal: () => setProposal(null), applyReset, demo, demoStep, startDemo, nextDemoTurn, editStance, clearStance,
   };

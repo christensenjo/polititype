@@ -27,7 +27,7 @@ The Explore page is a conversation about political questions that places the vis
 - A proposed quote must appear within one visitor message in that window, or within one quote already on the profile (the visitor's words from turns that left the window). The guide's words never count, and a quote cannot span two messages.
 - A safety cap of 100 visitor messages per conversation; past it, `/api/explore/chat` returns 422 `conversation_limit` with a plain message pointing to scoring the remaining axes by hand. Replies and write-ups are trimmed to 2,000 characters, and an empty reply is replaced, so the next turn always passes the limits.
 - `POST /api/explore/verify-key` checks a visitor's own key with one Messages request: the configured cheapest model (`claude-haiku-5-5`, or `ANTHROPIC_CHEAPEST_MODEL`), `max_tokens: 1` and the prompt "Hi", a fraction of a cent. A key whose account has no credit fails here. The request is sent once and never retried. It allows 10 requests per IP per 10 minutes.
-- Nothing is stored or logged. A reload clears the session.
+- The tab keeps scores, core and edit flags, and the optional share name in `sessionStorage` until scores are cleared, the visitor starts over or the tab closes. Reloading rebuilds the placement without retaining messages, quotes, rationales or the write-up. If storage is unavailable, the result lasts only until reload.
 - Rate limits count each client by IP (IPv6 by /64). Behind a reverse proxy or load balancer, set `TRUSTED_PROXIES` to its addresses so each visitor is counted by the address it reports; without it, every visitor shares the proxy's count. See [docs/SECURITY.md](docs/SECURITY.md) for the threat model, limits, timeouts and costs.
 
 ### Who pays for live chat
@@ -56,7 +56,7 @@ Share, next to the placement in Explore and in the map's "You (approximate)" pan
 - The link holds rounded scores and the optional name only. Quotes, the write-up, core priorities, the conversation and the API key are never in it. Because of the rounding and the missing core priorities, the shared placement can differ slightly from the visitor's own.
 - `src/domain/share.rs` and `resources/js/lib/share.ts` both read and write codes; `tests/fixtures/share-codes.json` holds the codes both must agree on. Changing the dataset's axes fails a test: old links depend on the v1 order, so add a new version instead.
 - A code that cannot be read still opens the app, with a notice in place of the result.
-- `/r/{code}/og.png`, with the same optional `?name=`, is a 1200×630 picture of the result. The page's Open Graph and Twitter tags point to it, and "Download image" saves it. A code that cannot be read is a 404. The tags' absolute URLs use the request's host, so set `APP_URL` in production: outside the `local` environment the server only accepts that host and its subdomains.
+- `/r/{code}/og.png`, with the same optional `?name=`, is a 1200×630 picture of the result. The page's Open Graph and Twitter tags point to it on the canonical host, and "Download image" saves it. A code that cannot be read is a 404.
 - `src/domain/share_image.rs` draws the picture as SVG and renders it with resvg, in process, at most one render per CPU at a time. The route allows 30 pictures per IP per minute, and responses may be cached for a day. Its text uses only the unmodified fonts in `resources/fonts` (SIL OFL, licenses beside them). A name they cannot draw in full, such as one in Chinese, is left off the picture.
 - The picture's map is the server's own, because projections run in the browser: classical MDS on the anchors, computed once, with its direction fixed so it never flips (`src/domain/projection.rs`). A result therefore sits in a different spot there than on the visitor's UMAP or t-SNE map.
 
@@ -64,8 +64,8 @@ Share, next to the placement in Explore and in the map's "You (approximate)" pan
 Compare with me, on a shared result, sets it beside the visitor's own.
 
 - A visitor whose Explore session already has every axis scored goes straight to Compare. Anyone else goes to `/explore?with={code}` (plus `&withName=`), where a note names the result and offers Compare now once an axis is scored. Dismissing the note removes both parameters.
-- When a guided conversation finishes there, the page moves to Compare and the Explore session stays as it was. Scoring every axis by hand does not move the page, because the last axis starts at neutral and the visitor still has to set it; Compare now becomes the main button instead.
-- `/compare?a=…&b=…` takes a dataset entry's id or `r:{code}` on either side, with optional `aName` and `bName` cleaned like a share link's name. The comparison is only in the URL, so a reload or a sent link restores it. The visitor's own side reads "Your result" while their session lasts and "Shared result" after a reload.
+- When a guided or sample conversation finishes there, the page moves focus to the Compare heading and keeps the Explore result. Scoring every axis by hand does not move the page, because the last axis starts at neutral and the visitor still has to set it; Compare now becomes the main button instead.
+- `/compare?a=…&b=…` takes a dataset entry's id or `r:{code}` on either side, with optional `aName` and `bName` cleaned like a share link's name. The URL restores the pair. Reloading in the same tab keeps "Your result" and its share button while the tab has the matching Explore result.
 - A compared result has rounded scores and no defining tenets, because codes leave core priorities out. One with fewer than half of the axes scored is marked low confidence.
 - When a side's code cannot be read, Compare shows a default entry in its place and says so.
 
@@ -77,7 +77,7 @@ Every page carries a description, a canonical link and complete Open Graph and T
 - A share link, `/r/{code}`, keeps its own title, description and result picture, which replace the defaults.
 - `public/site.webmanifest` lists the app icons.
 
-**`APP_URL` sets the public address.** Canonical links, `og:url` and the page pictures' URLs start with `APP_URL`, without its trailing slash (`src/http/site.rs`). When `APP_URL` is unset or local (`localhost`, `*.localhost`, `127.0.0.1`, `0.0.0.0`, `[::1]`), they use `https://polititype.xyz`, so a development server never advertises itself to crawlers. In production set `APP_URL=https://polititype.xyz`; a staging deploy sets its own host. Share pictures still use the request's host, as described above.
+**`APP_URL` sets the public address.** Canonical links, `og:url` and the page pictures' URLs start with `APP_URL`, without its trailing slash (`src/http/site.rs`). When `APP_URL` is unset or local (`localhost`, `*.localhost`, `127.0.0.1`, `0.0.0.0`, `[::1]`), they use `https://polititype.xyz`, so a development server never advertises itself to crawlers. In production set `APP_URL=https://polititype.xyz`; a staging deploy sets its own host.
 
 ## Layout
 - `data/dimensions.json`: the stance axes (−2..+2 poles). The number of axes comes from this file alone: add one here and a score to every entity.

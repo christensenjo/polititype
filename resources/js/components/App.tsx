@@ -162,8 +162,10 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
   const exploreComplete = explore.finished || DIMENSIONS.every((d) => explore.stances[d.key]);
   // The visitor's side of Compare keeps up with their scores.
   useEffect(() => {
-    if (!yourCode) return;
-    const follow = (s: CompareSide) => (s.yours ? yourSide(yourCode) : s);
+    const follow = (s: CompareSide) => {
+      if (!s.yours) return s;
+      return yourCode ? yourSide(yourCode) : { id: s.id, name: s.name };
+    };
     setCmpA(follow);
     setCmpB(follow);
   }, [yourCode]);
@@ -415,8 +417,10 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
   const pickSide = (id: string) => [cmpA, cmpB].find((s) => s.id === id) ?? entrySide(id);
   /** The visitor's result beside a shared one. On phones the page scrolls as one document, so it starts at the top. */
   const compareYours = (code: string, link: ResultLink) => {
+    setComparing(null);
     openCompare(yourSide(code), resultSide(link.code, link.name));
     window.scrollTo(0, 0);
+    requestAnimationFrame(() => document.getElementById('compare-heading')?.focus({ preventScroll: true }));
   };
   /** "Compare with me": straight to Compare for a visitor with a finished result, else through Explore. */
   const compareWithMe = (link: ResultLink) => {
@@ -675,7 +679,7 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
           <main id="main-content" tabIndex={-1} className={`page page--${page}`} key={page}>
             <div className="page-body">
               {page === 'compare' && (
-                <CompareView a={entryA} b={entryB} unreadable={cmpUnreadable} stances={explore.stances}
+                <CompareView a={entryA} b={entryB} unreadable={cmpUnreadable} session={explore}
                   setA={(id) => setPair(pickSide(id), cmpB)} setB={(id) => setPair(cmpA, pickSide(id))} onSwap={() => setPair(cmpB, cmpA)}
                   onShow={showOnMap} onShowResult={showResult} />
               )}

@@ -306,7 +306,7 @@ pub async fn shared(Params(code): Params<String>, Query(query): Query<SharedQuer
     let mut params = vec![("code", code.as_str())];
     params.extend(name.as_deref().map(|n| ("name", n)));
     let here = laravel::url::route(self::shared, params)?;
-    let url = site::url(here.strip_prefix(&laravel::url::to("/")).unwrap_or(&here));
+    let url = public_route(&here);
     let (head, shared) = match share::decode(&code) {
         Ok(stances) => {
             let placement = explore::place(dataset(), &stances);
@@ -325,8 +325,12 @@ pub async fn shared(Params(code): Params<String>, Query(query): Query<SharedQuer
     Ok(render(Some(shared)))
 }
 
-/// The Open Graph and Twitter tags for a share link. Crawlers need an absolute image URL: `url::route` starts it with
-/// the request's scheme and host.
+/// Keep the router's encoded path and query, but publish both links on the canonical host.
+fn public_route(route: &str) -> String {
+    site::url(route.strip_prefix(&laravel::url::to("/")).unwrap_or(route))
+}
+
+/// The Open Graph and Twitter tags for a share link.
 fn preview(code: &str, name: Option<&str>, placement: &Placement) -> laravel::Result<Head> {
     let title = name.map_or_else(
         || "Shared Polititype result".to_owned(),
@@ -335,7 +339,7 @@ fn preview(code: &str, name: Option<&str>, placement: &Placement) -> laravel::Re
     let description = format!("Closest ideologies: {}.", explore::closest_text(placement));
     let mut params = vec![("code", code)];
     params.extend(name.map(|n| ("name", n)));
-    let image = laravel::url::route(shared_image, params)?;
+    let image = public_route(&laravel::url::route(shared_image, params)?);
     let alt = format!(
         "{} placed on Polititype’s map of ideologies, beside its closest ideologies.",
         share::shared_title(name)
