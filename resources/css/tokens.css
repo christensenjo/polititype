@@ -159,6 +159,7 @@
   /* ── Sizes ──────────────────────────────────────────────── */
   --control-h-sm: 26px;
   --control-h-md: 32px;
+  --control-h-touch: 44px;
   --icon-sm: 12px;
   --icon-md: 14px;
   --icon-lg: 16px;

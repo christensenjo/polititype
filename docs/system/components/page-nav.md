@@ -1,6 +1,6 @@
 # PageNav
 
-Links between the app's pages, in the floating page header, after the logo. Wider screens show a row of plain link tabs on the header's own background; at 768px and below the same pages are a Select.
+Links between the app's pages, in the floating page header, after the logo. Above 1100px, the header shows a row of plain link tabs spread evenly across the header's own background; at 1100px and below the same pages are a Select, drawn as plain text and a chevron with no box.
 
 Built on: native links for the tabs, and [Select](select.md) (`@ui-sdk/react/select`) for the phone menu.
 
