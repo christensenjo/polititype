@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AlertDialog, AlertDialogBackdrop, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@ui-sdk/react/alert-dialog';
-import { lowConfidenceNote, useDataset } from '../data';
-import { FAMILY_COLOR } from '../lib/colors';
-import { confidence, CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match } from '../lib/explore';
+import { useDataset } from '../data';
+import { confidence, CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey } from '../lib/explore';
 import { KEY_PATTERN } from '../lib/providerKey';
 import { EXPLORE_LAYOUT } from '../lib/layout';
-import { YouMarker } from './MapView';
+import { YouMarker } from './MapParts';
 import { ShareResult } from './ShareResult';
+import { MatchList } from './MatchList';
 import { SiteFooter } from './SiteFooter';
 import { DEMOS, type ExploreSession } from './useExplore';
-import { Badge, Button, Card, Checkbox, Dot, Icon, KeyInput, Meta, Num, ScoreSlider, SectionLabel, SegmentedControl, TextArea } from './ui';
+import { Badge, Button, Card, Checkbox, Icon, KeyInput, Meta, Num, ScoreSlider, SectionLabel, SegmentedControl, TextArea } from './ui';
 
 /** Anthropic's Claude Console pages, checked December 30, 2026. The console.anthropic.com paths redirect here. */
 const CONSOLE_URL = 'https://platform.claude.com';
@@ -617,37 +617,5 @@ function AxisItem({ session: s, axis, onClear }: { session: ExploreSession; axis
         <Button size="sm" variant="ghost" icon="close" onClick={() => { s.clearStance(d.key); onClear?.(); }}>Clear</Button>
       </div>
     </li>
-  );
-}
-
-/** The closest entries of one kind, with where they agree and differ. `self` names whose scores they are compared with. */
-export function MatchList({ title, items, onShow, self = 'you' }: { title: string; items: Match[]; onShow: (id: string) => void; self?: string }) {
-  const { byId } = useDataset();
-  if (!items.length) return null;
-  return (
-    <>
-      <SectionLabel as="h3">{title}</SectionLabel>
-      <ul className="rank explore-matches">
-        {items.map((m) => (
-          <li key={m.id}>
-            <Button variant="row" className="rank-row" onClick={() => onShow(m.id)} title={byId.get(m.id)?.hiddenFromMap ? 'Show in the Glossary' : 'Show on the map'}>
-              <span className="rk-label"><Dot color={FAMILY_COLOR[m.family]} />{m.label}</span>
-              <span className="rk-bar"><span style={{ width: `${m.affinity * 100}%`, background: FAMILY_COLOR[m.family] }} /></span>
-              <Num className="rk-val">{Math.round(m.affinity * 100)}%</Num>
-              {m.core_match && m.core_match.total > 0
-                ? <Badge tone={m.core_match.hit === m.core_match.total ? 'ok' : 'default'}><Num>{m.core_match.hit}/{m.core_match.total}</Num> core</Badge>
-                : <span />}
-            </Button>
-            {byId.get(m.id)?.hiddenFromMap && <Meta>{lowConfidenceNote(byId.get(m.id)!)}</Meta>}
-            {(m.agreements.length > 0 || m.differences.length > 0) && (
-              <Meta className="explore-notes">
-                {m.agreements.length > 0 && <>Agree on {m.agreements.map((a) => a.label).join(', ')}. </>}
-                {m.differences.length > 0 && <>Differ on {m.differences.map((a) => `${a.label} (${self} ${formatScore(a.you)}, them ${formatScore(a.them)})`).join(', ')}.</>}
-              </Meta>
-            )}
-          </li>
-        ))}
-      </ul>
-    </>
   );
 }

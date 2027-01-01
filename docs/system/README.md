@@ -31,7 +31,7 @@ Active and selected states use ink: the selected segment is an enamel tab raised
 
 ## Type
 
-Mona Sans for UI and display (variable, width axis). IBM Plex Mono for every number, scale label, count, seed, score and section tag. Both load from Google Fonts in `resources/views/app.html`. Plex Mono is loaded at 400 and 500 only, so mono text never asks for 600 or bolder.
+Mona Sans for UI and display (variable, width axis). IBM Plex Mono for every number, scale label, count, seed, score and section tag. Both are self-hosted (`resources/css/fonts.css`, files in `public/fonts`, preloaded in `resources/views/app.html`), latin and latin-ext only. Plex Mono is loaded at 400 and 500 only, so mono text never asks for 600 or bolder.
 
 Type tokens are in rem, so every size follows the visitor's browser font size; the pixel sizes below are at the default 16px. Nothing is set below 0.75rem (12px). The 12px steps are for short badges, credits, table headers and chart annotations only; a note of a sentence or more is `--text-sm` at least, and `--text-base` where it reads as body text. Fields are at least `--text-input` (16px) on touch screens, or the browser zooms in when they take focus. `npm run check:ds` enforces all three (`rule/type-floor`).
 

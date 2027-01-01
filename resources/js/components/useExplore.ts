@@ -25,21 +25,27 @@ const SETUP_CODES = new Set(['invalid_key', 'key_required', 'malformed_key']);
  */
 export function useExplore(operatorKey: boolean, onFinish: RefObject<(stances: Stances) => void>) {
   const [mode, setModeState] = useState<ExploreMode>('live');
-  // Read after mount: storage does not exist while the page renders on the server.
-  const [visitorKey, setVisitorKey] = useState<StoredKey | null>(null);
-  const [keyLoaded, setKeyLoaded] = useState(operatorKey);
+  // Read with the first render, so the key setup is in the first paint and nothing below it moves. Storage does not
+  // exist while a page renders on the server; the effect below reads it there after mount.
+  const inBrowser = typeof window !== 'undefined';
+  const [visitorKey, setVisitorKey] = useState<StoredKey | null>(() => (!operatorKey && inBrowser ? loadKey() : null));
+  const [keyLoaded, setKeyLoaded] = useState(operatorKey || inBrowser);
   const [keyNotice, setKeyNotice] = useState<string | null>(null);
   const [demoId, setDemoId] = useState<string | null>(null);
   const [demoStep, setDemoStep] = useState(0);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [stances, setStances] = useState<Stances>({});
-  const [shareName, setShareName] = useState('');
-  const [resultLoaded, setResultLoaded] = useState(false);
+  // A result saved earlier in this tab is read with the first render too, so Explore paints with it instead of
+  // changing once the page is up; the effect below reads it after mount where the page rendered on the server.
+  const [saved] = useState(() => (inBrowser ? loadResult() : null));
+  const [stances, setStances] = useState<Stances>(() => saved?.stances ?? {});
+  const [shareName, setShareName] = useState(() => saved?.name ?? '');
+  const [resultLoaded, setResultLoaded] = useState(inBrowser);
   useEffect(() => {
-    const saved = loadResult();
-    if (saved) { setStances(saved.stances); setShareName(saved.name); }
+    if (resultLoaded) return;
+    const stored = loadResult();
+    if (stored) { setStances(stored.stances); setShareName(stored.name); }
     setResultLoaded(true);
-  }, []);
+  }, [resultLoaded]);
   useEffect(() => {
     if (!resultLoaded) return;
     if (!Object.keys(stances).length) setShareName('');
@@ -61,10 +67,10 @@ export function useExplore(operatorKey: boolean, onFinish: RefObject<(stances: S
   const [askReset, setAskReset] = useState(false);
 
   useEffect(() => {
-    if (operatorKey) return;
+    if (operatorKey || keyLoaded) return;
     setVisitorKey(loadKey());
     setKeyLoaded(true);
-  }, [operatorKey]);
+  }, [operatorKey, keyLoaded]);
 
   const acceptKey = (stored: StoredKey) => {
     saveKey(stored);

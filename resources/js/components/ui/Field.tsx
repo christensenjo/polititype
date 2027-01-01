@@ -36,11 +36,15 @@ export interface SelectOptionGroup<T extends string = string> { label: string; o
  * Enter, Space or ArrowDown opens the list, arrows, Home, End and typing move in it, Escape closes.
  * Pass flat `options` or named `groups`. `label` names the control; `showLabel` also prints it above.
  */
+/** How many of a Select's longest labels size its trigger. */
+const SIZERS = 6;
+
 export function Select<T extends string>({ value, onChange, options, groups, label, showLabel, className, disabled }: {
   value: T; onChange: (v: T) => void; options?: SelectOption<T>[]; groups?: SelectOptionGroup<T>[];
   label: string; showLabel?: boolean; className?: string; disabled?: boolean;
 }) {
   const flat = groups ? groups.flatMap((g) => g.options) : options ?? [];
+  const sizers = flat.length > SIZERS ? [...flat].sort((a, b) => b.label.length - a.label.length).slice(0, SIZERS) : flat;
   const items: ListData<T> = groups ? groups.map((g) => ({ type: 'group' as const, label: g.label, items: g.options })) : flat;
   const item = (o: SelectOption<T>) => (
     <SelectItem<T> key={o.value} value={o.value} className="ds-select-item">
@@ -53,10 +57,11 @@ export function Select<T extends string>({ value, onChange, options, groups, lab
       {showLabel && <SelectLabel render={<span />}>{label}</SelectLabel>}
       <span className={['ds-select', className].filter(Boolean).join(' ')}>
         <SelectTrigger className="ds-select-trigger" aria-label={showLabel ? undefined : label}>
-          {/* Every label sits in one grid cell, hidden, so the well is as wide as its longest option, like a native select. */}
+          {/* The longest labels sit in one grid cell, hidden, so the well is as wide as its longest option, like a native
+              select. The few longest by length stand in for all of them, so a long list adds no hidden text. */}
           <span className="ds-select-value">
             <SelectValue />
-            {flat.map((o) => <span key={o.value} className="ds-select-sizer" aria-hidden="true">{o.label}</span>)}
+            {sizers.map((o) => <span key={o.value} className="ds-select-sizer" aria-hidden="true">{o.label}</span>)}
           </span>
           <Icon name="chevron-down" size="sm" />
         </SelectTrigger>

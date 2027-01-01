@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { HIDDEN_FROM_MAP_NOTE, lowConfidenceNote, useDataset } from '../data';
 import type { Entity, Family, Layer } from '../data/types';
 import { rankAgainst } from '../lib/vectors';
@@ -31,6 +31,9 @@ const KIND_OPTIONS: { value: Kind; label: string }[] = [
   ...PERSON_LAYERS.map((l) => ({ value: l, label: PERSON_LAYER_LABEL[l] })), { value: 'policy', label: 'Policies' }, { value: 'group', label: 'Electorate groups' }, { value: 'vocab', label: 'Other political terms' },
 ];
 const FAMILY_OPTIONS: { value: Family | 'all'; label: string }[] = [{ value: 'all', label: 'All families' }, ...FAMILY_ORDER.map((f) => ({ value: f, label: FAMILY_LABEL[f] }))];
+/** How many glossary cards render with the page, and how many more each later batch adds. */
+const FIRST_CARDS = 8;
+const CARD_BATCH = 4;
 /** The groups "All layers" shows, in order. */
 const SECTIONS: { key: Layer | 'vocab'; label: string }[] = [
   { key: 'ideology', label: 'Ideologies' }, { key: 'descriptor', label: 'Descriptor terms' },
@@ -69,6 +72,9 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
   Object.assign(memory, { q, fam, kind });
   const nav = useVocabNav();
   const root = useRef<HTMLDivElement>(null);
+  // Cards are cached below, so their handlers read the latest callbacks through this ref.
+  const actions = useRef({ onShow, onOpen });
+  actions.current = { onShow, onOpen };
 
   const entities = all.filter((e) =>
     (kind === 'all' || (kind === 'terms' ? e.layer === 'ideology' || e.layer === 'descriptor' : e.layer === kind)) &&
@@ -97,7 +103,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
     clearNames();
     const card = document.getElementById(`gloss-${id}`);
     if (card) card.style.viewTransitionName = vtName(slugOf.get(id) ?? id);
-    morph(() => onOpen(id));
+    morph(() => actions.current.onOpen(id));
   };
 
   const card = (subject: Entity | GlossaryTerm, children: ReactNode) => (
@@ -124,7 +130,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
         <PhotoCredit id={e.id} />
         {e.hiddenFromMap
           ? <Meta>{HIDDEN_FROM_MAP_NOTE}</Meta>
-          : <Button size="sm" onClick={() => onShow(e.id)}>Show on map</Button>}
+          : <Button size="sm" onClick={() => actions.current.onShow(e.id)}>Show on map</Button>}
       </>
     ));
   };
@@ -135,10 +141,39 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
     </>
   ));
 
-  const sections = kind === 'all'
-    ? SECTIONS.map(({ key, label }) => ({ key, label, cards: key === 'vocab' ? terms.map(termCard) : entities.filter((e) => e.layer === key).map(entityCard) }))
-      .filter((s) => s.cards.length > 0)
-    : [{ key: kind, label: '', cards: [...entities.map(entityCard), ...terms.map(termCard)] }];
+  type Item = Entity | GlossaryTerm;
+  const sections = (kind === 'all'
+    ? SECTIONS.map(({ key, label }) => ({ key, label, items: (key === 'vocab' ? terms : entities.filter((e) => e.layer === key)) as Item[] }))
+      .filter((s) => s.items.length > 0)
+    : [{ key: kind, label: '', items: [...entities, ...terms] as Item[] }]
+  ).map((s) => ({ ...s, closed: kind === 'all' && collapsed.includes(s.key) }));
+  // The list has hundreds of cards. The first screenful renders at once and the rest follow in batches, each in a
+  // transition React can pause, so the page answers input while they arrive. Back from an entry renders every card
+  // at once, so the list can return to where it was.
+  const total = sections.reduce((n, s) => n + (s.closed ? 0 : s.items.length), 0);
+  const [shown, setShown] = useState(() => (memory.scroll !== null || memory.last ? Infinity : FIRST_CARDS));
+  useEffect(() => {
+    if (shown >= total) return;
+    const id = requestAnimationFrame(() => startTransition(() => setShown((n) => n + CARD_BATCH)));
+    return () => cancelAnimationFrame(id);
+  }, [shown, total]);
+  // Each card is built once and reused, so React skips the cards already on screen when a batch or a filter renders.
+  // A new cache whenever what the cards are built from changes.
+  const cards = useMemo(() => (void [nav, ideologies, slugOf], new Map<string, ReactNode>()), [nav, ideologies, slugOf]);
+  const cardFor = (x: Item) => {
+    let c = cards.get(x.id);
+    if (c === undefined) cards.set(x.id, (c = 'layer' in x ? entityCard(x) : termCard(x)));
+    return c;
+  };
+  // A section appears once the batches reach it, so the first render holds one section's header, not all of them.
+  let budget = shown;
+  const rendered: (typeof sections[number] & { cards: ReactNode[] })[] = [];
+  for (const s of sections) {
+    if (budget <= 0 && shown < total && rendered.length > 0) break;
+    const items = s.closed ? [] : s.items.slice(0, Math.max(0, budget));
+    budget -= items.length;
+    rendered.push({ ...s, cards: items.map(cardFor) });
+  }
 
   return (
     <div ref={root}>
@@ -157,9 +192,8 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
           </div>
         )}
       </div>
-      {sections.map((s) => {
-        const collapsible = kind === 'all';
-        const closed = collapsible && collapsed.includes(s.key);
+      {rendered.map((s) => {
+        const closed = s.closed;
         const panel = 'gloss-section-' + s.key;
         return (
           <section key={s.key} className={`gloss-section${closed ? ' gloss-section--closed' : ''}`} aria-label={s.label || undefined}>
@@ -168,7 +202,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
               <Button variant="ghost" className="gloss-section-toggle" aria-expanded={!closed} aria-controls={panel}
                 onClick={() => saveCollapsed(closed ? collapsed.filter((key) => key !== s.key) : [...collapsed, s.key])}>
                 <span>{s.label}</span>
-                <span className="gloss-section-end"><Num className="gloss-section-count">{s.cards.length}</Num><Icon name="chevron-down" size="sm" /></span>
+                <span className="gloss-section-end"><Num className="gloss-section-count">{s.items.length}</Num><Icon name="chevron-down" size="sm" /></span>
               </Button>
             </SectionLabel>}
             <div className="gloss-grid" id={panel} hidden={closed}>{closed ? null : s.cards}</div>

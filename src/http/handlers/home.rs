@@ -227,7 +227,8 @@ pub async fn show(request: Request) -> Response {
     {
         head::merge(Head::new().title(format!("{title} · Compare")));
     }
-    render(None)
+    let selects = request.uri().query().is_some_and(|q| q.split('&').any(|p| p.starts_with("select=")));
+    render(None, page_chunks(path, selects))
 }
 
 /// The title of a comparison with a shared result in it. `None` when neither side is a result, or when a side is
@@ -277,7 +278,7 @@ pub async fn entry(Params(slug): Params<String>) -> Response {
         &alt,
     );
     head::merge(head.title(format!("{} · Glossary", entry.label)));
-    render(None)
+    render(None, &[GLOSSARY])
 }
 
 /// A glossary entry's summary as a description: whole when it is short, else its first sentence, else cut after a
@@ -322,7 +323,7 @@ pub async fn shared(Params(code): Params<String>, Query(query): Query<SharedQuer
         Err(error) => (Head::new().title("Shared result unavailable"), Shared::Error(error)),
     };
     head::merge(head.canonical_url(&url).meta("og:url", url));
-    Ok(render(Some(shared)))
+    Ok(render(Some(shared), &[MAP, SHARED]))
 }
 
 /// Keep the router's encoded path and query, but publish both links on the canonical host.
@@ -437,7 +438,28 @@ async fn png(draw: impl FnOnce() -> Vec<u8> + Send + 'static) -> laravel::Result
     Ok((headers, png).into_response())
 }
 
-fn render(shared: Option<Shared>) -> Response {
+// The app's lazily loaded chunks, by source path in the Vite manifest. Keep in step with the loaders in
+// resources/js/lib/pageChunks.ts.
+const MAP: &str = "resources/js/components/MapView.tsx";
+const PROFILE: &str = "resources/js/components/Profile.tsx";
+const EXPLORE: &str = "resources/js/components/Explore.tsx";
+const GLOSSARY: &str = "resources/js/components/Glossary.tsx";
+const VIEWS: &str = "resources/js/components/Views.tsx";
+const SHARED: &str = "resources/js/components/SharedResult.tsx";
+
+/// The chunks a page draws first, which its HTML loads with the app instead of after it: the map, the selection's
+/// profile when the link names one, and the page's own components.
+fn page_chunks(path: &str, selects: bool) -> &'static [&'static str] {
+    match path {
+        "map" if selects => &[MAP, PROFILE],
+        "map" => &[MAP],
+        "explore" => &[MAP, EXPLORE],
+        "glossary" => &[GLOSSARY],
+        _ => &[VIEWS],
+    }
+}
+
+fn render(shared: Option<Shared>, chunks: &[&str]) -> Response {
     inertia::render(
         "home",
         HomeProps {
@@ -447,6 +469,7 @@ fn render(shared: Option<Shared>) -> Response {
             shared,
         },
     )
+    .with_view_data("chunks", chunks)
     .into_response()
 }
 
