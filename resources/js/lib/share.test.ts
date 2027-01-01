@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import dimensions from '../../../data/dimensions.json';
 import cases from '../../../tests/fixtures/share-codes.json';
-import { cleanName, encodeShare, shareImagePath, sharePath, V1_AXES } from './share';
+import { cleanName, decodeShareCode, encodeShare, shareImagePath, sharePath, V1_AXES } from './share';
 
 const stances = (scores: Record<string, number>) => Object.fromEntries(Object.entries(scores).map(([k, score]) => [k, { score }]));
 
@@ -17,6 +17,24 @@ describe('share codes', () => {
 
   it('do not exist for a profile with no scores', () => {
     expect(encodeShare({})).toBeNull();
+  });
+
+  it('read back as the rounded scores', () => {
+    const read = (name: string) => decodeShareCode(cases.find((c) => c.name === name)!.code);
+    const expected = (scores: Record<string, number>) =>
+      Object.fromEntries(Object.entries(scores).map(([k, score]) => [k, { score, core: false, edited: false }]));
+    expect(read('halves round away from zero')).toEqual(expected({ redist: 1, reg: -1, owner: 2, welfare: -2, labor: 0, protect: 0 }));
+    expect(read('scores out of range are clamped')).toEqual(expected({ immig: 2, lgbt: -2, hawk: 2 }));
+    expect(read('only the last axis, at its lowest')).toEqual(expected({ ethno: -2 }));
+    for (const { code } of cases) expect(encodeShare(decodeShareCode(code)!)).toBe(code);
+  });
+
+  // The codes tests/share.rs rejects, so both readers accept the same links.
+  it.each([
+    '', 'bad', 'v1', 'v1-', 'v1-AAAAAAAAAAB', 'v1-AAAAAAAAAAAAB', 'v1-AAAAAAAAAAE=', 'v1-AAAAAAAAA+/B', 'V1-AAAAAAAAAAAB', 'v-AAAAAAAAAAAB',
+    'vx-AAAAAAAAAAAB', 'v1-N3vIO_3YAAAA', 'v1-____________', 'v1-AAAAAAAAAAAA', 'v9-AAAAAAAAAAAA', 'v1-AAAAAAAAAAAB\n',
+  ])('are refused when malformed: %j', (code) => {
+    expect(decodeShareCode(code)).toBeNull();
   });
 });
 

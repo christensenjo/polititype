@@ -57,6 +57,8 @@ export interface Entity extends RawEntity {
   w: number[]; // per-dim weight (0 = unspecified, 1, CORE_WEIGHT = core)
   coverage: number; // fraction of dims specified
   hiddenFromMap?: boolean; // too few scored axes to place reliably; the server decides
+  /** Set on an Explore result shown on Compare, which is not a dataset entry: its share code, and whether it is the visitor's own. */
+  result?: { code: string; name: string | null; yours: boolean };
 }
 
 /** Sources and charts on the Electorate page. */
