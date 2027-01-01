@@ -14,8 +14,10 @@ import { Badge, Button, Card, Checkbox, Icon, Meta, Num, SearchInput, SectionLab
 /** Verified "Read more" pages by entry id. data/read-more.json says how each was checked. */
 const READ_MORE = (readMoreJson as { links: Record<string, { url: string; label: string }> }).links;
 
-/** The scroll container of a page: <main class="page">. */
-const scroller = (el: HTMLElement | null) => el?.closest<HTMLElement>('.page') ?? null;
+const scroller = (el: HTMLElement | null) => {
+  const page = el?.closest<HTMLElement>('.page');
+  return page && getComputedStyle(page).overflowY !== 'visible' ? page : document.scrollingElement;
+};
 
 /** What the list remembers while an entry's page is open: its filters, its scroll, and the entry, so Back returns to it. */
 const memory: { q: string; fam: Family | 'all'; kind: Kind; scroll: number | null; last: string | null } = {
@@ -81,6 +83,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
     const last = memory.last ? document.getElementById(`gloss-${memory.last}`) : null;
     if (page && memory.scroll !== null) page.scrollTop = memory.scroll;
     else last?.scrollIntoView({ block: 'center' });
+    last?.querySelector<HTMLElement>('.gcard-open')?.focus();
     if (last && memory.last) last.style.viewTransitionName = vtName(slugOf.get(memory.last) ?? memory.last);
     memory.scroll = null;
     memory.last = null;
@@ -90,6 +93,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
     if (!plainClick(ev)) return;
     ev.preventDefault();
     memory.scroll = scroller(root.current)?.scrollTop ?? null;
+    memory.last = id;
     clearNames();
     const card = document.getElementById(`gloss-${id}`);
     if (card) card.style.viewTransitionName = vtName(slugOf.get(id) ?? id);
@@ -142,7 +146,9 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
         <SearchInput className="toolbar-search" label="Search the glossary" placeholder="Search terms, definitions, usage…" value={q} onChange={(e) => setQ(e.target.value)} />
         <Select<Kind> className="toolbar-select" label="Kind of entry" value={kind} onChange={setKind} options={KIND_OPTIONS} />
         <Select<Family | 'all'> className="toolbar-select" label="Ideological family" value={fam} onChange={setFam} options={FAMILY_OPTIONS} />
-        <Meta as="span"><Num>{entities.length + terms.length}</Num> entries</Meta>
+        <span role="status"><Meta as="span">{entities.length + terms.length
+          ? <><Num>{entities.length + terms.length}</Num> entries</>
+          : 'No entries match. Try another search or clear the filters.'}</Meta></span>
         {kind === 'all' && sections.length > 0 && (
           <div className="gloss-toggle-all">
             <Button variant="link" size="sm" disabled={!sections.some((s) => collapsed.includes(s.key))} onClick={() => saveCollapsed([])}>Expand all</Button>
@@ -157,6 +163,7 @@ export function GlossaryList({ onShow, onOpen }: { onShow: (id: string) => void;
         const panel = 'gloss-section-' + s.key;
         return (
           <section key={s.key} className={`gloss-section${closed ? ' gloss-section--closed' : ''}`} aria-label={s.label || undefined}>
+            {!s.label && <h2 className="visually-hidden">Filtered entries</h2>}
             {s.label && <SectionLabel as="h2" className="gloss-section-head">
               <Button variant="ghost" className="gloss-section-toggle" aria-expanded={!closed} aria-controls={panel}
                 onClick={() => saveCollapsed(closed ? collapsed.filter((key) => key !== s.key) : [...collapsed, s.key])}>
@@ -198,9 +205,10 @@ export function GlossaryEntry({ id, onBack, onOpen, onShow, onCompare }: {
 
   // A new entry starts at the top; the list remembers it, so Back returns to its card.
   useLayoutEffect(() => {
-    memory.last = id;
+    if (memory.scroll === null) memory.last = id;
     const page = scroller(root.current);
     if (page) page.scrollTop = 0;
+    document.getElementById('gentry-title')?.focus({ preventScroll: true });
   }, [id]);
 
   return (
@@ -212,7 +220,7 @@ export function GlossaryEntry({ id, onBack, onOpen, onShow, onCompare }: {
         <header className="gentry-head">
           {(e ?? term) && <CreditedVisual key={id} subject={(e ?? term)!} size="lg" className="gentry-visual" />}
           <div className="gentry-heading">
-            <h2 id="gentry-title">{label}</h2>
+            <h2 id="gentry-title" tabIndex={-1}>{label}</h2>
             {e && (e.role || e.years) && <div className="role">{[e.role, e.years].filter(Boolean).join(' · ')}</div>}
             {e ? <Badges e={e} /> : <div className="badges"><Badge>Other political term</Badge></div>}
           </div>

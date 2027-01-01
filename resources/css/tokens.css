@@ -67,8 +67,8 @@
   --focus: var(--ink);             /* focus ring */
 
   /* Status (badges only, never a party colour on chrome) */
-  --warn: var(--hue-amber);        /* "often pejorative" */
-  --ok: var(--hue-green);          /* full defining-tenet match */
+  --warn: color-mix(in srgb, var(--hue-amber) 60%, var(--ink));
+  --ok: color-mix(in srgb, var(--hue-green) 60%, var(--ink));
   --on-color: var(--hue-white);    /* text on saturated data fills */
 
   /* ── Semantic: data colours (the only hue on screen) ────── */
@@ -184,7 +184,6 @@
   --size-chart-track: 18px;
   --size-chart-pick-track: 140px; /* the profile panel's stance track, narrower so axis names can be larger */
   --size-stack: 46px;
-  --size-gallup-bar: 28px;
   --size-year: 40px;
   --size-rank-bar: 56px;
   --size-rank-val: 34px;
