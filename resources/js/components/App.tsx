@@ -1,4 +1,4 @@
-import { lazy, startTransition, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
+import { startTransition, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
 import { useDataset } from '../data';
 import type { Entity, Layer } from '../data/types';
 import { distance, distanceMatrix, placeOnMap } from '../lib/vectors';
@@ -9,13 +9,9 @@ import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER } from '../lib/colors';
 import { LAYERS, PERSON_LAYER_LABEL } from '../lib/layers';
 import { SiteFooter } from './SiteFooter';
 import { AxisColorLegend, AxisKey, SHARED_ID, YOU_ID, YouMarker, type Frame, type Placed, type YouOverlay } from './MapParts';
-import { Profile } from './Profile';
-import { CompareView, Electorate, Method as MethodPage } from './Views';
-import { GlossaryEntry, GlossaryList } from './Glossary';
 import { morph } from '../lib/morph';
+import { chunks, part } from '../lib/pageChunks';
 import { Logo } from './Logo';
-import { ExploreView, YouDetails } from './Explore';
-import { SharedDetails, SharedNotice } from './SharedResult';
 import { useExplore } from './useExplore';
 import { cameFromApp, glossarySlugAt, isSharePath, onPagePop, pageAt, PAGES, pushPage, queryParam, setQuery as setUrlQuery, type Page } from '../lib/pages';
 import type { Placement } from '../lib/explore';
@@ -49,10 +45,17 @@ const initialPage = (): Page => (typeof window === 'undefined' ? 'map' : pageAt(
 /** Whether the address bar names a share link, /r/{code}. */
 const atShareLink = () => typeof window !== 'undefined' && isSharePath(window.location.pathname);
 
-/** The map and D3 load in their own chunk, only for the pages that draw it. A page opened on one starts loading it at once. */
-const loadMap = () => import('./MapView');
-const MapView = lazy(() => loadMap().then((m) => ({ default: m.MapView })));
-if (typeof window !== 'undefined' && (atShareLink() || ['map', 'explore'].includes(initialPage()))) void loadMap();
+const MapView = part(chunks.map, 'MapView');
+const CompareView = part(chunks.views, 'CompareView');
+const Electorate = part(chunks.views, 'Electorate');
+const MethodPage = part(chunks.views, 'Method');
+const GlossaryEntry = part(chunks.glossary, 'GlossaryEntry');
+const GlossaryList = part(chunks.glossary, 'GlossaryList');
+const ExploreView = part(chunks.explore, 'ExploreView');
+const YouDetails = part(chunks.explore, 'YouDetails');
+const Profile = part(chunks.profile, 'Profile');
+const SharedDetails = part(chunks.shared, 'SharedDetails');
+const SharedNotice = part(chunks.shared, 'SharedNotice');
 
 /** The entries a placement's overlay links to on the map. */
 const nearest = (p: Placement) => [...p.closest_ideologies.slice(0, 3), ...p.closest_figures.slice(0, 3)];
@@ -524,6 +527,7 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
                   )}
                 </div>
               )}
+              <Suspense fallback={null}>
               {youSelected ? (
                 <YouDetails session={explore} onShow={showOnMap}
                   onOpenExplore={<p className="meta">{pageLink('explore', 'Continue in Explore')} to refine it.</p>} />
@@ -562,23 +566,28 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
                   <SiteFooter />
                 </div>
               )}
+              </Suspense>
             </aside>
           </main>
         )}
         {page === 'explore' && (
           <main className="explore-page">
-            <ExploreView session={explore} map={mapView(exploreYou, '')} onShowOnMap={showYouOnMap} onShow={showOnMap} />
+            <Suspense fallback={null}>
+              <ExploreView session={explore} map={mapView(exploreYou, '')} onShowOnMap={showYouOnMap} onShow={showOnMap} />
+            </Suspense>
           </main>
         )}
         {page !== 'map' && page !== 'explore' && (
           <main className={`page page--${page}`} key={page}>
             <div className="page-body">
+              <Suspense fallback={null}>
               {page === 'compare' && <CompareView aId={cmpA} bId={cmpB} setA={setCmpA} setB={setCmpB} onShow={showOnMap} />}
               {page === 'glossary' && (glossEntry
                 ? <GlossaryEntry key={glossEntry} id={glossEntry} onBack={glossaryBack} onOpen={openEntry} onShow={showOnMap} onCompare={compareWith} />
                 : <GlossaryList onShow={showOnMap} onOpen={openEntry} />)}
               {page === 'electorate' && <Electorate onShow={showOnMap} />}
               {page === 'method' && <MethodPage />}
+              </Suspense>
               <SiteFooter />
             </div>
           </main>

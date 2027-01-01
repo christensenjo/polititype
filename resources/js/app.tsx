@@ -4,6 +4,7 @@ import './lib/pages';
 import { createInertiaApp, router } from '@inertiajs/react';
 import { startTransition, StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
+import { initialChunks } from './lib/pageChunks';
 
 void createInertiaApp({
   serverHead: true,
@@ -16,8 +17,9 @@ void createInertiaApp({
     }
     // The first render builds a whole page of the map, glossary or Explore. In a transition React renders it in short
     // slices and lets the browser handle input between them, instead of holding the main thread until it is done.
+    // It waits for the page's chunks, which the HTML already loads, so the page paints whole instead of in pieces.
     const root = createRoot(el!);
-    startTransition(() => root.render(app));
+    void initialChunks().finally(() => startTransition(() => root.render(app)));
   },
 });
 

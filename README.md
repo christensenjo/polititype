@@ -25,6 +25,7 @@ What keeps the pages fast:
 - The server compresses responses with Brotli or gzip, and sends Vite's fingerprinted files with a one-year immutable `Cache-Control` and other public files with one day (`src/http/middleware/static_cache.rs`).
 - The fonts are self-hosted (`public/fonts`, `resources/css/fonts.css`), and the three the first paint needs are preloaded.
 - UMAP and t-SNE run in a Web Worker (`resources/js/lib/embed.worker.ts`), only on the pages that draw the map, and the stance notes load when an axis is first opened.
+- Each page's components, and the map with D3, are their own chunks (`resources/js/lib/pageChunks.ts`). The page's HTML loads the chunks it draws with the app (`page_chunks` in `src/http/handlers/home.rs`), the first render waits for them, and the visitor's first press or key loads the rest.
 - The first render, the map's points and the glossary's later cards render in React transitions, so no render holds the main thread for long.
 
 ## Explore: find yourself on the map
