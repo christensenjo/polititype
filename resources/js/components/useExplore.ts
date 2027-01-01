@@ -1,4 +1,4 @@
-import { startTransition, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import demosJson from '../../../data/explore-demos.json';
 import {
   applyDemoUpdates, chatTurn, ExploreError, placeStances,
@@ -34,16 +34,18 @@ export function useExplore(operatorKey: boolean, onFinish: RefObject<(stances: S
   const [demoId, setDemoId] = useState<string | null>(null);
   const [demoStep, setDemoStep] = useState(0);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [stances, setStances] = useState<Stances>({});
-  const [shareName, setShareName] = useState('');
-  const [resultLoaded, setResultLoaded] = useState(false);
-  // In a transition, like the first render: these updates re-render the whole app, which would otherwise hold the
-  // main thread in one piece right after the page first paints.
-  useEffect(() => startTransition(() => {
-    const saved = loadResult();
-    if (saved) { setStances(saved.stances); setShareName(saved.name); }
+  // A result saved earlier in this tab is read with the first render too, so Explore paints with it instead of
+  // changing once the page is up; the effect below reads it after mount where the page rendered on the server.
+  const [saved] = useState(() => (inBrowser ? loadResult() : null));
+  const [stances, setStances] = useState<Stances>(() => saved?.stances ?? {});
+  const [shareName, setShareName] = useState(() => saved?.name ?? '');
+  const [resultLoaded, setResultLoaded] = useState(inBrowser);
+  useEffect(() => {
+    if (resultLoaded) return;
+    const stored = loadResult();
+    if (stored) { setStances(stored.stances); setShareName(stored.name); }
     setResultLoaded(true);
-  }), []);
+  }, [resultLoaded]);
   useEffect(() => {
     if (!resultLoaded) return;
     if (!Object.keys(stances).length) setShareName('');
