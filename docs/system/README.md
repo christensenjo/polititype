@@ -33,16 +33,21 @@ Active and selected states use ink: the selected segment is an enamel tab raised
 
 Mona Sans for UI and display (variable, width axis). IBM Plex Mono for every number, scale label, count, seed, score and section tag. Both load from Google Fonts in `resources/views/app.html`. Plex Mono is loaded at 400 and 500 only, so mono text never asks for 600 or bolder.
 
+Type tokens are in rem, so every size follows the visitor's browser font size; the pixel sizes below are at the default 16px. Nothing is set below 0.75rem (12px). The 12px steps are for short badges, credits, table headers and chart annotations only; a note of a sentence or more is `--text-sm` at least, and `--text-base` where it reads as body text. Fields are at least `--text-input` (16px) on touch screens, or the browser zooms in when they take focus. `npm run check:ds` enforces all three (`rule/type-floor`).
+
 | Token | Size | Use |
 |---|---|---|
-| `--text-2xs` | 10 | Ruler ticks, chart axes, map axis labels |
-| `--text-xs` | 11 | Section tags, badges |
-| `--text-sm` | 12 | Meta text, small buttons |
-| `--text-md` | 13 | Controls, rows, tooltips |
-| `--text-base` | 14 | Body |
-| `--text-lg` | 16 | Wordmark, card titles, lede |
-| `--text-xl` | 22 | Page and panel titles (display width 112%) |
-| `--text-display` | 40 | The compare score |
+| `--text-2xs` | 0.75rem (12) | Ruler ticks, chart axes, map axis labels |
+| `--text-xs` | 0.75rem (12) | Section tags, badges, table headers, credits |
+| `--text-sm` | 0.875rem (14) | Meta text, notes, small buttons |
+| `--text-md` | 0.9375rem (15) | Controls, rows, tooltips |
+| `--text-base` | 1rem (16) | Body |
+| `--text-lg` | 1.125rem (18) | Wordmark, card titles, lede |
+| `--text-xl` | 1.625rem (26) | Page and panel titles (display width 112%) |
+| `--text-display` | 2.5rem (40) | The compare score |
+| `--text-input` | 1rem (16) | The least a field's text can be on a touch screen |
+
+Map labels are set in `MapView.tsx` in px at the default root size (`LABEL_PX`: ideologies 13, every other layer 12) and scaled by the root font size, so they follow the browser setting too. In 3D a label shrinks with depth, never below 12px.
 
 Wordmark: Mona Sans, weight 620 (`--weight-wordmark`), `font-stretch: 115%`, letter-spacing -0.025em, lowercase. Line heights: `--leading-tight` 1.2, `snug` 1.45, `normal` 1.5, `relaxed` 1.6, `loose` 1.8. Reading columns have a measure: `--measure-lede` 70ch, `--measure-prose` 76ch.
 
@@ -50,7 +55,7 @@ Wordmark: Mona Sans, weight 620 (`--weight-wordmark`), `font-stretch: 115%`, let
 
 Spacing scale: `--space-0-5` 2, `--space-1` 4, `--space-1-5` 6, `--space-2` 8, `--space-2-5` 10, `--space-3` 12, `--space-4` 16, `--space-5` 20, `--space-6` 24, `--space-8` 32 (px).
 
-Control heights: `--control-h-sm` 26 and `--control-h-md` 32, shared by Button, Select, SearchInput and SegmentedControl so they line up side by side. Layout sizes (`--size-*`) name the few fixed widths the map layout needs.
+Control heights: `--control-h-sm` 26 and `--control-h-md` 32, shared by Button, Select, SearchInput and SegmentedControl so they line up side by side. They are minimum heights: a control grows with its text when the visitor picks a larger browser font size. Layout sizes (`--size-*`) name the few fixed widths the map layout needs.
 
 Radius is 0 on every UI element: buttons, inputs, panels, cards, badges, tooltips, segmented controls, bars and checkboxes. It is one token, `--radius`, so it can change later. Data marks (map dots, legend dots, compare swatches) stay round through `--radius-mark` and the `Dot` primitive.
 

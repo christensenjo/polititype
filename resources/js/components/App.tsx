@@ -33,7 +33,7 @@ const SIDEBAR_LABEL: Record<Layer, string> = {
 };
 
 /** At this width and above the detail panel floats over the map and can be hidden; narrower, it sits under the map. Matches app.css. */
-const FLOATING_DETAIL = '(min-width: 1101px)';
+const FLOATING_DETAIL = '(min-width: 68.8125em)'; // 1101px at the default font size
 const subscribeDetail = (cb: () => void) => {
   const mq = window.matchMedia(FLOATING_DETAIL);
   mq.addEventListener('change', cb);
