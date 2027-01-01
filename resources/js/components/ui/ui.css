@@ -25,7 +25,7 @@
 .ds-btn--sm { height: var(--control-h-sm); padding: 0 var(--space-2-5); font-size: var(--text-sm); gap: var(--space-1); }
 .ds-btn--icon { width: var(--control-h-md); padding: 0; }
 .ds-btn--icon.ds-btn--sm { width: var(--control-h-sm); }
-.ds-btn--primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
+.ds-btn--primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); box-shadow: none; }
 .ds-btn--ghost { background: transparent; border-color: transparent; box-shadow: none; }
 .ds-btn--link {
   height: auto; padding: 0; border: 0; background: none; box-shadow: none;
@@ -45,10 +45,11 @@
 }
 .ds-btn:not(:disabled):active { background: var(--chip); box-shadow: none; }
 /* Press feedback on chrome buttons only: links, list rows and data marks keep still. */
-.ds-btn:not(.ds-btn--link, .ds-btn--row, .ds-btn--mark) { transition: transform var(--motion-press); }
-.ds-btn:not(.ds-btn--link, .ds-btn--row, .ds-btn--mark, :disabled):active { transform: scale(var(--press-scale)); }
-@media (prefers-reduced-motion: reduce) { .ds-btn { transition: none; } .ds-btn:active { transform: none; } }
-.ds-btn--primary:not(:disabled):active { background: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .ds-btn:not(.ds-btn--link, .ds-btn--row, .ds-btn--mark) { transition: transform var(--motion-press); }
+  .ds-btn:not(.ds-btn--link, .ds-btn--row, .ds-btn--mark, :disabled):active { transform: scale(var(--press-scale)); }
+}
+.ds-btn--primary:not(:disabled):active { background: var(--ink); border-color: var(--ink); }
 .ds-btn--link:not(:disabled):active { background: none; }
 .ds-btn--row:not(:disabled):active { background: var(--line); }
 /* mark: a data fill (--mark, set from the color prop) with on-colour text, like a stacked-bar segment */
@@ -64,7 +65,7 @@
 .ds-btn--link:disabled { background: none; }
 .ds-btn--ghost:disabled { background: transparent; border-color: transparent; }
 /* A small link is a secondary action, such as select all: muted until hovered. */
-.ds-btn--link.ds-btn--sm { color: var(--muted); }
+.ds-btn--link.ds-btn--sm { color: var(--muted); min-height: var(--control-h-sm); padding: var(--space-1); }
 @media (hover: hover) { .ds-btn--link.ds-btn--sm:not(:disabled):hover { color: var(--ink); } }
 .ds-btn--link.ds-btn--sm:disabled { color: var(--faint); }
 
@@ -80,9 +81,15 @@
 .ds-pagenav-link[aria-current="page"] { color: var(--ink); box-shadow: inset 0 calc(-1 * var(--border-strong)) var(--ink); }
 .ds-pagenav-link:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 .ds-pagenav-menu { display: none; }
-@media (max-width: 768px) {
+@media (max-width: 1100px) {
   .ds-pagenav-tabs { display: none; }
   .ds-pagenav-menu { display: block; }
+}
+
+/* Desktop: the page links share out whatever room the header has left between the logo and the theme switch. */
+@media (min-width: 1101px) {
+  .page-header > .ds-pagenav, .page-header .ds-pagenav-tabs { flex: 1 1 auto; }
+  .page-header .ds-pagenav-tabs { justify-content: space-evenly; }
 }
 
 /* ── Segmented control: enamel segment on a brushed track ──
@@ -146,6 +153,23 @@
 .ds-select-trigger[data-open] { border-color: var(--ink); }
 .ds-select-trigger[data-disabled] { color: var(--faint); border-color: var(--line); cursor: not-allowed; }
 @media (max-width: 700px) { .ds-select-trigger, .ds-search input { font-size: var(--text-lg); } }
+
+/* The header's page menu: plain text and a chevron, with a full-size touch target that keeps the header's height. */
+.ds-pagenav { align-items: center; }
+.ds-pagenav-menu .ds-select { width: auto; max-width: 100%; }
+.ds-pagenav-menu .ds-select-trigger {
+  width: auto; min-width: var(--control-h-touch); max-width: 100%;
+  height: var(--control-h-touch); margin-block: calc(-1 * var(--space-1-5));
+  padding: 0 var(--space-2-5); gap: var(--space-1-5);
+  border: 0; background: transparent; box-shadow: none; color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+.ds-pagenav-menu .ds-select-sizer { display: none; }
+.ds-pagenav-menu .ds-select-trigger > .ds-icon { position: static; transform: none; color: var(--ink); }
+.ds-pagenav-menu .ds-select-trigger:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
 
 .ds-select-content {
   box-sizing: border-box; margin: 0; padding: var(--space-0-5);
@@ -321,7 +345,7 @@
 }
 .ds-sidebar[data-state="collapsed"] { transform: translateX(calc(-100% - var(--panel-gap))); visibility: hidden; transition: transform var(--motion-panel), visibility 0s linear var(--duration-panel); }
 .ds-sidebar-header { flex: none; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3) var(--space-4); }
-.ds-sidebar-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--space-4) var(--space-4); }
+.ds-sidebar-content { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: var(--space-2); padding: 0 var(--space-4) var(--space-4); }
 .ds-sidebar-group { padding: var(--space-2) 0; }
 .ds-sidebar-group + .ds-sidebar-group { border-top: var(--border-hairline) solid var(--line); }
 .ds-sidebar-group-title { display: flex; align-items: center; margin: 0 0 var(--space-1); min-height: var(--control-h-sm); line-height: var(--leading-tight); }
@@ -348,10 +372,21 @@
   border: 0; border-right: var(--border-hairline) solid var(--line); border-radius: 0; box-shadow: var(--shadow-pop);
   font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--leading-normal);
 }
-.ds-sidebar-close { position: absolute; top: var(--space-2); right: var(--space-2); z-index: 1; }
 .ds-sidebar--sheet::backdrop { background: transparent; }
 .ds-sidebar--sheet:focus-visible { outline: none; }
-@media (prefers-reduced-motion: reduce) { .ds-sidebar, .ds-sidebar-section-trigger .ds-icon { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ds-sidebar, .ds-sidebar[data-state], .ds-sidebar-section-trigger .ds-icon { transition: none; } }
+@media (forced-colors: active) {
+  .ds-btn--primary { background: ButtonFace; color: ButtonText; border-color: ButtonText; }
+  .ds-check-box[data-checked], .ds-seg-item[data-checked], .ds-pagenav-link[aria-current="page"] {
+    forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: CanvasText;
+    box-shadow: none; outline: var(--border-hairline) solid CanvasText; outline-offset: calc(-1 * var(--border-hairline));
+  }
+  .ds-check-box[data-checked]::before { background: HighlightText; }
+  .ds-dot, .ds-btn--mark { forced-color-adjust: none; }
+  .ds-check-box[data-checked]:focus-visible, .ds-seg-item[data-checked]:focus-visible, .ds-pagenav-link[aria-current="page"]:focus-visible {
+    outline: var(--focus-width) dashed HighlightText; outline-offset: calc(-1 * var(--focus-width));
+  }
+}
 
 /* ── Number field: a steel well between previous and next buttons ── */
 .ds-number-group { display: inline-flex; align-items: center; gap: var(--space-0-5); }

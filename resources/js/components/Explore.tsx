@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { lowConfidenceNote, useDataset } from '../data';
-import { FAMILY_COLOR } from '../lib/colors';
-import { confidence, CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match } from '../lib/explore';
+import { AlertDialog, AlertDialogBackdrop, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@ui-sdk/react/alert-dialog';
+import { useDataset } from '../data';
+import { confidence, CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey } from '../lib/explore';
 import { KEY_PATTERN } from '../lib/providerKey';
 import { EXPLORE_LAYOUT } from '../lib/layout';
 import { YouMarker } from './MapParts';
 import { ShareResult } from './ShareResult';
+import { MatchList } from './MatchList';
 import { SiteFooter } from './SiteFooter';
 import { DEMOS, type ExploreSession } from './useExplore';
-import { Badge, Button, Card, Checkbox, Dot, Icon, KeyInput, Meta, Num, ScoreSlider, SectionLabel, SegmentedControl, TextArea } from './ui';
+import { Badge, Button, Card, Checkbox, Icon, KeyInput, Meta, Num, ScoreSlider, SectionLabel, SegmentedControl, TextArea } from './ui';
 
 /** Anthropic's Claude Console pages, checked December 30, 2026. The console.anthropic.com paths redirect here. */
 const CONSOLE_URL = 'https://platform.claude.com';
@@ -44,10 +45,12 @@ type Tab = 'guided' | 'manual';
  * - columns: scores and write-up on the far left, the conversation beside them.
  * Narrower screens stack the panels above the map instead.
  */
-export function ExploreView({ session, map, onShowOnMap, onShow }: {
+export function ExploreView({ session, map, note, onShowOnMap, onShow }: {
   session: ExploreSession;
   /** The map, with the rough area drawn on it; it updates as the conversation scores axes. */
   map: ReactNode;
+  /** A notice above the visitor's panel, such as whose result they came to compare with. */
+  note?: ReactNode;
   onShowOnMap: () => void;
   onShow: (id: string) => void;
 }) {
@@ -78,6 +81,7 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
           <ScoredAxes session={s} />
         </aside>
         <section className="explore-panel explore-chat" aria-label="Conversation" data-float="left">
+          {note}
           <div className="explore-chat-body">
             {intro}
             <Conversation session={s} onShowOnMap={onShowOnMap} />
@@ -100,6 +104,7 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
             <StartOver session={s} />
           </div>
         </div>
+        {note}
         <div className={`explore-chat-body${tab === 'guided' && !s.finished ? ' explore-guided' : ''}`}>
           {tab === 'manual' ? (
             <>
@@ -137,12 +142,26 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
 }
 
 /**
+ * Shown while the visitor takes Explore to compare with a shared result, named by `title`. `onCompare` opens Compare
+ * and is null until an axis is scored; `complete` says every axis is, so comparing is the next step.
+ */
+export function CompareNote({ title, complete, onCompare, onDismiss }: { title: string; complete: boolean; onCompare: (() => void) | null; onDismiss: () => void }) {
+  return (
+    <div className="explore-note" role="group" aria-label="Comparison">
+      <p>Comparing with <b>{title}</b></p>
+      {onCompare && <Button size="sm" variant={complete ? 'primary' : 'default'} onClick={onCompare}>Compare now</Button>}
+      <Button size="sm" variant="ghost" icon="close" label="Stop comparing" title="Stop comparing" onClick={onDismiss} />
+    </div>
+  );
+}
+
+/**
  * The guided conversation: live with a key, or a scripted sample. Before anything is said it is mostly white space:
  * the key setup, or example questions above the message box, with the key in use named at the bottom.
  */
 function Conversation({ session: s, onShowOnMap, onManual }: { session: ExploreSession; onShowOnMap: () => void; onManual?: () => void }) {
   if (s.mode === 'demo') return <><DemoControls session={s} /><Thread session={s} /></>;
-  if (!s.liveReady) return s.keyLoaded ? <><div className="explore-gap" aria-hidden="true" /><KeySetup session={s} onManual={onManual} /></> : null;
+  if (!s.liveReady) return s.keyLoaded ? <KeySetup session={s} onManual={onManual} /> : null;
   return (
     <>
       {s.messages.length || s.pending || s.error ? <Thread session={s} /> : <div className="explore-empty"><ChatStart session={s} /></div>}
@@ -189,18 +208,22 @@ function Confidence({ session: s }: { session: ExploreSession }) {
 /** Every axis with its slider: the visitor places themselves by hand, with no conversation and no key. */
 function ManualAxes({ session: s }: { session: ExploreSession }) {
   const { dimensions } = useDataset();
+  const list = useRef<HTMLUListElement>(null);
+  const focusAxis = (index: number) => requestAnimationFrame(() => {
+    list.current?.children[index]?.querySelector<HTMLElement>('input[type="range"], button')?.focus();
+  });
   return (
     <>
       <SectionLabel as="h3">Your axes</SectionLabel>
       <Meta>Each axis starts unset. Set one to place it on the map, then move the slider. Your scores carry over to the guided conversation.</Meta>
-      <ul className="explore-axes">
-        {dimensions.map((d) => (s.stances[d.key]
-          ? <AxisItem key={d.key} session={s} axis={d.key} />
+      <ul ref={list} className="explore-axes">
+        {dimensions.map((d, index) => (s.stances[d.key]
+          ? <AxisItem key={d.key} session={s} axis={d.key} onClear={() => focusAxis(index)} />
           : (
             <li key={d.key} className="explore-axis explore-axis--unset">
               <div className="explore-axis-head">
                 <b>{d.label}</b>
-                <Button size="sm" onClick={() => s.editStance(d.key, { score: 0 })}>Set</Button>
+                <Button size="sm" label={`Set ${d.label}`} onClick={() => { s.editStance(d.key, { score: 0 }); focusAxis(index); }}>Set</Button>
               </div>
               <div className="explore-poles"><Meta as="span">{d.neg}</Meta><Meta as="span">{d.pos}</Meta></div>
             </li>
@@ -249,33 +272,37 @@ function KeySetup({ session: s, onManual }: { session: ExploreSession; onManual?
 
   return (
     <div className="explore-setup">
-      <h3>Use your own Anthropic API key{onManual && <>, or <Button variant="link" onClick={onManual}>place yourself by hand</Button></>}</h3>
-      <p>
-        Guided conversations run on Claude, an AI model by Anthropic. To use it here, you need an <b>API key</b>: a
-        private code that lets this page use your own Anthropic account. Anthropic bills the usage to your account,
-        typically a few cents per conversation.
-      </p>
-      <ol className="explore-setup-steps">
-        <li>Create an account, or sign in, at the <OutLink href={CONSOLE_URL}>Claude Console</OutLink>.</li>
-        <li>On the <OutLink href={BILLING_URL}>Billing page</OutLink>, add a payment method and buy a small amount of credit.</li>
-        <li>On the <OutLink href={KEYS_URL}>API keys page</OutLink>, choose <b>Create Key</b> and give it any name. If asked where your code runs, choose <b>Somewhere else</b> (use an API key). Copy the key right away; Anthropic shows it only once.</li>
-        <li>Paste it here. When you check it, we’ll make one tiny test request (a fraction of a cent) to make sure the key works and your account has credit.</li>
-      </ol>
-      <KeyInput label="Anthropic API key" value={draft} placeholder="sk-ant-…" disabled={checking}
-        onChange={(v) => { setDraft(v); setProblem(null); }} onSubmit={submit}
-        invalid={!!message} describedBy={message ? 'explore-key-problem' : undefined} />
-      <div className="explore-remember">
-        <Checkbox size="sm" checked={remember} onChange={setRemember}>Remember on this device</Checkbox>
-        <Meta>{remember
-          ? 'Anyone who uses this browser could use your key. Leave this off on a shared or public computer.'
-          : 'Your key is kept in this tab only, and closing the tab forgets it.'}</Meta>
+      <div className="explore-setup-instructions">
+        <h3>Use your own Anthropic API key{onManual && <>, or <Button variant="link" onClick={onManual}>place yourself by hand</Button></>}</h3>
+        <p>
+          Guided conversations run on Claude, an AI model by Anthropic. To use it here, you need an <b>API key</b>: a
+          private code that lets this page use your own Anthropic account. Anthropic bills the usage to your account,
+          typically a few cents per conversation.
+        </p>
+        <ol className="explore-setup-steps">
+          <li>Create an account, or sign in, at the <OutLink href={CONSOLE_URL}>Claude Console</OutLink>.</li>
+          <li>On the <OutLink href={BILLING_URL}>Billing page</OutLink>, add a payment method and buy a small amount of credit.</li>
+          <li>On the <OutLink href={KEYS_URL}>API keys page</OutLink>, choose <b>Create Key</b> and give it any name. If asked where your code runs, choose <b>Somewhere else</b> (use an API key). Copy the key right away; Anthropic shows it only once.</li>
+          <li>Paste it here. When you check it, we’ll make one tiny test request (a fraction of a cent) to make sure the key works and your account has credit.</li>
+        </ol>
       </div>
-      {message && <p className="explore-error" id="explore-key-problem" role="alert">{message}</p>}
-      <div className="row">
-        <Button variant="primary" onClick={submit} disabled={checking}>Check and save key</Button>
-        <Button variant="ghost" onClick={() => s.setMode('demo')}>Try a sample conversation first</Button>
+      <div className="explore-setup-controls">
+        <KeyInput label="Anthropic API key" value={draft} placeholder="sk-ant-…" disabled={checking}
+          onChange={(v) => { setDraft(v); setProblem(null); }} onSubmit={submit}
+          invalid={!!message} describedBy={message ? 'explore-key-problem' : undefined} />
+        <div className="explore-remember">
+          <Checkbox size="sm" checked={remember} onChange={setRemember}>Remember on this device</Checkbox>
+          <Meta>{remember
+            ? 'Anyone who uses this browser could use your key. Leave this off on a shared or public computer.'
+            : 'Your key is kept in this tab only, and closing the tab forgets it.'}</Meta>
+        </div>
+        {message && <p className="explore-error" id="explore-key-problem" role="alert">{message}</p>}
+        <div className="row">
+          <Button variant="primary" onClick={submit} disabled={checking}>Check and save key</Button>
+          <Button variant="ghost" onClick={() => s.setMode('demo')}>Try a sample conversation first</Button>
+        </div>
+        <p className="explore-privacy"><b>Your key stays in this browser. We never save it on our servers. Inspect our <OutLink href={REPO_URL}>GitHub repo</OutLink> for confidence.</b></p>
       </div>
-      <p className="explore-privacy"><b>Your key stays in this browser. We never save it on our servers. Inspect our <OutLink href={REPO_URL}>GitHub repo</OutLink> for confidence.</b></p>
     </div>
   );
 }
@@ -359,15 +386,17 @@ const RESET_SCORES = 'This clears your scores and write-up and takes you off the
 /** A reset waiting for the visitor's yes or no. Escape cancels. */
 function ConfirmReset({ title, children, actions, onCancel }: { title: string; children: ReactNode; actions: ReactNode; onCancel: () => void }) {
   return (
-    <Card className="explore-confirm" role="alertdialog" aria-label={title}
-      onKeyDown={(e) => { if (e.key === 'Escape') onCancel(); }}>
-      <h3>{title}</h3>
-      <p>{children}</p>
-      <div className="row">
-        {actions}
-        <Button variant="ghost" onClick={onCancel}>Cancel</Button>
-      </div>
-    </Card>
+    <AlertDialog open onOpenChange={(open) => { if (!open) onCancel(); }}>
+      <AlertDialogBackdrop className="ds-dialog-backdrop" />
+      <AlertDialogContent className="ds-dialog ds-dialog--compact explore-confirm" initialFocus=".reset-cancel">
+        <AlertDialogTitle>{title}</AlertDialogTitle>
+        <AlertDialogDescription>{children}</AlertDialogDescription>
+        <div className="row">
+          {actions}
+          <Button className="reset-cancel" variant="ghost" onClick={onCancel}>Cancel</Button>
+        </div>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
 
@@ -379,20 +408,32 @@ function StartOver({ session: s }: { session: ExploreSession }) {
   const open = s.askReset, setOpen = s.setAskReset;
   const chat = s.mode === 'live' && s.messages.length > 0;
   if (!canReset(s)) return null;
-  const done = (scope: 'all' | 'scores') => { setOpen(false); s.applyReset({ scope }); };
-  return open ? (
-    <ConfirmReset title={chat ? 'Start over?' : 'Reset your scores?'} onCancel={() => setOpen(false)}
-      actions={chat ? (
-        <>
-          <Button autoFocus onClick={() => done('scores')}>Reset scores only</Button>
-          <Button variant="primary" onClick={() => done('all')}>Reset everything</Button>
-        </>
-      ) : <Button autoFocus variant="primary" onClick={() => done('all')}>Yes, reset</Button>}>
-      {chat
-        ? 'Reset scores only clears your scores and write-up and keeps the conversation going. Reset everything also clears the conversation. Your API key stays where it is.'
-        : RESET_SCORES}
-    </ConfirmReset>
-  ) : <Button size="sm" variant="ghost" className="explore-start-over" onClick={() => setOpen(true)}>Start over</Button>;
+  const done = (scope: 'all' | 'scores') => {
+    setOpen(false);
+    s.applyReset({ scope });
+    // A full reset removes the trigger. Return to the active placement mode instead.
+    requestAnimationFrame(() => {
+      const target = document.querySelector<HTMLElement>('.explore-start-over')
+        ?? document.querySelector<HTMLElement>('.explore-main-head .ds-seg-item[data-checked]');
+      target?.focus();
+    });
+  };
+  return <>
+    <Button size="sm" variant="ghost" className="explore-start-over" onClick={() => setOpen(true)}>Start over</Button>
+    {open && (
+      <ConfirmReset title={chat ? 'Start over?' : 'Reset your scores?'} onCancel={() => setOpen(false)}
+        actions={chat ? (
+          <>
+            <Button onClick={() => done('scores')}>Reset scores only</Button>
+            <Button variant="primary" onClick={() => done('all')}>Reset everything</Button>
+          </>
+        ) : <Button variant="primary" onClick={() => done('all')}>Yes, reset</Button>}>
+        {chat
+          ? 'Reset scores only clears your scores and write-up and keeps the conversation going. Reset everything also clears the conversation. Your API key stays where it is.'
+          : RESET_SCORES}
+      </ConfirmReset>
+    )}
+  </>;
 }
 
 /** The guide proposed a reset because the visitor asked; nothing is cleared until they say yes. */
@@ -409,7 +450,7 @@ function ProposedReset({ session: s }: { session: ExploreSession }) {
       : 'Only this score goes; the rest of your profile and the conversation stay.';
   return (
     <ConfirmReset title={title} onCancel={s.dismissProposal}
-      actions={<Button autoFocus variant="primary" onClick={() => s.applyReset(p)}>Yes</Button>}>
+      actions={<Button variant="primary" onClick={() => s.applyReset(p)}>Yes</Button>}>
       {body}
     </ConfirmReset>
   );
@@ -419,7 +460,7 @@ function ProposedReset({ session: s }: { session: ExploreSession }) {
 function Finished({ session: s, onShowOnMap }: { session: ExploreSession; onShowOnMap: () => void }) {
   return (
     <Card className="explore-finished" role="status">
-      <h3>This conversation is complete.</h3>
+      <h2>This conversation is complete.</h2>
       <p>Every axis has a score. Review your scores, change any that feel off, or see your rough area on the map.</p>
       <div className="row">
         <Button variant="primary" onClick={s.keepRefining}>Keep talking to refine my results</Button>
@@ -460,10 +501,17 @@ function Composer({ session: s }: { session: ExploreSession }) {
 /** How much of the visitor is placed, with the way to the map. `compact` leaves out the heading, for the conversation. */
 function Placement({ session: s, onShowOnMap, compact }: { session: ExploreSession; onShowOnMap?: () => void; compact?: boolean }) {
   const p = s.placement;
+  const [announcement, setAnnouncement] = useState('');
+  const count = p ? `Scored ${p.scored_axes} of ${p.total_axes} axes.` : '';
+  useEffect(() => {
+    const timer = window.setTimeout(() => setAnnouncement(count), 400);
+    return () => window.clearTimeout(timer);
+  }, [count]);
   return (
     <>
       {!compact && <SectionLabel as="h3">Your rough placement</SectionLabel>}
-      <div className="explore-place" role="status">
+      <span className="visually-hidden" role="status">{announcement}</span>
+      <div className="explore-place">
         <span className="layer-key"><YouMarker /></span>
         {p
           ? <Meta as="span">Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes. The map shows your rough area (radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units) and its closest matches.</Meta>
@@ -472,7 +520,7 @@ function Placement({ session: s, onShowOnMap, compact }: { session: ExploreSessi
       {p && (
         <div className="row">
           {onShowOnMap && <Button size="sm" icon="recenter" onClick={onShowOnMap}>View on Map</Button>}
-          <ShareResult stances={s.stances} />
+          <ShareResult session={s} />
         </div>
       )}
     </>
@@ -548,7 +596,7 @@ export function YouDetails({ session: s, onShow, onOpenExplore }: { session: Exp
 }
 
 /** One scored axis: its score, slider, poles, the visitor's quote and the guide's reason, with core and clear. */
-function AxisItem({ session: s, axis }: { session: ExploreSession; axis: string }) {
+function AxisItem({ session: s, axis, onClear }: { session: ExploreSession; axis: string; onClear?: () => void }) {
   const { dimensions } = useDataset();
   const d = dimensions.find((x) => x.key === axis)!;
   const st = s.stances[axis];
@@ -559,46 +607,15 @@ function AxisItem({ session: s, axis }: { session: ExploreSession; axis: string 
         <Num>{formatScore(st.score)}</Num>
         {st.edited && <Badge>Edited by you</Badge>}
       </div>
-      <ScoreSlider label={`${d.label} score`} value={st.score} onChange={(v) => s.editStance(d.key, { score: v })} />
+      <ScoreSlider label={`${d.label} score`} value={st.score} onChange={(v) => s.editStance(d.key, { score: v })}
+        format={(v) => `${formatScore(v)}, ${v === 0 ? 'neutral' : v > 0 ? d.pos : d.neg}`} />
       <div className="explore-poles"><Meta as="span">{d.neg}</Meta><Meta as="span">{d.pos}</Meta></div>
       {st.quote && <blockquote className="explore-quote">“{st.quote}”</blockquote>}
       {st.rationale && <Meta>{st.rationale}</Meta>}
       <div className="row">
         <Checkbox size="sm" checked={st.core} onChange={(on) => s.editStance(d.key, { core: on })}>Core priority</Checkbox>
-        <Button size="sm" variant="ghost" icon="close" onClick={() => s.clearStance(d.key)}>Clear</Button>
+        <Button size="sm" variant="ghost" icon="close" onClick={() => { s.clearStance(d.key); onClear?.(); }}>Clear</Button>
       </div>
     </li>
-  );
-}
-
-/** The closest entries of one kind, with where they agree and differ. `self` names whose scores they are compared with. */
-export function MatchList({ title, items, onShow, self = 'you' }: { title: string; items: Match[]; onShow: (id: string) => void; self?: string }) {
-  const { byId } = useDataset();
-  if (!items.length) return null;
-  return (
-    <>
-      <SectionLabel as="h3">{title}</SectionLabel>
-      <ul className="rank explore-matches">
-        {items.map((m) => (
-          <li key={m.id}>
-            <Button variant="row" className="rank-row" onClick={() => onShow(m.id)} title={byId.get(m.id)?.hiddenFromMap ? 'Show in the Glossary' : 'Show on the map'}>
-              <span className="rk-label"><Dot color={FAMILY_COLOR[m.family]} />{m.label}</span>
-              <span className="rk-bar"><span style={{ width: `${m.affinity * 100}%`, background: FAMILY_COLOR[m.family] }} /></span>
-              <Num className="rk-val">{Math.round(m.affinity * 100)}%</Num>
-              {m.core_match && m.core_match.total > 0
-                ? <Badge tone={m.core_match.hit === m.core_match.total ? 'ok' : 'default'}><Num>{m.core_match.hit}/{m.core_match.total}</Num> core</Badge>
-                : <span />}
-            </Button>
-            {byId.get(m.id)?.hiddenFromMap && <Meta>{lowConfidenceNote(byId.get(m.id)!)}</Meta>}
-            {(m.agreements.length > 0 || m.differences.length > 0) && (
-              <Meta className="explore-notes">
-                {m.agreements.length > 0 && <>Agree on {m.agreements.map((a) => a.label).join(', ')}. </>}
-                {m.differences.length > 0 && <>Differ on {m.differences.map((a) => `${a.label} (${self} ${formatScore(a.you)}, them ${formatScore(a.them)})`).join(', ')}.</>}
-              </Meta>
-            )}
-          </li>
-        ))}
-      </ul>
-    </>
   );
 }

@@ -31,14 +31,15 @@ What keeps the pages fast:
 ## Explore: find yourself on the map
 The Explore page is a conversation about political questions that places the visitor on the map as a rough area, with their closest ideologies, figures and electorate groups.
 
-- `POST /api/explore/place` takes the visitor's axis stances and returns the placement: coverage, the rough area's radius (wide with few axes, tight with many), stance distances to every anchor so the browser can place them without moving the map, the closest matches with agreements and differences, and the axes not yet covered. It needs no API key.
+- `POST /api/explore/place` takes the visitor's axis stances and returns the placement: coverage, the rough area's radius (wide with few axes, tight with many), stance distances to every anchor so the browser can place them without moving the map, the closest matches with agreements and differences, and the axes not yet covered. It needs no API key, and allows 120 requests per IP per minute.
 - `POST /api/explore/chat` sends the conversation, which the browser holds, to a Laravel Rust AI SDK agent (`src/ai/agents/explorer.rs`) with structured output. The server checks every proposed score: the axis must exist, the score must be finite and is clamped to −2..+2, and a quote from the visitor's own words must support it. Axes the visitor edited are never overwritten. It allows 20 requests per IP per 10 minutes, messages of up to 2,000 characters each, and 128 KB per request.
 - Long conversations: the whole conversation stays on screen, but each turn sends the model only the recent window, at most 16 messages starting with a visitor message (in practice the last 8 visitor messages and the 7 guide replies between them). The server trims to the same window if a browser sends more. The structured profile carries the earlier turns: every score with its quote, rationale, core flag and whether the visitor set it, the write-up, the count of scored axes, and the axes not yet covered. From the visitor's sixth message on, the guide steers toward uncovered axes.
 - Finishing: once a turn leaves every axis scored, the server adds a short wrap-up built from the placement (closest ideologies, where the visitor differs from the closest, and a pointer to the profile and map) and marks the conversation finished, so the message box closes. "Keep talking to refine my results" reopens it: the guide then sharpens existing scores and resolves tensions instead of asking coverage questions, and the server offers a new wrap-up, without closing the box, only when the closest ideologies change or a score moves a full point since the last one. The browser keeps the finished and refining state and the last wrap-up's results for this session only.
 - A proposed quote must appear within one visitor message in that window, or within one quote already on the profile (the visitor's words from turns that left the window). The guide's words never count, and a quote cannot span two messages.
 - A safety cap of 100 visitor messages per conversation; past it, `/api/explore/chat` returns 422 `conversation_limit` with a plain message pointing to scoring the remaining axes by hand. Replies and write-ups are trimmed to 2,000 characters, and an empty reply is replaced, so the next turn always passes the limits.
 - `POST /api/explore/verify-key` checks a visitor's own key with one Messages request: the configured cheapest model (`claude-haiku-5-5`, or `ANTHROPIC_CHEAPEST_MODEL`), `max_tokens: 1` and the prompt "Hi", a fraction of a cent. A key whose account has no credit fails here. The request is sent once and never retried. It allows 10 requests per IP per 10 minutes.
-- Nothing is stored or logged. A reload clears the session.
+- The tab keeps scores, core and edit flags, and the optional share name in `sessionStorage` until scores are cleared, the visitor starts over or the tab closes. Reloading rebuilds the placement without retaining messages, quotes, rationales or the write-up. If storage is unavailable, the result lasts only until reload.
+- Rate limits count each client by IP (IPv6 by /64). Behind a reverse proxy or load balancer, set `TRUSTED_PROXIES` to its addresses so each visitor is counted by the address it reports; without it, every visitor shares the proxy's count. See [docs/SECURITY.md](docs/SECURITY.md) for the threat model, limits, timeouts and costs.
 
 ### Who pays for live chat
 - **Operator key.** When `ANTHROPIC_API_KEY` is set, visitors skip key setup and chat on the operator's account. `GET /api/explore/status` and the page props report only `operator_key: true|false`, never the key.
@@ -55,6 +56,7 @@ The Explore page is a conversation about political questions that places the vis
 | `ANTHROPIC_API_KEY` | empty | Optional operator key. When set, visitors chat without their own key. When empty, visitors bring their own; without one, `/api/explore/chat` returns 401 `key_required` and Explore shows key setup and sample conversations |
 | `ANTHROPIC_MODEL` | `claude-sonnet-5-5` | The model for explorer turns |
 | `ANTHROPIC_BASE_URL` | Anthropic's API | Optional custom endpoint |
+| `TRUSTED_PROXIES` | empty | Comma-separated proxy addresses or networks (`10.0.0.0/8`), or `*`, allowed to report the client's IP in `X-Forwarded-For`. Empty trusts none |
 
 Demo mode replays the sample conversations in `data/explore-demos.json` with no AI calls. `cargo test` checks that their scores pass the same validation as live output.
 
@@ -63,11 +65,30 @@ Share, next to the placement in Explore and in the map's "You (approximate)" pan
 
 - A code is `v1-` and 12 base64url characters: 27 base-6 digits, one per axis in a frozen order (0 is no stance, 1 to 5 are −2 to +2), read as one big-endian number with the first axis most significant, in 9 bytes. At least one axis must be scored.
 - The link holds rounded scores and the optional name only. Quotes, the write-up, core priorities, the conversation and the API key are never in it. Because of the rounding and the missing core priorities, the shared placement can differ slightly from the visitor's own.
-- `src/domain/share.rs` reads and writes codes and `resources/js/lib/share.ts` writes them; `tests/fixtures/share-codes.json` holds the codes both must produce. Changing the dataset's axes fails a test: old links depend on the v1 order, so add a new version instead.
+- `src/domain/share.rs` and `resources/js/lib/share.ts` both read and write codes; `tests/fixtures/share-codes.json` holds the codes both must agree on. Changing the dataset's axes fails a test: old links depend on the v1 order, so add a new version instead.
 - A code that cannot be read still opens the app, with a notice in place of the result.
-- `/r/{code}/og.png`, with the same optional `?name=`, is a 1200×630 picture of the result. The page's Open Graph and Twitter tags point to it, and "Download image" saves it. A code that cannot be read is a 404. The tags' absolute URLs use the request's host, so set `APP_URL` in production: outside the `local` environment the server only accepts that host and its subdomains.
-- `src/domain/share_image.rs` draws the picture as SVG and renders it with resvg, in process. Its text uses only the unmodified fonts in `resources/fonts` (SIL OFL, licenses beside them). A name they cannot draw in full, such as one in Chinese, is left off the picture.
+- `/r/{code}/og.png`, with the same optional `?name=`, is a 1200×630 picture of the result. The page's Open Graph and Twitter tags point to it on the canonical host, and "Download image" saves it. A code that cannot be read is a 404.
+- `src/domain/share_image.rs` draws the picture as SVG and renders it with resvg, in process, at most one render per CPU at a time. The route allows 30 pictures per IP per minute, and responses may be cached for a day. Its text uses only the unmodified fonts in `resources/fonts` (SIL OFL, licenses beside them). A name they cannot draw in full, such as one in Chinese, is left off the picture.
 - The picture's map is the server's own, because projections run in the browser: classical MDS on the anchors, computed once, with its direction fixed so it never flips (`src/domain/projection.rs`). A result therefore sits in a different spot there than on the visitor's UMAP or t-SNE map.
+
+### Compare with me
+Compare with me, on a shared result, sets it beside the visitor's own.
+
+- A visitor whose Explore session already has every axis scored goes straight to Compare. Anyone else goes to `/explore?with={code}` (plus `&withName=`), where a note names the result and offers Compare now once an axis is scored. Dismissing the note removes both parameters.
+- When a guided or sample conversation finishes there, the page moves focus to the Compare heading and keeps the Explore result. Scoring every axis by hand does not move the page, because the last axis starts at neutral and the visitor still has to set it; Compare now becomes the main button instead.
+- `/compare?a=…&b=…` takes a dataset entry's id or `r:{code}` on either side, with optional `aName` and `bName` cleaned like a share link's name. The URL restores the pair. Reloading in the same tab keeps "Your result" and its share button while the tab has the matching Explore result.
+- A compared result has rounded scores and no defining tenets, because codes leave core priorities out. One with fewer than half of the axes scored is marked low confidence.
+- When a side's code cannot be read, Compare shows a default entry in its place and says so.
+
+### Link previews
+Every page carries a description, a canonical link and complete Open Graph and Twitter tags (`summary_large_image`), with a 1200×630 picture drawn by the same renderer as share images (`src/domain/share_image.rs`).
+
+- `/og/default.png` is the site's picture, used by any page without its own. `/og/{page}.png` is each page's (`map`, `explore`, `compare`, `glossary`, `electorate`, `method`), and `/og/glossary/{slug}.png` each glossary entry's, with the entry marked on the map when it has a place there. Unknown names are a 404. They share the share pictures' line of one render per CPU, allow 30 pictures per IP per minute in a bucket of their own, and may be cached for a day.
+- Page titles, headings and descriptions live in `PAGES` in `src/http/handlers/home.rs`. A glossary entry's description is its summary, cut to its first sentence or about 160 characters.
+- A share link, `/r/{code}`, keeps its own title, description and result picture, which replace the defaults.
+- `public/site.webmanifest` lists the app icons.
+
+**`APP_URL` sets the public address.** Canonical links, `og:url` and the page pictures' URLs start with `APP_URL`, without its trailing slash (`src/http/site.rs`). When `APP_URL` is unset or local (`localhost`, `*.localhost`, `127.0.0.1`, `0.0.0.0`, `[::1]`), they use `https://polititype.xyz`, so a development server never advertises itself to crawlers. In production set `APP_URL=https://polititype.xyz`; a staging deploy sets its own host.
 
 ## Layout
 - `data/dimensions.json`: the stance axes (−2..+2 poles). The number of axes comes from this file alone: add one here and a score to every entity.

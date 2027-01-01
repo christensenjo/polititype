@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover';
 import { useDataset } from '../data';
 import type { Entity } from '../data/types';
@@ -36,7 +36,7 @@ export function EntityVisual({ subject, size = 'sm', glyph = GLYPH_STYLE, classN
     }
     return <Initials label={subject.label} color={FAMILY_COLOR[subject.family]} px={px} className={cls('ev--initials')} />;
   }
-  const kind: Kind = isEntity ? subject.layer : 'term';
+  const kind: Kind = isEntity && !subject.result ? subject.layer : 'term';
   const color = data.family ? FAMILY_COLOR[data.family] : 'var(--muted)';
   const layout = glyphLayout(dimensions);
   const Draw = DRAW[glyph];
@@ -153,16 +153,14 @@ const DRAW: Record<GlyphStyle, (p: DrawProps) => React.JSX.Element> = { petals: 
 
 /** The entry's picture, with a small info button on a person's photo that opens its credit. */
 export function CreditedVisual({ subject, size = 'sm', className }: { subject: Entity | GlossaryTerm; size?: VisualSize; className?: string }) {
-  const [open, setOpen] = useState(false);
   const photo = 'layer' in subject && isPerson(subject.layer) ? HEADSHOTS.get(subject.id) : undefined;
   const visual = <EntityVisual subject={subject} size={size} className={className} />;
   if (!photo) return visual;
   return (
     <span className="photo-credited">
       {visual}
-      <Popover key={subject.id} open={open} onOpenChange={setOpen} openOnHover delay={150} closeDelay={200} modal={false}>
-        <PopoverTrigger className="ds-btn ds-btn--sm ds-btn--icon photo-info" aria-label={"Photo credit for " + subject.label}
-          onFocus={(ev) => { if (ev.currentTarget.matches(':focus-visible')) setOpen(true); }}>
+      <Popover key={subject.id} openOnHover delay={150} closeDelay={200} modal={false}>
+        <PopoverTrigger className="ds-btn ds-btn--sm ds-btn--icon photo-info" aria-label={"Photo credit for " + subject.label}>
           <Icon name="info" size="sm" />
         </PopoverTrigger>
         <PopoverContent className="ds-tooltip photo-credit-pop" aria-label={"Photo credit for " + subject.label}

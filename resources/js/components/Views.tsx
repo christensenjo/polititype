@@ -8,6 +8,9 @@ import { groupDimensions } from '../lib/axes';
 import { useVocabNav, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Card, Dot, Meta, Num, Select, Text } from './ui';
 import { EntityVisual } from './EntityVisual';
+import { ShareResult } from './ShareResult';
+import type { ExploreSession } from './useExplore';
+import { sharePath } from '../lib/share';
 import { HEADSHOTS } from '../lib/headshots';
 import { isPerson, LAYERS } from '../lib/layers';
 import { GLYPH_HOW, GLYPH_STYLE } from '../lib/glyph';
@@ -17,12 +20,14 @@ const pickerGroups = (all: Entity[]) => LAYERS.map((l) => ({
   label: LAYER_LABEL[l],
   options: all.filter((e) => e.layer === l).sort((a, b) => a.label.localeCompare(b.label)).map((e) => ({ value: e.id, label: e.label })),
 }));
-export function Picker({ value, onChange, label }: { value: string; onChange: (id: string) => void; label: string }) {
+/** `results` are Explore results to offer above the dataset's entries. */
+export function Picker({ value, onChange, label, results }: { value: string; onChange: (id: string) => void; label: string; results: Entity[] }) {
   const { all } = useDataset();
-  const PICKER_GROUPS = useMemo(() => pickerGroups(all), [all]);
+  const entries = useMemo(() => pickerGroups(all), [all]);
+  const groups = results.length ? [{ label: 'Explore results', options: results.map((e) => ({ value: e.id, label: e.label })) }, ...entries] : entries;
   return (
     <div className="picker">
-      <Select label={label} showLabel value={value} onChange={onChange} groups={PICKER_GROUPS} />
+      <Select label={label} showLabel value={value} onChange={onChange} groups={groups} />
     </div>
   );
 }
@@ -53,9 +58,28 @@ function Gauge({ a, b, label }: { a: number; b: number; label: string }) {
   );
 }
 
-export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId: string; setA: (s: string) => void; setB: (s: string) => void; onShow: (id: string) => void }) {
-  const { byId, dimensions, slugOf } = useDataset();
-  const a = byId.get(aId)!, b = byId.get(bId)!;
+/** Below this share of scored axes a result's matches are marked low confidence, as the server marks people. */
+const LOW_COVERAGE = 0.5;
+
+/** `a` and `b` come from `comparePair`. */
+export function CompareView({ a, b, unreadable, session, setA, setB, onSwap, onShow, onShowResult }: {
+  a: Entity; b: Entity;
+  /** The link named a result whose code cannot be read, so another entry stands in for it. */
+  unreadable?: boolean;
+  session?: ExploreSession; setA: (id: string) => void; setB: (id: string) => void; onSwap: () => void;
+  onShow: (id: string) => void;
+  /** Opens a result on the map. Rejects when the site cannot place it. */
+  onShowResult: (r: NonNullable<Entity['result']>) => Promise<void>;
+}) {
+  const { dimensions, slugOf } = useDataset();
+  const [problem, setProblem] = useState(false);
+  const open = (e: Entity) => {
+    if (!e.result) return onShow(e.id);
+    setProblem(false);
+    onShowResult(e.result).catch(() => setProblem(true));
+  };
+  // Each picker lists its own result first, so two sides with one code still show their own label.
+  const results = (own: Entity, other: Entity) => [own, other].filter((e, i) => e.result && (i === 0 || e.id !== own.id));
   const s = affinity(distance(a, b));
   const diffs = dimDiffs(a, b).sort((x, y) => x.diff - y.diff);
   const agree = diffs.filter((d) => d.diff <= 0.25).slice(0, 8);
@@ -63,33 +87,34 @@ export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId
   const cmA = coreMatch(b, a), cmB = coreMatch(a, b);
   const fmt = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 2).toFixed(v * 2 % 1 ? 1 : 0);
   const nav = useVocabNav();
-  const mapLink = (e: Entity) => e.hiddenFromMap ? (
-    <a className="cmp-map-link" href={"/glossary/" + slugOf.get(e.id)} title={"Show " + e.label + " in the Glossary"} onClick={(ev) => {
-      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-      ev.preventDefault();
-      onShow(e.id);
-    }}>{e.label}</a>
-  ) : (
-    <a className="cmp-map-link" href={`/map?select=${encodeURIComponent(e.id)}`} title={`Show ${e.label} on the map`} onClick={(ev) => {
-      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-      ev.preventDefault();
-      onShow(e.id);
-    }}>{e.label}</a>
-  );
+  const mapLink = (e: Entity) => {
+    const href = e.result ? sharePath(e.result.code, e.result.name) : e.hiddenFromMap ? `/glossary/${slugOf.get(e.id)}` : `/map?select=${encodeURIComponent(e.id)}`;
+    return (
+      <a className="cmp-map-link" href={href} title={e.hiddenFromMap ? `Show ${e.label} in the Glossary` : `Show ${e.label} on the map`} onClick={(ev) => {
+        if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        open(e);
+      }}>{e.label}</a>
+    );
+  };
   return (
     <div className="compare">
+      <h2 id="compare-heading" tabIndex={-1} className="visually-hidden">Comparing {a.label} and {b.label}</h2>
       <div className="cmp-head">
-        <Picker label="A" value={aId} onChange={setA} />
-        <Button variant="ghost" icon="swap" label="Swap A and B" onClick={() => { setA(bId); setB(aId); }} />
-        <Picker label="B" value={bId} onChange={setB} />
+        <Picker label="A" value={a.id} onChange={setA} results={results(a, b)} />
+        <Button variant="ghost" icon="swap" label="Swap A and B" onClick={onSwap} />
+        <Picker label="B" value={b.id} onChange={setB} results={results(b, a)} />
+        {session && (a.result?.yours || b.result?.yours) && <ShareResult session={session} label="Share your result" />}
       </div>
+      {unreadable && <p className="cmp-notice" role="status">A result in this link could not be read, so another entry is shown in its place. The link may be incomplete or mistyped.</p>}
+      {problem && <p className="cmp-notice" role="alert">That result could not be opened on the map. Check your connection and try again.</p>}
       <div className="cmp-grid">
         <Card>
           <div className="cmp-score">
             <Num className="big">{Math.round(s * 100)}%</Num>
             <div>profile affinity<br /><Meta as="span"><Num>{diffs.length}</Num> shared axes</Meta></div>
           </div>
-          {[a, b].filter((e, i) => e.hiddenFromMap && (i === 0 || a.id !== b.id)).map((e) => <Meta key={e.id}>{lowConfidenceNote(e)}</Meta>)}
+          {[a, b].filter((e, i) => (e.hiddenFromMap || (e.result && e.coverage < LOW_COVERAGE)) && (i === 0 || a.id !== b.id)).map((e) => <Meta key={e.id}>{lowConfidenceNote(e)}</Meta>)}
           {cmA.total > 0 && <Text size="sm"><b>{b.label}</b> shares <Num>{cmA.hit}/{cmA.total}</Num> of <b>{a.label}</b>’s defining tenets.</Text>}
           {cmB.total > 0 && <Text size="sm"><b>{a.label}</b> shares <Num>{cmB.hit}/{cmB.total}</Num> of <b>{b.label}</b>’s defining tenets.</Text>}
           <div className="legend-row"><EntityVisual subject={a} /><Dot color="var(--a)" size="lg" /> {mapLink(a)} <EntityVisual subject={b} /><Dot color="var(--b)" size="lg" /> {mapLink(b)}</div>
@@ -133,9 +158,9 @@ export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId
         <Card>
           <h2 className="card-title">About them</h2>
           {[a, b].map((e, i) => (
-            <div key={e.id} className="mini">
+            <div key={i} className="mini">
               <div className="mini-name"><EntityVisual subject={e} size="md" /><Dot color={i === 0 ? 'var(--a)' : 'var(--b)'} size="sm" /><b>{mapLink(e)}</b></div>
-              <Badges e={e} /><p>{vocabLinker(nav, e.id)(e.summary)}</p>
+              {e.result ? <div className="badges"><Badge>Explore result</Badge></div> : <Badges e={e} />}<p>{vocabLinker(nav, e.id)(e.summary)}</p>
             </div>
           ))}
         </Card>
@@ -160,9 +185,9 @@ export function Electorate({ onShow }: { onShow: (id: string) => void }) {
       <h2>Who is actually where</h2>
       <p className="lede">Self-labels hide most of the picture. Pew’s cluster analysis of 30 attitude questions (10,357 adults, Nov 2025, published June 2026) finds <b>nine</b> distinct groups. Five of them, a majority of Americans, hold <i>mixed</i> views that don’t fit neatly on either side.</p>
       <div className="stack">
-        {slices.map(({ g, left, width }) => {
+        {slices.map(({ g, width }) => {
           return (
-            <Button variant="mark" key={g.id} color={FAMILY_COLOR[g.family]} onColor={FAMILY_ON_COLOR[g.family]} className={`seg ${hov === g.id ? 'on' : ''}`} style={{ left: `${left}%`, width: `${width}%` }}
+            <Button variant="mark" key={g.id} color={FAMILY_COLOR[g.family]} onColor={FAMILY_ON_COLOR[g.family]} className={`seg ${hov === g.id ? 'on' : ''}`} style={{ flexBasis: `${width}%` }}
               onMouseEnter={() => setHov(g.id)} onMouseLeave={() => setHov(null)} onFocus={() => setHov(g.id)} onBlur={() => setHov(null)}
               onClick={() => onShow(g.id)} title={`${g.label}: ${g.share}%`} label={`${g.label}, ${g.share}%. Show on map`}>
               <Num>{g.share}%</Num>
@@ -230,7 +255,7 @@ function GallupBars({ gallup }: { gallup: ElectorateData['gallup'] }) {
         <div key={row.year} className="g-row">
           <Num className="g-year">{row.year}</Num>
           <div className="g-bar">
-            {cats.map((c) => <div key={c.k} style={{ width: `${row[c.k]}%`, background: FAMILY_COLOR[c.f], color: FAMILY_ON_COLOR[c.f] }} title={`${c.label} ${row[c.k]}%`}>{c.label} {row[c.k]}%</div>)}
+            {cats.map((c) => <div key={c.k} style={{ width: `${row[c.k]}%`, borderColor: FAMILY_COLOR[c.f] }}>{c.label} <Num>{row[c.k]}%</Num></div>)}
           </div>
         </div>
       ))}
@@ -270,6 +295,7 @@ export function Method() {
       <h2>How this map is built</h2>
       <p>Every ideology, descriptor, person, policy, and electorate group is a point in a <b>{dimensions.length}-dimensional stance space</b>. Each axis runs from −2 to +2. A score can be marked <b>“no stance”</b>: “hawk” says nothing about taxes, and the math respects that. A score can also be marked a <b>defining tenet</b> (weighted {CORE_WEIGHT}×). For example, public ownership is what makes socialism socialism.</p>
       <h3>1. The axes</h3>
+      <div className="dims-scroll" role="region" aria-label="Stance axes" tabIndex={0}>
       <table className="dims">
         <thead><tr><th scope="col">Axis</th><th scope="col">−2 pole</th><th scope="col">+2 pole</th></tr></thead>
         {groups.map(({ group, dims }) => (
@@ -279,6 +305,7 @@ export function Method() {
           </tbody>
         ))}
       </table>
+      </div>
       <h3>2. Distance</h3>
       <p>How far apart two entries sit is a <b>masked, weighted RMS difference</b>. In plain terms: go axis by axis, take the gap between the two scores and square it, take a <Ext href={WIKI.weighted}>weighted average</Ext> of those squares, then the square root. That is a <Ext href={WIKI.rms}>root mean square</Ext> (RMS). Squaring makes one wide disagreement count for more than several small ones. The weights decide how much each axis counts:</p>
       <ul>

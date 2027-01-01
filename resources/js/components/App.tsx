@@ -13,9 +13,10 @@ import { morph } from '../lib/morph';
 import { chunks, part } from '../lib/pageChunks';
 import { Logo } from './Logo';
 import { useExplore } from './useExplore';
-import { cameFromApp, glossarySlugAt, isSharePath, onPagePop, pageAt, PAGES, pushPage, queryParam, setQuery as setUrlQuery, type Page } from '../lib/pages';
-import type { Placement } from '../lib/explore';
-import { sharedMapLabel, sharedTitle, sharePath, type SharedResult, type ShareError } from '../lib/share';
+import { cameFromApp, glossarySlugAt, isSharePath, onPagePop, pageAt, PAGES, pushPage, queryParam, shareCodeAt, setQuery as setUrlQuery, type Page } from '../lib/pages';
+import { placeStances, type Placement, type Stances } from '../lib/explore';
+import { comparePair, readSide, resultSide, yourSide, type CompareSide } from '../lib/compare';
+import { cleanName, decodeShareCode, encodeShare, sharedMapLabel, sharedTitle, sharePath, type SharedResult, type ShareError } from '../lib/share';
 import { useTheme } from '../lib/theme';
 import { TERM_BY_ID, VocabContext, type VocabNav } from '../lib/vocab';
 import {
@@ -53,9 +54,33 @@ const GlossaryEntry = part(chunks.glossary, 'GlossaryEntry');
 const GlossaryList = part(chunks.glossary, 'GlossaryList');
 const ExploreView = part(chunks.explore, 'ExploreView');
 const YouDetails = part(chunks.explore, 'YouDetails');
+const CompareNote = part(chunks.explore, 'CompareNote');
 const Profile = part(chunks.profile, 'Profile');
 const SharedDetails = part(chunks.shared, 'SharedDetails');
 const SharedNotice = part(chunks.shared, 'SharedNotice');
+
+/** A shared result as a link names it: its code and the display name, if any. */
+interface ResultLink { code: string; name: string | null }
+const urlName = (param: string) => cleanName(queryParam(param) ?? '') || null;
+/** The readable result the visitor came to compare with (/explore?with={code}&withName=…), or null. */
+const urlWith = (): ResultLink | null => {
+  const code = queryParam('with');
+  return code && decodeShareCode(code) ? { code, name: urlName('withName') } : null;
+};
+/** One side of the pair a Compare link names (/compare?a=…&aName=…). */
+const urlSide = (side: 'a' | 'b', byId: Map<string, Entity>) => readSide(queryParam(side), queryParam(`${side}Name`), byId);
+
+/** The readable result the address bar's share link names (/r/{code}?name=…), or null. */
+const urlShared = (): ResultLink | null => {
+  const code = shareCodeAt(window.location.pathname);
+  return code && decodeShareCode(code) ? { code, name: urlName('name') } : null;
+};
+const isShared = (r: SharedResult | undefined, link: ResultLink) => r?.code === link.code && r.name === link.name;
+/** A readable result with its placement, as the server sends it on a share link, without loading the page. */
+const placeShared = async ({ code, name }: ResultLink): Promise<SharedResult> => {
+  const stances = decodeShareCode(code)!;
+  return { code, name, stances, placement: await placeStances(stances) };
+};
 
 /** The entries a placement's overlay links to on the map. */
 const nearest = (p: Placement) => [...p.closest_ideologies.slice(0, 3), ...p.closest_figures.slice(0, 3)];
@@ -72,7 +97,7 @@ const urlSeed = (): number => {
 };
 
 /** `shared` and `sharedError` come from a share link: the result it holds, or why it cannot be read. */
-export default function App({ operatorKey, shared, sharedError }: { operatorKey: boolean; shared?: SharedResult; sharedError?: ShareError }) {
+export default function App({ operatorKey, shared: linked, sharedError }: { operatorKey: boolean; shared?: SharedResult; sharedError?: ShareError }) {
   const { mapped: MAPPED, anchors: ANCHORS, byId: BY_ID, dimensions: DIMENSIONS, anchorDistances: ANCHOR_D, slugOf, idOfSlug } = useDataset();
   const COLOR_BY = useMemo(() => [{ value: 'family', label: 'Ideological family' }, ...DIMENSIONS.map((d, i) => ({ value: String(i), label: `Axis: ${d.label}` }))], [DIMENSIONS]);
   const LAYER_COUNT = useMemo(() => Object.fromEntries(LAYERS.map((l) => [l, MAPPED.filter((e) => e.layer === l).length])) as Record<Layer, number>, [MAPPED]);
@@ -82,14 +107,20 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
   const hidden = (id: string | null | undefined) => !!id && !!BY_ID.get(id)?.hiddenFromMap;
   /** The id of the glossary entry whose page the address names (/glossary/{slug}), or null for the list. */
   const urlEntry = () => { const s = glossarySlugAt(window.location.pathname); return (s && idOfSlug.get(s)) ?? null; };
-  // The map is showing the share link this page was opened with. Any page tab leaves it, and back returns to it.
+  // The map is showing a share link, as the address bar names it. Any page tab leaves it, and back returns to it.
   const [sharedOpen, setSharedOpen] = useState(atShareLink);
+  // The shared result last opened: the one the page was loaded with, or one opened since from Compare.
+  const [shared, setShared] = useState(linked);
   const sharedOnMap = sharedOpen ? shared : undefined;
   const sidebar = useSidebar('polititype:sidebar');
   const [sections, setSections] = useState({ layers: true, projection: true, advanced: false, color: true, examples: false });
   const [detailOpen, setDetailOpen] = useState(true);
   const detailFloats = useSyncExternalStore(subscribeDetail, () => window.matchMedia(FLOATING_DETAIL).matches, () => true);
   const detailShown = detailOpen || !detailFloats;
+  const toggleDetails = (open: boolean) => {
+    setDetailOpen(open);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(`[aria-controls="details"][aria-expanded="${open}"]`)?.focus());
+  };
   const [method, setMethod] = useState<Method>('umap');
   const [dims, setDims] = useState<2 | 3>(2);
   const [seed, setSeed] = useState(() => (initialPage() === 'map' ? urlSeed() : DEFAULT_SEED));
@@ -121,12 +152,34 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
   // The glossary entry whose own page is open (/glossary/{slug}), or null for the list.
   const [glossEntry, setGlossEntry] = useState<string | null>(() => (initialPage() === 'glossary' ? urlEntry() : null));
   const [query, setQuery] = useState('');
-  const [cmpA, setCmpA] = useState(() => (initialPage() === 'compare' && urlEntity('a')) || 'obama');
-  const [cmpB, setCmpB] = useState(() => (initialPage() === 'compare' && urlEntity('b')) || 'neoliberal');
+  const firstSide = (side: 'a' | 'b', fallback: string): CompareSide => {
+    const named = initialPage() === 'compare' ? urlSide(side, BY_ID) : null;
+    return named && named !== 'unreadable' ? named : { id: fallback, name: null };
+  };
+  const [cmpA, setCmpA] = useState(() => firstSide('a', 'obama'));
+  const [cmpB, setCmpB] = useState(() => firstSide('b', 'neoliberal'));
+  // The Compare link named a result that cannot be read; the page says so until the pair changes.
+  const [cmpUnreadable, setCmpUnreadable] = useState(() => initialPage() === 'compare' && [urlSide('a', BY_ID), urlSide('b', BY_ID)].includes('unreadable'));
+  // The shared result the visitor is taking Explore to compare with, until they dismiss it.
+  const [comparing, setComparing] = useState(() => (initialPage() === 'explore' ? urlWith() : null));
   // "Compare with…" on an entry's profile: the id waiting for a second point to be picked on the map.
   const [picking, setPicking] = useState<string | null>(null);
   const [theme, setTheme] = useTheme();
-  const explore = useExplore(operatorKey);
+  const onExploreFinish = useRef<(stances: Stances) => void>(() => {});
+  const explore = useExplore(operatorKey, onExploreFinish);
+  /** The visitor's own result as a code, or null before any axis is scored. */
+  const yourCode = encodeShare(explore.stances);
+  const exploreComplete = explore.finished || DIMENSIONS.every((d) => explore.stances[d.key]);
+  // The visitor's side of Compare keeps up with their scores.
+  useEffect(() => {
+    const follow = (s: CompareSide) => {
+      if (!s.yours) return s;
+      return yourCode ? yourSide(yourCode) : { id: s.id, name: s.name };
+    };
+    setCmpA(follow);
+    setCmpB(follow);
+  }, [yourCode]);
+  const [entryA, entryB] = useMemo(() => comparePair(cmpA, cmpB, yourCode, BY_ID, DIMENSIONS), [cmpA, cmpB, yourCode, BY_ID, DIMENSIONS]);
   const [showYou, setShowYou] = useState(true);
 
   // The projections run in a worker, and only on the pages that draw the map. Until the first one arrives the map is empty.
@@ -191,31 +244,48 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
   // Back and forward restore the page and the settings its URL names.
   useEffect(() => onPagePop((p) => {
     const toShared = atShareLink();
-    // After a reload on another page, the page no longer holds the share link's result; ask the server again.
-    if (toShared && !shared && !sharedError) {
-      window.location.reload();
-      return;
-    }
     const slug = p === 'glossary' ? glossarySlugAt(window.location.pathname) : null;
     const entry = (slug && idOfSlug.get(slug)) ?? null;
     const restore = () => {
       setPicking(null);
       setPage(p);
       setGlossEntry(entry);
-      const valid = (name: string) => { const v = queryParam(name); return v && BY_ID.has(v) ? v : null; };
       if (p === 'map') {
         setSeed(urlSeed());
-        const s = valid('select');
-        if (s && !BY_ID.get(s)?.hiddenFromMap) setSelected(s);
-        else if (toShared && shared) setSelected(SHARED_ID);
+        const s = queryParam('select');
+        if (s && BY_ID.has(s) && !BY_ID.get(s)?.hiddenFromMap) setSelected(s);
+        else if (toShared && link) setSelected(SHARED_ID);
       }
       setSharedOpen(toShared);
       if (!toShared) setSelected((s) => (s === SHARED_ID ? null : s));
       if (p === 'compare') {
-        setCmpA((cur) => valid('a') ?? cur);
-        setCmpB((cur) => valid('b') ?? cur);
+        const a = urlSide('a', BY_ID), b = urlSide('b', BY_ID);
+        if (a && a !== 'unreadable') setCmpA(a);
+        if (b && b !== 'unreadable') setCmpB(b);
+        setCmpUnreadable([a, b].includes('unreadable'));
       }
+      if (p === 'explore') setComparing(urlWith());
     };
+    const link = toShared ? urlShared() : null;
+    if (link && !isShared(shared, link)) {
+      // Another result was opened since, or the page was reloaded elsewhere: place this one again, which keeps the
+      // Explore session. Ask the server for the page when that fails.
+      const href = window.location.href;
+      placeShared(link).then((r) => {
+        if (window.location.href !== href) return;
+        setShared(r);
+        restore();
+      }, () => { if (window.location.href === href) window.location.reload(); });
+      return;
+    }
+    if (toShared && !link) {
+      // Only the server says why a code cannot be read.
+      if (!sharedError) {
+        window.location.reload();
+        return;
+      }
+      setShared(undefined);
+    }
     // Between the glossary list and an entry, the card and the entry's page morph into each other.
     if (p === 'glossary' && at.current.page === 'glossary' && entry !== at.current.glossEntry) morph(restore);
     else restore();
@@ -224,8 +294,9 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
   // selection, and the pair Compare shows. Other query parameters are kept.
   useEffect(() => {
     if (page === 'map') setUrlQuery({ seed: seed === DEFAULT_SEED ? null : String(seed), select: selected && BY_ID.has(selected) ? selected : null });
-    else if (page === 'compare') setUrlQuery({ a: cmpA, b: cmpB });
-  }, [page, seed, selected, cmpA, cmpB, BY_ID]);
+    else if (page === 'compare') setUrlQuery({ a: cmpA.id, aName: cmpA.name, b: cmpB.id, bName: cmpB.name });
+    else if (page === 'explore') setUrlQuery({ with: comparing?.code ?? null, withName: comparing?.name ?? null });
+  }, [page, seed, selected, cmpA, cmpB, comparing, BY_ID]);
   // Escape leaves the "Compare with…" pick.
   useEffect(() => {
     if (!picking) return;
@@ -235,8 +306,11 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
   }, [picking]);
   const title = sharedOnMap ? sharedTitle(sharedOnMap.name) : sharedOpen && sharedError ? 'Shared result unavailable' : PAGES.find((p) => p.value === page)!.label;
   const entryLabel = page === 'glossary' && glossEntry ? (BY_ID.get(glossEntry)?.label ?? TERM_BY_ID.get(glossEntry)?.label) : undefined;
+  const pairLabel = page === 'compare' && (entryA.result || entryB.result) ? `${entryA.label} and ${entryB.label}` : undefined;
   // The server titles the first page; this keeps the title in step as pages change.
-  useEffect(() => { document.title = entryLabel ? `${entryLabel} · Glossary · Polititype` : `${title} · Polititype`; }, [title, entryLabel]);
+  useEffect(() => {
+    document.title = [entryLabel ? `${entryLabel} · Glossary` : pairLabel ? `${pairLabel} · Compare` : title, 'Polititype'].join(' · ');
+  }, [title, entryLabel, pairLabel]);
 
   /**
    * Selects a point (or clears the selection); selecting opens the detail panel if it was hidden. While a
@@ -321,8 +395,8 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
   useLayoutEffect(() => {
     const app = appRef.current;
     if ((page !== 'map' && page !== 'explore') || !app) return;
-    // A panel floats when it, or the row it sits in (the page header's), is positioned over the map.
-    const floats = (el: HTMLElement) => [el, el.parentElement].some((e) => e && getComputedStyle(e).position === 'absolute');
+    // Only the header is positioned by its containing row.
+    const floats = (el: HTMLElement) => getComputedStyle(el.dataset.float === 'top' ? el.parentElement! : el).position === 'absolute';
     const panels = () => [...app.querySelectorAll<HTMLElement>('[data-float]')].filter((el) =>
       floats(el) && el.dataset.state !== 'closed' && el.dataset.state !== 'collapsed');
     const offset = (el: HTMLElement) => {
@@ -354,9 +428,53 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
     select(null);
     navigate('map');
   };
-  const compare = (a: string, b: string) => { setCmpA(a); setCmpB(b); navigate('compare'); };
+  const setPair = (a: CompareSide, b: CompareSide) => { setCmpA(a); setCmpB(b); setCmpUnreadable(false); };
+  const openCompare = (a: CompareSide, b: CompareSide) => { setPair(a, b); navigate('compare'); };
+  const entrySide = (id: string): CompareSide => ({ id, name: null });
+  const compare = (a: string, b: string) => openCompare(entrySide(a), entrySide(b));
   /** Compare with the entry as A, keeping the last B unless that is the entry itself. */
-  const compareWith = (id: string) => compare(id, [cmpB, cmpA, 'obama', 'neoliberal'].find((x) => x !== id)!);
+  const compareWith = (id: string) => openCompare(entrySide(id), [cmpB, cmpA, entrySide('obama'), entrySide('neoliberal')].find((x) => x.id !== id)!);
+  /** The side a Compare picker's value names: one of the results already there, or an entry. */
+  const pickSide = (id: string) => [cmpA, cmpB].find((s) => s.id === id) ?? entrySide(id);
+  /** The visitor's result beside a shared one. On phones the page scrolls as one document, so it starts at the top. */
+  const compareYours = (code: string, link: ResultLink) => {
+    setComparing(null);
+    openCompare(yourSide(code), resultSide(link.code, link.name));
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => document.getElementById('compare-heading')?.focus({ preventScroll: true }));
+  };
+  /** "Compare with me": straight to Compare for a visitor with a finished result, else through Explore. */
+  const compareWithMe = (link: ResultLink) => {
+    if (yourCode && exploreComplete) return compareYours(yourCode, link);
+    setComparing({ code: link.code, name: link.name });
+    navigate('explore');
+  };
+  // A conversation that finishes while the visitor is on Explore to compare lands on Compare. Kept in a ref because
+  // the turn that finishes it began in an earlier render.
+  useEffect(() => {
+    onExploreFinish.current = (stances) => {
+      const code = encodeShare(stances);
+      if (page === 'explore' && comparing && code) compareYours(code, comparing);
+    };
+  });
+  /** Opens a result from Compare on the map: the visitor's own as their mark, anyone else's as its share link does. */
+  const showResult = async (r: NonNullable<Entity['result']>) => {
+    if (r.yours && placement) {
+      showYouOnMap();
+      select(YOU_ID);
+      return;
+    }
+    const href = window.location.href;
+    const result = shared && isShared(shared, r) ? shared : await placeShared(r);
+    if (window.location.href !== href) return;
+    setShared(result);
+    setLayers((l) => ({ ...l, ...Object.fromEntries(nearest(result.placement).map((m) => [m.layer, true])) }));
+    pushPage('map', sharePath(result.code, result.name));
+    setPage('map');
+    setSharedOpen(true);
+    setSelected(SHARED_ID);
+    setDetailOpen(true);
+  };
   const section = (key: keyof typeof sections) => ({ open: sections[key], onOpenChange: (open: boolean) => setSections((s) => ({ ...s, [key]: open })) });
   const mapView = (you: YouOverlay | null, highlight: string) => (
     <Suspense fallback={null}>
@@ -374,7 +492,9 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
   const sharedSelected = selected === SHARED_ID && you?.id === SHARED_ID;
   const pickLabel = picking ? BY_ID.get(picking)?.label : undefined;
   // The one control that collapses the sidebar sits inside it; the sheet on phones has its own close button instead.
-  const trigger = !sidebar.sheet && <SidebarTrigger controls="sidebar" state={sidebar} />;
+  const trigger = sidebar.sheet
+    ? <Button variant="ghost" icon="close" label="Close sidebar" onClick={() => sidebar.setOpen(false)} />
+    : <SidebarTrigger controls="sidebar" state={sidebar} />;
 
   const search = (
     <SearchInput label="Find a term or person" placeholder="Find a term or person…" value={query} onChange={(e) => setQuery(e.target.value)}
@@ -390,6 +510,18 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
     <VocabContext value={vocabNav}>
     <div className="app" ref={appRef} data-page={page} data-headings={HEADINGS} data-picking={picking ? '' : undefined}
       data-sidebar={page !== 'map' ? 'none' : sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <div className="app-main">
+        <div className="app-top">
+          <header className="page-header" data-float="top">
+            <h1 className="visually-hidden">{title}</h1>
+            <Logo /><span className="page-header-sep" aria-hidden />
+            <PageNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
+            <span className="page-header-sep" aria-hidden />
+            <Button variant="ghost" icon={theme === 'dark' ? 'sun' : 'moon'} label={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'}
+              title={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+          </header>
+        </div>
       {page === 'map' && (
         <Sidebar id="sidebar" label="Sidebar" state={sidebar} float="left" header={<div className="sidebar-tools">{search}{trigger}</div>}>
             <SidebarSection title="Layers" {...section('layers')}>
@@ -479,26 +611,16 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
             </SidebarSection>
         </Sidebar>
       )}
-      {page === 'map' && !sidebar.open && <div className="panel-reopen panel-reopen--left"><SidebarTrigger controls="sidebar" state={sidebar} /></div>}
+      {page === 'map' && (sidebar.sheet || !sidebar.open) && <div className="panel-reopen panel-reopen--left"><SidebarTrigger controls="sidebar" state={sidebar} /></div>}
       {page === 'map' && !detailShown && (
         <div className="panel-reopen panel-reopen--right">
-          <Button variant="ghost" icon="panel-right" label="Show details" title="Show details" aria-controls="details" aria-expanded={false} onClick={() => setDetailOpen(true)} />
+          <Button variant="ghost" icon="panel-right" label="Show details" title="Show details" aria-controls="details" aria-expanded={false} onClick={() => toggleDetails(true)} />
         </div>
       )}
 
-      <div className="app-main">
-        <div className="app-top">
-          <header className="page-header" data-float="top">
-            <Logo /><span className="page-header-sep" aria-hidden />
-            <PageNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
-            <span className="page-header-sep" aria-hidden />
-            <Button variant="ghost" icon={theme === 'dark' ? 'sun' : 'moon'} label={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'}
-              title={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
-            <h1 className="visually-hidden">{title}</h1>
-          </header>
-        </div>
         {page === 'map' && (
-          <main className="map-layout">
+          <main id="main-content" tabIndex={-1} className="map-layout">
+            <span className="visually-hidden" role="status">{sel || youSelected || sharedSelected ? `Selected ${sel?.label ?? you?.label}` : 'No map selection'}</span>
             <section className="canvas" aria-label="Map">
               {mapView(you, query)}
               {picking && (
@@ -523,7 +645,7 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
                     </div>
                   )}
                   {detailFloats && (
-                    <Button variant="ghost" icon="panel-right" label="Hide details" title="Hide details" aria-controls="details" aria-expanded onClick={() => setDetailOpen(false)} />
+                    <Button variant="ghost" icon="panel-right" label="Hide details" title="Hide details" aria-controls="details" aria-expanded onClick={() => toggleDetails(false)} />
                   )}
                 </div>
               )}
@@ -534,7 +656,7 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
               ) : sel ? (
                 <Profile e={sel} onSelect={select} onOpenCompare={compare} onCompare={(id) => { setPicking(id); if (sidebar.sheet) sidebar.setOpen(false); }} onSeeMore={openEntry} />
               ) : sharedOnMap ? (
-                <SharedDetails result={sharedOnMap} onShow={showOnMap} links={(
+                <SharedDetails result={sharedOnMap} onShow={showOnMap} onCompare={() => compareWithMe(sharedOnMap)} links={(
                   <>
                     <Button size="sm" onClick={() => navigate('explore')}>Find your own spot</Button>
                     <Button size="sm" variant="ghost" onClick={() => navigate('map')}>Open the map</Button>
@@ -571,17 +693,24 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
           </main>
         )}
         {page === 'explore' && (
-          <main className="explore-page">
+          <main id="main-content" tabIndex={-1} className="explore-page">
             <Suspense fallback={null}>
-              <ExploreView session={explore} map={mapView(exploreYou, '')} onShowOnMap={showYouOnMap} onShow={showOnMap} />
+              <ExploreView session={explore} map={mapView(exploreYou, '')} note={comparing && (
+              <CompareNote title={comparing.name ? sharedTitle(comparing.name) : 'a shared result'} complete={exploreComplete}
+                onCompare={yourCode ? () => compareYours(yourCode, comparing) : null} onDismiss={() => setComparing(null)} />
+            )} onShowOnMap={showYouOnMap} onShow={showOnMap} />
             </Suspense>
           </main>
         )}
         {page !== 'map' && page !== 'explore' && (
-          <main className={`page page--${page}`} key={page}>
+          <main id="main-content" tabIndex={-1} className={`page page--${page}`} key={page}>
             <div className="page-body">
               <Suspense fallback={null}>
-              {page === 'compare' && <CompareView aId={cmpA} bId={cmpB} setA={setCmpA} setB={setCmpB} onShow={showOnMap} />}
+              {page === 'compare' && (
+                <CompareView a={entryA} b={entryB} unreadable={cmpUnreadable} session={explore}
+                  setA={(id) => setPair(pickSide(id), cmpB)} setB={(id) => setPair(cmpA, pickSide(id))} onSwap={() => setPair(cmpB, cmpA)}
+                  onShow={showOnMap} onShowResult={showResult} />
+              )}
               {page === 'glossary' && (glossEntry
                 ? <GlossaryEntry key={glossEntry} id={glossEntry} onBack={glossaryBack} onOpen={openEntry} onShow={showOnMap} onCompare={compareWith} />
                 : <GlossaryList onShow={showOnMap} onOpen={openEntry} />)}

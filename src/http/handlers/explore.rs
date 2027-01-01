@@ -5,7 +5,7 @@ use laravel::prelude::*;
 use laravel::validation::{Rule, Rules, invalid};
 use serde_json::json;
 
-use crate::ai::agents::ExplorerAgent;
+use crate::ai::agents::{ExplorerAgent, echoes_rules};
 use crate::ai::keys::{self, ProviderFailure, operator_key_configured};
 use crate::domain::dataset::dataset;
 use crate::domain::explore::{self, Stance, Stances, WrapUpSnapshot};
@@ -16,6 +16,9 @@ const MALFORMED_KEY: &str = "That doesn’t look like an Anthropic API key. Keys
 const NO_ANSWER: &str = "The AI guide did not answer. Please try again in a moment.";
 /// Said in place of an empty reply, so the next turn's history stays valid.
 const EMPTY_REPLY: &str = "Could you say a bit more about what you think, and why?";
+/// Said in place of a reply that recites the guide's rules: a visitor talked it out of its role.
+const OFF_TOPIC_REPLY: &str =
+    "I can only help you explore your own political views here. What is an issue you care about, and why?";
 
 /// Why a conversation cannot go on, in words that do not blame the visitor's Anthropic account.
 pub fn conversation_limit_message() -> String {
@@ -92,7 +95,9 @@ pub struct WrappedInput {
 
 impl ChatRequest {
     async fn rules(&self, _request: &Request, rules: Rules) -> laravel::Result<Rules> {
-        Ok(rules.field("stances", [axis_keys()]))
+        Ok(rules
+            .field("stances", [axis_keys()])
+            .field("wrapped.scores", [axis_keys()]))
     }
 }
 
@@ -233,10 +238,18 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
     let rejected = explore::apply_updates(ds, &mut stances, turn.updates, &said);
     // The reply, its next question and the write-up come back in the next request, so they must pass its limits:
     // the browser sends the reply and question as one guide message.
+    // Text that recites the guide's rules is dropped: the reply is replaced, and the write-up stays as it was.
     let bounded = |t: &str, max: usize| t.trim().chars().take(max).collect::<String>();
-    let mut next = explore::next_question(&turn.next_question);
+    let mut next = explore::next_question(&turn.next_question).filter(|q| !echoes_rules(q));
     let reply = Some(bounded(&turn.reply, explore::MAX_REPLY_CHARS))
         .filter(|r| !r.is_empty())
+        .map(|r| {
+            if echoes_rules(&r) {
+                OFF_TOPIC_REPLY.to_owned()
+            } else {
+                r
+            }
+        })
         .unwrap_or_else(|| {
             if next.is_some() {
                 String::new()
@@ -244,6 +257,9 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
                 EMPTY_REPLY.to_owned()
             }
         });
+    let writeup = Some(bounded(&turn.writeup, explore::MAX_MESSAGE_CHARS))
+        .filter(|w| !echoes_rules(w))
+        .unwrap_or_else(|| input.writeup.clone().unwrap_or_default());
 
     // Once every axis is scored, the conversation ends with a wrap-up. After the visitor chooses to keep
     // refining, a new wrap-up comes only when the results changed meaningfully since the last one, and the
@@ -264,7 +280,7 @@ pub async fn chat(key: ProviderKey, Valid(input): Valid<ChatRequest>) -> laravel
         "reply": reply,
         "stances": stances,
         "next_question": next,
-        "writeup": bounded(&turn.writeup, explore::MAX_MESSAGE_CHARS),
+        "writeup": writeup,
         "rejected_updates": rejected,
         "complete": complete,
         "finished": wrap_up && !refining,

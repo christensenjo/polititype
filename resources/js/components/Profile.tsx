@@ -311,10 +311,16 @@ export function ProfileChart({ a, b, onPick }: { a: Entity; b?: Entity; onPick?:
           <div className="pc-group">{group}</div>
           {dims.map(({ d, i }) => {
             const va = a.vals[i], vb = b?.vals[i] ?? null;
+            const stance = (e: Entity) => {
+              const value = e.vals[i];
+              return `${e.label}: ${value === null ? 'No stance (unscored)' : fmtScore(value)}${e.w[i] > 1 ? ', defining tenet' : ''}`;
+            };
+            const summary = `−2: ${d.neg}. +2: ${d.pos}. ${stance(a)}.${b ? ` ${stance(b)}.` : ''}`;
             const body = (
               <>
                 <span className="pc-label">{d.label}</span>
-                <svg width={tw} height={18} viewBox={`-6 0 ${tw + 12} 18`} className="pc-track" {...(va === null && !b && !onPick ? { role: 'img', 'aria-label': 'No stance' } : { 'aria-hidden': true })}>
+                {!onPick && <span className="visually-hidden">{summary}</span>}
+                <svg width={tw} height={18} viewBox={`-6 0 ${tw + 12} 18`} className="pc-track" aria-hidden="true">
                   {(va !== null || b) && <>
                     <line x1={0} x2={tw} y1={9} y2={9} className="pc-axis" />
                     <line x1={tw / 2} x2={tw / 2} y1={4} y2={14} className="pc-mid" />
@@ -331,7 +337,7 @@ export function ProfileChart({ a, b, onPick }: { a: Entity; b?: Entity; onPick?:
               <Hint key={d.key} tip={<PoleTip d={d} />}>
                 {onPick
                   ? <Button variant="row" className="pc-row" data-axis={i} onClick={() => onPick(i)}
-                      aria-label={`${d.label}: ${va === null ? 'No stance' : fmtScore(va)}. Show what this axis means`}>{body}</Button>
+                      aria-label={`${d.label}: ${summary} Show what this axis means`}>{body}</Button>
                   : <div className="pc-row">{body}</div>}
               </Hint>
             );

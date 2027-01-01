@@ -1,4 +1,4 @@
-import { Slider, SliderControl, SliderThumb, SliderTrack } from '@ui-sdk/react/slider';
+import { Slider, SliderControl, SliderThumb, SliderTrack, type NumberFormat } from '@ui-sdk/react/slider';
 
 const SIGNED: Intl.NumberFormatOptions = { signDisplay: 'exceptZero', maximumFractionDigits: 1 };
 
@@ -10,7 +10,7 @@ const SIGNED: Intl.NumberFormatOptions = { signDisplay: 'exceptZero', maximumFra
  */
 export function ScoreSlider({ value, onChange, onCommit, label, min = -2, max = 2, step = 0.5, disabled, format = SIGNED }: {
   value: number; onChange: (value: number) => void; onCommit?: (value: number) => void; label: string;
-  min?: number; max?: number; step?: number; disabled?: boolean; format?: Intl.NumberFormatOptions;
+  min?: number; max?: number; step?: number; disabled?: boolean; format?: NumberFormat;
 }) {
   return (
     <Slider<number> className="ds-slider" value={value} min={min} max={max} step={step} disabled={disabled}

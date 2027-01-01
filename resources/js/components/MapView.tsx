@@ -180,7 +180,18 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const pivotRef = useRef(pivot);
   pivotRef.current = pivot;
   // Auto-rotation starts on, unless the visitor asks their system for less motion.
-  const [spin, setSpin] = useState(() => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [spin, setSpin] = useState(false);
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const stop = () => {
+      if (motion.matches) {
+        setSpin(false);
+        d3.select(svgRef.current!).interrupt();
+      }
+    };
+    motion.addEventListener('change', stop);
+    return () => motion.removeEventListener('change', stop);
+  }, []);
   // Rotation holds while the visitor types somewhere else on the page, or the tab is hidden: each step re-renders
   // the whole map, and that work would otherwise compete with their keystrokes (and the browser's own menus).
   const [held, setHeld] = useState(false);
@@ -188,6 +199,17 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const [labelEpoch, setLabelEpoch] = useState(0);
   // `key` marks a readout opened by keyboard focus rather than the pointer.
   const [hover, setHover] = useState<{ id: string; x: number; y: number; key?: boolean } | null>(null);
+  const hasHover = hover !== null;
+  useEffect(() => {
+    if (!hasHover) return;
+    // Touch leaves the map's fixed readout open; clear it when the visitor moves on to read the details.
+    const dismiss = (ev: TouchEvent) => {
+      const detail = wrap.current?.closest('.map-layout')?.querySelector('.detail');
+      if (ev.target instanceof Node && detail?.contains(ev.target)) setHover(null);
+    };
+    document.addEventListener('touchstart', dismiss, { passive: true });
+    return () => document.removeEventListener('touchstart', dismiss);
+  }, [hasHover]);
   const [focusId, setFocusId] = useState<string | null>(null);
   // Label widths are measured in Mona Sans; re-measure once the web font has loaded.
   const [fontEpoch, setFontEpoch] = useState(0);
@@ -204,7 +226,13 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   /** Animates the pan and zoom to `to`, and the 3D pivot to `pivotTo` when given, together. */
   const glide = useCallback((to: d3.ZoomTransform, pivotTo?: number[], ms = 600) => {
     if (!zoomRef.current) return;
-    const t = d3.select(svgRef.current!).transition().duration(ms).ease(d3.easeCubicInOut);
+    const svg = d3.select(svgRef.current!).interrupt();
+    if (!ms || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      svg.call(zoomRef.current.transform, to);
+      if (pivotTo) setPivot(pivotTo);
+      return;
+    }
+    const t = svg.transition().duration(ms).ease(d3.easeCubicInOut);
     t.call(zoomRef.current.transform, to);
     if (pivotTo) {
       const at = d3.interpolateArray(pivotRef.current, pivotTo);
@@ -217,10 +245,11 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     const el = svgRef.current!;
     const svg = d3.select(el);
     const zoom = d3.zoom<SVGSVGElement, unknown>()
+      .touchable(true)
       .scaleExtent([0.5, 12])
       .clickDistance(4)
       .filter((ev) => {
-        if (ev.type === 'wheel') return true;
+        if (ev.type === 'wheel' || ev.type === 'touchstart') return true;
         if (ev.type === 'dblclick') return false;
         if (dims === 2) return ev.button === 0 || ev.button === 2;
         return ev.button === 2 || (ev.button === 0 && ev.shiftKey);
@@ -245,8 +274,8 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
 
   const resetView = () => glide(d3.zoomIdentity, ORIGIN, 450);
 
-  // A new speed above zero starts the rotation again, even after a drag paused it.
-  useEffect(() => { setSpin(spinSpeed > 0); }, [spinSpeed]);
+  // With reduced motion only an explicit press of Auto-rotate starts rotation.
+  useEffect(() => { setSpin(spinSpeed > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches); }, [spinSpeed]);
   useEffect(() => {
     const typingElsewhere = () => {
       const a = document.activeElement;
@@ -288,6 +317,9 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const x0 = Math.max(0, Math.min(frame.left, size.w - 320)), y0 = frame.top, x1 = Math.max(x0 + 1, size.w - frame.right), y1 = size.h - frame.bottom;
   const R = Math.max(10, Math.min(x1 - x0, y1 - y0) / 2 - 40);
   const cx = x0 + (x1 - x0) / 2, cy = y0 + (y1 - y0) / 2;
+  const zoomBy = (factor: number) => {
+    if (zoomRef.current) d3.select(svgRef.current!).interrupt().call(zoomRef.current.scaleBy, factor, [cx, cy]);
+  };
 
   /** Map/embedding coords → screen. Shared by points, grid and axes so they stay in register. */
   const project = useMemo(() => {
@@ -333,7 +365,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     const m = 60, left = x0 + m, top = y0 + m;
     if (pt.x > left && pt.x < x1 - m && pt.y > top && pt.y < y1 - m) return;
     const tx = zt.x + (cx - pt.x), ty = zt.y + (cy - pt.y);
-    d3.select(svgRef.current!).transition().duration(500).call(zoomRef.current.transform, d3.zoomIdentity.translate(tx, ty).scale(zt.k));
+    glide(d3.zoomIdentity.translate(tx, ty).scale(zt.k), undefined, 500);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedId, byId]);
 
@@ -365,7 +397,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     const at = project(you.p), r = Math.max(10, you.radius * R * zt.k) + 24;
     if (at.x - r > x0 && at.x + r < x1 && at.y - r > y0 && at.y + r < y1) return;
     const tx = zt.x + (cx - at.x), ty = zt.y + (cy - at.y);
-    d3.select(svgRef.current!).transition().duration(500).call(zoomRef.current.transform, d3.zoomIdentity.translate(tx, ty).scale(zt.k));
+    glide(d3.zoomIdentity.translate(tx, ty).scale(zt.k), undefined, 500);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [youKey, x0, y0, x1, y1]);
 
@@ -379,9 +411,12 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       e.layer === 'ideology' || e.layer === 'group' || e.layer === 'descriptor' || labelOverlays || e.id === selectedId || (q && matches(e)));
     return placeLabels(want.map(({ e, x, y, depth }) => ({
       e, x, y, k: depthScale(depth), forced: e.id === selectedId ? 0 : q && matches(e) ? 1 : null,
-    })), [x0, y0, x1, y1], youLabel ? [youLabel.box] : []);
+    })), [x0, y0, x1, y1], [
+      ...(youLabel ? [youLabel.box] : []),
+      [x1 - (unit ? 270 : 205), y1 - 85, x1, y1],
+    ]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spinning ? labelEpoch : projected, labelOverlays, selectedId, q, x0, y0, x1, y1, fontEpoch, spinning ? labelEpoch : youAt]);
+  }, [spinning ? labelEpoch : projected, labelOverlays, selectedId, q, x0, y0, x1, y1, unit, fontEpoch, spinning ? labelEpoch : youAt]);
 
   // Keyboard: the points are a listbox with one tab stop. Arrows walk left-to-right across the map,
   // Enter or Space selects, Escape clears the selection.
@@ -390,9 +425,19 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     .sort((a, b) => a.x - b.x || a.y - b.y).map((q) => q.id), [projected, you, youAt]);
   const present = (id: string | null): id is string => id !== null && (byId.has(id) || id === you?.id);
   const tabStop = present(focusId) ? focusId : present(selectedId) ? selectedId : order[0];
-  const showReadout = (id: string) => {
-    const pt = byId.get(id), box = svgRef.current?.getBoundingClientRect();
-    if (pt && box) setHover({ id, x: box.left + pt.x, y: box.top + pt.y, key: true });
+  const focusPoint = (id: string) => {
+    setFocusId(id);
+    if (pointRefs.current.get(id)?.matches(':focus-visible')) {
+      setSpin(false);
+      // Tab can scroll the document to the point's old, off-canvas position before focus fires.
+      wrap.current?.scrollIntoView({ block: 'nearest' });
+    }
+    const pt = id === you?.id ? youAt : byId.get(id), box = svgRef.current?.getBoundingClientRect();
+    if (!pt || !box) return;
+    const outside = pt.x < x0 + 20 || pt.x > x1 - 20 || pt.y < y0 + 20 || pt.y > y1 - 45
+      || (pt.x < 60 && pt.y < y0 + 55) || (pt.x > x1 - 270 && pt.y > y1 - 85);
+    if (outside) glide(d3.zoomIdentity.translate(zt.x + cx - pt.x, zt.y + cy - pt.y).scale(zt.k), undefined, 0);
+    if (id !== you?.id) setHover({ id, x: box.left + (outside ? cx : pt.x), y: box.top + (outside ? cy : pt.y), key: true });
   };
   const onPointKey = (ev: KeyboardEvent<SVGGElement>, id: string) => {
     const i = order.indexOf(id);
@@ -409,8 +454,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     if (j === null) return;
     ev.preventDefault();
     const next = order[j];
-    setFocusId(next);
-    pointRefs.current.get(next)?.focus();
+    pointRefs.current.get(next)?.focus({ preventScroll: true });
   };
   // The pair in focus: the selected entry (or the one a pick started from) and the point under the pointer or
   // keyboard. Hovering in either mode fades every other mark the same way, so the two and their connector stand out.
@@ -450,7 +494,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
             <g key={e.id} transform={`translate(${x},${y})`} opacity={dim} className={`pt${faded(e.id)}`}
               role="option" aria-selected={isSel} aria-label={e.label} tabIndex={e.id === tabStop ? 0 : -1}
               ref={(el) => { if (el) pointRefs.current.set(e.id, el); else pointRefs.current.delete(e.id); }}
-              onFocus={() => { setFocusId(e.id); showReadout(e.id); }}
+              onFocus={() => focusPoint(e.id)}
               onBlur={() => setHover(null)}
               onKeyDown={(ev) => onPointKey(ev, e.id)}
               onMouseEnter={(ev) => setHover({ id: e.id, x: ev.clientX, y: ev.clientY })}
@@ -469,7 +513,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
           <g className={`you-mark${measuring ? ' faded' : ''}`} transform={`translate(${youAt.x},${youAt.y})`} role="option" aria-label={you.label}
             aria-selected={selectedId === you.id} tabIndex={tabStop === you.id ? 0 : -1}
             ref={(el) => { if (el) pointRefs.current.set(you.id, el); else pointRefs.current.delete(you.id); }}
-            onFocus={() => setFocusId(you.id)} onKeyDown={(ev) => onPointKey(ev, you.id)}
+            onFocus={() => focusPoint(you.id)} onKeyDown={(ev) => onPointKey(ev, you.id)}
             onClick={(ev) => { ev.stopPropagation(); onSelect(you.id); }}>
             {selectedId === you.id && <circle r={10} className="sel-ring" />}
             <circle r={5.5} className="you-dot" />
@@ -507,6 +551,8 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       {/* View controls sit at the bottom right, under the scale bar, apart from the page's own buttons at the top. */}
       <div className="map-ctrls">
         {dims === 3 && spinSpeed > 0 && <Button size="sm" icon={spin ? 'pause' : 'rotate'} onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</Button>}
+        <Button size="sm" icon="plus" label="Zoom in" onClick={() => zoomBy(1.5)} />
+        <Button size="sm" icon="minus" label="Zoom out" onClick={() => zoomBy(1 / 1.5)} />
         <Button size="sm" icon="recenter" onClick={resetView} title="Reset pan & zoom (or double-click empty space)">Recenter</Button>
       </div>
       {/* The hint needs one line, or it runs into the view controls; narrow maps (and touch screens, which cannot scroll to zoom) go without it. */}

@@ -173,6 +173,7 @@
   /* ── Sizes ──────────────────────────────────────────────── */
   --control-h-sm: 26px;
   --control-h-md: 32px;
+  --control-h-touch: 44px;
   --icon-sm: 12px;
   --icon-md: 14px;
   --icon-lg: 16px;
@@ -198,7 +199,6 @@
   --size-chart-track: 18px;
   --size-chart-pick-track: 140px; /* the profile panel's stance track, narrower so axis names can be larger */
   --size-stack: 46px;
-  --size-gallup-bar: 28px;
   --size-year: 40px;
   --size-rank-bar: 56px;
   --size-rank-val: 34px;

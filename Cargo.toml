@@ -17,7 +17,7 @@ base64 = "0.23"
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tokio = { version = "1", features = ["fs", "io-util", "macros", "rt"] }
+tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "sync"] }
 # Compresses pages, API responses and the files in public/ with Brotli or gzip.
 tower-http = { version = "0.7", default-features = false, features = ["compression-br", "compression-gzip"] }
 tracing = "0.1"
@@ -27,6 +27,8 @@ resvg = { version = "0.51", default-features = false, features = ["fontdb"] }
 [dev-dependencies]
 # Parse the TypeScript parity snapshot's floats exactly.
 serde_json = { version = "1", features = ["float_roundtrip"] }
+# A paused clock lets the hung-upstream tests reach the provider timeouts at once.
+tokio = { version = "1", features = ["test-util"] }
 # Capture every log line and span during a request to prove a visitor's key never reaches them.
 tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std"] }
 

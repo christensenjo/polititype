@@ -2,12 +2,14 @@ import type { ReactNode } from 'react';
 import { useDataset } from '../data';
 import { formatScore } from '../lib/explore';
 import { downloadShareImage, sharedTitle, type SharedResult, type ShareError } from '../lib/share';
-import { MatchList } from './Explore';
+import { MatchList } from './MatchList';
 import { YouMarker } from './MapParts';
 import { Badge, Button, Meta, Num, SectionLabel } from './ui';
 
-/** The detail panel for a share link: whose result it is, its closest matches and its scores, all read-only. `links` are buttons that lead on from it. */
-export function SharedDetails({ result, onShow, links }: { result: SharedResult; onShow: (id: string) => void; links: ReactNode }) {
+/** The detail panel for a share link: whose result it is, its closest matches and its scores, all read-only. `onCompare` sets it beside the visitor's own; `links` lead on from it. */
+export function SharedDetails({ result, onShow, onCompare, links }: {
+  result: SharedResult; onShow: (id: string) => void; onCompare: () => void; links: ReactNode;
+}) {
   const { dimensions } = useDataset();
   const p = result.placement;
   return (
@@ -19,6 +21,7 @@ export function SharedDetails({ result, onShow, links }: { result: SharedResult;
         <Meta as="span">Opened from a share link, separate from your own Explore session. Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes. The map shows the rough area (radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units) and its closest matches.</Meta>
       </div>
       <div className="row">
+        <Button size="sm" variant="primary" onClick={onCompare}>Compare with me</Button>
         {links}
         <Button size="sm" icon="download" onClick={() => downloadShareImage(result.code, result.name)}>Download image</Button>
       </div>

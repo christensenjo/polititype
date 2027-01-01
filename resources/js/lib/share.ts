@@ -2,8 +2,8 @@ import type { Placement, Stances } from './explore';
 
 /**
  * Share links: a result as a short code in the URL, /r/{code}. A code holds one rounded score per axis and nothing
- * else: no quotes, write-up, conversation or key. The server reads codes (`src/domain/share.rs`) and writes the
- * same ones; tests/fixtures/share-codes.json holds the codes both must produce.
+ * else: no quotes, write-up, conversation or key. The server reads and writes the same codes
+ * (`src/domain/share.rs`); tests/fixtures/share-codes.json holds the ones both must agree on.
  */
 
 /** The axes of a v1 code, in order. Frozen, like `V1_AXES` on the server: links already shared depend on it. */
@@ -38,6 +38,22 @@ export function encodeShare(stances: Record<string, { score: number }>): string 
     value >>= 8n;
   }
   return `v1-${btoa(bytes).replace(/\+/g, '-').replace(/\//g, '_')}`;
+}
+
+/** The stances a code holds, or null when it cannot be read. Reads exactly the codes `decode` on the server does. */
+export function decodeShareCode(code: string): Stances | null {
+  const payload = /^v1-([A-Za-z0-9_-]{12})$/.exec(code)?.[1];
+  if (!payload) return null;
+  const bytes = atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
+  let value = [...bytes].reduce((v, byte) => v * 256n + BigInt(byte.charCodeAt(0)), 0n);
+  const stances: Stances = {};
+  for (const axis of [...V1_AXES].reverse()) {
+    const d = Number(value % 6n);
+    value /= 6n;
+    if (d > 0) stances[axis] = { score: d - 3, core: false, edited: false };
+  }
+  // What is left over is past the largest profile.
+  return value > 0n || Object.keys(stances).length === 0 ? null : stances;
 }
 
 /** A display name as the server keeps it: no control characters, trimmed, at most MAX_NAME_CHARS. */

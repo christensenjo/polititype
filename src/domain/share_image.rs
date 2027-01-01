@@ -1,4 +1,5 @@
-//! The picture of a shared result, `/r/{code}/og.png`: a 1200×630 card for link previews and downloads.
+//! The pictures for link previews, each a 1200×630 card: a shared result's, `/r/{code}/og.png`, which also
+//! downloads, and each page's and glossary entry's, `/og/{page}.png` and `/og/glossary/{slug}.png`.
 //!
 //! The card is an SVG drawn here and rendered in process by resvg. Its text uses only the fonts bundled in
 //! `resources/fonts`, never the system's, so it looks the same on every machine. Colors come from
@@ -16,6 +17,7 @@ use super::dataset::{Family, dataset};
 use super::explore::{Match, Placement, WRAP_UP_MATCHES};
 use super::projection::{Point, anchor_points, place_on_map};
 use super::share::shared_title;
+use super::vectors::{Entity, distance};
 
 pub const WIDTH: u32 = 1200;
 pub const HEIGHT: u32 = 630;
@@ -65,7 +67,11 @@ const RIGHT: f64 = CARD.x + CARD.w - 36.0;
 
 /// The card as a PNG.
 pub fn render(name: Option<&str>, placement: &Placement) -> Vec<u8> {
-    let tree = parse(&draw(name, placement)).expect("the card is well-formed: its text is escaped and measured first");
+    to_png(&draw(name, placement))
+}
+
+fn to_png(svg: &str) -> Vec<u8> {
+    let tree = parse(svg).expect("the card is well-formed: its text is escaped and measured first");
     let mut pixmap = Pixmap::new(WIDTH, HEIGHT).expect("the card has a size");
     resvg::render(&tree, Transform::identity(), &mut pixmap.as_mut());
     pixmap.encode_png().expect("PNG encoding to memory does not fail")
@@ -74,6 +80,20 @@ pub fn render(name: Option<&str>, placement: &Placement) -> Vec<u8> {
 fn draw(name: Option<&str>, placement: &Placement) -> String {
     // A name the bundled fonts cannot draw in full, such as one in Chinese, would come out as empty boxes.
     let name = name.filter(|n| text_width(n, 600, MARKER_SIZE).is_some());
+    let you = Marker {
+        at: place_on_map(&placement.anchor_distances, anchor_points()),
+        // A name too wide for any free side gives way to "Shared result".
+        labels: [name.filter(|n| n.chars().count() <= MARKER_NAME_CHARS), None]
+            .map(shared_title)
+            .to_vec(),
+        area: Some(placement.uncertainty_radius),
+        id: None,
+    };
+    frame(&draw_map(Some(you)), &draw_card(name, placement))
+}
+
+/// The map on the left and a card on the right, over the background.
+fn frame(map: &str, card: &str) -> String {
     let (bg, panel, line) = (token("--bg"), token("--panel"), token("--line"));
     let Rect { x, y, w, h } = CARD;
     format!(
@@ -82,40 +102,63 @@ fn draw(name: Option<&str>, placement: &Placement) -> String {
 {map}
 <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{panel}" stroke="{line}" stroke-width="2"/>
 {card}
-</svg>"#,
-        map = draw_map(name, placement),
-        card = draw_card(name, placement),
+</svg>"#
     )
 }
 
-fn draw_map(name: Option<&str>, placement: &Placement) -> String {
+/// A point marked on the map: where it sits in map units, the labels to try in order (the first with a free side
+/// is drawn), and the radius of a rough area around it, in map units.
+struct Marker {
+    at: Point,
+    labels: Vec<String>,
+    area: Option<f64>,
+    /// The anchor the marker stands for, whose landmark it replaces.
+    id: Option<String>,
+}
+
+/// The map with its landmarks, and the marker when there is one.
+fn draw_map(marker: Option<Marker>) -> String {
     let anchors = anchor_points();
     let to_map = map_view(anchors);
-    let you = to_map.apply(place_on_map(&placement.anchor_distances, anchors));
     let landmarks: Vec<(&str, Family, Point)> = dataset()
         .anchors()
         .zip(anchors)
         .filter(|(a, _)| LANDMARKS.contains(&a.raw.id.as_str()))
+        .filter(|(a, _)| marker.as_ref().and_then(|m| m.id.as_deref()) != Some(a.raw.id.as_str()))
         .map(|(a, &p)| (a.raw.label.as_str(), a.raw.family, to_map.apply(p)))
         .collect();
 
-    // The result's own label is placed first, clear of every dot, then each landmark's around what is there. A
+    // The marker's own label is placed first, clear of every dot, then each landmark's around what is there. A
     // landmark with no free side is left off: the map is for bearings, and overlapping text helps nobody.
     let mut taken: Vec<Rect> = landmarks
         .iter()
         .map(|&(_, _, p)| Rect::around(p, LANDMARK_RADIUS))
         .collect();
-    taken.push(Rect::around(you, MARKER_RADIUS));
     let ink = token("--ink");
-    // A name too wide for any free side gives way to "Shared result".
-    let marker_label = [name.filter(|n| n.chars().count() <= MARKER_NAME_CHARS), None]
-        .into_iter()
-        .find_map(|name| {
-            let title = shared_title(name);
-            let at = place_label(&title, 600, MARKER_SIZE, you, MARKER_RADIUS, &mut taken)?;
-            Some(map_text(&title, 600, MARKER_SIZE, at, ink))
-        })
-        .unwrap_or_default();
+    let (bg, line, faint) = (token("--bg"), token("--line"), token("--faint"));
+    let (mut area, mut dot) = (String::new(), String::new());
+    if let Some(marker) = marker {
+        let you @ [cx, cy] = to_map.apply(marker.at);
+        taken.push(Rect::around(you, MARKER_RADIUS));
+        let label = marker
+            .labels
+            .iter()
+            .find_map(|label| {
+                let at = place_label(label, 600, MARKER_SIZE, you, MARKER_RADIUS, &mut taken)?;
+                Some(map_text(label, 600, MARKER_SIZE, at, ink))
+            })
+            .unwrap_or_default();
+        if let Some(radius) = marker.area {
+            let r = radius * to_map.scale;
+            area = format!(
+                r#"<circle cx="{cx:.1}" cy="{cy:.1}" r="{r:.1}" clip-path="url(#map)" fill="{ink}" fill-opacity=".08" stroke="{ink}" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 5"/>"#
+            );
+        }
+        dot = format!(
+            r#"<circle cx="{cx:.1}" cy="{cy:.1}" r="{MARKER_RADIUS}" fill="{ink}" stroke="{bg}" stroke-width="3"/>
+{label}"#
+        );
+    }
     let landmarks: String = landmarks
         .iter()
         .filter_map(|&(label, family, [x, y])| {
@@ -129,28 +172,20 @@ fn draw_map(name: Option<&str>, placement: &Placement) -> String {
         .collect();
 
     let Rect { x, y, w, h } = MAP;
-    let [cx, cy] = you;
-    let area = placement.uncertainty_radius * to_map.scale;
-    let (bg, line, faint) = (token("--bg"), token("--line"), token("--faint"));
     format!(
         r#"<defs>
 <pattern id="grid" x="{x}" y="{y}" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="12" cy="17" r="1.2" fill="{faint}"/></pattern>
 <clipPath id="map"><rect x="{x}" y="{y}" width="{w}" height="{h}"/></clipPath>
 </defs>
 <rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#grid)" stroke="{line}" stroke-width="2"/>
-<circle cx="{cx:.1}" cy="{cy:.1}" r="{area:.1}" clip-path="url(#map)" fill="{ink}" fill-opacity=".08" stroke="{ink}" stroke-opacity=".45" stroke-width="2" stroke-dasharray="7 5"/>
+{area}
 {landmarks}
-<circle cx="{cx:.1}" cy="{cy:.1}" r="{MARKER_RADIUS}" fill="{ink}" stroke="{bg}" stroke-width="3"/>
-{marker_label}"#
+{dot}"#
     )
 }
 
 fn draw_card(name: Option<&str>, placement: &Placement) -> String {
     let (ink, muted, line, chip) = (token("--ink"), token("--muted"), token("--line"), token("--chip"));
-    // The lockup's shapes without its own <svg> tag, whose viewBox cuts off the tops of the wordmark's tall letters.
-    let (_, lockup) = include_str!("../../brand/lockup.svg")
-        .split_once('>')
-        .expect("lockup.svg opens with its <svg> tag");
     let (size, lines) = heading(name);
     let heading: String = lines
         .iter()
@@ -183,10 +218,11 @@ fn draw_card(name: Option<&str>, placement: &Placement) -> String {
 
     let axes = format!("{} of {} axes", placement.scored_axes, placement.total_axes);
     format!(
-        r#"<svg x="{LEFT}" y="64" width="232" height="48" viewBox="0 0 314.77 65" fill="{ink}">{lockup}
+        r#"{lockup}
 {heading}{subheading}{matches}
 <rect x="{LEFT}" y="530" width="{rule}" height="2" fill="{line}"/>
 {note}{axes}"#,
+        lockup = lockup(),
         subheading = text_at("Closest ideologies", 500, 18.0, [LEFT, 280.0], muted),
         rule = RIGHT - LEFT,
         note = text_at("Approximate placement", 500, 17.0, [LEFT, 565.0], muted),
@@ -198,17 +234,8 @@ fn draw_card(name: Option<&str>, placement: &Placement) -> String {
 fn heading(name: Option<&str>) -> (f64, Vec<String>) {
     let title = shared_title(name);
     let fits = |text: &str, size| text_width(text, 700, size).is_some_and(|w| w <= RIGHT - LEFT);
-    for size in [44.0, 38.0, 32.0, 28.0] {
-        let mut lines: Vec<String> = Vec::new();
-        for word in title.split_whitespace() {
-            match lines.last_mut() {
-                Some(line) if fits(&format!("{line} {word}"), size) => *line = format!("{line} {word}"),
-                _ => lines.push(word.to_owned()),
-            }
-        }
-        if lines.len() <= 2 && lines.iter().all(|line| fits(line, size)) {
-            return (size, lines);
-        }
+    if let Some(fitted) = fit_heading(&title, &[44.0, 38.0, 32.0, 28.0], 2) {
+        return fitted;
     }
     let size = 28.0;
     let mut short = name.unwrap_or_default().to_owned();
@@ -218,6 +245,142 @@ fn heading(name: Option<&str>) -> (f64, Vec<String>) {
             return (size, vec![line]);
         }
     }
+}
+
+/// The first of `sizes` at which a heading fits the card's column in at most `max` lines, and those lines.
+fn fit_heading(text: &str, sizes: &[f64], max: usize) -> Option<(f64, Vec<String>)> {
+    sizes.iter().find_map(|&size| Some((size, wrap(text, 700, size, max)?)))
+}
+
+/// `text` broken between words into lines that fit the card's column, when it takes at most `max` lines.
+fn wrap(text: &str, weight: u16, size: f64, max: usize) -> Option<Vec<String>> {
+    let lines = lines(text, weight, size);
+    let fits = |line: &String| text_width(line, weight, size).is_some_and(|w| w <= RIGHT - LEFT);
+    (lines.len() <= max && lines.iter().all(fits)).then_some(lines)
+}
+
+/// `text` broken greedily between words into lines no wider than the card's column. A word wider than the column
+/// gets a line of its own.
+fn lines(text: &str, weight: u16, size: f64) -> Vec<String> {
+    let fits = |text: &str| text_width(text, weight, size).is_some_and(|w| w <= RIGHT - LEFT);
+    let mut lines: Vec<String> = Vec::new();
+    for word in text.split_whitespace() {
+        match lines.last_mut() {
+            Some(line) if fits(&format!("{line} {word}")) => *line = format!("{line} {word}"),
+            _ => lines.push(word.to_owned()),
+        }
+    }
+    lines
+}
+
+/// `text` in at most `max` lines of the card's column. Text that runs longer is cut after a word, with an ellipsis.
+fn paragraph(text: &str, weight: u16, size: f64, max: usize) -> Vec<String> {
+    let mut lines = lines(text, weight, size);
+    if lines.len() > max {
+        lines.truncate(max);
+        let last = lines.last_mut().expect("max is at least one line");
+        let fits = |text: &str| text_width(text, weight, size).is_some_and(|w| w <= RIGHT - LEFT);
+        let mut words: Vec<&str> = last.split(' ').collect();
+        *last = loop {
+            let line = format!("{}…", words.join(" ").trim_end_matches([',', ';', ':', '.', ' ']));
+            if words.len() <= 1 || fits(&line) {
+                break line;
+            }
+            words.pop();
+        };
+    }
+    lines
+}
+
+/// What a page's or glossary entry's picture says: a tag above the heading, the heading, a few lines of text, and a
+/// footer with an optional figure set in mono at its end.
+pub struct Card<'a> {
+    pub tag: &'a str,
+    pub heading: &'a str,
+    pub text: &'a str,
+    pub footer: &'a str,
+    pub figure: Option<&'a str>,
+    /// The entry to mark on the map. An entry the map leaves off marks nothing.
+    pub entity: Option<&'a Entity>,
+}
+
+/// A page's or glossary entry's picture, 1200×630 like a shared result's: the same map, with the entry marked when
+/// it has a place there, beside a card in the same style.
+pub fn render_card(card: &Card) -> Vec<u8> {
+    let marker = card
+        .entity
+        .filter(|e| e.coverage > 0.0 && !e.hidden_from_map())
+        .map(|e| {
+            let anchors: Vec<&Entity> = dataset().anchors().collect();
+            let distances: Vec<f64> = anchors.iter().map(|a| distance(e, a)).collect();
+            Marker {
+                at: place_on_map(&distances, anchor_points()),
+                // A label with no free side gives way to its part before a parenthetical, as in "Neoreactionary (Dark
+                // Enlightenment)".
+                labels: [e.raw.label.as_str(), e.raw.label.split(" (").next().unwrap_or_default()]
+                    .into_iter()
+                    .filter(|l| text_width(l, 600, MARKER_SIZE).is_some())
+                    .map(str::to_owned)
+                    .collect(),
+                area: None,
+                id: Some(e.raw.id.clone()),
+            }
+        });
+    to_png(&frame(&draw_map(marker), &draw_page_card(card)))
+}
+
+fn draw_page_card(card: &Card) -> String {
+    const TEXT_SIZE: f64 = 21.0;
+    const TEXT_LEADING: f64 = TEXT_SIZE * 1.45;
+    let (ink, muted, line) = (token("--ink"), token("--muted"), token("--line"));
+    let tag = mono_at(card.tag, 17.0, [LEFT, 170.0], muted);
+
+    // Two lines as large as fit, else three at a smaller size, else three cut short.
+    let (size, lines) = fit_heading(card.heading, &[44.0, 38.0, 32.0], 2)
+        .or_else(|| fit_heading(card.heading, &[36.0, 32.0, 28.0], 3))
+        .unwrap_or_else(|| (28.0, paragraph(card.heading, 700, 28.0, 3)));
+    let top = 196.0;
+    let baseline = |i: usize| top + size * 0.95 + i as f64 * size * 1.15;
+    let heading: String = lines
+        .iter()
+        .enumerate()
+        .map(|(i, text)| text_at(text, 700, size, [LEFT, baseline(i)], ink))
+        .collect();
+
+    // The text fills the room between the heading and the footer's rule.
+    let first = baseline(lines.len() - 1) + 20.0 + TEXT_LEADING;
+    let room = ((500.0 - first) / TEXT_LEADING).floor() as usize + 1;
+    let text: String = paragraph(card.text, 400, TEXT_SIZE, room)
+        .iter()
+        .enumerate()
+        .map(|(i, text)| text_at(text, 400, TEXT_SIZE, [LEFT, first + i as f64 * TEXT_LEADING], ink))
+        .collect();
+
+    format!(
+        r#"{lockup}
+{tag}{heading}{text}
+<rect x="{LEFT}" y="530" width="{rule}" height="2" fill="{line}"/>
+{footer}{figure}"#,
+        lockup = lockup(),
+        rule = RIGHT - LEFT,
+        footer = text_at(card.footer, 500, 17.0, [LEFT, 565.0], muted),
+        figure = card
+            .figure
+            .map(|f| text_end(f, 17.0, [RIGHT, 565.0], muted))
+            .unwrap_or_default(),
+    )
+}
+
+/// The logo at the top of the card. Its shapes are drawn in a viewBox of our own, with room above the wordmark's
+/// tall letters, so no copy of the logo can crop them.
+fn lockup() -> String {
+    let (_, shapes) = include_str!("../../brand/lockup.svg")
+        .split_once('>')
+        .expect("lockup.svg opens with its <svg> tag");
+    format!(
+        r#"<svg x="{LEFT}" y="64" width="232" height="48" viewBox="0 0 314.77 65" fill="{}">{shapes}"#,
+        token("--ink")
+    )
 }
 
 /// Where a match's label starts, past its family dot.
@@ -349,6 +512,14 @@ fn text_width(text: &str, weight: u16, size: f64) -> Option<f64> {
 fn text_at(text: &str, weight: u16, size: f64, [x, y]: Point, fill: &str) -> String {
     format!(
         r#"<text x="{x:.1}" y="{y:.1}" font-family="{SANS}" font-weight="{weight}" font-size="{size}" fill="{fill}">{}</text>"#,
+        escape(text)
+    )
+}
+
+/// A section tag, in the mono face.
+fn mono_at(text: &str, size: f64, [x, y]: Point, fill: &str) -> String {
+    format!(
+        r#"<text x="{x}" y="{y}" font-family="{MONO}" font-weight="500" font-size="{size}" fill="{fill}">{}</text>"#,
         escape(text)
     )
 }
