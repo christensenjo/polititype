@@ -537,6 +537,7 @@ table.dims .dims-group th {
   .map-layout > .canvas { position: relative; inset: auto; flex: 1; }
   .detail {
     position: static; width: auto; max-height: 45vh; max-height: 45dvh; flex: none;
+    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
     border: 0; border-top: var(--border-hairline) solid var(--line); border-radius: 0; box-shadow: none;
   }
   .cmp-grid { grid-template-columns: minmax(0, 1fr); }
@@ -556,7 +557,11 @@ table.dims .dims-group th {
   .app { height: auto; min-height: 100vh; min-height: 100dvh; overflow: visible; }
   .app-main, .map-layout { position: static; }
   .map-layout > .canvas { flex: none; height: 70vh; height: 70dvh; }
-  .detail { max-height: none; }
+  /* The document scrolls here, so the card must not trap swipes in its own scroll container. */
+  .detail {
+    max-height: none; overflow: visible; overscroll-behavior: auto;
+    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  }
   .page, .explore-page { overflow-y: visible; }
 }
 @media (max-width: 1100px) and (max-height: 500px) {
