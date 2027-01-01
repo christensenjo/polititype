@@ -35,6 +35,16 @@ if (!existsSync(binary)) {
   process.exit(1);
 }
 
+// Each page's HTML loads its chunks by the source paths src/http/handlers/home.rs names. A path with no entry in the
+// manifest loads nothing, silently; that happens when another chunk imports the module statically, so catch it here.
+const manifest = JSON.parse(readFileSync(join('public', 'build', 'manifest.json'), 'utf8'));
+const pageChunks = [...readFileSync(join('src', 'http', 'handlers', 'home.rs'), 'utf8').matchAll(/"(resources\/js\/components\/\w+\.tsx)"/g)].map((m) => m[1]);
+const unbuilt = pageChunks.filter((src) => !manifest[src]);
+if (unbuilt.length) {
+  console.error(`These page chunks have no entry in the Vite manifest, so no page loads them early: ${unbuilt.join(', ')}. Import them only through resources/js/lib/pageChunks.ts.`);
+  process.exit(1);
+}
+
 // The app needs an encryption key. Use the configured one when there is one; an audit run never reads old cookies.
 const envKey = existsSync('.env') ? /^APP_KEY=(.+)$/m.exec(readFileSync('.env', 'utf8'))?.[1] : undefined;
 const appKey = process.env.APP_KEY || envKey || `base64:${randomBytes(32).toString('base64')}`;
