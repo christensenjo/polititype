@@ -349,7 +349,7 @@ async fn a_share_image_is_a_cacheable_png_of_the_result(app: Application) {
     response
         .assert_ok()
         .assert_header("content-type", "image/png")
-        .assert_header("cache-control", "public, max-age=3600")
+        .assert_header("cache-control", "public, max-age=86400")
         // A shared cache would hand one visitor's session to the next.
         .assert_header_missing("set-cookie");
     let png = response.bytes().to_vec();
@@ -485,4 +485,141 @@ async fn an_unreadable_share_link_opens_the_app_with_a_notice(app: Application) 
         .assert_inertia()
         .missing("shared_result")
         .missing("shared_error");
+}
+
+#[laravel::test]
+async fn share_images_are_rate_limited_per_client(app: Application) {
+    // An unreadable code is cheap, but it still counts.
+    for _ in 0..30 {
+        app.get("/r/bad/og.png").await.assert_status(404);
+    }
+    app.get("/r/v1-NJ2VS48H35wF/og.png").await.assert_status(429);
+    app.get("/r/v1-NJ2VS48H35wF/og.png")
+        .with_ip([203, 0, 113, 20])
+        .await
+        .assert_ok();
+}
+
+#[laravel::test]
+async fn page_pictures_are_rate_limited_per_client_apart_from_share_pictures(app: Application) {
+    // Unknown names are cheap, but they still count, across both picture routes.
+    for i in 0..30 {
+        let path = if i % 2 == 0 {
+            "/og/nope.png"
+        } else {
+            "/og/glossary/nope.png"
+        };
+        app.get(path).await.assert_status(404);
+    }
+    app.get("/og/map.png").await.assert_status(429);
+    app.get("/og/glossary/marco-rubio.png").await.assert_status(429);
+    // Another client has its own count, and share pictures have their own bucket.
+    app.get("/og/map.png").with_ip([203, 0, 113, 20]).await.assert_ok();
+    app.get("/r/v1-NJ2VS48H35wF/og.png").await.assert_ok();
+}
+
+fn app_behind_a_proxy() -> Application {
+    app::testing::configure()
+        .with_env("TRUSTED_PROXIES", "10.0.0.0/8")
+        .create()
+}
+
+/// Behind the configured proxy, each visitor is counted by the address the proxy reports. A visitor cannot pick
+/// their own: the kernel reads the nearest address the proxy did not add, and drops forwarded headers from
+/// anyone else.
+#[laravel::test(app = app_behind_a_proxy)]
+async fn behind_a_trusted_proxy_each_visitor_has_their_own_limit(app: Application) {
+    let proxy = [10, 0, 0, 5];
+    let through_proxy = |forwarded: String| {
+        app.get("/r/bad/og.png")
+            .with_ip(proxy)
+            .header("x-forwarded-for", forwarded)
+    };
+
+    // The visitor makes up a new address each time; the proxy appends the real one.
+    for i in 0..30 {
+        through_proxy(format!("192.0.2.{i}, 203.0.113.1"))
+            .await
+            .assert_status(404);
+    }
+    through_proxy("192.0.2.99, 203.0.113.1".into()).await.assert_status(429);
+    // Another visitor through the same proxy has their own count.
+    through_proxy("203.0.113.2".into()).await.assert_status(404);
+
+    // A client that is not the proxy cannot claim an address at all.
+    let direct = [198, 51, 100, 7];
+    for i in 0..30 {
+        app.get("/r/bad/og.png")
+            .with_ip(direct)
+            .header("x-forwarded-for", format!("203.0.113.{}", 100 + i))
+            .await
+            .assert_status(404);
+    }
+    app.get("/r/bad/og.png")
+        .with_ip(direct)
+        .header("x-forwarded-for", "203.0.113.250")
+        .await
+        .assert_status(429);
+}
+
+/// Without TRUSTED_PROXIES, forwarded headers are ignored: each connecting address is one client.
+#[laravel::test]
+async fn without_trusted_proxies_forwarded_addresses_are_ignored(app: Application) {
+    for i in 0..30 {
+        app.get("/r/bad/og.png")
+            .with_ip([10, 0, 0, 5])
+            .header("x-forwarded-for", format!("203.0.113.{i}"))
+            .await
+            .assert_status(404);
+    }
+    app.get("/r/bad/og.png")
+        .with_ip([10, 0, 0, 5])
+        .header("x-forwarded-for", "203.0.113.200")
+        .await
+        .assert_status(429);
+}
+
+#[laravel::test]
+async fn a_compare_link_with_results_loads_and_names_them(app: Application) {
+    const A: &str = "r:v1-NJ2VS48H35wF";
+    const B: &str = "r:v1-N3vIO_3X____";
+    for (query, title) in [
+        (
+            format!("a={A}&b={B}&bName=%20Sam%00%20Lee%20"),
+            "Shared result and Sam Lee’s result · Compare · Polititype",
+        ),
+        (
+            format!("a={A}&b={B}"),
+            "Shared result (A) and Shared result (B) · Compare · Polititype",
+        ),
+        (
+            format!("a=obama&b={}&bName={}", B.replace(':', "%3A"), "a".repeat(60)),
+            &format!("Barack Obama and {}’s result · Compare · Polititype", "a".repeat(40)),
+        ),
+        // Entries alone keep the page's own title, as does a pair with a side that cannot be read.
+        ("a=obama&b=neoliberal&aName=Sam".to_owned(), "Compare · Polititype"),
+        (format!("a={A}&b=r:bad"), "Compare · Polititype"),
+        (format!("a=r:v9-AAAAAAAAAAAA&b={B}"), "Compare · Polititype"),
+        (format!("a=r:&b={B}"), "Compare · Polititype"),
+        (format!("a={A}&b=nobody"), "Compare · Polititype"),
+        (format!("a={A}"), "Compare · Polititype"),
+    ] {
+        let response = app.get(format!("/compare?{query}")).await;
+        response.assert_ok().assert_head().title(title);
+        response
+            .assert_inertia()
+            .component("home")
+            .has("entities")
+            .missing("shared_result")
+            .missing("shared_error");
+    }
+}
+
+#[laravel::test]
+async fn explore_opens_from_a_compare_with_me_link(app: Application) {
+    for query in ["with=v1-NJ2VS48H35wF&withName=Sam%20Lee", "with=bad", "with="] {
+        let response = app.get(format!("/explore?{query}")).await;
+        response.assert_ok().assert_head().title("Explore · Polititype");
+        response.assert_inertia().component("home").has("entities");
+    }
 }

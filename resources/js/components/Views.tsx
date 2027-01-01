@@ -8,6 +8,9 @@ import { groupDimensions } from '../lib/axes';
 import { useVocabNav, vocabLinker } from '../lib/vocab';
 import { Badge, Button, Card, Dot, Meta, Num, Select, Text } from './ui';
 import { EntityVisual } from './EntityVisual';
+import { ShareResult } from './ShareResult';
+import type { Stances } from '../lib/explore';
+import { sharePath } from '../lib/share';
 import { HEADSHOTS } from '../lib/headshots';
 import { isPerson, LAYERS } from '../lib/layers';
 import { GLYPH_HOW, GLYPH_STYLE } from '../lib/glyph';
@@ -17,12 +20,14 @@ const pickerGroups = (all: Entity[]) => LAYERS.map((l) => ({
   label: LAYER_LABEL[l],
   options: all.filter((e) => e.layer === l).sort((a, b) => a.label.localeCompare(b.label)).map((e) => ({ value: e.id, label: e.label })),
 }));
-export function Picker({ value, onChange, label }: { value: string; onChange: (id: string) => void; label: string }) {
+/** `results` are Explore results to offer above the dataset's entries. */
+export function Picker({ value, onChange, label, results }: { value: string; onChange: (id: string) => void; label: string; results: Entity[] }) {
   const { all } = useDataset();
-  const PICKER_GROUPS = useMemo(() => pickerGroups(all), [all]);
+  const entries = useMemo(() => pickerGroups(all), [all]);
+  const groups = results.length ? [{ label: 'Explore results', options: results.map((e) => ({ value: e.id, label: e.label })) }, ...entries] : entries;
   return (
     <div className="picker">
-      <Select label={label} showLabel value={value} onChange={onChange} groups={PICKER_GROUPS} />
+      <Select label={label} showLabel value={value} onChange={onChange} groups={groups} />
     </div>
   );
 }
@@ -53,9 +58,28 @@ function Gauge({ a, b, label }: { a: number; b: number; label: string }) {
   );
 }
 
-export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId: string; setA: (s: string) => void; setB: (s: string) => void; onShow: (id: string) => void }) {
-  const { byId, dimensions, slugOf } = useDataset();
-  const a = byId.get(aId)!, b = byId.get(bId)!;
+/** Below this share of scored axes a result's matches are marked low confidence, as the server marks people. */
+const LOW_COVERAGE = 0.5;
+
+/** `a` and `b` come from `comparePair`. `stances` is the visitor's own profile, to share when it is one of them. */
+export function CompareView({ a, b, unreadable, stances, setA, setB, onSwap, onShow, onShowResult }: {
+  a: Entity; b: Entity;
+  /** The link named a result whose code cannot be read, so another entry stands in for it. */
+  unreadable?: boolean;
+  stances: Stances; setA: (id: string) => void; setB: (id: string) => void; onSwap: () => void;
+  onShow: (id: string) => void;
+  /** Opens a result on the map. Rejects when the site cannot place it. */
+  onShowResult: (r: NonNullable<Entity['result']>) => Promise<void>;
+}) {
+  const { dimensions, slugOf } = useDataset();
+  const [problem, setProblem] = useState(false);
+  const open = (e: Entity) => {
+    if (!e.result) return onShow(e.id);
+    setProblem(false);
+    onShowResult(e.result).catch(() => setProblem(true));
+  };
+  // Each picker lists its own result first, so two sides with one code still show their own label.
+  const results = (own: Entity, other: Entity) => [own, other].filter((e, i) => e.result && (i === 0 || e.id !== own.id));
   const s = affinity(distance(a, b));
   const diffs = dimDiffs(a, b).sort((x, y) => x.diff - y.diff);
   const agree = diffs.filter((d) => d.diff <= 0.25).slice(0, 8);
@@ -63,33 +87,33 @@ export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId
   const cmA = coreMatch(b, a), cmB = coreMatch(a, b);
   const fmt = (v: number) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v * 2).toFixed(v * 2 % 1 ? 1 : 0);
   const nav = useVocabNav();
-  const mapLink = (e: Entity) => e.hiddenFromMap ? (
-    <a className="cmp-map-link" href={"/glossary/" + slugOf.get(e.id)} title={"Show " + e.label + " in the Glossary"} onClick={(ev) => {
-      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-      ev.preventDefault();
-      onShow(e.id);
-    }}>{e.label}</a>
-  ) : (
-    <a className="cmp-map-link" href={`/map?select=${encodeURIComponent(e.id)}`} title={`Show ${e.label} on the map`} onClick={(ev) => {
-      if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-      ev.preventDefault();
-      onShow(e.id);
-    }}>{e.label}</a>
-  );
+  const mapLink = (e: Entity) => {
+    const href = e.result ? sharePath(e.result.code, e.result.name) : e.hiddenFromMap ? `/glossary/${slugOf.get(e.id)}` : `/map?select=${encodeURIComponent(e.id)}`;
+    return (
+      <a className="cmp-map-link" href={href} title={e.hiddenFromMap ? `Show ${e.label} in the Glossary` : `Show ${e.label} on the map`} onClick={(ev) => {
+        if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        open(e);
+      }}>{e.label}</a>
+    );
+  };
   return (
     <div className="compare">
       <div className="cmp-head">
-        <Picker label="A" value={aId} onChange={setA} />
-        <Button variant="ghost" icon="swap" label="Swap A and B" onClick={() => { setA(bId); setB(aId); }} />
-        <Picker label="B" value={bId} onChange={setB} />
+        <Picker label="A" value={a.id} onChange={setA} results={results(a, b)} />
+        <Button variant="ghost" icon="swap" label="Swap A and B" onClick={onSwap} />
+        <Picker label="B" value={b.id} onChange={setB} results={results(b, a)} />
+        {(a.result?.yours || b.result?.yours) && <ShareResult stances={stances} label="Share your result" />}
       </div>
+      {unreadable && <p className="cmp-notice" role="status">A result in this link could not be read, so another entry is shown in its place. The link may be incomplete or mistyped.</p>}
+      {problem && <p className="cmp-notice" role="alert">That result could not be opened on the map. Check your connection and try again.</p>}
       <div className="cmp-grid">
         <Card>
           <div className="cmp-score">
             <Num className="big">{Math.round(s * 100)}%</Num>
             <div>profile affinity<br /><Meta as="span"><Num>{diffs.length}</Num> shared axes</Meta></div>
           </div>
-          {[a, b].filter((e, i) => e.hiddenFromMap && (i === 0 || a.id !== b.id)).map((e) => <Meta key={e.id}>{lowConfidenceNote(e)}</Meta>)}
+          {[a, b].filter((e, i) => (e.hiddenFromMap || (e.result && e.coverage < LOW_COVERAGE)) && (i === 0 || a.id !== b.id)).map((e) => <Meta key={e.id}>{lowConfidenceNote(e)}</Meta>)}
           {cmA.total > 0 && <Text size="sm"><b>{b.label}</b> shares <Num>{cmA.hit}/{cmA.total}</Num> of <b>{a.label}</b>’s defining tenets.</Text>}
           {cmB.total > 0 && <Text size="sm"><b>{a.label}</b> shares <Num>{cmB.hit}/{cmB.total}</Num> of <b>{b.label}</b>’s defining tenets.</Text>}
           <div className="legend-row"><EntityVisual subject={a} /><Dot color="var(--a)" size="lg" /> {mapLink(a)} <EntityVisual subject={b} /><Dot color="var(--b)" size="lg" /> {mapLink(b)}</div>
@@ -133,9 +157,9 @@ export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId
         <Card>
           <h3 className="card-title">About them</h3>
           {[a, b].map((e, i) => (
-            <div key={e.id} className="mini">
+            <div key={i} className="mini">
               <div className="mini-name"><EntityVisual subject={e} size="md" /><Dot color={i === 0 ? 'var(--a)' : 'var(--b)'} size="sm" /><b>{mapLink(e)}</b></div>
-              <Badges e={e} /><p>{vocabLinker(nav, e.id)(e.summary)}</p>
+              {e.result ? <div className="badges"><Badge>Explore result</Badge></div> : <Badges e={e} />}<p>{vocabLinker(nav, e.id)(e.summary)}</p>
             </div>
           ))}
         </Card>

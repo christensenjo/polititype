@@ -22,7 +22,7 @@ export const GLYPH_HOW: Record<GlyphStyle, string> = {
 export interface GlyphData {
   vals: (number | null)[];
   w: number[];
-  /** The colour family, or null for a term whose links say nothing about it (drawn in muted ink). */
+  /** The colour family, or null for an Explore result or a term whose links say nothing about it (drawn in muted ink). */
   family: Family | null;
   /** True when the scores are borrowed from linked entries (a background term), not scored for this entry. */
   derived: boolean;
@@ -63,7 +63,7 @@ export function hash01(s: string): number {
   return ((h ^ (h >>> 16)) >>> 0) / 2 ** 32;
 }
 
-export const entityGlyph = (e: Entity): GlyphData => ({ vals: e.vals, w: e.w, family: e.family, derived: false });
+export const entityGlyph = (e: Entity): GlyphData => ({ vals: e.vals, w: e.w, family: e.result ? null : e.family, derived: false });
 
 /**
  * A background term has no scores of its own. It borrows the average of the entries its definition links to (the

@@ -1,4 +1,5 @@
 use std::collections::BTreeMap;
+use std::sync::LazyLock;
 
 use laravel::axum::http::header::{CACHE_CONTROL, CONTENT_TYPE};
 use laravel::head::{self, Head, ImageType, OgImage, OgType, TwitterCard, TwitterImage};
@@ -6,6 +7,7 @@ use laravel::inertia;
 use laravel::prelude::*;
 use laravel::routing::Params;
 use serde::Serialize;
+use tokio::sync::Semaphore;
 
 use crate::ai::keys::operator_key_configured;
 use crate::domain::dataset::Layer;
@@ -190,6 +192,17 @@ pub struct SharedQuery {
     name: Option<String>,
 }
 
+/// The pair a Compare link names: each side a dataset entry's id, or `r:{code}` for a result with an optional name.
+#[laravel::query]
+pub struct CompareQuery {
+    a: Option<String>,
+    b: Option<String>,
+    #[serde(rename = "aName")]
+    a_name: Option<String>,
+    #[serde(rename = "bName")]
+    b_name: Option<String>,
+}
+
 /// Every page renders the whole app; the browser receives the full dataset, runs the projections itself and
 /// shows the page its URL names.
 pub async fn show(request: Request) -> Response {
@@ -208,7 +221,44 @@ pub async fn show(request: Request) -> Response {
             &page.image_alt(),
         ));
     }
+    if path == "compare"
+        && let Ok(query) = request.query::<CompareQuery>().await
+        && let Some(title) = compared_results(&query)
+    {
+        head::merge(Head::new().title(format!("{title} · Compare")));
+    }
     render(None)
+}
+
+/// The title of a comparison with a shared result in it. `None` when neither side is a result, or when a side is
+/// missing or unreadable: the browser then shows a default entry there. Labels match `comparePair` in
+/// `resources/js/lib/compare.ts`.
+fn compared_results(query: &CompareQuery) -> Option<String> {
+    let result = |id: &Option<String>| id.as_deref().is_some_and(|id| id.starts_with("r:"));
+    if !result(&query.a) && !result(&query.b) {
+        return None;
+    }
+    let label = |id: &Option<String>, name: &Option<String>| {
+        let id = id.as_deref()?;
+        match id.strip_prefix("r:") {
+            Some(code) => share::decode(code)
+                .ok()
+                .map(|_| result_title(name.as_deref().and_then(share::clean_name).as_deref())),
+            None => dataset().entity(id).map(|e| e.raw.label.clone()),
+        }
+    };
+    let a = label(&query.a, &query.a_name)?;
+    let b = label(&query.b, &query.b_name)?;
+    Some(if a == b {
+        format!("{a} (A) and {b} (B)")
+    } else {
+        format!("{a} and {b}")
+    })
+}
+
+/// What a shared result is called, by the display name on its link.
+fn result_title(name: Option<&str>) -> String {
+    name.map_or_else(|| "Shared result".to_owned(), |n| format!("{n}’s result"))
 }
 
 /// One glossary entry's page, `/glossary/{slug}`: the same app, titled with the entry. Unknown slugs are not found.
@@ -314,12 +364,7 @@ pub async fn shared_image(Params(code): Params<String>, Query(query): Query<Shar
         return Ok(laravel::abort(404).into_response());
     };
     let name = query.name.as_deref().and_then(share::clean_name);
-    // Rendering is tens of milliseconds of pure computation, so it runs off the async threads.
-    let png =
-        tokio::task::spawn_blocking(move || share_image::render(name.as_deref(), &explore::place(dataset(), &stances)))
-            .await?;
-    let headers = [(CONTENT_TYPE, "image/png"), (CACHE_CONTROL, "public, max-age=3600")];
-    Ok((headers, png).into_response())
+    png(move || share_image::render(name.as_deref(), &explore::place(dataset(), &stances))).await
 }
 
 /// The site's or a page's picture, `/og/default.png` or `/og/{page}.png`. Any other name is not found.
@@ -374,10 +419,16 @@ fn entry_card(entry: &Entry, host: &str) -> Vec<u8> {
     })
 }
 
-/// A picture that every visitor sees the same, drawn off the async threads: rendering is tens of milliseconds of
-/// pure computation. `draw` runs outside the request, so it cannot read the configuration.
+/// A picture, drawn off the async threads: rendering is tens of milliseconds of pure computation. Every picture
+/// route shares one line of at most one render per CPU, so a flood from many addresses waits in line instead of
+/// starving every other request. `draw` runs outside the request, so it cannot read the configuration.
 async fn png(draw: impl FnOnce() -> Vec<u8> + Send + 'static) -> laravel::Result<Response> {
+    static RENDERS: LazyLock<Semaphore> =
+        LazyLock::new(|| Semaphore::new(std::thread::available_parallelism().map_or(2, |n| n.get())));
+    let _permit = RENDERS.acquire().await?;
     let png = tokio::task::spawn_blocking(draw).await?;
+    // The same address always draws the same picture until the dataset changes with a deploy, so shared caches
+    // and crawlers may keep it for a day.
     let headers = [(CONTENT_TYPE, "image/png"), (CACHE_CONTROL, "public, max-age=86400")];
     Ok((headers, png).into_response())
 }
