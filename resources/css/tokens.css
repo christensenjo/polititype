@@ -173,6 +173,7 @@
   --size-detail: 380px;
   --size-tooltip: 320px;
   --size-dialog: 840px;          /* widest a dialog grows; it shrinks to fit the screen */
+  --size-dialog-compact: 480px;  /* a dialog with one short task, such as Share */
   --size-search: 360px;
   --size-picker: 260px;
   --size-listbox: 360px;  /* tallest a Select list grows before it scrolls */

@@ -1,0 +1,86 @@
+[
+  {
+    "name": "only the first axis, neutral",
+    "scores": {
+      "redist": 0
+    },
+    "code": "v1-G73kHf7sAAAA"
+  },
+  {
+    "name": "only the last axis, at its lowest",
+    "scores": {
+      "ethno": -2
+    },
+    "code": "v1-AAAAAAAAAAAB"
+  },
+  {
+    "name": "every axis at its highest",
+    "scores": {
+      "redist": 2,
+      "reg": 2,
+      "owner": 2,
+      "welfare": 2,
+      "labor": 2,
+      "protect": 2,
+      "immig": 2,
+      "lgbt": 2,
+      "abort": 2,
+      "race": 2,
+      "relig": 2,
+      "guns": 2,
+      "police": 2,
+      "hawk": 2,
+      "multi": 2,
+      "nation": 2,
+      "civlib": 2,
+      "central": 2,
+      "popul": 2,
+      "climate": 2,
+      "trad": 2,
+      "radical": 2,
+      "demo": 2,
+      "corp": 2,
+      "speech": 2,
+      "expert": 2,
+      "ethno": 2
+    },
+    "code": "v1-N3vIO_3X____"
+  },
+  {
+    "name": "halves round away from zero",
+    "scores": {
+      "redist": 0.5,
+      "reg": -0.5,
+      "owner": 1.5,
+      "welfare": -1.5,
+      "labor": 0.49,
+      "protect": -0.49
+    },
+    "code": "v1-KWxuZhK8YAAA"
+  },
+  {
+    "name": "scores out of range are clamped",
+    "scores": {
+      "immig": 7,
+      "lgbt": -2.6,
+      "hawk": 2.5
+    },
+    "code": "v1-AABDHI1wi-AA"
+  },
+  {
+    "name": "a mixed profile",
+    "scores": {
+      "redist": 2,
+      "reg": 1,
+      "welfare": 2,
+      "immig": -1,
+      "guns": -2,
+      "hawk": -1,
+      "climate": 2,
+      "speech": 0,
+      "expert": 1,
+      "ethno": -2
+    },
+    "code": "v1-NJ2VS48H35wF"
+  }
+]

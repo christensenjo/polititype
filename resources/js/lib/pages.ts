@@ -8,11 +8,15 @@ export const PAGES: { value: Page; label: string; href: string }[] = (
   [['map', 'Map'], ['explore', 'Explore'], ['compare', 'Compare'], ['glossary', 'Glossary'], ['electorate', 'Electorate'], ['method', 'Method']] as const
 ).map(([value, label]) => ({ value, label, href: `/${value}` }));
 
-export const pageAt = (path: string): Page | null => (glossarySlugAt(path) ? 'glossary'
+/** The page a path names. A share link, /r/{code}, is the map with that result on it. */
+export const pageAt = (path: string): Page | null => (glossarySlugAt(path) ? 'glossary' : isSharePath(path) ? 'map'
   : PAGES.find((p) => p.href === path.replace(/\/+$/, ''))?.value ?? null);
 
 /** The slug of the glossary entry a path names (/glossary/{slug}), or null. */
 export const glossarySlugAt = (path: string): string | null => /^\/glossary\/([a-z0-9-]+)\/?$/.exec(path)?.[1] ?? null;
+
+/** Whether a path is a share link, readable or not. */
+export const isSharePath = (path: string): boolean => /^\/r\/[^/]+\/?$/.test(path);
 
 /** The history state for `href`: Inertia's page state with the new URL, so a reload or a return from another site restores the page. */
 const stateFor = (href: string, extra?: object) => {

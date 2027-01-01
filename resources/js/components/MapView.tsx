@@ -8,10 +8,14 @@ import type { AxisInfo } from '../lib/axes';
 import { Button, Dot, Icon, Num, TooltipSurface } from './ui';
 
 export interface Placed { e: Entity; p: number[] }
-/** The visitor's approximate placement: a position, the radius of its rough area in map units, and the ids it is closest to. */
-export interface YouOverlay { p: number[]; radius: number; near: string[] }
-/** The id `onSelect` receives when the visitor's own mark is selected. */
+/**
+ * One person's approximate placement, the visitor's own or a shared result: the id `onSelect` receives for its mark,
+ * its label, a position, the radius of its rough area in map units, and the ids it is closest to.
+ */
+export interface YouOverlay { id: string; label: string; p: number[]; radius: number; near: string[] }
+/** The overlay id of the visitor's own mark, and of a shared result's. */
 export const YOU_ID = '__you';
+export const SHARED_ID = '__shared';
 
 interface Props {
   points: Placed[];
@@ -160,11 +164,11 @@ function placeLabels(
   return out;
 }
 
-/** Where the visitor's "You (approximate)" label sits beside its mark; other labels keep clear of it. */
-const YOU_LABEL = 'You (approximate)';
-const youLabelBox = (at: { x: number; y: number }): Box => {
-  const px = 13, w = labelWidth(YOU_LABEL, 'ideology', px);
-  return [at.x + 9, at.y + 4 - px * 0.75, at.x + 11 + w, at.y + 4 + px * 0.25];
+/** Where an overlay's label sits beside its mark: on the right, or on the left when it would run past `right`. Other labels keep clear of it. */
+const youLabelSpot = (at: { x: number; y: number }, label: string, right: number): { x: number; anchor: Anchor; box: Box } => {
+  const px = 13, w = labelWidth(label, 'ideology', px), flip = at.x + 11 + w > right;
+  const x0 = flip ? at.x - 11 - w : at.x + 9;
+  return { x: flip ? at.x - 10 : at.x + 10, anchor: flip ? 'end' : 'start', box: [x0, at.y + 4 - px * 0.75, x0 + w + 2, at.y + 4 + px * 0.25] };
 };
 
 export function colorFor(e: Entity, colorBy: 'family' | number) {
@@ -317,6 +321,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
 
   const byId = useMemo(() => new Map(projected.map((q) => [q.e.id, q])), [projected]);
   const youAt = useMemo(() => (you ? project(you.p) : null), [you, project]);
+  const youLabel = you && youAt ? youLabelSpot(youAt, you.label, x1) : null;
   const youNear = you ? you.near.map((id) => byId.get(id)).filter((q) => q !== undefined) : [];
   const sel = selectedId ? byId.get(selectedId) : undefined;
   const links = useMemo(() => {
@@ -350,11 +355,11 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     focusSeen.current = focusKey;
     const k = FOCUS_ZOOM;
     if (dims === 3) {
-      const p = selectedId === YOU_ID ? you?.p : byId.get(selectedId)?.p;
+      const p = selectedId === you?.id ? you?.p : byId.get(selectedId)?.p;
       if (p) glide(d3.zoomIdentity.translate(cx * (1 - k), cy * (1 - k)).scale(k), [p[0], p[1], p[2] ?? 0]);
       return;
     }
-    const at = selectedId === YOU_ID ? youAt : byId.get(selectedId);
+    const at = selectedId === you?.id ? youAt : byId.get(selectedId);
     if (!at) return;
     // The item's place before zoom and pan, then the pan that puts it at the centre at zoom k.
     const bx = (at.x - zt.x) / zt.k, by = (at.y - zt.y) / zt.k;
@@ -383,16 +388,16 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       e.layer === 'ideology' || e.layer === 'group' || e.layer === 'descriptor' || labelOverlays || e.id === selectedId || (q && matches(e)));
     return placeLabels(want.map(({ e, x, y, depth }) => ({
       e, x, y, k: depthScale(depth), forced: e.id === selectedId ? 0 : q && matches(e) ? 1 : null,
-    })), [x0, y0, x1, y1], youAt ? [youLabelBox(youAt)] : []);
+    })), [x0, y0, x1, y1], youLabel ? [youLabel.box] : []);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spinning ? labelEpoch : projected, labelOverlays, selectedId, q, x0, y0, x1, y1, fontEpoch, spinning ? labelEpoch : youAt]);
 
   // Keyboard: the points are a listbox with one tab stop. Arrows walk left-to-right across the map,
   // Enter or Space selects, Escape clears the selection.
   // The visitor's own mark is one of the options, so arrows reach it like any point.
-  const order = useMemo(() => [...projected.map((q) => ({ id: q.e.id, x: q.x, y: q.y })), ...(youAt ? [{ id: YOU_ID, x: youAt.x, y: youAt.y }] : [])]
-    .sort((a, b) => a.x - b.x || a.y - b.y).map((q) => q.id), [projected, youAt]);
-  const present = (id: string | null): id is string => id !== null && (byId.has(id) || (id === YOU_ID && youAt !== null));
+  const order = useMemo(() => [...projected.map((q) => ({ id: q.e.id, x: q.x, y: q.y })), ...(you && youAt ? [{ id: you.id, x: youAt.x, y: youAt.y }] : [])]
+    .sort((a, b) => a.x - b.x || a.y - b.y).map((q) => q.id), [projected, you, youAt]);
+  const present = (id: string | null): id is string => id !== null && (byId.has(id) || id === you?.id);
   const tabStop = present(focusId) ? focusId : present(selectedId) ? selectedId : order[0];
   const showReadout = (id: string) => {
     const pt = byId.get(id), box = svgRef.current?.getBoundingClientRect();
@@ -407,7 +412,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     else if (ev.key === 'End') j = order.length - 1;
     else if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); onSelect(id); return; }
     else if (ev.key === 'Escape') { onSelect(null); return; }
-    else if ((ev.key === 'c' || ev.key === 'C') && !ev.metaKey && !ev.ctrlKey && !ev.altKey && anchor && onCompare && id !== anchor.e.id && id !== YOU_ID) {
+    else if ((ev.key === 'c' || ev.key === 'C') && !ev.metaKey && !ev.ctrlKey && !ev.altKey && anchor && onCompare && id !== anchor.e.id && id !== you?.id) {
       ev.preventDefault(); onCompare(anchor.e.id, id); return;
     }
     if (j === null) return;
@@ -469,13 +474,13 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
             </g>
           );
         })}
-        {youAt && (
-          <g className={`you-mark${measuring ? ' faded' : ''}`} transform={`translate(${youAt.x},${youAt.y})`} role="option" aria-label="You (approximate)"
-            aria-selected={selectedId === YOU_ID} tabIndex={tabStop === YOU_ID ? 0 : -1}
-            ref={(el) => { if (el) pointRefs.current.set(YOU_ID, el); else pointRefs.current.delete(YOU_ID); }}
-            onFocus={() => setFocusId(YOU_ID)} onKeyDown={(ev) => onPointKey(ev, YOU_ID)}
-            onClick={(ev) => { ev.stopPropagation(); onSelect(YOU_ID); }}>
-            {selectedId === YOU_ID && <circle r={10} className="sel-ring" />}
+        {you && youAt && (
+          <g className={`you-mark${measuring ? ' faded' : ''}`} transform={`translate(${youAt.x},${youAt.y})`} role="option" aria-label={you.label}
+            aria-selected={selectedId === you.id} tabIndex={tabStop === you.id ? 0 : -1}
+            ref={(el) => { if (el) pointRefs.current.set(you.id, el); else pointRefs.current.delete(you.id); }}
+            onFocus={() => setFocusId(you.id)} onKeyDown={(ev) => onPointKey(ev, you.id)}
+            onClick={(ev) => { ev.stopPropagation(); onSelect(you.id); }}>
+            {selectedId === you.id && <circle r={10} className="sel-ring" />}
             <circle r={5.5} className="you-dot" />
           </g>
         )}
@@ -505,7 +510,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
           );
         })()}
         {/* The visitor's label sits above every other label, which keep clear of it. */}
-        {youAt && <text x={youAt.x + 10} y={youAt.y + 4} className={`you-label${measuring ? ' faded' : ''}`} aria-hidden="true">{YOU_LABEL}</text>}
+        {you && youAt && youLabel && <text x={youLabel.x} y={youAt.y + 4} textAnchor={youLabel.anchor} className={`you-label${measuring ? ' faded' : ''}`} aria-hidden="true">{you.label}</text>}
         {measuring && <Measure a={anchor!} b={measuring} pick={!!pickFrom} keyboard={!!hover?.key} bounds={[x0, x1]} />}
       </svg>
       {/* View controls sit at the bottom right, under the scale bar, apart from the page's own buttons at the top. */}
@@ -691,7 +696,7 @@ function Glyph({ e, fill, k, sel }: { e: Entity; fill: string; k: number; sel: b
   }
 }
 
-/** The "You (approximate)" mark as a legend key: a ringed ink dot inside its shaded area. */
+/** A placement's mark ("You (approximate)" or a shared result) as a legend key: a ringed ink dot inside its shaded area. */
 export function YouMarker() {
   return (
     <svg className="ds-icon ds-icon--sm ds-layer-marker" viewBox="0 0 12 12" aria-hidden focusable="false">

@@ -5,6 +5,7 @@ import { confidence, CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS,
 import { KEY_PATTERN } from '../lib/providerKey';
 import { EXPLORE_LAYOUT } from '../lib/layout';
 import { YouMarker } from './MapView';
+import { ShareResult } from './ShareResult';
 import { SiteFooter } from './SiteFooter';
 import { DEMOS, type ExploreSession } from './useExplore';
 import { Badge, Button, Card, Checkbox, Dot, Icon, KeyInput, Meta, Num, ScoreSlider, SectionLabel, SegmentedControl, TextArea } from './ui';
@@ -468,7 +469,12 @@ function Placement({ session: s, onShowOnMap, compact }: { session: ExploreSessi
           ? <Meta as="span">Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes. The map shows your rough area (radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units) and its closest matches.</Meta>
           : <Meta as="span">Your rough area appears on the map once you share a view or score an axis yourself.</Meta>}
       </div>
-      {p && onShowOnMap && <Button size="sm" icon="recenter" onClick={onShowOnMap}>View on Map</Button>}
+      {p && (
+        <div className="row">
+          {onShowOnMap && <Button size="sm" icon="recenter" onClick={onShowOnMap}>View on Map</Button>}
+          <ShareResult stances={s.stances} />
+        </div>
+      )}
     </>
   );
 }
@@ -565,7 +571,8 @@ function AxisItem({ session: s, axis }: { session: ExploreSession; axis: string 
   );
 }
 
-function MatchList({ title, items, onShow }: { title: string; items: Match[]; onShow: (id: string) => void }) {
+/** The closest entries of one kind, with where they agree and differ. `self` names whose scores they are compared with. */
+export function MatchList({ title, items, onShow, self = 'you' }: { title: string; items: Match[]; onShow: (id: string) => void; self?: string }) {
   const { byId } = useDataset();
   if (!items.length) return null;
   return (
@@ -586,7 +593,7 @@ function MatchList({ title, items, onShow }: { title: string; items: Match[]; on
             {(m.agreements.length > 0 || m.differences.length > 0) && (
               <Meta className="explore-notes">
                 {m.agreements.length > 0 && <>Agree on {m.agreements.map((a) => a.label).join(', ')}. </>}
-                {m.differences.length > 0 && <>Differ on {m.differences.map((a) => `${a.label} (you ${formatScore(a.you)}, them ${formatScore(a.them)})`).join(', ')}.</>}
+                {m.differences.length > 0 && <>Differ on {m.differences.map((a) => `${a.label} (${self} ${formatScore(a.you)}, them ${formatScore(a.them)})`).join(', ')}.</>}
               </Meta>
             )}
           </li>

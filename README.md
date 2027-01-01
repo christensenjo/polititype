@@ -10,6 +10,7 @@ npm run dev          # the app at http://127.0.0.1:8000 with Vite hot reload
 cargo test           # dataset checks, parity with the TypeScript math, Explore placement and validation, HTTP tests
 cargo clippy --all-targets -- -D warnings
 npm run types:check
+npm test             # TypeScript unit tests, including share-code parity
 npm run check:ds     # design-system check
 npx esbuild scripts/check.ts --bundle --platform=node | node   # print nearest neighbors for sample entities
 ```
@@ -46,13 +47,21 @@ The Explore page is a conversation about political questions that places the vis
 
 Demo mode replays the sample conversations in `data/explore-demos.json` with no AI calls. `cargo test` checks that their scores pass the same validation as live output.
 
+### Share links
+Share, next to the placement in Explore and in the map's "You (approximate)" panel, makes a link to the result: `/r/{code}`, plus `?name=` when the visitor types a display name (at most 40 characters). Opening one shows that result on the map, labeled as shared, and leaves the viewer's own Explore session alone.
+
+- A code is `v1-` and 12 base64url characters: 27 base-6 digits, one per axis in a frozen order (0 is no stance, 1 to 5 are −2 to +2), read as one big-endian number with the first axis most significant, in 9 bytes. At least one axis must be scored.
+- The link holds rounded scores and the optional name only. Quotes, the write-up, core priorities, the conversation and the API key are never in it. Because of the rounding and the missing core priorities, the shared placement can differ slightly from the visitor's own.
+- `src/domain/share.rs` reads and writes codes and `resources/js/lib/share.ts` writes them; `tests/fixtures/share-codes.json` holds the codes both must produce. Changing the dataset's axes fails a test: old links depend on the v1 order, so add a new version instead.
+- A code that cannot be read still opens the app, with a notice in place of the result.
+
 ## Layout
 - `data/dimensions.json`: the stance axes (−2..+2 poles). The number of axes comes from this file alone: add one here and a score to every entity.
 - `data/ideologies.json`, `people.json`, `policies.json`, `electorate.json`: one object per entity. Each `v` line has one score per axis; `.` means no stance and `*` marks a defining tenet.
 - `src/domain/glossary.rs`: the glossary pages' slugs, computed once on the server and sent to the browser with the page, so links and routing agree. A slug is the label in lowercase ASCII words joined by hyphens, accents dropped ("Raúl Castro" is `raul-castro`). Entries are taken in a fixed order (ideologies and descriptor terms, people, policies, electorate groups, then the glossary-only terms in `data/vocabulary.json`), and a later entry whose slug is taken gets its kind appended (`-person`, `-term`, …), then `-2`, `-3`. A label with no letters or digits uses the entry's id. Renaming an entry changes its slug.
 - `data/read-more.json`: a "Read more" page for an entry, by id. Each one was checked against Wikipedia's REST summary endpoint (a 200, not a disambiguation page, about that entry); `cargo test` checks the URLs are well-formed https.
 - `src/domain/dataset.rs`: loads and validates `data/*.json` (compiled into the binary). `src/domain/vectors.rs`: masked weighted distance, affinity, and defining-tenet matching
-- `src/app.rs`, `src/routes/`, `src/http/`: routes. Each page (`/map`, `/explore`, `/compare`, `/glossary`, `/electorate`, `/method`) renders the Inertia page `home` with the dataset as props, and the browser moves between them without reloading. `GET /` and old `?tab=` links redirect to a page. Every glossary entry also has its own page, `/glossary/{slug}`, titled `<Label> · Glossary · Polititype`; an unknown slug is a 404, and an old `/glossary?term={id}` link redirects to the entry's page. `GET /api/dataset` returns the dataset as JSON, `/api/explore/*` serves the Explore page, and `/up` is the health check
+- `src/app.rs`, `src/routes/`, `src/http/`: routes. Each page (`/map`, `/explore`, `/compare`, `/glossary`, `/electorate`, `/method`) renders the Inertia page `home` with the dataset as props, and the browser moves between them without reloading. `GET /` and old `?tab=` links redirect to a page. Every glossary entry also has its own page, `/glossary/{slug}`, titled `<Label> · Glossary · Polititype`; an unknown slug is a 404, and an old `/glossary?term={id}` link redirects to the entry's page. `/r/{code}` opens a shared result on the map. `GET /api/dataset` returns the dataset as JSON, `/api/explore/*` serves the Explore page, and `/up` is the health check
 - `src/domain/explore.rs`: stance validation, merging AI score updates, and deterministic placement
 - `resources/js/lib/vectors.ts`: the same math in TypeScript. `tests/fixtures/parity.json` (from `scripts/parity-snapshot.ts`) holds its reference numbers, and `cargo test` checks the Rust port against them
 - `resources/js/lib/embed.ts`: UMAP (umap-js), exact t-SNE, classical MDS, and anchored overlay placement

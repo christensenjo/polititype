@@ -8,7 +8,9 @@ use serde::Serialize;
 
 use crate::ai::keys::operator_key_configured;
 use crate::domain::dataset::{Payload, dataset};
+use crate::domain::explore::{self, Placement, Stances};
 use crate::domain::glossary::glossary;
+use crate::domain::share::{self, ShareError};
 
 /// The app's pages, each at `/{page}`, with their titles. Keep in step with `PAGES` in `resources/js/lib/pages.ts`.
 pub const PAGES: [(&str, &str); 6] = [
@@ -29,6 +31,31 @@ struct HomeProps {
     operator_key: bool,
     /// Every glossary entry's id and its page's slug, `/glossary/{slug}`.
     slugs: BTreeMap<&'static str, &'static str>,
+    /// On a share link only: `shared_result`, or `shared_error` when its code cannot be read.
+    #[serde(flatten)]
+    shared: Option<Shared>,
+}
+
+#[derive(Serialize)]
+enum Shared {
+    #[serde(rename = "shared_result")]
+    Result(Box<SharedResult>),
+    #[serde(rename = "shared_error")]
+    Error(ShareError),
+}
+
+/// Someone's result, read from a share link. It is never the visitor's own.
+#[derive(Serialize)]
+struct SharedResult {
+    code: String,
+    name: Option<String>,
+    stances: Stances,
+    placement: Placement,
+}
+
+#[laravel::query]
+pub struct SharedQuery {
+    name: Option<String>,
 }
 
 /// Every page renders the whole app; the browser receives the full dataset, runs the projections itself and
@@ -40,7 +67,7 @@ pub async fn show(request: Request) -> Response {
     {
         return Redirect::to(to).into_response();
     }
-    render()
+    render(None)
 }
 
 /// One glossary entry's page, `/glossary/{slug}`: the same app, titled with the entry. Unknown slugs are not found.
@@ -49,16 +76,41 @@ pub async fn entry(Params(slug): Params<String>) -> Response {
         return laravel::abort(404).into_response();
     };
     head::merge(Head::new().title(format!("{} · Glossary", entry.label)));
-    render()
+    render(None)
 }
 
-fn render() -> Response {
+/// A share link, `/r/{code}`, with an optional `?name=`: the map with that result on it. A code that cannot be read
+/// still renders the app, with a notice in place of the result.
+pub async fn shared(Params(code): Params<String>, Query(query): Query<SharedQuery>) -> Response {
+    let (title, shared) = match share::decode(&code) {
+        Ok(stances) => {
+            let name = query.name.as_deref().and_then(share::clean_name);
+            let title = name
+                .as_ref()
+                .map_or_else(|| "Shared result".to_owned(), |n| format!("{n}’s result"));
+            let placement = explore::place(dataset(), &stances);
+            let result = SharedResult {
+                code,
+                name,
+                stances,
+                placement,
+            };
+            (title, Shared::Result(Box::new(result)))
+        }
+        Err(error) => ("Shared result unavailable".to_owned(), Shared::Error(error)),
+    };
+    head::merge(Head::new().title(title));
+    render(Some(shared))
+}
+
+fn render(shared: Option<Shared>) -> Response {
     inertia::render(
         "home",
         HomeProps {
             dataset: dataset().payload(),
             operator_key: operator_key_configured(),
             slugs: glossary().slugs(),
+            shared,
         },
     )
     .into_response()
