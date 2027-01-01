@@ -16,19 +16,24 @@ export const TERM_BY_ID = new Map(GLOSSARY_TERMS.map((t) => [t.id, t]));
 export const formsOf = (id: string): string[] => VOCAB.links[id] ?? TERM_BY_ID.get(id)?.forms ?? [];
 
 // Each form also matches with its first letter capitalized, as at the start of a sentence. null marks plain phrases.
-const TARGET = new Map<string, string | null>();
-const add = (form: string, to: string | null) => {
-  for (const f of [form, form.charAt(0).toUpperCase() + form.slice(1)]) if (!TARGET.has(f)) TARGET.set(f, to);
-};
-for (const [to, forms] of Object.entries(VOCAB.links)) forms.forEach((f) => add(f, to));
-for (const t of VOCAB.terms) t.forms.forEach((f) => add(f, t.id));
-VOCAB.plain.forEach((f) => add(f, null));
-
 // Whole words only, longest form first. A form right after a hyphen is part of another word ("anti-NATO", "pro-Israel").
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const PATTERN = new RegExp(
-  `(?<![\\p{L}\\p{N}-])(?:${[...TARGET.keys()].sort((a, b) => b.length - a.length).map(escape).join('|')})(?![\\p{L}\\p{N}])`, 'gu',
-);
+// Built on first use: a page that links no description never pays for the table and its long pattern.
+let index: { target: Map<string, string | null>; pattern: RegExp } | undefined;
+function vocabIndex() {
+  if (index) return index;
+  const target = new Map<string, string | null>();
+  const add = (form: string, to: string | null) => {
+    for (const f of [form, form.charAt(0).toUpperCase() + form.slice(1)]) if (!target.has(f)) target.set(f, to);
+  };
+  for (const [to, forms] of Object.entries(VOCAB.links)) forms.forEach((f) => add(f, to));
+  for (const t of VOCAB.terms) t.forms.forEach((f) => add(f, t.id));
+  VOCAB.plain.forEach((f) => add(f, null));
+  const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(
+    `(?<![\\p{L}\\p{N}-])(?:${[...target.keys()].sort((a, b) => b.length - a.length).map(escape).join('|')})(?![\\p{L}\\p{N}])`, 'gu',
+  );
+  return (index = { target, pattern });
+}
 
 const FIGURES = new Map(Object.entries(VOCAB.figures));
 const TERM_BY_LABEL = new Map(VOCAB.terms.map((t) => [t.label, t.id]));
@@ -38,14 +43,15 @@ const TERM_BY_LABEL = new Map(VOCAB.terms.map((t) => [t.label, t.id]));
  * `byName`, an entry's label or aka. tests/dataset.rs checks that every item resolves.
  */
 export const figureTarget = (text: string, byName: Map<string, string>): string | null =>
-  FIGURES.get(text) ?? TARGET.get(text) ?? TERM_BY_LABEL.get(text) ?? byName.get(text) ?? null;
+  FIGURES.get(text) ?? vocabIndex().target.get(text) ?? TERM_BY_LABEL.get(text) ?? byName.get(text) ?? null;
 
 /** Text split into plain runs and links. `seen` holds the entries a description already links; `self` never links. */
 export function vocabPieces(text: string, self: string, seen: Set<string>): (string | { text: string; to: string })[] {
   const out: (string | { text: string; to: string })[] = [];
+  const { target, pattern } = vocabIndex();
   let at = 0;
-  for (const m of text.matchAll(PATTERN)) {
-    const to = TARGET.get(m[0]);
+  for (const m of text.matchAll(pattern)) {
+    const to = target.get(m[0]);
     if (!to || to === self || seen.has(to)) continue;
     seen.add(to);
     if (m.index > at) out.push(text.slice(at, m.index));

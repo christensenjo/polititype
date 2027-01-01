@@ -44,8 +44,12 @@
 
   /* ── Primitive: data hues (never chrome) ────────────────── */
   --hue-white: #ffffff;
-  --hue-amber: #c47a0e;
-  --hue-green: #1a8f5a;
+  --hue-black: #000000;
+  /* Status text shades: at least 4.5:1 on every surface of their theme. */
+  --hue-amber-deep: #94590a;
+  --hue-green-deep: #15754a;
+  --hue-amber-light: #d08516;
+  --hue-green-light: #2fb07a;
   --hue-blue: #2563eb;
   --hue-blue-light: #6ea0ff;
   --hue-orange: #e0592a;
@@ -67,8 +71,8 @@
   --focus: var(--ink);             /* focus ring */
 
   /* Status (badges only, never a party colour on chrome) */
-  --warn: color-mix(in srgb, var(--hue-amber) 60%, var(--ink));
-  --ok: color-mix(in srgb, var(--hue-green) 60%, var(--ink));
+  --warn: var(--hue-amber-deep);   /* "often pejorative" */
+  --ok: var(--hue-green-deep);     /* full defining-tenet match */
   --on-color: var(--hue-white);    /* text on saturated data fills */
 
   /* ── Semantic: data colours (the only hue on screen) ────── */
@@ -85,6 +89,16 @@
   --fam-far-right: #8f1d1d;
   --fam-libertarian: #d4a20f;
   --fam-cross-cutting: #0f9f8a;
+  /* Text on each family's fill: whichever of white, graphite or black reads at 4.5:1 or better. */
+  --on-fam-far-left: var(--hue-white);
+  --on-fam-left: var(--hue-white);
+  --on-fam-center-left: var(--steel-950);
+  --on-fam-center: var(--steel-950);
+  --on-fam-center-right: var(--steel-950);
+  --on-fam-right: var(--hue-black);
+  --on-fam-far-right: var(--hue-white);
+  --on-fam-libertarian: var(--steel-950);
+  --on-fam-cross-cutting: var(--steel-950);
 
   /* "Color by axis" diverging scale, −2 → 0 → +2 (read by MapView at runtime) */
   --div-neg-2: #40004b; --div-neg-1: #9970ab; --div-0: #f7f7f7; --div-pos-1: #5aae61; --div-pos-2: #00441b;
@@ -209,6 +223,8 @@
    Follows the system setting unless the visitor picked light; a picked dark theme applies everywhere
    (data-theme on <html>, see lib/theme.ts). Keep the two blocks identical. */
 :root[data-theme="dark"] {
+  --warn: var(--hue-amber-light);
+  --ok: var(--hue-green-light);
   --bg: var(--gunmetal-950);
   --panel: var(--gunmetal-900);
   --raised: var(--gunmetal-850);
@@ -229,6 +245,8 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --warn: var(--hue-amber-light);
+    --ok: var(--hue-green-light);
     --bg: var(--gunmetal-950);
     --panel: var(--gunmetal-900);
     --raised: var(--gunmetal-850);

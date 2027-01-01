@@ -5,10 +5,11 @@ use laravel::prelude::*;
 use laravel::rate_limit::TooManyAttempts;
 use laravel::{Application, inertia};
 use serde_json::json;
+use tower_http::compression::{CompressionLayer, CompressionLevel};
 
 use crate::domain::share_image;
 use crate::http::handlers::home::SITE;
-use crate::http::middleware::{HandleInertiaRequests, SecurityPolicy};
+use crate::http::middleware::{HandleInertiaRequests, SecurityPolicy, StaticCache};
 use crate::http::site::site_url;
 use crate::routes;
 
@@ -31,6 +32,12 @@ pub fn configure() -> ApplicationBuilder {
                 .health("/up");
         })
         .with_middleware(|middleware, config| {
+            // Global middleware also wraps the files in public/. Quality 5 keeps Brotli fast enough for pages,
+            // which are rendered per request, while still shrinking the app's scripts by about three quarters.
+            middleware.prepend(laravel::http::layer(
+                CompressionLayer::new().quality(CompressionLevel::Precise(5)),
+            ));
+            middleware.append(StaticCache);
             // Rate limits count each client by IP. Behind a reverse proxy every request comes from the proxy, so
             // the client's address must come from X-Forwarded-For, which only the configured proxies may set.
             let proxies = &config.section::<Proxies>().trusted;

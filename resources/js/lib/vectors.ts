@@ -96,3 +96,21 @@ export function rankAgainst(e: Entity, pool: Entity[]) {
     .map((a) => ({ a, d: distance(e, a), s: affinity(distance(e, a)) }))
     .sort((x, y) => x.d - y.d);
 }
+
+/**
+ * Anchored placement: put a new point at the inverse-distance-weighted mean of
+ * its k nearest anchors (in the original high-D space). Transparent and stable —
+ * overlays never distort the ideology map itself.
+ */
+export function placeOnMap(dists: number[], anchors: number[][], k = 4): number[] {
+  const idx = dists.map((d, i) => [d, i]).sort((a, b) => a[0] - b[0]).slice(0, k);
+  const dims = anchors[0].length;
+  const out = new Array(dims).fill(0);
+  let wsum = 0;
+  for (const [d, i] of idx) {
+    const w = 1 / (d + 0.03) ** 3;
+    wsum += w;
+    for (let c = 0; c < dims; c++) out[c] += w * anchors[i][c];
+  }
+  return out.map((x) => x / wsum);
+}

@@ -27,10 +27,11 @@ impl Middleware for SecurityPolicy {
         let policy = format!(
             "default-src 'self'; \
              script-src 'nonce-{nonce}' 'strict-dynamic' 'self'; \
-             style-src 'self' 'unsafe-inline' https://fonts.googleapis.com{dev_src}; \
-             font-src 'self' https://fonts.gstatic.com; \
+             style-src 'self' 'unsafe-inline'{dev_src}; \
+             font-src 'self'{dev_src}; \
              img-src 'self' data:{dev_src}; \
              connect-src 'self'{dev_connect}; \
+             worker-src 'self'; \
              object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
         );
 

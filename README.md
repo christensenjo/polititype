@@ -13,9 +13,20 @@ npm run types:check
 npm test             # TypeScript unit tests, including share-code parity
 npm run check:ds     # design-system check
 npx esbuild scripts/check.ts --bundle --platform=node | node   # print nearest neighbors for sample entities
+npm run lighthouse   # production build + Lighthouse CI, mobile and desktop; fails below 100 in any category
 ```
 
 For production, run `npm run build`, then `cargo run --release`.
+
+## Lighthouse
+`npm run lighthouse` builds the Vite assets and the release binary, serves them on `127.0.0.1:8123`, and runs Lighthouse CI (`lighthouserc.cjs`) on `/`, `/map`, `/explore`, `/compare`, `/glossary`, `/electorate`, `/method` and `/glossary/social-democrat`, first as a phone (Lighthouse's default throttling), then as a desktop. Each route runs three times, and the median of every category (Performance, Accessibility, Best Practices, SEO) must be 100. It prints a table of the medians and keeps the HTML reports in `.lighthouseci/reports/`. `-- --skip-build` audits the current build, and `-- --only=mobile` or `-- --only=desktop` runs one form factor. It needs Chrome; set `CHROME_PATH` if Lighthouse cannot find it. The `Lighthouse` GitHub workflow runs the same command on every pull request and push to `main`.
+
+What keeps the pages fast:
+- The server compresses responses with Brotli or gzip, and sends Vite's fingerprinted files with a one-year immutable `Cache-Control` and other public files with one day (`src/http/middleware/static_cache.rs`).
+- The fonts are self-hosted (`public/fonts`, `resources/css/fonts.css`), and the three the first paint needs are preloaded.
+- UMAP and t-SNE run in a Web Worker (`resources/js/lib/embed.worker.ts`), only on the pages that draw the map, and the stance notes load when an axis is first opened.
+- Each page's components, and the map with D3, are their own chunks (`resources/js/lib/pageChunks.ts`). The page's HTML loads the chunks it draws with the app (`page_chunks` in `src/http/handlers/home.rs`), the first render waits for them, and the visitor's first press or key loads the rest.
+- The first render, the map's points and the glossary's later cards render in React transitions, so no render holds the main thread for long.
 
 ## Explore: find yourself on the map
 The Explore page is a conversation about political questions that places the visitor on the map as a rough area, with their closest ideologies, figures and electorate groups.

@@ -1,0 +1,43 @@
+# Lighthouse CI: builds the production app (Vite assets and the release binary), serves it, and audits every key route
+# on mobile and desktop, three runs each. Fails when any category's median is below 100. Locally: npm run lighthouse.
+name: Lighthouse
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install npm dependencies
+        run: npm ci --no-audit --no-fund
+
+      # Builds both halves, starts the binary and runs Lighthouse CI against it. The runner's Google Chrome is used.
+      - name: Lighthouse, mobile and desktop
+        run: npm run lighthouse
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports
+          if-no-files-found: ignore
