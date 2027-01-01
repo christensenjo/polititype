@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useMemo, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import * as d3 from 'd3';
 import type { Entity } from '../data/types';
 import { FAMILY_COLOR } from '../lib/colors';
@@ -195,6 +195,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const { ideologies } = useDataset();
   const wrap = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const hintId = useId();
   const [size, setSize] = useState({ w: 800, h: 600 });
   const [zt, setZt] = useState(d3.zoomIdentity);
   const [rot, setRot] = useState({ yaw: 0.6, pitch: -0.35 });
@@ -499,7 +500,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     <div className="map-wrap" ref={wrap}
       style={{ '--map-frame-left': `${x0}px`, '--map-frame-right': `${size.w - x1}px`, '--map-frame-top': `${y0}px`, '--map-frame-bottom': `${size.h - y1}px` } as CSSProperties}>
       {/* Clicking empty space clears the selection; the keyboard path is Escape on a focused point. */}
-      <svg ref={svgRef} width={size.w} height={size.h} className={dims === 3 ? 'grab' : ''} role="group" aria-label="Political vocabulary map"
+      <svg ref={svgRef} aria-describedby={hintId} width={size.w} height={size.h} className={dims === 3 ? 'grab' : ''} role="group" aria-label="Political vocabulary map"
         onClick={(ev) => { if (ev.target === svgRef.current) onSelect(null); }}>
         {dims === 2
           ? <Grid2D box={[x0, y0, x1, y1]} size={size} zt={zt} cx={cx} cy={cy} R={R} unit={unit} axes={axes} type={type} />
@@ -581,19 +582,20 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
         {you && youAt && youLabel && <text x={youLabel.x} y={youAt.y + 4} textAnchor={youLabel.anchor} className={`you-label${measuring ? ' faded' : ''}`} aria-hidden="true">{you.label}</text>}
         {measuring && <Measure a={anchor!} b={measuring} pick={!!pickFrom} keyboard={!!hover?.key} bounds={[x0, x1]} px={type.xs} />}
       </svg>
-      {/* View controls sit at the bottom right, under the scale bar, apart from the page's own buttons at the top. */}
-      <div className="map-ctrls">
-        {dims === 3 && spinSpeed > 0 && <Button size="sm" icon={spin ? 'pause' : 'rotate'} onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</Button>}
-        <Button size="sm" icon="plus" label="Zoom in" onClick={() => zoomBy(1.5)} />
-        <Button size="sm" icon="minus" label="Zoom out" onClick={() => zoomBy(1 / 1.5)} />
-        <Button size="sm" icon="recenter" onClick={resetView} title="Reset pan & zoom (or double-click empty space)">Recenter</Button>
-      </div>
-      {/* The hint needs one line, or it runs into the view controls; narrow maps (and touch screens, which cannot scroll to zoom) go without it. */}
-      {x1 - x0 >= 1050 * type.rem && (
-        <div className="map-hint">
+      {/* View controls sit at the bottom right, under the scale bar, apart from the page's own buttons at the top.
+          They share a row with the hint, which wraps in the space the controls leave. */}
+      <div className="map-bottom">
+        <div className="map-ctrls">
+          {dims === 3 && spinSpeed > 0 && <Button size="sm" icon={spin ? 'pause' : 'rotate'} onClick={() => setSpin((s) => !s)}>{spin ? 'Pause rotation' : 'Auto-rotate'}</Button>}
+          <Button size="sm" icon="plus" label="Zoom in" onClick={() => zoomBy(1.5)} />
+          <Button size="sm" icon="minus" label="Zoom out" onClick={() => zoomBy(1 / 1.5)} />
+          <Button size="sm" icon="recenter" onClick={resetView} title="Reset pan & zoom (or double-click empty space)">Recenter</Button>
+        </div>
+        {/* Narrow maps and touch screens keep the instructions for screen readers only. */}
+        <div id={hintId} className={x1 - x0 >= 1050 * type.rem ? 'map-hint' : 'map-hint map-hint--hidden'}>
           {dims === 3 ? 'Drag to rotate · shift/right-drag to pan · scroll to zoom' : 'Drag to pan · scroll to zoom'} · double-click to reset · click a point, then hover another to compare · Tab to the points, arrows to move
         </div>
-      )}
+      </div>
       {hovered && hover && !measuring && <Tooltip e={hovered.e} x={hover.x} y={hover.y} onDismiss={() => setHover(null)} />}
     </div>
   );
