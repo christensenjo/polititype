@@ -442,7 +442,7 @@ function Composer({ session: s }: { session: ExploreSession }) {
       {s.refining && <Meta>Refining your results: the guide will help you sharpen the scores you have, and sums up again when your results change.</Meta>}
       {full && <Card className="explore-limit" role="status">{CONVERSATION_LIMIT_MESSAGE}</Card>}
       <TextArea label="Your message" value={text} onChange={setText} onSubmit={submit} maxLength={MAX_MESSAGE_CHARS}
-        disabled={s.pending || full} placeholder="Ask a question, or say what you think and why…" rows={2} />
+        disabled={s.pending || full} placeholder="Type your beliefs…" rows={2} />
       <div className="row explore-composer-foot">
         <Meta as="span"><Num>{text.length}/{MAX_MESSAGE_CHARS}</Num></Meta>
         <span className="explore-spacer" />
