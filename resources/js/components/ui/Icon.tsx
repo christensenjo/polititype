@@ -46,8 +46,8 @@ export function LayerMarker({ layer }: { layer: Layer }) {
     case 'descriptor': mark = <circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2.2 1.6" />; break;
     case 'us-officeholder': mark = <circle cx="6" cy="6" r="2.8" fill="currentColor" />; break;
     case 'us-commentator': mark = <path d="M6 2.6 L9.2 8.2 L2.8 8.2 Z" fill="currentColor" />; break;
-    case 'intl-leader': mark = <rect x="3.5" y="3.5" width="5" height="5" fill="currentColor" />; break;
-    case 'historical': mark = <circle cx="6" cy="6" r="2.6" fill="none" stroke="currentColor" strokeWidth="1.5" />; break;
+    case 'international': mark = <rect x="3.5" y="3.5" width="5" height="5" fill="currentColor" />; break;
+    case 'us-historical': mark = <circle cx="6" cy="6" r="2.6" fill="none" stroke="currentColor" strokeWidth="1.5" />; break;
     case 'policy': mark = <rect x="3" y="3" width="6" height="6" transform="rotate(45 6 6)" fill="currentColor" />; break;
     case 'group': mark = <circle cx="6" cy="6" r="4.5" fill="currentColor" fillOpacity=".18" stroke="currentColor" strokeWidth="1.2" />; break;
   }

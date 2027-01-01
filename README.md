@@ -1,6 +1,6 @@
 # Polititype
 
-An interactive map of American political vocabulary. 73 ideologies and descriptor terms are scored on 27 stance axes and projected to 2D/3D with UMAP, t-SNE, or classical MDS. US officeholders, US commentators and thinkers, international leaders, historical figures, policies, and Pew's 2026 electorate typology can be overlaid on the same space.
+An interactive map of American political vocabulary. 73 ideologies and descriptor terms are scored on 27 stance axes and projected to 2D/3D with UMAP, t-SNE, or classical MDS. US officeholders, US commentators and thinkers, US historical figures, international figures, policies, and Pew's 2026 electorate typology can be overlaid on the same space.
 
 It is a [Laravel for Rust](https://laravel.com/rust) application with an Inertia + React frontend built by Vite Plus. The server loads and validates the dataset and sends it to the page; the browser runs the projections.
 

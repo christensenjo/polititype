@@ -525,7 +525,7 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
                   <p>Polititype maps the vocabulary of American politics. Each dot is a political term placed by how similar its <b>stances</b> are across <Num>{DIMENSIONS.length}</Num> policy and value axes, from redistribution and trade to foreign intervention, trust in experts, and civic vs. ethnic nationhood. Dots that sit close together take similar positions; colors show each term’s conventional ideological family.</p>
                   <p><b>Select any point</b> to see its definition, how the word is used (and abused), its closest neighbors, and its full stance profile.</p>
                   <ul className="intro-uses">
-                    <li><b>Layers</b>, in the left sidebar, add US officeholders, US commentators & thinkers, international leaders, historical figures, policies and Pew’s 2026 electorate groups to the same map.</li>
+                    <li><b>Layers</b>, in the left sidebar, add US officeholders, US commentators & thinkers, US historical figures, international figures, policies and Pew’s 2026 electorate groups to the same map.</li>
                     <li>{pageLink('explore', 'Explore')} is a conversation about the political questions you care about. It places you on the map as a rough area and lists your closest ideologies, figures and electorate groups.</li>
                     <li>{pageLink('compare', 'Compare')} sets any two entries side by side: how much their stances overlap, and the axes where they agree and split.</li>
                     <li>{pageLink('glossary', 'Glossary')} lists every term with its definition, {pageLink('electorate', 'Electorate')} shows Pew’s nine typology groups, and {pageLink('method', 'Method')} explains how the map is built and what to distrust.</li>
@@ -536,7 +536,7 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
                         <li key={id}><Button variant="link" onClick={() => showOnMap(id)}>{t}</Button></li>
                       ))}
                       <li><Button variant="link" onClick={() => setLayers({ ...layers, 'us-officeholder': true, 'us-commentator': true })}>Turn on US officeholders & commentators</Button></li>
-                      <li><Button variant="link" onClick={() => setLayers({ ...layers, 'intl-leader': true, historical: true })}>Turn on international leaders & historical figures</Button></li>
+                      <li><Button variant="link" onClick={() => setLayers({ ...layers, 'us-historical': true, international: true })}>Turn on US historical figures & international figures</Button></li>
                       <li><Button variant="link" onClick={() => compare('obama', 'neoliberal')}>Obama vs. neoliberalism vs. socialism</Button></li>
                     </ul>
                   </SidebarSection>
