@@ -682,8 +682,6 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
                       {[['demsoc', 'Democratic socialist vs. social democrat'], ['neoliberal', 'Who is actually “neoliberal”?'], ['woke', 'What “woke” really encodes'], ['maha', 'MAHA: left-meets-right'], ['globalist', '“Globalist” and its baggage']].map(([id, t]) => (
                         <li key={id}><Button variant="link" onClick={() => showOnMap(id)}>{t}</Button></li>
                       ))}
-                      <li><Button variant="link" onClick={() => setLayers({ ...layers, 'us-officeholder': true, 'us-commentator': true })}>Turn on US officeholders & commentators</Button></li>
-                      <li><Button variant="link" onClick={() => setLayers({ ...layers, 'us-historical': true, international: true })}>Turn on US historical figures & international figures</Button></li>
                       <li><Button variant="link" onClick={() => compare('obama', 'neoliberal')}>Obama vs. neoliberalism vs. socialism</Button></li>
                     </ul>
                   </SidebarSection>
