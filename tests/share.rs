@@ -96,6 +96,7 @@ fn malformed_codes_are_rejected() {
         // One past every axis at its highest, v1-N3vIO_3X____.
         "v1-N3vIO_3YAAAA",
         "v1-____________",
+        "v1-AAAAAAAAAAAB\n",
     ] {
         assert_eq!(decode(code), Err(ShareError::Invalid), "{code}");
     }

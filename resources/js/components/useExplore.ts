@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import demosJson from '../../../data/explore-demos.json';
 import {
   applyDemoUpdates, chatTurn, ExploreError, placeStances,
@@ -19,8 +19,10 @@ const SETUP_CODES = new Set(['invalid_key', 'key_required', 'malformed_key']);
  *
  * Live chat needs a key: the operator's (`operatorKey`, kept on the server) or the visitor's own, which stays in
  * this browser and goes with each chat request.
+ *
+ * `onFinish` is called with the final scores when a conversation finishes, and not when the visitor reopens its results.
  */
-export function useExplore(operatorKey: boolean) {
+export function useExplore(operatorKey: boolean, onFinish: RefObject<(stances: Stances) => void>) {
   const [mode, setModeState] = useState<ExploreMode>('live');
   // Read after mount: storage does not exist while the page renders on the server.
   const [visitorKey, setVisitorKey] = useState<StoredKey | null>(null);
@@ -157,6 +159,7 @@ export function useExplore(operatorKey: boolean) {
       setWriteup(r.writeup);
       setPlacement(r.placement);
       setProposal(r.reset);
+      if (r.finished) onFinish.current(r.stances);
       return true;
     } catch (e) {
       if (id !== requestId.current) return false;

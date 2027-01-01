@@ -44,10 +44,12 @@ type Tab = 'guided' | 'manual';
  * - columns: scores and write-up on the far left, the conversation beside them.
  * Narrower screens stack the panels above the map instead.
  */
-export function ExploreView({ session, map, onShowOnMap, onShow }: {
+export function ExploreView({ session, map, note, onShowOnMap, onShow }: {
   session: ExploreSession;
   /** The map, with the rough area drawn on it; it updates as the conversation scores axes. */
   map: ReactNode;
+  /** A notice above the visitor's panel, such as whose result they came to compare with. */
+  note?: ReactNode;
   onShowOnMap: () => void;
   onShow: (id: string) => void;
 }) {
@@ -78,6 +80,7 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
           <ScoredAxes session={s} />
         </aside>
         <section className="explore-panel explore-chat" aria-label="Conversation" data-float="left">
+          {note}
           <div className="explore-chat-body">
             {intro}
             <Conversation session={s} onShowOnMap={onShowOnMap} />
@@ -100,6 +103,7 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
             <StartOver session={s} />
           </div>
         </div>
+        {note}
         <div className={`explore-chat-body${tab === 'guided' && !s.finished ? ' explore-guided' : ''}`}>
           {tab === 'manual' ? (
             <>
@@ -132,6 +136,20 @@ export function ExploreView({ session, map, onShowOnMap, onShow }: {
         </div>
       </section>
       {canvas}
+    </div>
+  );
+}
+
+/**
+ * Shown while the visitor takes Explore to compare with a shared result, named by `title`. `onCompare` opens Compare
+ * and is null until an axis is scored; `complete` says every axis is, so comparing is the next step.
+ */
+export function CompareNote({ title, complete, onCompare, onDismiss }: { title: string; complete: boolean; onCompare: (() => void) | null; onDismiss: () => void }) {
+  return (
+    <div className="explore-note" role="group" aria-label="Comparison">
+      <p>Comparing with <b>{title}</b></p>
+      {onCompare && <Button size="sm" variant={complete ? 'primary' : 'default'} onClick={onCompare}>Compare now</Button>}
+      <Button size="sm" variant="ghost" icon="close" label="Stop comparing" title="Stop comparing" onClick={onDismiss} />
     </div>
   );
 }
