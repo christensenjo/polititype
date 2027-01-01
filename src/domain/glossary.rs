@@ -23,6 +23,8 @@ pub struct Entry {
     pub id: String,
     pub label: String,
     pub slug: String,
+    /// The entry's definition, as its glossary page shows it.
+    pub summary: String,
 }
 
 #[derive(Debug)]
@@ -40,6 +42,7 @@ struct Vocabulary {
 struct Term {
     id: String,
     label: String,
+    summary: String,
 }
 
 /// The glossary of the bundled dataset and `data/vocabulary.json`.
@@ -47,15 +50,15 @@ pub fn glossary() -> &'static Glossary {
     static GLOSSARY: LazyLock<Glossary> = LazyLock::new(|| {
         let vocab: Vocabulary = serde_json::from_str(include_str!("../../data/vocabulary.json"))
             .unwrap_or_else(|error| panic!("data/vocabulary.json: {error}"));
-        let terms = vocab.terms.into_iter().map(|t| (t.id, t.label));
+        let terms = vocab.terms.into_iter().map(|t| (t.id, t.label, t.summary));
         Glossary::new(dataset(), terms)
     });
     &GLOSSARY
 }
 
 impl Glossary {
-    /// Every entity of `ds`, then the glossary-only `terms` as `(id, label)`, each with a unique slug.
-    pub fn new(ds: &Dataset, terms: impl IntoIterator<Item = (String, String)>) -> Self {
+    /// Every entity of `ds`, then the glossary-only `terms` as `(id, label, summary)`, each with a unique slug.
+    pub fn new(ds: &Dataset, terms: impl IntoIterator<Item = (String, String, String)>) -> Self {
         let kind = |layer: Layer| match layer {
             Layer::Ideology => "ideology",
             Layer::Descriptor => "descriptor",
@@ -66,12 +69,23 @@ impl Glossary {
         let all = ds
             .entities
             .iter()
-            .map(|e| (e.raw.id.clone(), e.raw.label.clone(), kind(e.raw.layer)))
-            .chain(terms.into_iter().map(|(id, label)| (id, label, "term")));
+            .map(|e| {
+                (
+                    e.raw.id.clone(),
+                    e.raw.label.clone(),
+                    e.raw.summary.clone(),
+                    kind(e.raw.layer),
+                )
+            })
+            .chain(
+                terms
+                    .into_iter()
+                    .map(|(id, label, summary)| (id, label, summary, "term")),
+            );
 
         let mut entries = Vec::new();
         let mut by_slug = HashMap::new();
-        for (id, label, kind) in all {
+        for (id, label, summary, kind) in all {
             let base = Some(slugify(&label))
                 .filter(|s| !s.is_empty())
                 .unwrap_or_else(|| slugify(&id));
@@ -85,7 +99,12 @@ impl Glossary {
                 n += 1;
             }
             by_slug.insert(slug.clone(), entries.len());
-            entries.push(Entry { id, label, slug });
+            entries.push(Entry {
+                id,
+                label,
+                slug,
+                summary,
+            });
         }
         Self { entries, by_slug }
     }

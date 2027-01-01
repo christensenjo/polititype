@@ -195,7 +195,10 @@ fn glossary_slugs_are_unique_and_well_formed() {
 #[test]
 fn slug_collisions_resolve_in_a_fixed_order() {
     let terms = [("t-one", "Marco Rubio"), ("t-two", "Marco Rubio!"), ("t-three", "“?”")];
-    let g = Glossary::new(dataset(), terms.map(|(id, label)| (id.to_owned(), label.to_owned())));
+    let g = Glossary::new(
+        dataset(),
+        terms.map(|(id, label)| (id.to_owned(), label.to_owned(), String::new())),
+    );
     assert_eq!(g.slug_of("rubio"), Some("marco-rubio"));
     assert_eq!(g.slug_of("t-one"), Some("marco-rubio-term"));
     assert_eq!(g.slug_of("t-two"), Some("marco-rubio-term-2"));

@@ -42,6 +42,119 @@ async fn every_page_loads_the_app_from_a_deep_link(app: Application) {
     }
 }
 
+/// The content of the head's `<meta>` whose `name` or `property` is `key`, as written in the HTML.
+fn meta(html: &str, key: &str) -> Option<String> {
+    let (_, rest) = html.split_once(&format!(r#"="{key}" content=""#))?;
+    Some(rest.split_once('"')?.0.to_owned())
+}
+
+/// The preview tags every page carries, with its own description, address and picture.
+#[track_caller]
+fn assert_preview(html: &str, title: &str, url: &str, image: &str) {
+    let description = meta(html, "description").expect("a description");
+    assert!(!description.is_empty());
+    assert!(
+        html.contains(&format!(r#"rel="canonical" href="{url}""#)),
+        "canonical is not {url}"
+    );
+    for (key, content) in [
+        ("og:type", "website"),
+        ("og:site_name", "Polititype"),
+        ("og:title", title),
+        ("og:description", &description),
+        ("og:url", url),
+        ("og:image", image),
+        ("og:image:type", "image/png"),
+        ("og:image:width", "1200"),
+        ("og:image:height", "630"),
+        ("twitter:card", "summary_large_image"),
+        ("twitter:title", title),
+        ("twitter:description", &description),
+        ("twitter:image", image),
+    ] {
+        assert_eq!(meta(html, key).as_deref(), Some(content), "{key} on {url}");
+    }
+    let alt = meta(html, "og:image:alt").expect("og:image:alt");
+    assert!(!alt.is_empty());
+    assert_eq!(meta(html, "twitter:image:alt"), Some(alt));
+    // A page's picture replaces the default one.
+    assert_eq!(
+        html.matches(r#"property="og:image""#).count(),
+        1,
+        "{url} has one picture"
+    );
+}
+
+#[laravel::test]
+async fn every_page_describes_itself_to_link_previews(app: Application) {
+    let mut descriptions = HashSet::new();
+    for (page, title) in PAGES {
+        let html = app.get(page).await.assert_ok().text();
+        assert_preview(
+            &html,
+            &format!("{title} · Polititype"),
+            &format!("https://polititype.xyz{page}"),
+            &format!("https://polititype.xyz/og{page}.png"),
+        );
+        assert!(
+            descriptions.insert(meta(&html, "description")),
+            "{page} repeats a description"
+        );
+    }
+    // Counts in the copy come from the dataset.
+    let ds = dataset();
+    let html = app.get("/map").await.text();
+    let expected = format!(
+        "{} ideologies and descriptor terms placed by their stances on {} axes",
+        ds.anchors().count(),
+        ds.dimensions.len()
+    );
+    assert!(meta(&html, "description").unwrap().starts_with(&expected));
+    assert!(html.contains(r#"<link data-inertia="manifest" rel="manifest" href="/site.webmanifest">"#));
+}
+
+#[laravel::test]
+async fn a_glossary_entry_describes_itself_with_its_own_summary(app: Application) {
+    let rubio = dataset().entity("rubio").unwrap();
+    let html = app.get("/glossary/marco-rubio").await.assert_ok().text();
+    assert_preview(
+        &html,
+        "Marco Rubio · Glossary · Polititype",
+        "https://polititype.xyz/glossary/marco-rubio",
+        "https://polititype.xyz/og/glossary/marco-rubio.png",
+    );
+    assert_eq!(meta(&html, "description").as_deref(), Some(rubio.raw.summary.as_str()));
+
+    // A long summary is cut to its first sentence, or after a word, for search results.
+    let gaddafi = &dataset().entity("gaddafi").unwrap().raw.summary;
+    assert!(gaddafi.chars().count() > 160);
+    let description = meta(&app.get("/glossary/muammar-gaddafi").await.text(), "description").unwrap();
+    let kept = description.trim_end_matches(['…', '.']);
+    assert!(description.chars().count() <= 160, "{description}");
+    assert!(description.ends_with('…') || description.ends_with('.'));
+    assert!(gaddafi.starts_with(kept), "{description}");
+}
+
+#[laravel::test]
+async fn canonical_links_use_app_url_and_never_a_local_address() {
+    for (app_url, site) in [
+        ("https://polititype.xyz/", "https://polititype.xyz"),
+        ("https://staging.polititype.xyz", "https://staging.polititype.xyz"),
+        ("http://localhost:8000", "https://polititype.xyz"),
+        ("http://127.0.0.1:8000/", "https://polititype.xyz"),
+        ("http://[::1]:8000", "https://polititype.xyz"),
+    ] {
+        let app = app::testing::configure().with_env("APP_URL", app_url).create();
+        let html = app.get("/compare").await.assert_ok().text();
+        assert_preview(
+            &html,
+            "Compare · Polititype",
+            &format!("{site}/compare"),
+            &format!("{site}/og/compare.png"),
+        );
+    }
+}
+
 #[laravel::test]
 async fn the_root_opens_the_map(app: Application) {
     app.get("/").await.assert_redirect_to("/map");
@@ -92,7 +205,18 @@ async fn every_glossary_entry_has_its_own_page(app: Application) {
         response
             .assert_ok()
             .assert_head()
-            .title(&format!("{} · Glossary · Polititype", entry.label));
+            .title(&format!("{} · Glossary · Polititype", entry.label))
+            .link("canonical", &format!("https://polititype.xyz/glossary/{}", entry.slug))
+            .meta(
+                "og:image",
+                &format!("https://polititype.xyz/og/glossary/{}.png", entry.slug),
+            );
+        let description = meta(&response.text(), "description").unwrap();
+        assert!(
+            (1..=160).contains(&description.chars().count()),
+            "{}: {description}",
+            entry.slug
+        );
         // The browser draws its links from the same slugs the server routes.
         response
             .assert_inertia()
@@ -175,6 +299,18 @@ async fn a_share_link_describes_itself_to_link_previews(app: Application) {
     let html = host("/r/v1-NJ2VS48H35wF?name=Sam%20%26%20Lee").await.text();
     let image = "http://maps.example/r/v1-NJ2VS48H35wF/og.png?name=Sam+%26+Lee";
     let description = "Closest ideologies: Environmentalist / Green (72%), Social democrat (68%) and Left (67%).";
+    // The result's own tags override every page's defaults; its address is on the site, with the name.
+    assert_preview(
+        &html,
+        "Sam &amp; Lee’s Polititype result",
+        "https://polititype.xyz/r/v1-NJ2VS48H35wF?name=Sam+%26+Lee",
+        image,
+    );
+    assert_eq!(meta(&html, "description").as_deref(), Some(description));
+    assert_eq!(
+        meta(&html, "og:image:alt").as_deref(),
+        Some("Sam &amp; Lee’s result placed on Polititype’s map of ideologies, beside its closest ideologies.")
+    );
     for (key, content) in [
         ("og:type", "website"),
         ("og:title", "Sam &amp; Lee’s Polititype result"),
@@ -196,7 +332,15 @@ async fn a_share_link_describes_itself_to_link_previews(app: Application) {
     let html = host("/r/v1-NJ2VS48H35wF").await.text();
     assert!(html.contains(r#"="og:title" content="Shared Polititype result">"#));
     assert!(html.contains(r#"="og:image" content="http://maps.example/r/v1-NJ2VS48H35wF/og.png">"#));
-    assert!(!app.get("/r/bad").await.text().contains("og:image"));
+    // A link that cannot be read has no result to show, so it previews as the site.
+    let html = app.get("/r/bad").await.text();
+    assert!(!html.contains("/og.png"));
+    assert_preview(
+        &html,
+        "Shared result unavailable · Polititype",
+        "https://polititype.xyz/r/bad",
+        "https://polititype.xyz/og/default.png",
+    );
 }
 
 #[laravel::test]
@@ -239,6 +383,74 @@ async fn a_share_image_survives_any_name(app: Application) {
     // Names the bundled fonts cannot draw, or XML cannot hold, leave the image unnamed: 李小龙, U+FFFE.
     assert_eq!(named("%E6%9D%8E%E5%B0%8F%E9%BE%99").await, plain);
     assert_eq!(named("%EF%BF%BEx").await, plain);
+}
+
+#[laravel::test]
+async fn the_site_every_page_and_every_glossary_entry_have_a_picture(app: Application) {
+    let paths: Vec<String> = ["/og/default.png".to_owned()]
+        .into_iter()
+        .chain(PAGES.iter().map(|(page, _)| format!("/og{page}.png")))
+        // An ideology, a person, a policy, an electorate group, and a glossary-only term with no place on the map.
+        .chain(
+            [
+                "communist",
+                "marco-rubio",
+                "medicare-for-all",
+                "faith-first-conservatives",
+                "gang-of-eight",
+            ]
+            .map(|slug| format!("/og/glossary/{slug}.png")),
+        )
+        .collect();
+    let mut pictures = HashSet::new();
+    for path in &paths {
+        let response = app.get(path).await;
+        response
+            .assert_ok()
+            .assert_header("content-type", "image/png")
+            .assert_header("cache-control", "public, max-age=86400")
+            .assert_header_missing("set-cookie");
+        let png = response.bytes().to_vec();
+        let image = Pixmap::decode_png(&png).expect("a PNG");
+        assert_eq!((image.width(), image.height()), (1200, 630), "{path}");
+        let colors: HashSet<_> = image.pixels().iter().map(|p| (p.red(), p.green(), p.blue())).collect();
+        assert!(colors.len() > 100, "{path}: only {} colors drawn", colors.len());
+        assert!(pictures.insert(png), "{path} repeats another picture");
+    }
+}
+
+#[laravel::test]
+async fn unknown_pictures_are_not_found(app: Application) {
+    for path in [
+        "/og/nope.png",
+        "/og/map",
+        "/og/map.jpg",
+        "/og/glossary/nope.png",
+        "/og/glossary/marco-rubio",
+        "/og/glossary/rubio.png",
+    ] {
+        app.get(path).await.assert_status(404);
+    }
+}
+
+#[laravel::test]
+async fn the_web_manifest_lists_the_app_icons(app: Application) {
+    let manifest: serde_json::Value =
+        serde_json::from_str(&app.get("/site.webmanifest").await.assert_ok().text()).unwrap();
+    assert_eq!(manifest["name"], "Polititype");
+    for icon in manifest["icons"].as_array().unwrap() {
+        let png = app
+            .get(icon["src"].as_str().unwrap())
+            .await
+            .assert_ok()
+            .bytes()
+            .to_vec();
+        let image = Pixmap::decode_png(&png).expect("a PNG");
+        assert_eq!(
+            format!("{}x{}", image.width(), image.height()),
+            icon["sizes"].as_str().unwrap()
+        );
+    }
 }
 
 #[laravel::test]
