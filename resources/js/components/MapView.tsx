@@ -73,10 +73,10 @@ const fmt = (v: number) => (Math.abs(v) < 1e-9 ? '0' : (+v.toFixed(3) + '').repl
 type Anchor = 'start' | 'middle' | 'end';
 interface LabelSpot { x: number; y: number; anchor: Anchor }
 const LABEL_PX: Record<Entity['layer'], number> = {
-  ideology: 12, group: 11, descriptor: 10.5, 'us-officeholder': 10.5, 'us-commentator': 10.5, 'intl-leader': 10.5, historical: 10.5, policy: 10.5,
+  ideology: 12, group: 11, descriptor: 10.5, 'us-officeholder': 10.5, 'us-commentator': 10.5, 'us-historical': 10.5, international: 10.5, policy: 10.5,
 };
 const LABEL_RANK: Record<Entity['layer'], number> = {
-  ideology: 2, group: 3, descriptor: 4, 'us-officeholder': 5, 'us-commentator': 5, 'intl-leader': 5, historical: 5, policy: 6,
+  ideology: 2, group: 3, descriptor: 4, 'us-officeholder': 5, 'us-commentator': 5, 'us-historical': 5, international: 5, policy: 6,
 };
 const widthCache = new Map<string, number>();
 let measureCtx: CanvasRenderingContext2D | null = null;
@@ -101,7 +101,7 @@ function glyphRadius(e: Entity, k: number) {
   switch (e.layer) {
     case 'ideology': return 7 * k;
     case 'descriptor': return 7 * k;
-    case 'us-officeholder': case 'us-commentator': case 'intl-leader': case 'historical': return 4.5 * k;
+    case 'us-officeholder': case 'us-commentator': case 'us-historical': case 'international': return 4.5 * k;
     case 'policy': return 7 * k;
     case 'group': return Math.sqrt(e.share ?? 5) * 7 * k;
   }
@@ -671,19 +671,19 @@ function Glyph({ e, fill, k, sel }: { e: Entity; fill: string; k: number; sel: b
       return <>{ring}<circle r={7 * k} fill={fill} className="g-ideo" /></>;
     case 'descriptor':
       return <>{ring}<circle r={6 * k} fill="var(--bg)" stroke={fill} strokeWidth={2.2} strokeDasharray="3 2" /></>;
-    // People: a dot for US officeholders, a triangle for US commentators, a square for international leaders and
-    // a ring for historical figures, each about the same size so none reads as more important.
+    // People: a dot for US officeholders, a triangle for US commentators, a square for international figures and
+    // a ring for US historical figures, each about the same size so none reads as more important.
     case 'us-officeholder':
       return <>{ring}<circle r={4.5 * k} fill={fill} className="g-person" /></>;
     case 'us-commentator': {
       const s = 5.4 * k;
       return <>{ring}<path d={`M0 ${-s} L${s * 0.92} ${s * 0.6} L${-s * 0.92} ${s * 0.6} Z`} fill={fill} className="g-person" /></>;
     }
-    case 'intl-leader': {
+    case 'international': {
       const s = 3.9 * k;
       return <>{ring}<rect x={-s} y={-s} width={2 * s} height={2 * s} fill={fill} className="g-person" /></>;
     }
-    case 'historical':
+    case 'us-historical':
       return <>{ring}<circle r={3.8 * k} fill="var(--bg)" stroke={fill} strokeWidth={2} className="g-past" /></>;
     case 'policy': {
       const s = 5 * k;

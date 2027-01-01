@@ -1,6 +1,9 @@
+use std::collections::HashSet;
+
 use app::domain::dataset::dataset;
 use app::domain::glossary::glossary;
 use laravel::testing::prelude::*;
+use resvg::tiny_skia::Pixmap;
 
 const PAGES: [(&str, &str); 6] = [
     ("/map", "Map"),
@@ -164,6 +167,85 @@ async fn a_share_link_shows_a_cleaned_name(app: Application) {
 
     let blank = app.get("/r/v1-NJ2VS48H35wF?name=%20%09").await;
     blank.assert_ok().assert_head().title("Shared result · Polititype");
+}
+
+#[laravel::test]
+async fn a_share_link_describes_itself_to_link_previews(app: Application) {
+    let host = |path: &str| app.get(path).header("Host", "maps.example");
+    let html = host("/r/v1-NJ2VS48H35wF?name=Sam%20%26%20Lee").await.text();
+    let image = "http://maps.example/r/v1-NJ2VS48H35wF/og.png?name=Sam+%26+Lee";
+    let description = "Closest ideologies: Environmentalist / Green (72%), Social democrat (68%) and Left (67%).";
+    for (key, content) in [
+        ("og:type", "website"),
+        ("og:title", "Sam &amp; Lee’s Polititype result"),
+        ("og:description", description),
+        ("og:image", image),
+        ("og:image:width", "1200"),
+        ("og:image:height", "630"),
+        ("twitter:card", "summary_large_image"),
+        ("twitter:title", "Sam &amp; Lee’s Polititype result"),
+        ("twitter:description", description),
+        ("twitter:image", image),
+    ] {
+        assert!(
+            html.contains(&format!(r#"="{key}" content="{content}">"#)),
+            "{key} is not {content}"
+        );
+    }
+
+    let html = host("/r/v1-NJ2VS48H35wF").await.text();
+    assert!(html.contains(r#"="og:title" content="Shared Polititype result">"#));
+    assert!(html.contains(r#"="og:image" content="http://maps.example/r/v1-NJ2VS48H35wF/og.png">"#));
+    assert!(!app.get("/r/bad").await.text().contains("og:image"));
+}
+
+#[laravel::test]
+async fn a_share_image_is_a_cacheable_png_of_the_result(app: Application) {
+    let response = app.get("/r/v1-NJ2VS48H35wF/og.png").await;
+    response
+        .assert_ok()
+        .assert_header("content-type", "image/png")
+        .assert_header("cache-control", "public, max-age=3600")
+        // A shared cache would hand one visitor's session to the next.
+        .assert_header_missing("set-cookie");
+    let png = response.bytes().to_vec();
+    let image = Pixmap::decode_png(&png).expect("a PNG");
+    assert_eq!((image.width(), image.height()), (1200, 630));
+    let colors: HashSet<_> = image.pixels().iter().map(|p| (p.red(), p.green(), p.blue())).collect();
+    assert!(colors.len() > 100, "only {} colors drawn", colors.len());
+
+    let bytes = async |path: &str| app.get(path).await.assert_ok().bytes().to_vec();
+    assert_eq!(png, bytes("/r/v1-NJ2VS48H35wF/og.png").await);
+    assert_eq!(png, bytes("/r/v1-NJ2VS48H35wF/og.png?name=%20%09").await);
+    assert_ne!(png, bytes("/r/v1-NJ2VS48H35wF/og.png?name=Sam").await);
+    // The page's tags write a space as "+", the browser's download as "%20".
+    assert_eq!(
+        bytes("/r/v1-NJ2VS48H35wF/og.png?name=Sam+Lee").await,
+        bytes("/r/v1-NJ2VS48H35wF/og.png?name=Sam%20Lee").await
+    );
+    assert_ne!(png, bytes("/r/v1-AAAAAAAAAAAB/og.png").await);
+}
+
+#[laravel::test]
+async fn a_share_image_survives_any_name(app: Application) {
+    let plain = app.get("/r/v1-NJ2VS48H35wF/og.png").await.bytes().to_vec();
+    let named = async |name: &str| {
+        let path = format!("/r/v1-NJ2VS48H35wF/og.png?name={name}");
+        app.get(path).await.assert_ok().bytes().to_vec()
+    };
+    // Markup is text, and one long word is cut to fit.
+    assert_ne!(named("%3C/text%3E%26amp;%22").await, plain);
+    assert_ne!(named(&"W".repeat(40)).await, plain);
+    // Names the bundled fonts cannot draw, or XML cannot hold, leave the image unnamed: 李小龙, U+FFFE.
+    assert_eq!(named("%E6%9D%8E%E5%B0%8F%E9%BE%99").await, plain);
+    assert_eq!(named("%EF%BF%BEx").await, plain);
+}
+
+#[laravel::test]
+async fn an_unreadable_share_image_is_not_found(app: Application) {
+    for code in ["bad", "v1-AAAAAAAAAAAA", "v9-AAAAAAAAAAAA"] {
+        app.get(format!("/r/{code}/og.png")).await.assert_status(404);
+    }
 }
 
 #[laravel::test]

@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react';
+﻿import type { ReactNode } from 'react';
 import { useDataset } from '../data';
 import { formatScore } from '../lib/explore';
-import { sharedTitle, type SharedResult, type ShareError } from '../lib/share';
+import { downloadShareImage, sharedTitle, type SharedResult, type ShareError } from '../lib/share';
 import { MatchList } from './Explore';
 import { YouMarker } from './MapView';
 import { Badge, Button, Meta, Num, SectionLabel } from './ui';
@@ -23,6 +23,7 @@ export function SharedDetails({ result, onShow, onCompare, links }: {
       <div className="row">
         <Button size="sm" variant="primary" onClick={onCompare}>Compare with me</Button>
         {links}
+        <Button size="sm" icon="download" onClick={() => downloadShareImage(result.code, result.name)}>Download image</Button>
       </div>
       <MatchList title="Closest ideologies" items={p.closest_ideologies} onShow={onShow} self="this result" />
       <MatchList title="Closest people" items={p.closest_figures} onShow={onShow} self="this result" />

@@ -19,8 +19,8 @@ export const LAYER_LABEL: Record<Layer, string> = {
   descriptor: 'Descriptor term',
   'us-officeholder': 'US officeholder',
   'us-commentator': 'US commentator / thinker',
-  'intl-leader': 'International leader',
-  historical: 'Historical figure',
+  'us-historical': 'US historical figure',
+  international: 'International figure',
   policy: 'Policy',
   group: 'Electorate group (Pew)',
 };

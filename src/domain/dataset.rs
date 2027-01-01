@@ -32,8 +32,8 @@ pub enum Layer {
     Descriptor,
     UsOfficeholder,
     UsCommentator,
-    IntlLeader,
-    Historical,
+    UsHistorical,
+    International,
     Policy,
     Group,
 }
@@ -48,8 +48,8 @@ impl Layer {
     pub const PEOPLE: [Self; 4] = [
         Self::UsOfficeholder,
         Self::UsCommentator,
-        Self::IntlLeader,
-        Self::Historical,
+        Self::UsHistorical,
+        Self::International,
     ];
 
     pub fn is_person(self) -> bool {

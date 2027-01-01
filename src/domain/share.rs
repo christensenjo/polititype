@@ -92,3 +92,8 @@ pub fn clean_name(raw: &str) -> Option<String> {
     let name: String = name.trim().chars().take(MAX_NAME_CHARS).collect();
     Some(name.trim_end().to_owned()).filter(|n| !n.is_empty())
 }
+
+/// Whose result it is, as `sharedTitle` in `resources/js/lib/share.ts` words it.
+pub fn shared_title(name: Option<&str>) -> String {
+    name.map_or_else(|| "Shared result".to_owned(), |n| format!("{n}’s result"))
+}
