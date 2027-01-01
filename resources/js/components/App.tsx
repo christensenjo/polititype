@@ -512,10 +512,10 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
                 <Profile e={sel} onSelect={select} onOpenCompare={compare} onCompare={(id) => { setPicking(id); if (sidebar.sheet) sidebar.setOpen(false); }} onSeeMore={openEntry} />
               ) : sharedOnMap ? (
                 <SharedDetails result={sharedOnMap} onShow={showOnMap} links={(
-                  <div className="row">
+                  <>
                     <Button size="sm" onClick={() => navigate('explore')}>Find your own spot</Button>
                     <Button size="sm" variant="ghost" onClick={() => navigate('map')}>Open the map</Button>
-                  </div>
+                  </>
                 )} />
               ) : sharedOpen && sharedError ? (
                 <SharedNotice error={sharedError} links={<p>{pageLink('explore', 'Find your own spot in Explore')} or {pageLink('map', 'open the map')}.</p>} />

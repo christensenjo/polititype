@@ -20,6 +20,7 @@ const PATHS = {
   eye: <><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z" /><circle cx="8" cy="8" r="2" /></>,
   external: <path d="M9.5 2.5h4v4M13.5 2.5 8 8M11.5 9.5v4h-9v-9h4" />,
   share: <path d="M8 10V2M5 5l3-3 3 3M5 7.5H3V14h10V7.5h-2" />,
+  download: <path d="M8 2v8M5 7l3 3 3-3M3 10.5V14h10v-3.5" />,
   sidebar: <><rect x="2" y="3" width="12" height="10" /><path d="M6.5 3v10" /></>,
   'panel-right': <><rect x="2" y="3" width="12" height="10" /><path d="M9.5 3v10" /></>,
   sun: <><circle cx="8" cy="8" r="2.75" /><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06" /></>,
