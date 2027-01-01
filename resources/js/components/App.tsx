@@ -7,15 +7,18 @@ import { interpretAxes, type AxisInfo } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER } from '../lib/colors';
 import { LAYERS, PERSON_LAYER_LABEL } from '../lib/layers';
 import { SiteFooter } from './SiteFooter';
-import { AxisColorLegend, AxisKey, MapView, YOU_ID, YouMarker, type Frame, type Placed, type YouOverlay } from './MapView';
+import { AxisColorLegend, AxisKey, MapView, SHARED_ID, YOU_ID, YouMarker, type Frame, type Placed, type YouOverlay } from './MapView';
 import { Profile } from './Profile';
 import { CompareView, Electorate, Method as MethodPage } from './Views';
 import { GlossaryEntry, GlossaryList } from './Glossary';
 import { morph } from '../lib/morph';
 import { Logo } from './Logo';
 import { ExploreView, YouDetails } from './Explore';
+import { SharedDetails, SharedNotice } from './SharedResult';
 import { useExplore } from './useExplore';
-import { cameFromApp, glossarySlugAt, onPagePop, pageAt, PAGES, pushPage, queryParam, setQuery as setUrlQuery, type Page } from '../lib/pages';
+import { cameFromApp, glossarySlugAt, isSharePath, onPagePop, pageAt, PAGES, pushPage, queryParam, setQuery as setUrlQuery, type Page } from '../lib/pages';
+import type { Placement } from '../lib/explore';
+import { sharedMapLabel, sharedTitle, sharePath, type SharedResult, type ShareError } from '../lib/share';
 import { useTheme } from '../lib/theme';
 import { TERM_BY_ID, VocabContext, type VocabNav } from '../lib/vocab';
 import {
@@ -42,6 +45,15 @@ const sameFrame = (a: Frame, b: Frame) => a.left === b.left && a.right === b.rig
 /** The page the address bar names. The server sends `/` and old `?tab=` links on to a page's own path. */
 const initialPage = (): Page => (typeof window === 'undefined' ? 'map' : pageAt(window.location.pathname) ?? 'map');
 
+/** Whether the address bar names a share link, /r/{code}. */
+const atShareLink = () => typeof window !== 'undefined' && isSharePath(window.location.pathname);
+
+/** The entries a placement's overlay links to on the map. */
+const nearest = (p: Placement) => [...p.closest_ideologies.slice(0, 3), ...p.closest_figures.slice(0, 3)];
+/** A placement as a map overlay. It is placed like any entry: from stance distances to the anchors, so the anchors never move. */
+const overlay = (id: string, label: string, p: Placement, anchors: number[][]): YouOverlay =>
+  ({ id, label, p: placeOnMap(p.anchor_distances, anchors), radius: p.uncertainty_radius, near: nearest(p).map((m) => m.id) });
+
 /** The map's projection seed. The same seed always gives the same map; /map?seed=N names any other. */
 const DEFAULT_SEED = 7;
 const SEED_MAX = 99999;
@@ -50,7 +62,8 @@ const urlSeed = (): number => {
   return raw !== null && raw !== '' && Number.isInteger(n) && n >= 0 && n <= SEED_MAX ? n : DEFAULT_SEED;
 };
 
-export default function App({ operatorKey }: { operatorKey: boolean }) {
+/** `shared` and `sharedError` come from a share link: the result it holds, or why it cannot be read. */
+export default function App({ operatorKey, shared, sharedError }: { operatorKey: boolean; shared?: SharedResult; sharedError?: ShareError }) {
   const { mapped: MAPPED, anchors: ANCHORS, byId: BY_ID, dimensions: DIMENSIONS, anchorDistances: ANCHOR_D, slugOf, idOfSlug } = useDataset();
   const COLOR_BY = useMemo(() => [{ value: 'family', label: 'Ideological family' }, ...DIMENSIONS.map((d, i) => ({ value: String(i), label: `Axis: ${d.label}` }))], [DIMENSIONS]);
   const LAYER_COUNT = useMemo(() => Object.fromEntries(LAYERS.map((l) => [l, MAPPED.filter((e) => e.layer === l).length])) as Record<Layer, number>, [MAPPED]);
@@ -60,6 +73,9 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const hidden = (id: string | null | undefined) => !!id && !!BY_ID.get(id)?.hiddenFromMap;
   /** The id of the glossary entry whose page the address names (/glossary/{slug}), or null for the list. */
   const urlEntry = () => { const s = glossarySlugAt(window.location.pathname); return (s && idOfSlug.get(s)) ?? null; };
+  // The map is showing the share link this page was opened with. Any page tab leaves it, and back returns to it.
+  const [sharedOpen, setSharedOpen] = useState(atShareLink);
+  const sharedOnMap = sharedOpen ? shared : undefined;
   const sidebar = useSidebar('polititype:sidebar');
   const [sections, setSections] = useState({ layers: true, projection: true, advanced: false, color: true, examples: false });
   const [detailOpen, setDetailOpen] = useState(true);
@@ -78,13 +94,16 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const [initialSelect] = useState(() => { const s = initialPage() === 'map' ? urlEntity('select') : null; return hidden(s) ? null : s; });
   const [layers, setLayers] = useState<Record<Layer, boolean>>(() => {
     const on = Object.fromEntries(LAYERS.map((l) => [l, l === 'ideology' || l === 'descriptor'])) as Record<Layer, boolean>;
-    return initialSelect ? { ...on, [BY_ID.get(initialSelect)!.layer]: true } : on;
+    if (initialSelect) on[BY_ID.get(initialSelect)!.layer] = true;
+    // A shared result opens with its closest people on the map, as View on Map does for the visitor's own.
+    if (sharedOnMap) nearest(sharedOnMap.placement).forEach((m) => { on[m.layer] = true; });
+    return on;
   });
   const [labelOverlays, setLabelOverlays] = useState(false);
-  const [selected, setSelected] = useState<string | null>(initialSelect);
+  const [selected, setSelected] = useState<string | null>(initialSelect ?? (sharedOnMap ? SHARED_ID : null));
   // Every item selected, in order, and the one shown: the detail panel's back and forward walk it the way a browser
   // walks pages. Any selection (a point, a link in a description, a Closest row) adds an entry and drops what was ahead.
-  const [trail, setTrail] = useState(() => ({ ids: initialSelect ? [initialSelect] : [], at: initialSelect ? 0 : -1 }));
+  const [trail, setTrail] = useState(() => ({ ids: selected ? [selected] : [], at: selected ? 0 : -1 }));
   useEffect(() => {
     if (selected) setTrail((t) => (t.ids[t.at] === selected ? t : { ids: [...t.ids.slice(0, t.at + 1), selected], at: t.at + 1 }));
   }, [selected]);
@@ -125,15 +144,13 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     return { points: out, unit: anchorEmb.unit, axes, anchorP: anchorPos };
   }, [MAPPED, ANCHORS, ANCHOR_D, DIMENSIONS, anchorPos, anchorEmb.unit, layers, joint, jointKey, method, dims, seed]);
 
-  // The visitor is placed like any overlay: from stance distances to the anchors, so the anchors never move.
   const placement = explore.placement;
-  const youPos = useMemo(() => (placement ? placeOnMap(placement.anchor_distances, anchorP) : null), [placement, anchorP]);
-  const youNear = useMemo(() => (placement ? [...placement.closest_ideologies.slice(0, 3), ...placement.closest_figures.slice(0, 3)] : []), [placement]);
-  // Explore always draws the rough area; the map draws it while its layer toggle is on.
-  const exploreYou = useMemo((): YouOverlay | null => (youPos && placement
-    ? { p: youPos, radius: placement.uncertainty_radius, near: youNear.map((m) => m.id) }
-    : null), [youPos, placement, youNear]);
-  const you = showYou ? exploreYou : null;
+  // Explore always draws the visitor's rough area; the map draws it while its layer toggle is on. A share link draws
+  // the shared result instead, so the two are never confused.
+  const exploreYou = useMemo(() => (placement ? overlay(YOU_ID, 'You (approximate)', placement, anchorP) : null), [placement, anchorP]);
+  const sharedOverlay = useMemo(() => (shared ? overlay(SHARED_ID, sharedMapLabel(shared.name), shared.placement, anchorP) : null), [shared, anchorP]);
+  const you = sharedOpen ? sharedOverlay : showYou ? exploreYou : null;
+  const youToggle = placement && !sharedOpen ? placement : null;
 
   const sel = selected ? BY_ID.get(selected) : undefined;
   /** Shows a page without loading anything: every page is this component, so the map settings, the selection and the Explore session carry over. */
@@ -141,15 +158,26 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     if (sidebar.sheet) sidebar.setOpen(false);
     setPicking(null);
     setGlossEntry(null);
-    if (p === page && !(p === 'glossary' && glossEntry)) return;
+    if (p === page && !(p === 'glossary' && glossEntry) && !sharedOpen) return;
     pushPage(p);
     setPage(p);
+    leaveShared();
+  };
+  const leaveShared = () => {
+    setSharedOpen(false);
+    setSelected((s) => (s === SHARED_ID ? null : s));
   };
   // Where back and forward start from, so moving between the glossary list and an entry can morph.
   const at = useRef({ page, glossEntry });
   useEffect(() => { at.current = { page, glossEntry }; }, [page, glossEntry]);
   // Back and forward restore the page and the settings its URL names.
   useEffect(() => onPagePop((p) => {
+    const toShared = atShareLink();
+    // After a reload on another page, the page no longer holds the share link's result; ask the server again.
+    if (toShared && !shared && !sharedError) {
+      window.location.reload();
+      return;
+    }
     const slug = p === 'glossary' ? glossarySlugAt(window.location.pathname) : null;
     const entry = (slug && idOfSlug.get(slug)) ?? null;
     const restore = () => {
@@ -161,7 +189,10 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
         setSeed(urlSeed());
         const s = valid('select');
         if (s && !BY_ID.get(s)?.hiddenFromMap) setSelected(s);
+        else if (toShared && shared) setSelected(SHARED_ID);
       }
+      setSharedOpen(toShared);
+      if (!toShared) setSelected((s) => (s === SHARED_ID ? null : s));
       if (p === 'compare') {
         setCmpA((cur) => valid('a') ?? cur);
         setCmpB((cur) => valid('b') ?? cur);
@@ -170,7 +201,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     // Between the glossary list and an entry, the card and the entry's page morph into each other.
     if (p === 'glossary' && at.current.page === 'glossary' && entry !== at.current.glossEntry) morph(restore);
     else restore();
-  }), [BY_ID, idOfSlug]);
+  }), [BY_ID, idOfSlug, shared, sharedError]);
   // The page's settings live in its URL, on the current history entry: the map's seed (left out at the default) and
   // selection, and the pair Compare shows. Other query parameters are kept.
   useEffect(() => {
@@ -184,7 +215,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [picking]);
-  const title = PAGES.find((p) => p.value === page)!.label;
+  const title = sharedOnMap ? sharedTitle(sharedOnMap.name) : sharedOpen && sharedError ? 'Shared result unavailable' : PAGES.find((p) => p.value === page)!.label;
   const entryLabel = page === 'glossary' && glossEntry ? (BY_ID.get(glossEntry)?.label ?? TERM_BY_ID.get(glossEntry)?.label) : undefined;
   // The server titles the first page; this keeps the title in step as pages change.
   useEffect(() => { document.title = entryLabel ? `${entryLabel} · Glossary · Polititype` : `${title} · Polititype`; }, [title, entryLabel]);
@@ -200,7 +231,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     }
     if (picking) {
       if (id === null) return setPicking(null);
-      if (id === picking || id === YOU_ID) return;
+      if (id === picking || id === YOU_ID || id === SHARED_ID) return;
       setPicking(null);
       return compare(picking, id);
     }
@@ -211,12 +242,19 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   const step = (by: -1 | 1) => {
     const id = trail.ids[trail.at + by];
     if (!id) return;
-    if (id === YOU_ID) setShowYou(true);
-    else setLayers((l) => ({ ...l, [BY_ID.get(id)!.layer]: true }));
+    if (id === YOU_ID) {
+      setShowYou(true);
+      navigate('map');
+    } else if (id === SHARED_ID) {
+      if (shared && !sharedOpen) {
+        pushPage('map', sharePath(shared.code, shared.name));
+        setSharedOpen(true);
+      }
+    } else setLayers((l) => ({ ...l, [BY_ID.get(id)!.layer]: true }));
     setTrail({ ...trail, at: trail.at + by });
     setSelected(id);
   };
-  const nameOf = (id: string | undefined) => (id === YOU_ID ? 'You (approximate)' : id && BY_ID.get(id)?.label);
+  const nameOf = (id: string | undefined) => (id === YOU_ID ? 'You (approximate)' : id === SHARED_ID ? shared && sharedTitle(shared.name) : id && BY_ID.get(id)?.label);
   const backTo = nameOf(trail.ids[trail.at - 1]), forwardTo = nameOf(trail.ids[trail.at + 1]);
   const showOnMap = (id: string) => {
     if (hidden(id)) {
@@ -226,7 +264,9 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     const e = BY_ID.get(id)!;
     setLayers((l) => ({ ...l, [e.layer]: true }));
     select(id);
-    navigate('map');
+    // On a share link the map is already open, and the shared result stays on it.
+    if (page !== 'map') navigate('map');
+    else if (sidebar.sheet) sidebar.setOpen(false);
   };
   /** Opens a glossary entry's own page, /glossary/{slug}. */
   const openEntry = (id: string) => {
@@ -237,6 +277,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
     if (page !== 'glossary' || glossEntry !== id) pushPage('glossary', `/glossary/${slug}`);
     setPage('glossary');
     setGlossEntry(id);
+    leaveShared();
   };
   /** An entry page's Back: back through history when the app brought the visitor here, else to the list. */
   const glossaryBack = () => (cameFromApp() ? window.history.back() : navigate('glossary'));
@@ -289,7 +330,7 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   /** Shows the rough area, with the layers of its closest figures turned on so their highlights are visible. */
   const showYouOnMap = () => {
     setShowYou(true);
-    setLayers((l) => ({ ...l, ...Object.fromEntries(youNear.map((m) => [m.layer, true])) }));
+    setLayers((l) => ({ ...l, ...Object.fromEntries((placement ? nearest(placement) : []).map((m) => [m.layer, true])) }));
     select(null);
     navigate('map');
   };
@@ -304,10 +345,11 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
   /** Every layer toggle, and the visitor's placement when there is one, on or off together. */
   const allLayers = (on: boolean) => {
     setLayers(Object.fromEntries(LAYERS.map((l) => [l, on])) as Record<Layer, boolean>);
-    if (placement) setShowYou(on);
+    if (youToggle) setShowYou(on);
   };
-  const layerStates = [...LAYERS.map((l) => layers[l]), ...(placement ? [showYou] : [])];
-  const youSelected = selected === YOU_ID && you !== null;
+  const layerStates = [...LAYERS.map((l) => layers[l]), ...(youToggle ? [showYou] : [])];
+  const youSelected = selected === YOU_ID && you?.id === YOU_ID;
+  const sharedSelected = selected === SHARED_ID && you?.id === SHARED_ID;
   const pickLabel = picking ? BY_ID.get(picking)?.label : undefined;
   // The one control that collapses the sidebar sits inside it; the sheet on phones has its own close button instead.
   const trigger = !sidebar.sheet && <SidebarTrigger controls="sidebar" state={sidebar} />;
@@ -340,9 +382,9 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                 </Checkbox>
               ))}
               <Checkbox size="sm" checked={labelOverlays} onChange={setLabelOverlays}>Label people & policies</Checkbox>
-              {placement && (
+              {youToggle && (
                 <Checkbox checked={showYou} onChange={setShowYou}
-                  trailing={<Meta as="span"><Num>{placement.scored_axes}/{placement.total_axes}</Num></Meta>}>
+                  trailing={<Meta as="span"><Num>{youToggle.scored_axes}/{youToggle.total_axes}</Num></Meta>}>
                   <span className="layer-key"><YouMarker /></span>Your placement (approximate)
                 </Checkbox>
               )}
@@ -447,9 +489,9 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
               )}
             </section>
             <aside className="detail" id="details" aria-label="Details" data-float="right" data-state={detailShown ? 'open' : 'closed'} inert={!detailShown || !!picking}>
-              {(detailFloats || youSelected || sel) && (
+              {(detailFloats || youSelected || sharedSelected || sel) && (
                 <div className="detail-head">
-                  {(youSelected || sel) && (
+                  {(youSelected || sharedSelected || sel) && (
                     <div className="detail-nav" role="group" aria-label="Selection">
                       <Button variant="ghost" icon="arrow-left" label={backTo ? `Back to ${backTo}` : 'Back'} title={backTo ? `Back to ${backTo}` : 'Back'}
                         disabled={!backTo} onClick={() => step(-1)} />
@@ -468,6 +510,15 @@ export default function App({ operatorKey }: { operatorKey: boolean }) {
                   onOpenExplore={<p className="meta">{pageLink('explore', 'Continue in Explore')} to refine it.</p>} />
               ) : sel ? (
                 <Profile e={sel} onSelect={select} onOpenCompare={compare} onCompare={(id) => { setPicking(id); if (sidebar.sheet) sidebar.setOpen(false); }} onSeeMore={openEntry} />
+              ) : sharedOnMap ? (
+                <SharedDetails result={sharedOnMap} onShow={showOnMap} links={(
+                  <div className="row">
+                    <Button size="sm" onClick={() => navigate('explore')}>Find your own spot</Button>
+                    <Button size="sm" variant="ghost" onClick={() => navigate('map')}>Open the map</Button>
+                  </div>
+                )} />
+              ) : sharedOpen && sharedError ? (
+                <SharedNotice error={sharedError} links={<p>{pageLink('explore', 'Find your own spot in Explore')} or {pageLink('map', 'open the map')}.</p>} />
               ) : (
                 <div className="empty">
                   <h2>How to use Polititype</h2>

@@ -130,3 +130,65 @@ async fn old_glossary_term_links_open_the_entry_page(app: Application) {
     // An unknown term keeps the list.
     app.get("/glossary?term=nope").await.assert_ok();
 }
+
+#[laravel::test]
+async fn a_share_link_opens_the_result_it_holds(app: Application) {
+    let response = app.get("/r/v1-NJ2VS48H35wF").await;
+    response.assert_ok().assert_head().title("Shared result · Polititype");
+    response
+        .assert_inertia()
+        .component("home")
+        .has("entities")
+        .missing("shared_error")
+        .equals("shared_result.code", "v1-NJ2VS48H35wF")
+        .equals("shared_result.name", None::<String>)
+        .has_count("shared_result.stances", 10)
+        .equals("shared_result.stances.redist.score", 2.0)
+        .equals("shared_result.stances.ethno.score", -2.0)
+        .equals("shared_result.placement.scored_axes", 10)
+        .has_count("shared_result.placement.anchor_distances", dataset().anchors().count())
+        .has_count("shared_result.placement.closest_ideologies", 5);
+}
+
+#[laravel::test]
+async fn a_share_link_shows_a_cleaned_name(app: Application) {
+    let response = app.get("/r/v1-NJ2VS48H35wF?name=%20Sam%00%0A%20Lee%20").await;
+    response
+        .assert_ok()
+        .assert_head()
+        .title("Sam Lee’s result · Polititype");
+    response.assert_inertia().equals("shared_result.name", "Sam Lee");
+
+    let long = app.get(format!("/r/v1-NJ2VS48H35wF?name={}", "a".repeat(60))).await;
+    long.assert_inertia().equals("shared_result.name", "a".repeat(40));
+
+    let blank = app.get("/r/v1-NJ2VS48H35wF?name=%20%09").await;
+    blank.assert_ok().assert_head().title("Shared result · Polititype");
+}
+
+#[laravel::test]
+async fn an_unreadable_share_link_opens_the_app_with_a_notice(app: Application) {
+    for (path, error) in [
+        ("/r/bad", "invalid"),
+        ("/r/v1-AAAAAAAAAAAA", "invalid"),
+        ("/r/v1-%C3%A9%00", "invalid"),
+        ("/r/v9-AAAAAAAAAAAA", "unsupported_version"),
+    ] {
+        let response = app.get(path).await;
+        response
+            .assert_ok()
+            .assert_head()
+            .title("Shared result unavailable · Polititype");
+        response
+            .assert_inertia()
+            .component("home")
+            .has("entities")
+            .missing("shared_result")
+            .equals("shared_error", error);
+    }
+    app.get("/map")
+        .await
+        .assert_inertia()
+        .missing("shared_result")
+        .missing("shared_error");
+}

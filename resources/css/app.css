@@ -312,7 +312,13 @@ b { font-weight: var(--weight-semibold); }
 .explore-results > .ds-meta, .explore-results > .ds-btn { margin: 0; }
 .explore-results > .ds-btn { align-self: flex-start; }
 .explore-you > .explore-place { margin: var(--space-2) 0; }
+.explore-you h2 { overflow-wrap: anywhere; } /* a shared result's name may be one long word */
 .explore-you .explore-axes { margin-top: var(--space-2); }
+.share-form { display: flex; flex-direction: column; gap: var(--space-3); }
+.share-form .ds-meta { margin: 0 0 var(--space-1); }
+.share-form .row { flex-wrap: wrap; }
+/* The whole link shows and one click selects it, for copying by hand. */
+.share-link { margin: 0; font-family: var(--font-mono); font-size: var(--text-sm); overflow-wrap: anywhere; user-select: all; }
 .app[data-page="explore"] .app-top { position: absolute; top: 0; left: 0; right: 0; }
 .explore-chat-body { display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--measure-lede); margin: 0 auto; padding: var(--space-5) var(--space-5) var(--space-6); }
 .explore-chat-body > h2, .explore-chat-body > .lede { margin: 0; }

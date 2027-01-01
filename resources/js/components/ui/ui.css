@@ -282,6 +282,7 @@
   border: var(--border-hairline) solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-pop);
   font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--leading-relaxed);
 }
+.ds-dialog--compact { width: min(var(--size-dialog-compact), calc(100vw - 2 * var(--space-8))); }
 .ds-dialog::backdrop { background: transparent; }
 /* Drawn outside the panel, so the sticky head cannot cover it. */
 .ds-dialog:focus-visible { outline: var(--focus-width) solid var(--focus); outline-offset: 0; }
@@ -295,7 +296,7 @@
 .ds-dialog-body { padding: var(--space-2) var(--space-8) var(--space-8); }
 /* Phones: nearly the whole screen. */
 @media (max-width: 600px) {
-  .ds-dialog { width: calc(100vw - 2 * var(--space-2)); max-height: calc(100dvh - 2 * var(--space-2)); }
+  .ds-dialog, .ds-dialog--compact { width: calc(100vw - 2 * var(--space-2)); max-height: calc(100dvh - 2 * var(--space-2)); }
   .ds-dialog-head { padding: var(--space-4) var(--space-4) var(--space-2); }
   .ds-dialog-title { font-size: var(--text-lg); }
   .ds-dialog-desc { padding: 0 var(--space-4); font-size: var(--text-base); }
