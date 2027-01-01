@@ -312,6 +312,7 @@ b { font-weight: var(--weight-semibold); }
 .explore-results > .ds-meta, .explore-results > .ds-btn { margin: 0; }
 .explore-results > .ds-btn { align-self: flex-start; }
 .explore-you > .explore-place { margin: var(--space-2) 0; }
+.explore-you > .row { flex-wrap: wrap; }
 .explore-you h2 { overflow-wrap: anywhere; } /* a shared result's name may be one long word */
 .explore-you .explore-axes { margin-top: var(--space-2); }
 .share-form { display: flex; flex-direction: column; gap: var(--space-3); }

@@ -44,7 +44,18 @@ export function encodeShare(stances: Record<string, { score: number }>): string 
 export const cleanName = (raw: string): string => [...raw.replace(/\p{Cc}/gu, '').trim()].slice(0, MAX_NAME_CHARS).join('').trimEnd();
 
 /** A share link's path, with the display name only when there is one. */
-export const sharePath = (code: string, name: string | null): string => `/r/${code}${name ? `?name=${encodeURIComponent(name)}` : ''}`;
+export const sharePath = (code: string, name: string | null): string => `/r/${code}${nameQuery(name)}`;
+/** The path of the picture of a shared result, drawn by the server (`src/domain/share_image.rs`). */
+export const shareImagePath = (code: string, name: string | null): string => `/r/${code}/og.png${nameQuery(name)}`;
+const nameQuery = (name: string | null): string => (name ? `?name=${encodeURIComponent(name)}` : '');
+
+/** Save the picture of a shared result as a file. */
+export function downloadShareImage(code: string, name: string | null) {
+  const link = document.createElement('a');
+  link.href = shareImagePath(code, name);
+  link.download = 'polititype-result.png';
+  link.click();
+}
 
 export const sharedTitle = (name: string | null): string => (name ? `${name}’s result` : 'Shared result');
 /** The title beside the mark on the map, where a long name would run under the panels or off a phone's screen. */

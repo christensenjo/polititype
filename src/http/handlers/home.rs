@@ -1,6 +1,7 @@
 use std::collections::BTreeMap;
 
-use laravel::head::{self, Head};
+use laravel::axum::http::header::{CACHE_CONTROL, CONTENT_TYPE};
+use laravel::head::{self, Head, ImageType, OgImage, OgType, TwitterCard};
 use laravel::inertia;
 use laravel::prelude::*;
 use laravel::routing::Params;
@@ -11,6 +12,7 @@ use crate::domain::dataset::{Payload, dataset};
 use crate::domain::explore::{self, Placement, Stances};
 use crate::domain::glossary::glossary;
 use crate::domain::share::{self, ShareError};
+use crate::domain::share_image;
 
 /// The app's pages, each at `/{page}`, with their titles. Keep in step with `PAGES` in `resources/js/lib/pages.ts`.
 pub const PAGES: [(&str, &str); 6] = [
@@ -79,28 +81,67 @@ pub async fn entry(Params(slug): Params<String>) -> Response {
     render(None)
 }
 
-/// A share link, `/r/{code}`, with an optional `?name=`: the map with that result on it. A code that cannot be read
-/// still renders the app, with a notice in place of the result.
-pub async fn shared(Params(code): Params<String>, Query(query): Query<SharedQuery>) -> Response {
-    let (title, shared) = match share::decode(&code) {
+/// A share link, `/r/{code}`, with an optional `?name=`: the map with that result on it, and its image and closest
+/// ideologies for link previews. A code that cannot be read still renders the app, with a notice in place of the result.
+pub async fn shared(Params(code): Params<String>, Query(query): Query<SharedQuery>) -> laravel::Result<Response> {
+    let (head, shared) = match share::decode(&code) {
         Ok(stances) => {
             let name = query.name.as_deref().and_then(share::clean_name);
-            let title = name
-                .as_ref()
-                .map_or_else(|| "Shared result".to_owned(), |n| format!("{n}’s result"));
             let placement = explore::place(dataset(), &stances);
+            let head = preview(&code, name.as_deref(), &placement)?.title(share::shared_title(name.as_deref()));
             let result = SharedResult {
                 code,
                 name,
                 stances,
                 placement,
             };
-            (title, Shared::Result(Box::new(result)))
+            (head, Shared::Result(Box::new(result)))
         }
-        Err(error) => ("Shared result unavailable".to_owned(), Shared::Error(error)),
+        Err(error) => (Head::new().title("Shared result unavailable"), Shared::Error(error)),
     };
-    head::merge(Head::new().title(title));
-    render(Some(shared))
+    head::merge(head);
+    Ok(render(Some(shared)))
+}
+
+/// The Open Graph and Twitter tags for a share link. Crawlers need an absolute image URL: `url::route` starts it with
+/// the request's scheme and host.
+fn preview(code: &str, name: Option<&str>, placement: &Placement) -> laravel::Result<Head> {
+    let title = name.map_or_else(
+        || "Shared Polititype result".to_owned(),
+        |n| format!("{n}’s Polititype result"),
+    );
+    let description = format!("Closest ideologies: {}.", explore::closest_text(placement));
+    let mut params = vec![("code", code)];
+    params.extend(name.map(|n| ("name", n)));
+    let image = laravel::url::route(shared_image, params)?;
+    Ok(Head::new()
+        .og_type(OgType::Website)
+        .og_title(&title)
+        .og_description(&description)
+        .og_image(
+            OgImage::new(&image)
+                .mime(ImageType::Png)
+                .size(share_image::WIDTH, share_image::HEIGHT),
+        )
+        .twitter_card(TwitterCard::SummaryLargeImage)
+        .twitter_title(title)
+        .twitter_description(description)
+        .twitter_image(image))
+}
+
+/// A shared result's picture, `/r/{code}/og.png`, with the same optional `?name=`. A code that cannot be read is not
+/// found.
+pub async fn shared_image(Params(code): Params<String>, Query(query): Query<SharedQuery>) -> laravel::Result<Response> {
+    let Ok(stances) = share::decode(&code) else {
+        return Ok(laravel::abort(404).into_response());
+    };
+    let name = query.name.as_deref().and_then(share::clean_name);
+    // Rendering is tens of milliseconds of pure computation, so it runs off the async threads.
+    let png =
+        tokio::task::spawn_blocking(move || share_image::render(name.as_deref(), &explore::place(dataset(), &stances)))
+            .await?;
+    let headers = [(CONTENT_TYPE, "image/png"), (CACHE_CONTROL, "public, max-age=3600")];
+    Ok((headers, png).into_response())
 }
 
 fn render(shared: Option<Shared>) -> Response {

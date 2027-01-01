@@ -54,6 +54,9 @@ Share, next to the placement in Explore and in the map's "You (approximate)" pan
 - The link holds rounded scores and the optional name only. Quotes, the write-up, core priorities, the conversation and the API key are never in it. Because of the rounding and the missing core priorities, the shared placement can differ slightly from the visitor's own.
 - `src/domain/share.rs` reads and writes codes and `resources/js/lib/share.ts` writes them; `tests/fixtures/share-codes.json` holds the codes both must produce. Changing the dataset's axes fails a test: old links depend on the v1 order, so add a new version instead.
 - A code that cannot be read still opens the app, with a notice in place of the result.
+- `/r/{code}/og.png`, with the same optional `?name=`, is a 1200×630 picture of the result. The page's Open Graph and Twitter tags point to it, and "Download image" saves it. A code that cannot be read is a 404. The tags' absolute URLs use the request's host, so set `APP_URL` in production: outside the `local` environment the server only accepts that host and its subdomains.
+- `src/domain/share_image.rs` draws the picture as SVG and renders it with resvg, in process. Its text uses only the unmodified fonts in `resources/fonts` (SIL OFL, licenses beside them). A name they cannot draw in full, such as one in Chinese, is left off the picture.
+- The picture's map is the server's own, because projections run in the browser: classical MDS on the anchors, computed once, with its direction fixed so it never flips (`src/domain/projection.rs`). A result therefore sits in a different spot there than on the visitor's UMAP or t-SNE map.
 
 ## Layout
 - `data/dimensions.json`: the stance axes (−2..+2 poles). The number of axes comes from this file alone: add one here and a score to every entity.

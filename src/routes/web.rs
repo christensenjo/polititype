@@ -16,3 +16,8 @@ pub fn routes(route: &mut Router) {
 
     route.fallback(home::fallback);
 }
+
+/// Routes outside the `web` group: with no session, their responses carry no cookie and shared caches may keep them.
+pub fn public(route: &mut Router) {
+    route.get("/r/{code}/og.png", home::shared_image);
+}

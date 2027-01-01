@@ -416,25 +416,32 @@ impl WrapUpSnapshot {
     }
 }
 
-/// A short, neutral wrap-up from the placement alone: the closest ideologies, where the visitor differs from
-/// the closest one, and where to look next. `refining` words it as an update rather than an ending.
-pub fn wrap_up_text(placement: &Placement, refining: bool) -> String {
-    let matches = &placement.closest_ideologies[..placement.closest_ideologies.len().min(WRAP_UP_MATCHES)];
-    let names: Vec<String> = matches
+/// The closest ideologies with their affinities, such as "Liberal (US) (84%), Progressive (80%) and Left (78%)".
+pub fn closest_text(placement: &Placement) -> String {
+    let names: Vec<String> = placement
+        .closest_ideologies
         .iter()
+        .take(WRAP_UP_MATCHES)
         .map(|m| format!("{} ({:.0}%)", m.label, m.affinity * 100.0))
         .collect();
-    let names = match names.as_slice() {
+    match names.as_slice() {
         [] => "none yet".to_owned(),
         [one] => one.clone(),
         [rest @ .., last] => format!("{} and {last}", rest.join(", ")),
-    };
+    }
+}
+
+/// A short, neutral wrap-up from the placement alone: the closest ideologies, where the visitor differs from
+/// the closest one, and where to look next. `refining` words it as an update rather than an ending.
+pub fn wrap_up_text(placement: &Placement, refining: bool) -> String {
+    let names = closest_text(placement);
     let opening = if refining {
         format!("Your results have shifted. Your closest ideologies are now {names}.")
     } else {
         format!("That covers every axis on the map, so here is a rough wrap-up. Your closest ideologies are {names}.")
     };
-    let differ = matches
+    let differ = placement
+        .closest_ideologies
         .first()
         .filter(|m| !m.differences.is_empty())
         .map(|m| {

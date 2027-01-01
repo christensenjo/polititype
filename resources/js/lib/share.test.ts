@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vite-plus/test';
 import dimensions from '../../../data/dimensions.json';
 import cases from '../../../tests/fixtures/share-codes.json';
-import { cleanName, encodeShare, sharePath, V1_AXES } from './share';
+import { cleanName, encodeShare, shareImagePath, sharePath, V1_AXES } from './share';
 
 const stances = (scores: Record<string, number>) => Object.fromEntries(Object.entries(scores).map(([k, score]) => [k, { score }]));
 
@@ -30,5 +30,7 @@ describe('share link names', () => {
   it('join the link only when there is one', () => {
     expect(sharePath('v1-AAAAAAAAAAAB', null)).toBe('/r/v1-AAAAAAAAAAAB');
     expect(sharePath('v1-AAAAAAAAAAAB', 'A & B')).toBe('/r/v1-AAAAAAAAAAAB?name=A%20%26%20B');
+    expect(shareImagePath('v1-AAAAAAAAAAAB', null)).toBe('/r/v1-AAAAAAAAAAAB/og.png');
+    expect(shareImagePath('v1-AAAAAAAAAAAB', 'A & B')).toBe('/r/v1-AAAAAAAAAAAB/og.png?name=A%20%26%20B');
   });
 });
