@@ -44,7 +44,7 @@ cargo run -- key:generate
 npm run dev
 ```
 
-Open http://127.0.0.1:8000. On Windows PowerShell, use `Copy-Item .env.example .env` to create the environment file. See [Development](docs/DEVELOPMENT.md) for tests, configuration and a production build.
+Open http://127.0.0.1:8000. See [Development](docs/DEVELOPMENT.md) for tests, configuration and a production build.
 
 ## Documentation
 
@@ -52,10 +52,6 @@ Open http://127.0.0.1:8000. On Windows PowerShell, use `Copy-Item .env.example .
 - [Deploying to Laravel Cloud](docs/DEPLOY.md): hosting and environment settings.
 - [Security and cost](docs/SECURITY.md): key handling, rate limits and AI costs.
 - [Design system](docs/system/README.md) and [brand assets](brand/README.md) cover the visual design.
-
-## Credits
-
-Interactive behavior such as focus, keyboard navigation, selection and popups is built on [UI SDK](https://github.com/vercel-labs/ui) by Vercel (`@ui-sdk/react`, `@ui-sdk/core`), licensed under Apache-2.0.
 
 ---
 
