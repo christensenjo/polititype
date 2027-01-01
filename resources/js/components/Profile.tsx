@@ -6,7 +6,7 @@ import { groupDimensions } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, LAYER_LABEL } from '../lib/colors';
 import { isPerson } from '../lib/layers';
 import { figureTarget, useVocabNav, vocabLink, vocabLinker } from '../lib/vocab';
-import { getStanceNote, sourceDomain } from '../lib/stanceNotes';
+import { sourceDomain, useStanceNote } from '../lib/stanceNotes';
 import { Badge, Button, Checkbox, Dot, Hint, Icon, Meta, Num, SectionLabel, Text } from './ui';
 import { CreditedVisual } from './EntityVisual';
 
@@ -350,7 +350,7 @@ export function ProfileChart({ a, b, onPick }: { a: Entity; b?: Entity; onPick?:
  */
 function AxisFocus({ e, d, i, onBack }: { e: Entity; d: Dimension; i: number; onBack: () => void }) {
   const v = e.vals[i], core = e.w[i] > 1;
-  const note = v !== null ? getStanceNote(e.id, d.key) : undefined;
+  const note = useStanceNote(v !== null ? e.id : null, d.key);
   const coreNote = ' This is one of its defining tenets, so the axis weighs more when comparing it with other entries.';
   const x = (u: number) => ((u + 1) / 2) * W;
   const [strength, side] = v === null ? [null, 1 as const] : lean(v);
@@ -385,7 +385,9 @@ function AxisFocus({ e, d, i, onBack }: { e: Entity; d: Dimension; i: number; on
         {core ? <Badge tone="ok">Defining tenet</Badge> : v !== null && <Badge>Not a defining tenet</Badge>}
         {note?.inferred && <Badge dashed title="Inferred from the broader record, not a direct statement on this axis">Inferred</Badge>}
       </div>
-      {note ? (
+      {note === undefined ? (
+        <p className="af-desc" aria-busy="true" />
+      ) : note ? (
         <>
           <p className="af-desc">{note.text}</p>
           {note.source && (

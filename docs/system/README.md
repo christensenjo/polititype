@@ -31,7 +31,7 @@ Active and selected states use ink: the selected segment is an enamel tab raised
 
 ## Type
 
-Mona Sans for UI and display (variable, width axis). IBM Plex Mono for every number, scale label, count, seed, score and section tag. Both load from Google Fonts in `resources/views/app.html`. Plex Mono is loaded at 400 and 500 only, so mono text never asks for 600 or bolder.
+Mona Sans for UI and display (variable, width axis). IBM Plex Mono for every number, scale label, count, seed, score and section tag. Both are self-hosted (`resources/css/fonts.css`, files in `public/fonts`, preloaded in `resources/views/app.html`), latin and latin-ext only. Plex Mono is loaded at 400 and 500 only, so mono text never asks for 600 or bolder.
 
 | Token | Size | Use |
 |---|---|---|

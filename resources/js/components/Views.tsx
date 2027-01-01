@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from
 import { lowConfidenceNote, useDataset } from '../data';
 import type { Electorate as ElectorateData, Entity } from '../data/types';
 import { affinity, dimDiffs, distance, rankAgainst, CORE_WEIGHT, coreMatch } from '../lib/vectors';
-import { FAMILY_COLOR, LAYER_LABEL } from '../lib/colors';
+import { FAMILY_COLOR, FAMILY_ON_COLOR, LAYER_LABEL } from '../lib/colors';
 import { Badges, ProfileChart } from './Profile';
 import { groupDimensions } from '../lib/axes';
 import { useVocabNav, vocabLinker } from '../lib/vocab';
@@ -97,7 +97,7 @@ export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId
         </Card>
         <div className="cmp-side">
         <Card>
-          <h3 className="card-title"><span>Where they agree</span><Num className="card-title-num">{agree.length} axes</Num></h3>
+          <h2 className="card-title"><span>Where they agree</span><Num className="card-title-num">{agree.length} axes</Num></h2>
           <ul className="split">{agree.length ? agree.map((d) => {
             const dim = dimensions[d.i];
             const mid = (d.a + d.b) / 2;
@@ -113,7 +113,7 @@ export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId
           }) : <li className="muted">Nothing closely shared.</li>}</ul>
         </Card>
         <Card>
-          <h3 className="card-title"><span>Where they split</span><Num className="card-title-num">{differ.length} axes</Num></h3>
+          <h2 className="card-title"><span>Where they split</span><Num className="card-title-num">{differ.length} axes</Num></h2>
           <ul className="split">{differ.length ? differ.map((d) => {
             const dim = dimensions[d.i];
             // Each side is named by the pole it sits nearer to, relative to the other.
@@ -131,7 +131,7 @@ export function CompareView({ aId, bId, setA, setB, onShow }: { aId: string; bId
           }) : <li className="muted">No sharp splits.</li>}</ul>
         </Card>
         <Card>
-          <h3 className="card-title">About them</h3>
+          <h2 className="card-title">About them</h2>
           {[a, b].map((e, i) => (
             <div key={e.id} className="mini">
               <div className="mini-name"><EntityVisual subject={e} size="md" /><Dot color={i === 0 ? 'var(--a)' : 'var(--b)'} size="sm" /><b>{mapLink(e)}</b></div>
@@ -162,7 +162,7 @@ export function Electorate({ onShow }: { onShow: (id: string) => void }) {
       <div className="stack">
         {slices.map(({ g, left, width }) => {
           return (
-            <Button variant="mark" key={g.id} color={FAMILY_COLOR[g.family]} className={`seg ${hov === g.id ? 'on' : ''}`} style={{ left: `${left}%`, width: `${width}%` }}
+            <Button variant="mark" key={g.id} color={FAMILY_COLOR[g.family]} onColor={FAMILY_ON_COLOR[g.family]} className={`seg ${hov === g.id ? 'on' : ''}`} style={{ left: `${left}%`, width: `${width}%` }}
               onMouseEnter={() => setHov(g.id)} onMouseLeave={() => setHov(null)} onFocus={() => setHov(g.id)} onBlur={() => setHov(null)}
               onClick={() => onShow(g.id)} title={`${g.label}: ${g.share}%`} label={`${g.label}, ${g.share}%. Show on map`}>
               <Num>{g.share}%</Num>
@@ -220,9 +220,9 @@ function GroupCard({ g, slices, on, onHover, onShow }: {
 
 function GallupBars({ gallup }: { gallup: ElectorateData['gallup'] }) {
   const cats = [
-    { k: 'liberal' as const, label: 'Liberal', c: FAMILY_COLOR.left },
-    { k: 'moderate' as const, label: 'Moderate', c: FAMILY_COLOR.center },
-    { k: 'conservative' as const, label: 'Conservative', c: FAMILY_COLOR.right },
+    { k: 'liberal' as const, label: 'Liberal', f: 'left' as const },
+    { k: 'moderate' as const, label: 'Moderate', f: 'center' as const },
+    { k: 'conservative' as const, label: 'Conservative', f: 'right' as const },
   ];
   return (
     <div className="gallup">
@@ -230,7 +230,7 @@ function GallupBars({ gallup }: { gallup: ElectorateData['gallup'] }) {
         <div key={row.year} className="g-row">
           <Num className="g-year">{row.year}</Num>
           <div className="g-bar">
-            {cats.map((c) => <div key={c.k} style={{ width: `${row[c.k]}%`, background: c.c }} title={`${c.label} ${row[c.k]}%`}>{c.label} {row[c.k]}%</div>)}
+            {cats.map((c) => <div key={c.k} style={{ width: `${row[c.k]}%`, background: FAMILY_COLOR[c.f], color: FAMILY_ON_COLOR[c.f] }} title={`${c.label} ${row[c.k]}%`}>{c.label} {row[c.k]}%</div>)}
           </div>
         </div>
       ))}

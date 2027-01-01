@@ -4,7 +4,7 @@ import { FAMILY_COLOR } from '../lib/colors';
 import { confidence, CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match } from '../lib/explore';
 import { KEY_PATTERN } from '../lib/providerKey';
 import { EXPLORE_LAYOUT } from '../lib/layout';
-import { YouMarker } from './MapView';
+import { YouMarker } from './MapParts';
 import { ShareResult } from './ShareResult';
 import { SiteFooter } from './SiteFooter';
 import { DEMOS, type ExploreSession } from './useExplore';

@@ -54,7 +54,7 @@
 /* mark: a data fill (--mark, set from the color prop) with on-colour text, like a stacked-bar segment */
 .ds-btn--mark {
   height: auto; padding: 0; border: 0; border-right: var(--border-strong) solid var(--bg);
-  background: var(--mark); color: var(--on-color); box-shadow: none; transition: filter var(--motion-micro);
+  background: var(--mark); color: var(--on-mark, var(--on-color)); box-shadow: none; transition: filter var(--motion-micro);
 }
 @media (hover: hover) { .ds-btn--mark:not(:disabled):hover { background: var(--mark); border-color: var(--bg); filter: brightness(1.15); } }
 .ds-btn--mark:not(:disabled):active { background: var(--mark); }

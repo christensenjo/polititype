@@ -30,3 +30,6 @@ dist
 
 # Amp orb portals
 .amp/portals/*
+
+# Lighthouse CI
+/.lighthouseci

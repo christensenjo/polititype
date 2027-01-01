@@ -3,7 +3,7 @@ import { useDataset } from '../data';
 import { formatScore } from '../lib/explore';
 import { downloadShareImage, sharedTitle, type SharedResult, type ShareError } from '../lib/share';
 import { MatchList } from './Explore';
-import { YouMarker } from './MapView';
+import { YouMarker } from './MapParts';
 import { Badge, Button, Meta, Num, SectionLabel } from './ui';
 
 /** The detail panel for a share link: whose result it is, its closest matches and its scores, all read-only. `links` are buttons that lead on from it. */

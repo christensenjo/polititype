@@ -22,9 +22,11 @@ const SETUP_CODES = new Set(['invalid_key', 'key_required', 'malformed_key']);
  */
 export function useExplore(operatorKey: boolean) {
   const [mode, setModeState] = useState<ExploreMode>('live');
-  // Read after mount: storage does not exist while the page renders on the server.
-  const [visitorKey, setVisitorKey] = useState<StoredKey | null>(null);
-  const [keyLoaded, setKeyLoaded] = useState(operatorKey);
+  // Read with the first render, so the key setup is in the first paint and nothing below it moves. Storage does not
+  // exist while a page renders on the server; the effect below reads it there after mount.
+  const inBrowser = typeof window !== 'undefined';
+  const [visitorKey, setVisitorKey] = useState<StoredKey | null>(() => (!operatorKey && inBrowser ? loadKey() : null));
+  const [keyLoaded, setKeyLoaded] = useState(operatorKey || inBrowser);
   const [keyNotice, setKeyNotice] = useState<string | null>(null);
   const [demoId, setDemoId] = useState<string | null>(null);
   const [demoStep, setDemoStep] = useState(0);
@@ -46,10 +48,10 @@ export function useExplore(operatorKey: boolean) {
   const [askReset, setAskReset] = useState(false);
 
   useEffect(() => {
-    if (operatorKey) return;
+    if (operatorKey || keyLoaded) return;
     setVisitorKey(loadKey());
     setKeyLoaded(true);
-  }, [operatorKey]);
+  }, [operatorKey, keyLoaded]);
 
   const acceptKey = (stored: StoredKey) => {
     saveKey(stored);

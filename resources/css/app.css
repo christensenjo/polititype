@@ -1,5 +1,6 @@
 @import "@ui-sdk/core/layer.css";
 @import './tokens.css';
+@import './fonts.css';
 @import '../js/components/ui/ui.css';
 
 /* ── Base ─────────────────────────────────────────────────── */
@@ -90,7 +91,9 @@ b { font-weight: var(--weight-semibold); }
 .fam-legend { list-style: none; padding: 0; margin: var(--space-2) 0; font-size: var(--text-md); columns: 2; }
 .fam-legend li { display: flex; align-items: center; gap: var(--space-1-5); padding: var(--space-0-5) 0; }
 .note { margin-top: var(--space-3); }
-.layer-all { display: flex; justify-content: flex-end; gap: var(--space-3); margin: calc(-1 * var(--space-1)) 0 var(--space-1); font-size: var(--text-sm); color: var(--muted); }
+.layer-all { display: flex; justify-content: flex-end; gap: var(--space-3); margin: 0 0 var(--space-1); font-size: var(--text-sm); color: var(--muted); }
+/* Text links, but each at least 24px tall, so a finger or pointer never lands on the section toggle above instead. */
+.layer-all > .ds-btn { min-height: var(--space-6); }
 /* Advanced: each option keeps its note close, and the options stand apart. */
 .advanced { display: flex; flex-direction: column; gap: var(--space-5); padding-bottom: var(--space-1); }
 .advanced-option { display: flex; flex-direction: column; gap: var(--space-1); }
@@ -380,7 +383,7 @@ b { font-weight: var(--weight-semibold); }
 .gcard > .ds-btn:last-child { align-self: flex-start; margin-top: auto; }
 .gcard > .ds-meta { margin-bottom: var(--space-3); }
 .gcard-title, .card-title { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
-.card-title { margin: 0 0 var(--space-1); }
+.card-title { margin: 0 0 var(--space-1); font-size: var(--text-lg); font-stretch: normal; }
 .gcard-share, .card-title-num { font-size: var(--text-md); font-weight: var(--weight-medium); color: var(--muted); letter-spacing: 0; }
 /* Locator: the electorate bar in miniature, this group's slice in its family colour */
 .locator { position: relative; height: var(--bar-h); margin-bottom: var(--space-3); }

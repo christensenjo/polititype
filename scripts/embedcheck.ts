@@ -1,6 +1,6 @@
 import { ANCHORS, ALL } from './dataset';
-import { distanceMatrix, distance } from '../resources/js/lib/vectors';
-import { embed, placeOnMap } from '../resources/js/lib/embed';
+import { distanceMatrix, distance, placeOnMap } from '../resources/js/lib/vectors';
+import { embed } from '../resources/js/lib/embed';
 const Dm = distanceMatrix(ANCHORS);
 for (const method of ['umap', 'tsne', 'mds'] as const) for (const dims of [2, 3] as const) {
   const t = Date.now();

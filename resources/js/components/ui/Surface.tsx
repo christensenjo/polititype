@@ -1,4 +1,4 @@
-import type { ElementType, HTMLAttributes, ReactElement, ReactNode } from 'react';
+import { useState, type ElementType, type HTMLAttributes, type ReactElement, type ReactNode } from 'react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip';
 
 /**
@@ -38,10 +38,12 @@ export function TooltipSurface({ x, y, onDismiss, children }: { x: number; y: nu
  * buttons whose only job is the hint. Built on @ui-sdk/react/tooltip (role tooltip, aria-describedby, Escape).
  */
 export function Hint({ tip, toggleable, children }: { tip: ReactNode; toggleable?: boolean; children: ReactElement }) {
+  // The hint mounts only while it shows: a chart has a hint on every row, and closed ones would only cost the page load.
+  const [open, setOpen] = useState(false);
   return (
-    <Tooltip delay={150} toggleable={toggleable}>
+    <Tooltip delay={150} toggleable={toggleable} open={open} onOpenChange={setOpen}>
       <TooltipTrigger render={children} />
-      <TooltipContent className="ds-tooltip" side="top" sideOffset={6} collisionPadding={8}>{tip}</TooltipContent>
+      {open && <TooltipContent className="ds-tooltip" side="top" sideOffset={6} collisionPadding={8}>{tip}</TooltipContent>}
     </Tooltip>
   );
 }

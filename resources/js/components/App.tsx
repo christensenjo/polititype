@@ -1,13 +1,14 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
+import { lazy, startTransition, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
 import { useDataset } from '../data';
 import type { Entity, Layer } from '../data/types';
-import { distance, distanceMatrix } from '../lib/vectors';
-import { embedWithScale, placeOnMap, type Method } from '../lib/embed';
+import { distance, distanceMatrix, placeOnMap } from '../lib/vectors';
+import type { Method } from '../lib/embed';
+import { useEmbedding } from '../lib/useEmbedding';
 import { interpretAxes, type AxisInfo } from '../lib/axes';
 import { FAMILY_COLOR, FAMILY_LABEL, FAMILY_ORDER } from '../lib/colors';
 import { LAYERS, PERSON_LAYER_LABEL } from '../lib/layers';
 import { SiteFooter } from './SiteFooter';
-import { AxisColorLegend, AxisKey, MapView, SHARED_ID, YOU_ID, YouMarker, type Frame, type Placed, type YouOverlay } from './MapView';
+import { AxisColorLegend, AxisKey, SHARED_ID, YOU_ID, YouMarker, type Frame, type Placed, type YouOverlay } from './MapParts';
 import { Profile } from './Profile';
 import { CompareView, Electorate, Method as MethodPage } from './Views';
 import { GlossaryEntry, GlossaryList } from './Glossary';
@@ -47,6 +48,11 @@ const initialPage = (): Page => (typeof window === 'undefined' ? 'map' : pageAt(
 
 /** Whether the address bar names a share link, /r/{code}. */
 const atShareLink = () => typeof window !== 'undefined' && isSharePath(window.location.pathname);
+
+/** The map and D3 load in their own chunk, only for the pages that draw it. A page opened on one starts loading it at once. */
+const loadMap = () => import('./MapView');
+const MapView = lazy(() => loadMap().then((m) => ({ default: m.MapView })));
+if (typeof window !== 'undefined' && (atShareLink() || ['map', 'explore'].includes(initialPage()))) void loadMap();
 
 /** The entries a placement's overlay links to on the map. */
 const nearest = (p: Placement) => [...p.closest_ideologies.slice(0, 3), ...p.closest_figures.slice(0, 3)];
@@ -120,21 +126,30 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
   const explore = useExplore(operatorKey);
   const [showYou, setShowYou] = useState(true);
 
-  // Ideology map (anchors only) — recomputed only when projection settings change.
-  const anchorEmb = useMemo(() => embedWithScale(ANCHOR_D, { method, dims, seed }), [ANCHOR_D, method, dims, seed]);
-  const anchorPos = anchorEmb.Y;
+  // The projections run in a worker, and only on the pages that draw the map. Until the first one arrives the map is empty.
+  const onMapPage = page === 'map' || page === 'explore';
+  const anchorJob = useMemo(() => (onMapPage ? { items: ANCHORS, D: ANCHOR_D } : null), [onMapPage, ANCHORS, ANCHOR_D]);
+  const anchorEmb = useEmbedding(anchorJob, { method, dims, seed });
 
   const jointKey = joint ? LAYERS.filter((l) => layers[l] && l !== 'ideology' && l !== 'descriptor').join(',') : '';
-  const { points, unit, axes, anchorP } = useMemo((): { points: Placed[]; unit: number | null; axes: AxisInfo[] | null; anchorP: number[][] } => {
+  const jointJob = useMemo(() => {
+    if (!joint || !onMapPage) return null;
+    const extra = MAPPED.filter((e) => e.layer !== 'ideology' && e.layer !== 'descriptor' && jointKey.split(',').includes(e.layer));
+    const items = [...ANCHORS, ...extra];
+    return { items, D: distanceMatrix(items) };
+  }, [joint, onMapPage, jointKey, MAPPED, ANCHORS]);
+  const jointEmb = useEmbedding(jointJob, { method, dims, seed });
+
+  const { points, unit, axes, anchorP } = useMemo((): { points: Placed[]; unit: number | null; axes: AxisInfo[] | null; anchorP: number[][] | null } => {
     const visible = (e: Entity) => layers[e.layer];
     if (joint) {
-      const extra = MAPPED.filter((e) => e.layer !== 'ideology' && e.layer !== 'descriptor' && jointKey.split(',').includes(e.layer));
-      const set = [...ANCHORS, ...extra];
-      const Dset = distanceMatrix(set);
-      const { Y: pos, unit } = embedWithScale(Dset, { method, dims, seed });
-      const axes = unit ? interpretAxes(set, pos, unit, Dset, DIMENSIONS) : null;
+      if (!jointEmb) return { points: [], unit: null, axes: null, anchorP: null };
+      const { items: set, Y: pos, unit } = jointEmb;
+      const axes = unit ? interpretAxes(set, pos, unit, distanceMatrix(set), DIMENSIONS) : null;
       return { points: set.map((e, i) => ({ e, p: pos[i] })).filter(({ e }) => visible(e)), unit, axes, anchorP: pos.slice(0, ANCHORS.length) };
     }
+    if (!anchorEmb) return { points: [], unit: null, axes: null, anchorP: null };
+    const anchorPos = anchorEmb.Y;
     const out: Placed[] = ANCHORS.map((e, i) => ({ e, p: anchorPos[i] })).filter(({ e }) => visible(e));
     for (const e of MAPPED) {
       if (e.layer === 'ideology' || e.layer === 'descriptor' || !visible(e)) continue;
@@ -142,13 +157,13 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
     }
     const axes = anchorEmb.unit ? interpretAxes(ANCHORS, anchorPos, anchorEmb.unit, ANCHOR_D, DIMENSIONS) : null;
     return { points: out, unit: anchorEmb.unit, axes, anchorP: anchorPos };
-  }, [MAPPED, ANCHORS, ANCHOR_D, DIMENSIONS, anchorPos, anchorEmb.unit, layers, joint, jointKey, method, dims, seed]);
+  }, [MAPPED, ANCHORS, ANCHOR_D, DIMENSIONS, anchorEmb, jointEmb, layers, joint]);
 
   const placement = explore.placement;
   // Explore always draws the visitor's rough area; the map draws it while its layer toggle is on. A share link draws
   // the shared result instead, so the two are never confused.
-  const exploreYou = useMemo(() => (placement ? overlay(YOU_ID, 'You (approximate)', placement, anchorP) : null), [placement, anchorP]);
-  const sharedOverlay = useMemo(() => (shared ? overlay(SHARED_ID, sharedMapLabel(shared.name), shared.placement, anchorP) : null), [shared, anchorP]);
+  const exploreYou = useMemo(() => (placement && anchorP ? overlay(YOU_ID, 'You (approximate)', placement, anchorP) : null), [placement, anchorP]);
+  const sharedOverlay = useMemo(() => (shared && anchorP ? overlay(SHARED_ID, sharedMapLabel(shared.name), shared.placement, anchorP) : null), [shared, anchorP]);
   const you = sharedOpen ? sharedOverlay : showYou ? exploreYou : null;
   const youToggle = placement && !sharedOpen ? placement : null;
 
@@ -320,9 +335,11 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
         else if (el.dataset.float === 'right') next.right = Math.max(next.right, app.clientWidth - x + FRAME_GAP);
         else next.top = Math.max(next.top, y + el.offsetHeight);
       }
-      setFrame((f) => (sameFrame(f, next) ? f : next));
+      // A transition: moving the map's frame re-renders every point, which React can then split into short slices.
+      startTransition(() => setFrame((f) => (sameFrame(f, next) ? f : next)));
     };
-    measure();
+    // The observer reports each element once on observing it, after the browser's own layout, so measuring there never
+    // forces an extra layout.
     const ro = new ResizeObserver(measure);
     [app, ...app.querySelectorAll<HTMLElement>('[data-float]')].forEach((el) => ro.observe(el));
     return () => ro.disconnect();
@@ -339,8 +356,10 @@ export default function App({ operatorKey, shared, sharedError }: { operatorKey:
   const compareWith = (id: string) => compare(id, [cmpB, cmpA, 'obama', 'neoliberal'].find((x) => x !== id)!);
   const section = (key: keyof typeof sections) => ({ open: sections[key], onOpenChange: (open: boolean) => setSections((s) => ({ ...s, [key]: open })) });
   const mapView = (you: YouOverlay | null, highlight: string) => (
-    <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={highlight} labelOverlays={labelOverlays} unit={unit} axes={labelAxes ? axes : null} you={you} onSelect={select}
-      frame={frame} spinSpeed={spinSpeed} pickFrom={picking} onCompare={compare} focusKey={focusKey} />
+    <Suspense fallback={null}>
+      <MapView points={points} dims={dims} colorBy={colorBy} selectedId={selected} highlight={highlight} labelOverlays={labelOverlays} unit={unit} axes={labelAxes ? axes : null} you={you} onSelect={select}
+        frame={frame} spinSpeed={spinSpeed} pickFrom={picking} onCompare={compare} focusKey={focusKey} />
+    </Suspense>
   );
   /** Every layer toggle, and the visitor's placement when there is one, on or off together. */
   const allLayers = (on: boolean) => {

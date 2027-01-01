@@ -1,10 +1,4 @@
-import ideologies from '../../../data/stance-notes/ideologies.json';
-import policies from '../../../data/stance-notes/policies.json';
-import peopleUs1 from '../../../data/stance-notes/people-us-1.json';
-import peopleUs2 from '../../../data/stance-notes/people-us-2.json';
-import peopleNew from '../../../data/stance-notes/people-new.json';
-import peopleIntl from '../../../data/stance-notes/people-intl.json';
-import electorate from '../../../data/stance-notes/electorate.json';
+import { useEffect, useState } from 'react';
 
 /** One entry's stance on one axis, in prose. Validated by src/domain/stance_notes.rs. */
 export interface StanceNote {
@@ -15,13 +9,26 @@ export interface StanceNote {
   inferred?: boolean;
 }
 
-type NotesFile = Record<string, Record<string, StanceNote>>;
+export type NotesFile = Record<string, Record<string, StanceNote>>;
 
-/** Every entry's notes by axis key. Each entry's notes live in exactly one of the files. */
-const NOTES: NotesFile = Object.assign({}, ...([ideologies, policies, peopleUs1, peopleUs2, peopleNew, peopleIntl, electorate] as NotesFile[]));
+/** The notes are over a megabyte of prose that only an opened axis shows, so they load on first use, in their own chunk. */
+let notes: Promise<NotesFile> | undefined;
+const loadNotes = () => (notes ??= import('./stanceNotesData').then((m) => m.NOTES));
 
-export function getStanceNote(entityId: string, axisKey: string): StanceNote | undefined {
-  return NOTES[entityId]?.[axisKey];
+/**
+ * The entry's note on an axis: `undefined` while the notes load, `null` when the entry has none, else the note.
+ * Pass `entityId` null when there is nothing to look up.
+ */
+export function useStanceNote(entityId: string | null, axisKey: string): StanceNote | null | undefined {
+  const [all, setAll] = useState<NotesFile | undefined>(undefined);
+  useEffect(() => {
+    if (entityId === null) return;
+    let live = true;
+    void loadNotes().then((n) => { if (live) setAll(n); });
+    return () => { live = false; };
+  }, [entityId]);
+  if (entityId === null) return null;
+  return all === undefined ? undefined : (all[entityId]?.[axisKey] ?? null);
 }
 
 /** A URL's hostname without a leading "www.", or the URL itself when it does not parse. */

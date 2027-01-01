@@ -14,6 +14,11 @@ export const FAMILY_COLOR: Record<Family, string> = Object.fromEntries(
     .map((f) => [f, `var(--fam-${f})`]),
 ) as Record<Family, string>;
 
+/** Text on each family's fill, legible on it (tokens.css, --on-fam-*). */
+export const FAMILY_ON_COLOR: Record<Family, string> = Object.fromEntries(
+  FAMILY_ORDER.map((f) => [f, `var(--on-fam-${f})`]),
+) as Record<Family, string>;
+
 export const LAYER_LABEL: Record<Layer, string> = {
   ideology: 'Ideology / movement',
   descriptor: 'Descriptor term',

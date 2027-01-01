@@ -74,6 +74,22 @@ async fn the_dataset_api_returns_the_same_payload(app: Application) {
 }
 
 #[laravel::test]
+async fn pages_are_compressed_and_public_files_cached(app: Application) {
+    let page = app.get("/map").header("accept-encoding", "br").await;
+    page.assert_ok().assert_header("content-encoding", "br");
+    page.assert_header_missing("cache-control");
+    app.get("/map")
+        .header("accept-encoding", "gzip")
+        .await
+        .assert_header("content-encoding", "gzip");
+    app.get("/robots.txt")
+        .await
+        .assert_ok()
+        .assert_header("cache-control", "public, max-age=86400")
+        .assert_header_contains("content-type", "text/plain");
+}
+
+#[laravel::test]
 async fn the_health_check_responds(app: Application) {
     app.get("/up").await.assert_ok();
 }
