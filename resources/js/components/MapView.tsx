@@ -63,9 +63,29 @@ const fmt = (v: number) => (Math.abs(v) < 1e-9 ? '0' : (+v.toFixed(3) + '').repl
 // with no free spot is left off; zooming in spreads the points and brings it back. Hover still names every point.
 type Anchor = 'start' | 'middle' | 'end';
 interface LabelSpot { x: number; y: number; anchor: Anchor }
+/** Label sizes in px at the default 16px root font size. They scale with the root, like the rem type tokens. */
 const LABEL_PX: Record<Entity['layer'], number> = {
-  ideology: 12, group: 11, descriptor: 10.5, 'us-officeholder': 10.5, 'us-commentator': 10.5, 'us-historical': 10.5, international: 10.5, policy: 10.5,
+  ideology: 13, group: 12, descriptor: 12, 'us-officeholder': 12, 'us-commentator': 12, 'us-historical': 12, international: 12, policy: 12,
 };
+/** No label is drawn smaller than this, in px at the default root size (0.75rem, the smallest type token). */
+const LABEL_FLOOR_PX = 12;
+/**
+ * The root font size as a multiple of the default 16px, and the px sizes of the type tokens the map's SVG text
+ * uses, so labels follow the visitor's browser font size and collision boxes measure the sizes drawn.
+ */
+interface TypeSizes { rem: number; sm: number; xs: number }
+const DEFAULT_TYPE: TypeSizes = { rem: 1, sm: 14, xs: 12 };
+function readTypeSizes(): TypeSizes {
+  const css = getComputedStyle(document.documentElement);
+  const root = parseFloat(css.fontSize) || 16;
+  const tok = (name: string, fallback: number) => {
+    const v = css.getPropertyValue(name).trim(), n = parseFloat(v);
+    return !Number.isFinite(n) ? fallback * (root / 16) : v.endsWith('rem') ? n * root : n;
+  };
+  return { rem: root / 16, sm: tok('--text-sm', DEFAULT_TYPE.sm), xs: tok('--text-xs', DEFAULT_TYPE.xs) };
+}
+/** A label's drawn size: its layer's size, shrunk with depth in 3D (`k`), never below the floor. */
+const labelPx = (layer: Entity['layer'], k: number, rem: number) => rem * Math.max(LABEL_PX[layer] * k, LABEL_FLOOR_PX);
 const LABEL_RANK: Record<Entity['layer'], number> = {
   ideology: 2, group: 3, descriptor: 4, 'us-officeholder': 5, 'us-commentator': 5, 'us-historical': 5, international: 5, policy: 6,
 };
@@ -100,7 +120,7 @@ function glyphRadius(e: Entity, k: number) {
 type Box = [number, number, number, number]; // x0, y0, x1, y1
 const hits = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 function placeLabels(
-  pts: { e: Entity; x: number; y: number; k: number; forced: number | null }[], [bx0, by0, bx1, by1]: Box, reserved: Box[] = [],
+  pts: { e: Entity; x: number; y: number; k: number; forced: number | null }[], [bx0, by0, bx1, by1]: Box, rem: number, reserved: Box[] = [],
 ): Map<string, LabelSpot> {
   const out = new Map<string, LabelSpot>();
   // Every small mark is an obstacle; group discs are large and translucent, so labels may sit over them.
@@ -112,7 +132,7 @@ function placeLabels(
   const order = pts.slice().sort((a, b) => (a.forced ?? LABEL_RANK[a.e.layer]) - (b.forced ?? LABEL_RANK[b.e.layer]));
   for (const p of order) {
     if (p.x < bx0 - 200 || p.x > bx1 + 200 || p.y < by0 - 50 || p.y > by1 + 50) continue;
-    const px = LABEL_PX[p.e.layer] * p.k, tw = labelWidth(p.e.label, p.e.layer, px);
+    const px = labelPx(p.e.layer, p.k, rem), tw = labelWidth(p.e.label, p.e.layer, px);
     const r = glyphRadius(p.e, p.k), gap = 3 * p.k, asc = px * 0.75, desc = px * 0.25;
     const tries: LabelSpot[] = p.e.layer === 'group'
       ? [{ x: 0, y: px * 0.35, anchor: 'middle' }, { x: 0, y: r + gap + asc, anchor: 'middle' }]
@@ -155,9 +175,12 @@ function placeLabels(
   return out;
 }
 
-/** Where an overlay's label sits beside its mark: on the right, or on the left when it would run past `right`. Other labels keep clear of it. */
-const youLabelSpot = (at: { x: number; y: number }, label: string, right: number): { x: number; anchor: Anchor; box: Box } => {
-  const px = 13, w = labelWidth(label, 'ideology', px), flip = at.x + 11 + w > right;
+/**
+ * Where an overlay's label sits beside its mark: on the right, or on the left when it would run past `right`. Other
+ * labels keep clear of it. `px` is its drawn size, --text-sm (.you-label).
+ */
+const youLabelSpot = (at: { x: number; y: number }, label: string, right: number, px: number): { x: number; anchor: Anchor; box: Box } => {
+  const w = labelWidth(label, 'ideology', px), flip = at.x + 11 + w > right;
   const x0 = flip ? at.x - 11 - w : at.x + 9;
   return { x: flip ? at.x - 10 : at.x + 10, anchor: flip ? 'end' : 'start', box: [x0, at.y + 4 - px * 0.75, x0 + w + 2, at.y + 4 + px * 0.25] };
 };
@@ -214,13 +237,20 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   // Label widths are measured in Mona Sans; re-measure once the web font has loaded.
   const [fontEpoch, setFontEpoch] = useState(0);
   useEffect(() => { document.fonts?.ready.then(() => { widthCache.clear(); setFontEpoch((n) => n + 1); }); }, []);
+  // Text sizes follow the browser's font size setting; the first render uses the defaults, as the server does.
+  const [type, setType] = useState(DEFAULT_TYPE);
+  const syncType = useCallback(() => setType((t) => {
+    const n = readTypeSizes();
+    return n.rem === t.rem && n.sm === t.sm && n.xs === t.xs ? t : n;
+  }), []);
+  useEffect(syncType, [syncType, fontEpoch]);
   const pointRefs = useRef(new Map<string, SVGGElement>());
 
   useEffect(() => {
-    const ro = new ResizeObserver(([en]) => setSize({ w: en.contentRect.width, h: en.contentRect.height }));
+    const ro = new ResizeObserver(([en]) => { setSize({ w: en.contentRect.width, h: en.contentRect.height }); syncType(); });
     if (wrap.current) ro.observe(wrap.current);
     return () => ro.disconnect();
-  }, []);
+  }, [syncType]);
 
   const zoomRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   /** Animates the pan and zoom to `to`, and the 3D pivot to `pivotTo` when given, together. */
@@ -344,7 +374,10 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
 
   const byId = useMemo(() => new Map(projected.map((q) => [q.e.id, q])), [projected]);
   const youAt = useMemo(() => (you ? project(you.p) : null), [you, project]);
-  const youLabel = you && youAt ? youLabelSpot(youAt, you.label, x1) : null;
+  const youLabel = you && youAt ? youLabelSpot(youAt, you.label, x1, type.sm) : null;
+  // The bottom right corner the scale bar and view controls take, which labels and keyboard focus keep clear of.
+  // The scale bar's label is mono at --text-2xs, 0.6em a character; the MDS one runs longer.
+  const corner = { w: (unit ? 42 : 29) * 0.6 * type.xs + 20, h: 85 * type.rem };
   const youNear = you ? you.near.map((id) => byId.get(id)).filter((q) => q !== undefined) : [];
   const sel = selectedId ? byId.get(selectedId) : undefined;
   const links = useMemo(() => {
@@ -411,12 +444,12 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       e.layer === 'ideology' || e.layer === 'group' || e.layer === 'descriptor' || labelOverlays || e.id === selectedId || (q && matches(e)));
     return placeLabels(want.map(({ e, x, y, depth }) => ({
       e, x, y, k: depthScale(depth), forced: e.id === selectedId ? 0 : q && matches(e) ? 1 : null,
-    })), [x0, y0, x1, y1], [
+    })), [x0, y0, x1, y1], type.rem, [
       ...(youLabel ? [youLabel.box] : []),
-      [x1 - (unit ? 270 : 205), y1 - 85, x1, y1],
+      [x1 - corner.w, y1 - corner.h, x1, y1],
     ]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spinning ? labelEpoch : projected, labelOverlays, selectedId, q, x0, y0, x1, y1, unit, fontEpoch, spinning ? labelEpoch : youAt]);
+  }, [spinning ? labelEpoch : projected, labelOverlays, selectedId, q, x0, y0, x1, y1, unit, fontEpoch, type, spinning ? labelEpoch : youAt]);
 
   // Keyboard: the points are a listbox with one tab stop. Arrows walk left-to-right across the map,
   // Enter or Space selects, Escape clears the selection.
@@ -435,7 +468,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
     const pt = id === you?.id ? youAt : byId.get(id), box = svgRef.current?.getBoundingClientRect();
     if (!pt || !box) return;
     const outside = pt.x < x0 + 20 || pt.x > x1 - 20 || pt.y < y0 + 20 || pt.y > y1 - 45
-      || (pt.x < 60 && pt.y < y0 + 55) || (pt.x > x1 - 270 && pt.y > y1 - 85);
+      || (pt.x < 60 && pt.y < y0 + 55) || (pt.x > x1 - corner.w && pt.y > y1 - corner.h);
     if (outside) glide(d3.zoomIdentity.translate(zt.x + cx - pt.x, zt.y + cy - pt.y).scale(zt.k), undefined, 0);
     if (id !== you?.id) setHover({ id, x: box.left + (outside ? cx : pt.x), y: box.top + (outside ? cy : pt.y), key: true });
   };
@@ -469,7 +502,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
       <svg ref={svgRef} width={size.w} height={size.h} className={dims === 3 ? 'grab' : ''} role="group" aria-label="Political vocabulary map"
         onClick={(ev) => { if (ev.target === svgRef.current) onSelect(null); }}>
         {dims === 2
-          ? <Grid2D box={[x0, y0, x1, y1]} size={size} zt={zt} cx={cx} cy={cy} R={R} unit={unit} axes={axes} />
+          ? <Grid2D box={[x0, y0, x1, y1]} size={size} zt={zt} cx={cx} cy={cy} R={R} unit={unit} axes={axes} type={type} />
           : <Grid3D project={project} axes={axes} />}
         {youAt && you && (
           <g className={`you-under${measuring ? ' faded' : ''}`} aria-hidden="true">
@@ -528,7 +561,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
             const k = depthScale(depth);
             const dim = q && !matches(e) ? 0.12 : dims === 3 ? 0.45 + 0.55 * ((depth + 1) / 2) : 1;
             return (
-              <text key={e.id} className={`lbl lbl-${e.layer}${faded(e.id)}`} x={x + spot.x} y={y + spot.y} textAnchor={spot.anchor} fontSize={LABEL_PX[e.layer] * k} opacity={dim}>
+              <text key={e.id} className={`lbl lbl-${e.layer}${faded(e.id)}`} x={x + spot.x} y={y + spot.y} textAnchor={spot.anchor} fontSize={labelPx(e.layer, k, type.rem)} opacity={dim}>
                 {e.label}
               </text>
             );
@@ -537,7 +570,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
         {/* A hovered point without a label of its own (people and policies with their labels off, or a label crowded
             out) shows its name while the pointer or keyboard is on it, beside its mark, without moving other labels. */}
         {hovered && !spots.has(hovered.e.id) && (() => {
-          const { e, x, y, depth } = hovered, k = depthScale(depth), px = LABEL_PX[e.layer] * k, gap = glyphRadius(e, k) + 3 * k;
+          const { e, x, y, depth } = hovered, k = depthScale(depth), px = labelPx(e.layer, k, type.rem), gap = glyphRadius(e, k) + 3 * k;
           const right = x + gap + labelWidth(e.label, e.layer, px) < x1 - 2;
           return (
             <text className={`lbl lbl-${e.layer} lbl-hover`} aria-hidden="true" x={right ? x + gap : x - gap} y={y + px * 0.35}
@@ -546,7 +579,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
         })()}
         {/* The visitor's label sits above every other label, which keep clear of it. */}
         {you && youAt && youLabel && <text x={youLabel.x} y={youAt.y + 4} textAnchor={youLabel.anchor} className={`you-label${measuring ? ' faded' : ''}`} aria-hidden="true">{you.label}</text>}
-        {measuring && <Measure a={anchor!} b={measuring} pick={!!pickFrom} keyboard={!!hover?.key} bounds={[x0, x1]} />}
+        {measuring && <Measure a={anchor!} b={measuring} pick={!!pickFrom} keyboard={!!hover?.key} bounds={[x0, x1]} px={type.xs} />}
       </svg>
       {/* View controls sit at the bottom right, under the scale bar, apart from the page's own buttons at the top. */}
       <div className="map-ctrls">
@@ -556,7 +589,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
         <Button size="sm" icon="recenter" onClick={resetView} title="Reset pan & zoom (or double-click empty space)">Recenter</Button>
       </div>
       {/* The hint needs one line, or it runs into the view controls; narrow maps (and touch screens, which cannot scroll to zoom) go without it. */}
-      {x1 - x0 >= 900 && (
+      {x1 - x0 >= 1050 * type.rem && (
         <div className="map-hint">
           {dims === 3 ? 'Drag to rotate · shift/right-drag to pan · scroll to zoom' : 'Drag to pan · scroll to zoom'} · double-click to reset · click a point, then hover another to compare · Tab to the points, arrows to move
         </div>
@@ -573,7 +606,7 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
  * steps as you zoom so dots stay ~70px apart. Under MDS, labels are in true
  * stance-distance units; under UMAP/t-SNE they're relative map units.
  */
-function Grid2D({ box: [x0, y0, w, h], size, zt, cx, cy, R, unit, axes }: { box: Box; size: { w: number; h: number }; zt: d3.ZoomTransform; cx: number; cy: number; R: number; unit: number | null; axes: AxisInfo[] | null }) {
+function Grid2D({ box: [x0, y0, w, h], size, zt, cx, cy, R, unit, axes, type }: { box: Box; size: { w: number; h: number }; zt: d3.ZoomTransform; cx: number; cy: number; R: number; unit: number | null; axes: AxisInfo[] | null; type: TypeSizes }) {
   // `x0`, `y0`, `w` and `h` bound the visible plot, which holds the labels and scale bar; the dots run edge to edge.
   const px = zt.k * R; // screen px per map unit
   const toU = (sx: number) => ((sx - zt.x) / zt.k - cx) / R;
@@ -589,9 +622,11 @@ function Grid2D({ box: [x0, y0, w, h], size, zt, cx, cy, R, unit, axes }: { box:
 
   // Scale bar: one grid step.
   const barPx = step * px;
-  const barLabel = unit
+  const full = unit
     ? `${fmt(step * unit)} stance distance · ≈${Math.round(affinity(step * unit) * 100)}% affinity apart`
     : `${fmt(step)} map units · relative only`;
+  // Mono at --text-2xs, 0.6em a character. A narrow map, or a large browser font size, keeps only the measure.
+  const barLabel = full.length * 0.6 * type.xs <= w - x0 - 32 ? full : unit ? `${fmt(step * unit)} stance distance` : `${fmt(step)} map units`;
 
   return (
     <g className="grid2d">
@@ -611,8 +646,9 @@ function Grid2D({ box: [x0, y0, w, h], size, zt, cx, cy, R, unit, axes }: { box:
           bottom; the vertical pair sits on the origin column, shifted left when a label would run past the right edge. */}
       {axes && (() => {
         const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(v, Math.max(lo, hi)));
-        const pad = 10, top = y0 + 28, bottom = h - 100;
-        const labelW = (t: string) => labelWidth(t, 'ideology', 12);
+        // Set at --text-sm (.axis-ends text). The bottom pair clears the scale bar and the view controls.
+        const pad = 10, top = y0 + 14 + type.sm, bottom = h - 100 * type.rem;
+        const labelW = (t: string) => labelWidth(t, 'ideology', type.sm);
         const ay = clamp(toY(0) - 8, top + 36, bottom - 28);
         const vx = (t: string) => clamp(toX(0) + 8, x0 + pad, w - pad - labelW(t));
         const up = axes[1] && `↑ ${axes[1].low.join(' · ')}`, down = axes[1] && `↓ ${axes[1].high.join(' · ')}`;
@@ -627,10 +663,10 @@ function Grid2D({ box: [x0, y0, w, h], size, zt, cx, cy, R, unit, axes }: { box:
       })()}
 
       {/* scale bar, above the view controls at the bottom right */}
-      <g transform={`translate(${w - 16 - barPx},${h - 76})`} className="scalebar">
+      <g transform={`translate(${w - 16 - barPx},${h - 76 * type.rem})`} className="scalebar">
         <line x1={0} x2={barPx} y1={0} y2={0} />
         <line x1={0} x2={0} y1={-4} y2={4} /><line x1={barPx} x2={barPx} y1={-4} y2={4} />
-        <text x={barPx} y={16} textAnchor="end">{barLabel}</text>
+        <text x={barPx} y={6 + type.xs} textAnchor="end">{barLabel}</text>
       </g>
     </g>
   );
@@ -674,26 +710,28 @@ function Grid3D({ project, axes }: { project: (p: number[]) => { x: number; y: n
  * Selected → hovered: how alike the two are in stance, and how to open them in Compare. In a pick a click picks;
  * otherwise a right-click does, and C from the keyboard.
  */
-function Measure({ a, b, pick, keyboard, bounds: [left, right] }: { a: { e: Entity; x: number; y: number }; b: { e: Entity; x: number; y: number }; pick: boolean; keyboard: boolean; bounds: [number, number] }) {
+function Measure({ a, b, pick, keyboard, bounds: [left, right], px }: { a: { e: Entity; x: number; y: number }; b: { e: Entity; x: number; y: number }; pick: boolean; keyboard: boolean; bounds: [number, number]; px: number }) {
   const d = distance(a.e, b.e);
   const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
   const title = `${a.e.label} ↔ ${b.e.label}`;
   const stat = `${Math.round(affinity(d) * 100)}% similar · distance ${d.toFixed(2)}`;
   const action = pick ? 'Click to compare' : 'Right-click to compare';
   const hint = keyboard ? (pick ? ' or press Enter' : ' or press C') : '';
-  // Readout is set in IBM Plex Mono: 0.6em per character, 6.6px at 11px and 6px for the 10px hint.
-  const width = Math.max(title.length * 6.6, stat.length * 6.6, action.length * 6.6 + hint.length * 6) + 16;
+  // Readout is set in IBM Plex Mono at `px` (--text-xs, and the hint at --text-2xs, the same size): 0.6em per
+  // character. Three lines, a line height of 1.35 apart, inside 8px of padding.
+  const cw = 0.6 * px, lh = Math.round(px * 1.35), pad = 8;
+  const width = Math.max(title.length, stat.length, action.length + hint.length) * cw + 2 * pad;
+  const height = 3 * lh + 2 * pad - (lh - px);
   // Beside the connector's midpoint, flipped to its left when the box would run under the right-hand panel.
   const tx = mx + 10 + width > right - 8 ? Math.max(left + 8, mx - 10 - width) : mx + 10;
   return (
     <g className="measure" pointerEvents="none">
       <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
       <circle cx={b.x} cy={b.y} r={11} className="m-ring" />
-      <g transform={`translate(${tx},${my - 34})`}>
-        <rect width={width} height={3 * 15 + 10} className="m-box" />
-        <text x={8} y={17} className="m-title">{title}</text>
-        <text x={8} y={32}>{stat}</text>
-        <text x={8} y={47}><tspan className="m-action">{action}</tspan>{hint && <tspan className="m-hint">{hint}</tspan>}</text>
+      <g transform={`translate(${tx},${my - height / 2})`}>
+        <rect width={width} height={height} className="m-box" />
+        {[title, stat].map((t, i) => <text key={i} x={pad} y={pad + px * 0.8 + i * lh} className={i === 0 ? 'm-title' : undefined}>{t}</text>)}
+        <text x={pad} y={pad + px * 0.8 + 2 * lh}><tspan className="m-action">{action}</tspan>{hint && <tspan className="m-hint">{hint}</tspan>}</text>
       </g>
     </g>
   );

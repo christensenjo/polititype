@@ -117,14 +117,17 @@
   --stretch-display: 112%;
   --stretch-wordmark: 115%;
 
-  --text-2xs: 10px;
-  --text-xs: 11px;
-  --text-sm: 12px;
-  --text-md: 13px;
-  --text-base: 14px;
-  --text-lg: 16px;
-  --text-xl: 22px;
-  --text-display: 40px;
+  /* In rem, so text follows the visitor's browser font size. 0.75rem (12px at the default 16px) is the floor:
+     short badges, credits, table headers and chart annotations only; notes of a sentence or more are sm or larger. */
+  --text-2xs: 0.75rem;     /* 12px */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-md: 0.9375rem;    /* 15px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.625rem;     /* 26px */
+  --text-display: 2.5rem;  /* 40px */
+  --text-input: 1rem;      /* 16px, the least a field's text can be on a touch screen without the browser zooming in */
 
   /* Mona Sans is variable 400–800; IBM Plex Mono is loaded at 400 and 500 only */
   --weight-regular: 400;
@@ -174,39 +177,41 @@
   --control-h-sm: 26px;
   --control-h-md: 32px;
   --control-h-touch: 44px;
-  --icon-sm: 12px;
-  --icon-md: 14px;
-  --icon-lg: 16px;
+  --icon-sm: 0.75rem;     /* icons sit beside text, so they grow with it */
+  --icon-md: 0.875rem;
+  --icon-lg: 1rem;
   --mark-sm: 8px;         /* legend dot */
   --mark-md: 10px;        /* family dot */
   --mark-lg: 12px;        /* compare swatch */
   --logo-mark: 28px;      /* header logo mark; the column is about 60% of this box */
   --bar-h: 6px;           /* ranking bar */
   --bar-h-scale: 8px;     /* colour scale legend */
-  --size-sidebar: 272px;        /* the left sidebar beside the page */
-  --size-sidebar-sheet: 320px;  /* the sidebar as a sheet on phones */
-  --size-detail: 380px;
-  --size-tooltip: 320px;
-  --size-dialog: 840px;          /* widest a dialog grows; it shrinks to fit the screen */
-  --size-dialog-compact: 480px;  /* a dialog with one short task, such as Share */
-  --size-search: 360px;
-  --size-picker: 260px;
+  /* Panels and columns that hold text are in rem, so they widen with the browser's font size the way the text does
+     (and the layout breakpoints, in em, follow it too). At the default 16px each is the px value it replaced. */
+  --size-sidebar: 17rem;        /* the left sidebar beside the page */
+  --size-sidebar-sheet: 20rem;  /* the sidebar as a sheet on phones */
+  --size-detail: 23.75rem;
+  --size-tooltip: 20rem;
+  --size-dialog: 52.5rem;          /* widest a dialog grows; it shrinks to fit the screen */
+  --size-dialog-compact: 30rem;  /* a dialog with one short task, such as Share */
+  --size-search: 22.5rem;
+  --size-picker: 16.25rem;
   --size-listbox: 360px;  /* tallest a Select list grows before it scrolls */
-  --size-card-min: 300px;
-  --size-chart-label: 150px;
-  --size-chart-label-wide: 200px; /* the Compare chart has room for full axis names */
+  --size-card-min: 18.75rem;
+  --size-chart-label: 9.375rem;
+  --size-chart-label-wide: 12.5rem; /* the Compare chart has room for full axis names */
   --size-gauge: 132px;            /* the mini scale on Compare's agree and split rows */
   --size-chart-track: 18px;
   --size-chart-pick-track: 140px; /* the profile panel's stance track, narrower so axis names can be larger */
   --size-stack: 46px;
-  --size-year: 40px;
+  --size-year: 2.5rem;
   --size-rank-bar: 56px;
-  --size-rank-val: 34px;
-  --size-rank-core: 64px;
-  --size-explore-chat: 460px;    /* the Explore conversation column */
-  --size-explore-profile: 380px; /* the Explore profile panel beside the map */
-  --size-explore-main: 624px;    /* narrowest Explore panel (EXPLORE_LAYOUT guided), which the page header matches; it grows to a third of the screen from about 1870px wide */
-  --size-page: 1280px;           /* widest a Compare, Glossary or Electorate page grows */
+  --size-rank-val: 2.125rem;   /* holds a percentage, so it grows with the text */
+  --size-rank-core: 4rem;      /* holds a "2/3 core" badge */
+  --size-explore-chat: 28.75rem;    /* the Explore conversation column */
+  --size-explore-profile: 23.75rem; /* the Explore profile panel beside the map */
+  --size-explore-main: 39rem;    /* narrowest Explore panel (EXPLORE_LAYOUT guided), which the page header matches; it grows to a third of the screen from about 1870px wide */
+  --size-page: 80rem;           /* widest a Compare, Glossary or Electorate page grows */
 
   /* ── Motion ─────────────────────────────────────────────── */
   --motion-micro: 150ms ease-out; /* hover tint on data bars */

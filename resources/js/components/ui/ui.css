@@ -16,24 +16,24 @@
 /* ── Button ──────────────────────────────────────────────── */
 .ds-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1-5);
-  height: var(--control-h-md); padding: 0 var(--space-3);
+  min-height: var(--control-h-md); padding: var(--space-1) var(--space-3);
   border: var(--border-hairline) solid var(--line-strong); border-radius: var(--radius);
   background: var(--raised); color: var(--ink); box-shadow: var(--shadow-bevel);
   font-size: var(--text-md); font-weight: var(--weight-medium); line-height: var(--leading-tight);
-  white-space: nowrap; cursor: pointer;
+  text-align: center; cursor: pointer;
 }
-.ds-btn--sm { height: var(--control-h-sm); padding: 0 var(--space-2-5); font-size: var(--text-sm); gap: var(--space-1); }
-.ds-btn--icon { width: var(--control-h-md); padding: 0; }
-.ds-btn--icon.ds-btn--sm { width: var(--control-h-sm); }
+.ds-btn--sm { min-height: var(--control-h-sm); padding: var(--space-0-5) var(--space-2-5); font-size: var(--text-sm); gap: var(--space-1); }
+.ds-btn--icon { min-width: var(--control-h-md); padding: 0; }
+.ds-btn--icon.ds-btn--sm { min-width: var(--control-h-sm); }
 .ds-btn--primary { background: var(--ink); border-color: var(--ink); color: var(--on-ink); box-shadow: none; }
 .ds-btn--ghost { background: transparent; border-color: transparent; box-shadow: none; }
 .ds-btn--link {
-  height: auto; padding: 0; border: 0; background: none; box-shadow: none;
+  min-height: 0; padding: 0; border: 0; background: none; box-shadow: none;
   font-weight: var(--weight-regular); font-size: inherit; text-align: left; white-space: normal;
   text-decoration: underline; text-decoration-thickness: var(--border-hairline); text-underline-offset: .2em;
 }
 .ds-btn--row {
-  display: flex; justify-content: flex-start; width: 100%; height: auto; min-height: var(--control-h-sm);
+  display: flex; justify-content: flex-start; width: 100%; min-height: var(--control-h-sm);
   padding: var(--space-1); border: 0; background: none; box-shadow: none;
   font-weight: var(--weight-regular); text-align: left; white-space: normal;
 }
@@ -54,7 +54,7 @@
 .ds-btn--row:not(:disabled):active { background: var(--line); }
 /* mark: a data fill (--mark, set from the color prop) with on-colour text, like a stacked-bar segment */
 .ds-btn--mark {
-  height: auto; padding: 0; border: 0; border-right: var(--border-strong) solid var(--bg);
+  min-height: 0; padding: 0; border: 0; border-right: var(--border-strong) solid var(--bg);
   background: var(--mark); color: var(--on-mark, var(--on-color)); box-shadow: none; transition: filter var(--motion-micro);
 }
 @media (hover: hover) { .ds-btn--mark:not(:disabled):hover { background: var(--mark); border-color: var(--bg); filter: brightness(1.15); } }
@@ -74,20 +74,27 @@
 .ds-pagenav-tabs { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-0-5); }
 .ds-pagenav-link {
   display: inline-flex; align-items: center; min-height: var(--control-h-md);
-  padding: 0 var(--space-2-5); border-radius: var(--radius); color: var(--muted); font-size: var(--text-md); font-weight: var(--weight-medium);
+  padding: 0 var(--space-1); border-radius: var(--radius); color: var(--muted); font-size: var(--text-md); font-weight: var(--weight-medium); line-height: var(--leading-tight);
   text-decoration: none; white-space: nowrap;
 }
 @media (hover: hover) { .ds-pagenav-link:hover { color: var(--ink); } }
 .ds-pagenav-link[aria-current="page"] { color: var(--ink); box-shadow: inset 0 calc(-1 * var(--border-strong)) var(--ink); }
 .ds-pagenav-link:focus-visible { outline-offset: calc(-1 * var(--focus-width)); }
 .ds-pagenav-menu { display: none; }
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
+  .ds-pagenav-tabs { display: none; }
+  .ds-pagenav-menu { display: block; }
+}
+/* Wider, the header switches to the menu whenever its links would not fit: about 180px of fixed parts (logo mark,
+   padding, gaps, theme switch) and 27rem of text, so it switches sooner at a larger browser font size. */
+.page-header { container: page-header / inline-size; }
+@container page-header (width < calc(180px + 27rem)) {
   .ds-pagenav-tabs { display: none; }
   .ds-pagenav-menu { display: block; }
 }
 
 /* Desktop: the page links share out whatever room the header has left between the logo and the theme switch. */
-@media (min-width: 1101px) {
+@media (min-width: 68.8125em) {
   .page-header > .ds-pagenav, .page-header .ds-pagenav-tabs { flex: 1 1 auto; }
   .page-header .ds-pagenav-tabs { justify-content: space-evenly; }
 }
@@ -112,7 +119,7 @@
 /* ── Checkbox row: UI SDK checkbox (a button with role checkbox) drawn as a square box ── */
 .ds-check { position: relative; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; cursor: pointer; font-size: var(--text-base); line-height: var(--leading-snug); }
 .ds-check--sm { font-size: var(--text-md); }
-.ds-check-label { display: inline-flex; align-items: center; gap: var(--space-1-5); }
+.ds-check-label { display: inline-flex; align-items: center; gap: var(--space-1-5); min-width: 0; }
 .ds-check > :last-child:not(.ds-check-label) { margin-left: auto; }
 .ds-check-box {
   appearance: none; margin: 0; padding: 0; flex: none; display: grid; place-content: center;
@@ -133,18 +140,20 @@
    Select is UI SDK's select: a combobox trigger drawn as the well, and a square listbox popup. */
 .ds-select, .ds-search { position: relative; display: block; width: 100%; }
 .ds-select-trigger, .ds-search input {
-  appearance: none; width: 100%; height: var(--control-h-md); margin: 0;
+  appearance: none; width: 100%; min-height: var(--control-h-md); margin: 0;
   border: var(--border-hairline) solid var(--line-strong); border-radius: var(--radius);
   background: var(--raised); color: var(--ink); font-size: var(--text-base);
 }
 .ds-select-trigger {
-  display: flex; align-items: center; padding: 0 calc(var(--space-2-5) + var(--icon-sm) + var(--space-1-5)) 0 var(--space-2-5);
+  display: flex; align-items: center; padding: var(--space-0-5) calc(var(--space-2-5) + var(--icon-sm) + var(--space-1-5)) var(--space-0-5) var(--space-2-5);
   font-family: var(--font-sans); font-weight: var(--weight-regular); line-height: var(--leading-tight); text-align: left; cursor: pointer;
 }
-.ds-select-value { display: grid; min-width: 0; overflow: hidden; }
-.ds-select-value > * { grid-area: 1 / 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* A long value wraps onto a second line rather than losing its end; the trigger grows to hold it. */
+.ds-select-value { display: grid; min-width: 0; line-height: var(--leading-snug); }
+.ds-select-value > * { grid-area: 1 / 1; overflow-wrap: anywhere; }
 .ds-select-sizer { visibility: hidden; height: 0; }
-.ds-search input { padding: 0 var(--space-2-5) 0 calc(var(--space-2-5) + var(--icon-sm) + var(--space-2)); }
+/* The search sits in narrow places, such as the map's sidebar: a step smaller than a Select, and its placeholder ends in an ellipsis when it runs out of room. */
+.ds-search input { padding: 0 var(--space-2-5) 0 calc(var(--space-2-5) + var(--icon-sm) + var(--space-2)); font-size: var(--text-md); text-overflow: ellipsis; }
 .ds-search input::placeholder { color: var(--muted); opacity: 1; }
 .ds-select .ds-icon, .ds-search .ds-icon { position: absolute; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
 .ds-select .ds-icon { right: var(--space-2-5); }
@@ -152,14 +161,14 @@
 @media (hover: hover) { .ds-select-trigger:not([data-disabled]):hover, .ds-search input:hover { border-color: var(--muted); } }
 .ds-select-trigger[data-open] { border-color: var(--ink); }
 .ds-select-trigger[data-disabled] { color: var(--faint); border-color: var(--line); cursor: not-allowed; }
-@media (max-width: 700px) { .ds-select-trigger, .ds-search input { font-size: var(--text-lg); } }
+@media (max-width: 43.75em), (pointer: coarse) { .ds-select-trigger, .ds-search input { font-size: var(--text-input); } }
 
 /* The header's page menu: plain text and a chevron, with a full-size touch target that keeps the header's height. */
 .ds-pagenav { align-items: center; }
 .ds-pagenav-menu .ds-select { width: auto; max-width: 100%; }
 .ds-pagenav-menu .ds-select-trigger {
   width: auto; min-width: var(--control-h-touch); max-width: 100%;
-  height: var(--control-h-touch); margin-block: calc(-1 * var(--space-1-5));
+  min-height: var(--control-h-touch); margin-block: calc(-1 * var(--space-1-5));
   padding: 0 var(--space-2-5); gap: var(--space-1-5);
   border: 0; background: transparent; box-shadow: none; color: var(--ink);
   font-weight: var(--weight-medium);
@@ -202,12 +211,12 @@
 .ds-textarea::placeholder { color: var(--muted); opacity: 1; }
 @media (hover: hover) { .ds-textarea:not(:disabled):hover { border-color: var(--muted); } }
 .ds-textarea:disabled { color: var(--faint); border-color: var(--line); cursor: not-allowed; }
-@media (max-width: 700px) { .ds-textarea { font-size: var(--text-lg); } }
+@media (max-width: 43.75em), (pointer: coarse) { .ds-textarea { font-size: var(--text-input); } }
 
 /* ── KeyInput: a hidden secret in a steel well, with a show toggle inside its box (UI SDK password input) ── */
 .ds-key { position: relative; display: block; width: 100%; }
 .ds-key input {
-  appearance: none; box-sizing: border-box; width: 100%; height: var(--control-h-md); margin: 0;
+  appearance: none; box-sizing: border-box; width: 100%; min-height: var(--control-h-md); margin: 0;
   padding: 0 calc(var(--control-h-sm) + var(--space-2)) 0 var(--space-2-5);
   border: var(--border-hairline) solid var(--line-strong); border-radius: var(--radius);
   background: var(--raised); color: var(--ink); font-family: var(--font-mono); font-size: var(--text-md);
@@ -218,7 +227,7 @@
 .ds-key input:disabled { color: var(--faint); border-color: var(--line); cursor: not-allowed; }
 .ds-key-toggle { position: absolute; top: 50%; right: var(--space-1); transform: translateY(-50%); color: var(--muted); }
 .ds-key-toggle[aria-pressed="true"] { color: var(--ink); background: var(--chip); }
-@media (max-width: 700px) { .ds-key input { font-size: var(--text-lg); } }
+@media (max-width: 43.75em), (pointer: coarse) { .ds-key input { font-size: var(--text-input); } }
 
 /* ── ScoreSlider: a -2..+2 rail with a neutral tick (UI SDK slider; the thumb holds a native range input) ── */
 .ds-slider { width: 100%; }
@@ -276,7 +285,7 @@
 .ds-badge {
   display: inline-flex; align-items: center; gap: var(--space-1);
   padding: var(--space-0-5) var(--space-1-5); border: var(--border-hairline) solid var(--line-strong); border-radius: var(--radius);
-  font-size: var(--text-xs); line-height: var(--leading-tight); color: var(--muted); white-space: nowrap;
+  max-width: 100%; font-size: var(--text-xs); line-height: var(--leading-tight); color: var(--muted);
 }
 .ds-badge--warn { border-color: var(--warn); color: var(--warn); }
 .ds-badge--ok { border-color: var(--ok); color: var(--ok); }
@@ -319,7 +328,7 @@
 .ds-dialog-desc { margin: 0; padding: 0 var(--space-8); color: var(--muted); font-size: var(--text-lg); }
 .ds-dialog-body { padding: var(--space-2) var(--space-8) var(--space-8); }
 /* Phones: nearly the whole screen. */
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .ds-dialog, .ds-dialog--compact { width: calc(100vw - 2 * var(--space-2)); max-height: calc(100dvh - 2 * var(--space-2)); }
   .ds-dialog-head { padding: var(--space-4) var(--space-4) var(--space-2); }
   .ds-dialog-title { font-size: var(--text-lg); }
@@ -391,10 +400,10 @@
 /* ── Number field: a steel well between previous and next buttons ── */
 .ds-number-group { display: inline-flex; align-items: center; gap: var(--space-0-5); }
 .ds-number-input {
-  appearance: none; width: calc(6 * var(--space-2-5)); height: var(--control-h-sm); margin: 0; padding: 0 var(--space-1-5);
+  appearance: none; width: max(calc(6 * var(--space-2-5)), calc(4ch + 2 * var(--space-1-5) + 2 * var(--border-hairline))); min-height: var(--control-h-sm); margin: 0; padding: 0 var(--space-1-5);
   border: var(--border-hairline) solid var(--line-strong); border-radius: var(--radius); background: var(--raised); color: var(--ink);
   font-family: var(--font-mono); font-size: var(--text-sm); font-variant-numeric: tabular-nums; text-align: center;
 }
 @media (hover: hover) { .ds-number-input:not(:disabled):hover { border-color: var(--muted); } }
 .ds-number-input:disabled { color: var(--faint); border-color: var(--line); }
-@media (max-width: 700px) { .ds-number-input { font-size: var(--text-lg); } }
+@media (max-width: 43.75em), (pointer: coarse) { .ds-number-input { font-size: var(--text-input); } }

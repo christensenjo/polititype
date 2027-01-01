@@ -227,7 +227,10 @@ pub async fn show(request: Request) -> Response {
     {
         head::merge(Head::new().title(format!("{title} · Compare")));
     }
-    let selects = request.uri().query().is_some_and(|q| q.split('&').any(|p| p.starts_with("select=")));
+    let selects = request
+        .uri()
+        .query()
+        .is_some_and(|q| q.split('&').any(|p| p.starts_with("select=")));
     render(None, page_chunks(path, selects))
 }
 

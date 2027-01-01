@@ -5,7 +5,7 @@ import { Button } from './Button';
 import { Icon } from './Icon';
 
 /** At this width and below the sidebar is a sheet over the page. Keep in step with the matching @media rules in ui.css and app.css. */
-const SHEET_QUERY = '(max-width: 1100px)';
+const SHEET_QUERY = '(max-width: 68.75em)'; // 1100px at the default font size; em follows the browser's font size setting
 const subscribe = (cb: () => void) => {
   const mq = window.matchMedia(SHEET_QUERY);
   mq.addEventListener('change', cb);

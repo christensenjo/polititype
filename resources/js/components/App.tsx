@@ -30,7 +30,7 @@ const SIDEBAR_LABEL: Record<Layer, string> = {
 };
 
 /** At this width and above the detail panel floats over the map and can be hidden; narrower, it sits under the map. Matches app.css. */
-const FLOATING_DETAIL = '(min-width: 1101px)';
+const FLOATING_DETAIL = '(min-width: 68.8125em)'; // 1101px at the default font size
 const subscribeDetail = (cb: () => void) => {
   const mq = window.matchMedia(FLOATING_DETAIL);
   mq.addEventListener('change', cb);
@@ -392,6 +392,8 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
   // Offsets ignore the panels' slide transforms, and a closed or collapsed panel covers nothing.
   const appRef = useRef<HTMLDivElement>(null);
   const [frame, setFrame] = useState<Frame>({ left: 0, right: 0, top: 0, bottom: 0 });
+  // False until the panels are first measured: the map's buttons wait for it, so they never jump into place.
+  const [framed, setFramed] = useState(false);
   useLayoutEffect(() => {
     const app = appRef.current;
     if ((page !== 'map' && page !== 'explore') || !app) return;
@@ -413,7 +415,7 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
         else next.top = Math.max(next.top, y + el.offsetHeight);
       }
       // A transition: moving the map's frame re-renders every point, which React can then split into short slices.
-      startTransition(() => setFrame((f) => (sameFrame(f, next) ? f : next)));
+      startTransition(() => { setFrame((f) => (sameFrame(f, next) ? f : next)); setFramed(true); });
     };
     // The observer reports each element once on observing it, after the browser's own layout, so measuring there never
     // forces an extra layout.
@@ -508,7 +510,7 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
 
   return (
     <VocabContext value={vocabNav}>
-    <div className="app" ref={appRef} data-page={page} data-headings={HEADINGS} data-picking={picking ? '' : undefined}
+    <div className="app" ref={appRef} data-page={page} data-headings={HEADINGS} data-picking={picking ? '' : undefined} data-framed={framed ? '' : undefined}
       data-sidebar={page !== 'map' ? 'none' : sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <div className="app-main">
