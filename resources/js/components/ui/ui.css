@@ -86,6 +86,12 @@
   .ds-pagenav-menu { display: block; }
 }
 
+/* Desktop: the page links share out whatever room the header has left between the logo and the theme switch. */
+@media (min-width: 1101px) {
+  .page-header > .ds-pagenav, .page-header .ds-pagenav-tabs { flex: 1 1 auto; }
+  .page-header .ds-pagenav-tabs { justify-content: space-evenly; }
+}
+
 /* ── Segmented control: enamel segment on a brushed track ──
    Behavior and ARIA come from UI SDK (segmented-control); relative keeps its hidden form radios inside. */
 .ds-seg {
@@ -147,6 +153,23 @@
 .ds-select-trigger[data-open] { border-color: var(--ink); }
 .ds-select-trigger[data-disabled] { color: var(--faint); border-color: var(--line); cursor: not-allowed; }
 @media (max-width: 700px) { .ds-select-trigger, .ds-search input { font-size: var(--text-lg); } }
+
+/* The header's page menu: plain text and a chevron, with a full-size touch target that keeps the header's height. */
+.ds-pagenav { align-items: center; }
+.ds-pagenav-menu .ds-select { width: auto; max-width: 100%; }
+.ds-pagenav-menu .ds-select-trigger {
+  width: auto; min-width: var(--control-h-touch); max-width: 100%;
+  height: var(--control-h-touch); margin-block: calc(-1 * var(--space-1-5));
+  padding: 0 var(--space-2-5); gap: var(--space-1-5);
+  border: 0; background: transparent; box-shadow: none; color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+.ds-pagenav-menu .ds-select-sizer { display: none; }
+.ds-pagenav-menu .ds-select-trigger > .ds-icon { position: static; transform: none; color: var(--ink); }
+.ds-pagenav-menu .ds-select-trigger:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
 
 .ds-select-content {
   box-sizing: border-box; margin: 0; padding: var(--space-0-5);
