@@ -1,4 +1,4 @@
-﻿use std::collections::BTreeMap;
+use std::collections::BTreeMap;
 
 use laravel::axum::http::header::{CACHE_CONTROL, CONTENT_TYPE};
 use laravel::head::{self, Head, ImageType, OgImage, OgType, TwitterCard};

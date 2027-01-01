@@ -1,4 +1,4 @@
-﻿import type { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useDataset } from '../data';
 import { formatScore } from '../lib/explore';
 import { downloadShareImage, sharedTitle, type SharedResult, type ShareError } from '../lib/share';
