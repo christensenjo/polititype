@@ -145,6 +145,7 @@ const RULES = {
   "rule/doubled-utility": ["A Tailwind v4 utility that repeats its property word, such as text-text-muted, bg-bg-subtle or border-border-strong. It comes from a --color-<role> token whose role starts with text, bg or border", "rename the role so the utility reads once: --color-muted-foreground, --color-fg-muted, --color-edge"],
   "rule/inline-px": ["A px, rem or em length for spacing, radius, size or font size in an inline style", "use a spacing, radius, size or type token or utility"],
   "rule/css-px": ["A px, rem or em length for spacing, radius, type or size in a CSS file, outside a custom property line (0 and 1px pass; rem and em pass in line-height, letter-spacing and viewport math; the touch zoom floor font-size: max(16px, 1em) passes)", "use a spacing, radius, type or size token"],
+  "rule/type-floor": ["Text below 0.75rem (12px at the default root size): a font-size in CSS, a type token (--text-*) that is not in rem or is below the floor, or a hardcoded SVG or JS font size (fontSize, font-size, .attr/.style(\"font-size\"), LABEL_PX values). Also a field (input, textarea, select, a *input or *select-trigger class) whose text is below 16px with no @media (pointer: coarse) rule raising it to 16px. Text in an aria-hidden svg, such as avatar initials drawn in a viewBox, passes", "use a type token of 0.75rem or more, define type tokens in rem, and raise fields to --text-input on touch screens: @media (max-width: 700px), (pointer: coarse)"],
   "rule/token-parity": ["A var(--x) or @theme reference no CSS file defines, or a color key that :root and a dark theme block do not both define", "define the token, fix the name, or list it in sharedTokens"],
   "trap/native-control": ["A native control where a system component exists", "use the system component"],
   "trap/button-div": ["onClick, onPointerDown or onMouseDown on a non-interactive element or an <a> with no href, or tabIndex with onKeyDown on one. A native <dialog> with onCancel passes (the backdrop click)", "render a <button>, or an <a href> when it navigates. Never move the handler into an effect to hide it from this rule"],
@@ -178,6 +179,7 @@ const WHY = {
   "rule/doubled-utility": "A token role that repeats its utility's property word reads twice in every class and invites near-duplicate roles.",
   "rule/inline-px": "An inline length skips the scale and the responsive rules the stylesheet holds.",
   "rule/css-px": "A literal length in CSS skips the spacing, radius and type scale, so screens drift apart one pixel at a time.",
+  "rule/type-floor": "Text under 12px is hard to read for many people, and a px type token ignores the browser's font size setting, so nobody can make it larger. A field under 16px makes iOS zoom the page in when it takes focus.",
   "rule/token-parity": "A token read and never defined falls back to nothing. A color with no dark value shows the light value in dark mode.",
   "trap/native-control": "A native control beside the system's own looks and behaves differently, and misses the fixes the component carries.",
   "trap/button-div": "A div with a click handler takes no keyboard focus, no Enter or Space, and no button role, so keyboard and screen reader users cannot use it.",
@@ -851,6 +853,8 @@ function checkFile(cfg, rel, report, stockLines) {
     }
   }
 
+  if (on("rule/type-floor")) typeFloor(cfg, rel, code, mask, { css, js, jsx }, hit);
+
   // custom property references that nothing defines
   if (on("rule/token-parity") && cfg.tokens) {
     const refs = [];
@@ -1014,6 +1018,103 @@ function checkFile(cfg, rel, report, stockLines) {
       if (appCss.length) { hit(t.pos, rule, `<${t.name}> uses the app-CSS button class .${appCss[0]} (${cfg.cssButtons.get(appCss[0])})`); continue; }
       if (named.length || (shared.length >= cfg.buttonSignatureMin && sized)) hit(t.pos, rule, `<${t.name}> shares ${named.length ? named.join(" ") : shared.length + " classes"} with ${cfg.buttonFile || "the Button"}`);
     }
+  }
+}
+
+// ---------- rule/type-floor ----------
+// The smallest text size, in px at the default 16px root (0.75rem), and the least a field's text can be on a touch
+// screen before iOS zooms in when it takes focus.
+const TYPE_FLOOR_PX = 12, TOUCH_INPUT_PX = 16;
+// A font size in px at the default root, following var() through the token values; null when it is relative or
+// unknown (em, %, inherit, calc). max() takes its largest known part, min() and clamp() their smallest.
+function fontPx(cfg, value, depth = 0) {
+  const v = String(value).trim();
+  let m = /^(-?\d*\.?\d+)(px|rem)$/.exec(v);
+  if (m) return Number(m[1]) * (m[2] === "rem" ? 16 : 1);
+  if (/^-?\d*\.?\d+$/.test(v)) return Number(v); // an SVG attribute or a JS number: px
+  m = /^var\(\s*(--[\w-]+)\s*(?:,\s*([^]*))?\)$/.exec(v);
+  if (m && depth < 6) {
+    const t = cfg.tokenValues?.get(m[1]);
+    return t !== undefined ? fontPx(cfg, t, depth + 1) : m[2] ? fontPx(cfg, m[2], depth + 1) : null;
+  }
+  m = /^(max|min|clamp)\(([^]*)\)$/.exec(v);
+  if (m && depth < 6) {
+    const parts = [];
+    let d = 0, start = 0;
+    for (let i = 0; i <= m[2].length; i++) {
+      const c = m[2][i];
+      if (c === "(") d++; else if (c === ")") d--;
+      else if ((c === "," && !d) || i === m[2].length) { parts.push(m[2].slice(start, i)); start = i + 1; }
+    }
+    const known = parts.map((x) => fontPx(cfg, x, depth + 1)).filter((x) => x !== null);
+    if (!known.length) return null;
+    return m[1] === "max" ? Math.max(...known) : Math.min(...known);
+  }
+  return null;
+}
+const FIELD_SELECTOR = /(?:^|[\s>+~(])(?:input|textarea|select)(?![\w-])(?!\[type=["']?(?:checkbox|radio|range|button|submit|reset|hidden|color|file)\b)|\.[\w-]*(?:input|textarea|select-trigger)(?![\w-])/;
+const TOUCH_MEDIA = /@media[^{]*pointer\s*:\s*coarse/;
+function typeFloor(cfg, rel, code, mask, { css, js, jsx }, hit) {
+  const px = (n) => `${+n.toFixed(2)}px`;
+  if (css) {
+    const blocks = cssBlocks(code);
+    // Fields raised for touch, by selector: the rules inside an @media (pointer: coarse) that set 16px or more.
+    const raised = new Set();
+    for (const b of blocks) {
+      if (!b.chain.some((p) => TOUCH_MEDIA.test(p))) continue;
+      const fs = b.decls.filter((d) => d.prop === "font-size").map((d) => fontPx(cfg, d.value)).pop();
+      if (fs !== undefined && fs !== null && fs >= TOUCH_INPUT_PX) for (const sel of b.prelude.split(",")) raised.add(sel.trim().replace(/\s+/g, " "));
+    }
+    for (const b of blocks) {
+      if (b.chain.some((p) => /^@(?:-webkit-)?keyframes/.test(p))) continue;
+      for (const d of b.decls) {
+        // type tokens: rem, and at least the floor
+        if (/^--text-[\w-]+$/.test(d.prop)) {
+          if (!/^\d*\.?\d+rem$/.test(d.value)) hit(d.pos, "rule/type-floor", `${d.prop}: ${d.value} is not in rem`);
+          else if (fontPx(cfg, d.value) < TYPE_FLOOR_PX) hit(d.pos, "rule/type-floor", `${d.prop}: ${d.value} is below 0.75rem`);
+          continue;
+        }
+        if (d.prop !== "font-size" && d.prop !== "font") continue;
+        const size = d.prop === "font-size" ? fontPx(cfg, d.value) : (/(?:^|\s)(\d*\.?\d+(?:px|rem))(?:\/|\s)/.exec(d.value) ? fontPx(cfg, /(?:^|\s)(\d*\.?\d+(?:px|rem))(?:\/|\s)/.exec(d.value)[1]) : null);
+        if (size === null) continue;
+        if (size < TYPE_FLOOR_PX) { hit(d.pos, "rule/type-floor", `${d.prop}: ${d.value} is ${px(size)}, below 12px`); continue; }
+        if (size >= TOUCH_INPUT_PX) continue;
+        const fields = b.prelude.split(",").map((x) => x.trim().replace(/\s+/g, " ")).filter((x) => FIELD_SELECTOR.test(x));
+        if (!fields.length) continue;
+        const touch = b.chain.some((p) => TOUCH_MEDIA.test(p));
+        const low = touch ? fields : fields.filter((f) => !raised.has(f));
+        if (low.length) hit(d.pos, "rule/type-floor", `${low[0]} { font-size: ${d.value} } is ${px(size)} on touch screens, below 16px`);
+      }
+    }
+  }
+  if (!js) return;
+  // LABEL_PX = { ideology: 13, ... }: the map's label sizes.
+  for (const m of code.matchAll(/\bLABEL_PX\b[^=;]*=\s*\{/g)) {
+    const open = m.index + m[0].length - 1, end = skipBraces(code, open);
+    if (end < 0) continue;
+    for (const v of code.slice(open, end).matchAll(/:\s*(\d*\.?\d+)\b/g)) if (Number(v[1]) < TYPE_FLOOR_PX) hit(open + v.index, "rule/type-floor", `LABEL_PX${code.slice(open, end).slice(0, v.index).match(/([\w'"-]+)\s*$/)?.[1] ? " " + code.slice(open, end).slice(0, v.index).match(/([\w'"-]+)\s*$/)[1] : ""}: ${v[1]}px, below 12px`);
+  }
+  // fontSize: 10 in an object, and d3's .attr("font-size", 10) or .style("font-size", "10px")
+  for (const m of code.matchAll(/(?<![\w$])fontSize\s*:\s*(["'`]?)(\d*\.?\d+(?:px|rem)?)\1(?![\w.])/g)) {
+    if (mask[m.index]) continue;
+    const size = fontPx(cfg, m[2]);
+    if (size !== null && size < TYPE_FLOOR_PX) hit(m.index, "rule/type-floor", `fontSize: ${m[2]} is ${px(size)}, below 12px`);
+  }
+  for (const m of code.matchAll(/\.(?:attr|style)\(\s*(["'`])font-size\1\s*,\s*(["'`]?)(\d*\.?\d+(?:px|rem)?)\2\s*\)/g)) {
+    const size = fontPx(cfg, m[3]);
+    if (size !== null && size < TYPE_FLOOR_PX) hit(m.index, "rule/type-floor", `font-size ${m[3]} is ${px(size)}, below 12px`);
+  }
+  if (!jsx) return;
+  // fontSize={10} and font-size="10" on SVG text, except inside an aria-hidden svg (decorative, drawn in a viewBox).
+  const tags = jsxTags(code, mask);
+  for (const t of tags) {
+    const a = attr(t, "fontSize") || attr(t, "font-size");
+    if (!a || a.value === true) continue;
+    const lit = a.expr ? (/^\s*(\d*\.?\d+)\s*$/.exec(a.value)?.[1] ?? literalOf(a)) : a.value;
+    const size = lit === null ? null : fontPx(cfg, lit);
+    if (size === null || size >= TYPE_FLOOR_PX) continue;
+    const hidden = tags.some((u) => u.name === "svg" && u.pos < t.pos && closingTag(code, tags, u) > t.pos && /^(?:true|)$/.test(String(literalOf(attr(u, "aria-hidden")) ?? (attr(u, "aria-hidden")?.value === true ? "" : "x"))));
+    if (!hidden) hit(a.pos, "rule/type-floor", `<${t.name} ${a.name}=${lit}> is ${px(size)}, below 12px`);
   }
 }
 
@@ -1400,6 +1501,7 @@ const BUILTIN = [
   {"rule": "rule/named-color", "config": {"tokenSources": ["tokens.css"]}, "expect": {"rule/named-color": 5}, "fail": {"badge.css": ".badge { color: tomato; }\n", "badge.tsx": "export function Badge() {\n  return (\n    <span style={{ color: 'teal', background: \"red\" }}>\n      <svg fill=\"black\" />\n      <i style={{ borderColor: `navy` }} />\n    </span>\n  );\n}\n"}, "pass": {"badge.css": ".badge { color: var(--foreground); background: transparent; }\n", "badge.tsx": "export function Badge({ tone = \"red\" }) {\n  const label = \"red\";\n  return (\n    <span data-tone={tone} style={{ color: \"currentColor\", background: \"transparent\", borderColor: 'inherit' }}>\n      <svg fill=\"currentColor\" />\n      {label} white paper\n    </span>\n  );\n}\n", "tokens.css": ":root {\n  --foreground: oklch(0.15 0 0);\n}\n"}},
   {"rule": "rule/inline-px", "expect": {"rule/inline-px": 4}, "fail": {"panel.tsx": "export function Panel() {\n  return (\n    <section\n      style={{\n        padding: 12,\n        borderRadius: \"8px\",\n        maxWidth: 720,\n        margin: \"4px 0\",\n      }}\n    />\n  );\n}\n"}, "pass": {"panel.tsx": "export function Panel() {\n  return <section className=\"p-3\" style={{ padding: 0, lineHeight: 1.5, width: \"100%\", gridTemplateColumns: \"1fr 2fr\", opacity: 0.5, margin: \"0 auto\" }} />;\n}\n"}},
   {"rule": "rule/css-px", "config": {"tokenSources": ["tokens.css"]}, "expect": {"rule/css-px": 5}, "fail": {"app.css": ".page { max-width: 1040px; padding: 24px var(--space-4); }\n.logo {\n  font-size: 18px;\n  border-radius: 6px;\n}\n.row { gap: 12px; }\n"}, "pass": {"app.css": ":root { --space-4: 1rem; --radius-sm: 6px; }\n@media (min-width: 768px) { .page { padding: var(--space-4); } }\n.divider { height: 1px; margin: 0 0 -1px; border: 1px solid var(--border); }\n.logo { font-size: var(--text-lg); border-radius: var(--radius-sm); }\n", "tokens.css": ":root {\n  --border: oklch(0.92 0 0);\n  --text-lg: 1.125rem;\n}\n"}},
+  {"rule": "rule/type-floor", "config": {"tokenSources": ["tokens.css"]}, "expect": {"rule/type-floor": 10}, "fail": {"tokens.css": ":root {\n  --text-2xs: 0.625rem;\n  --text-xs: 11px;\n  --text-sm: 0.875rem;\n  --text-lg: 1.125rem;\n}\n", "app.css": ".tag { font-size: 10px; }\n.field input, .pick { font-size: var(--text-sm); }\n@media (max-width: 700px) { .field input { font-size: var(--text-lg); } }\n@media (pointer: coarse) { .ds-number-input { font-size: var(--text-sm); } }\n", "map.tsx": "const LABEL_PX = { ideology: 13, group: 11, policy: 10.5 };\nconst tick = { fontSize: 9 };\nexport function Map({ g }) {\n  g.attr(\"font-size\", 10);\n  return <svg><text fontSize={LABEL_PX.group}>A</text><text fontSize={10}>B</text></svg>;\n}\n"}, "pass": {"tokens.css": ":root {\n  --text-xs: 0.75rem;\n  --text-sm: 0.875rem;\n  --text-input: 1rem;\n}\n", "app.css": ".tag { font-size: var(--text-xs); }\nbutton, select, input { font: inherit; }\n.field input, .pick { font-size: var(--text-sm); }\n@media (max-width: 700px), (pointer: coarse) { .field input { font-size: var(--text-input); } }\n.ds-search input { font-size: var(--text-input); }\n", "map.tsx": "const LABEL_PX = { ideology: 13, group: 12, policy: 12 };\nexport function Map({ g, k }) {\n  g.attr(\"font-size\", 12);\n  return (\n    <>\n      <svg><text fontSize={LABEL_PX.group * k}>A</text><text fontSize={12}>B</text></svg>\n      <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><text fontSize=\"38\">AB</text><text fontSize={8}>c</text></svg>\n    </>\n  );\n}\n"}},
   {"rule": "rule/token-parity", "config": {"tokenSources": ["globals.css"]}, "expect": {"rule/token-parity": 5}, "fail": {"globals.css": "@theme inline {\n  --color-background: var(--background);\n  --color-muted-foreground: var(--muted-foreground);\n}\n:root {\n  --background: oklch(1 0 0);\n  --muted-fg: oklch(0.55 0 0);\n}\n.dark {\n  --background: oklch(0.15 0 0);\n  --muted-foreground: oklch(0.7 0 0);\n}\n.card { border-color: var(--border); }\n", "page.tsx": "export function Page() {\n  return <p className=\"bg-(--surface-raised)\" style={{ color: \"var(--text-subtle)\" }}>Hi</p>;\n}\n"}, "pass": {"globals.css": "@theme inline {\n  --color-background: var(--background);\n  --color-muted-foreground: var(--muted-foreground);\n}\n:root {\n  --background: oklch(1 0 0);\n  --muted-foreground: oklch(0.55 0 0);\n  --radius: 0.625rem;\n  --border: oklch(0.92 0 0);\n}\n.dark {\n  --background: oklch(0.15 0 0);\n  --muted-foreground: oklch(0.7 0 0);\n  --border: oklch(1 0 0 / 10%);\n}\n.card { border-color: var(--border); border-radius: var(--radius); outline-color: var(--ring, currentColor); }\n", "page.tsx": "export function Page({ w }) {\n  return (\n    <div style={{ \"--panel-w\": `${w}px` }}>\n      <p className=\"w-(--panel-w) origin-(--transform-origin)\" style={{ color: \"var(--muted-foreground)\" }}>Hi</p>\n    </div>\n  );\n}\n"}},
   {"rule": "rule/doubled-utility", "expect": {"rule/doubled-utility": 3}, "fail": {"card.tsx": "export function Card({ title, children }) {\n  return (\n    <div className=\"rounded-lg border border-border-strong bg-bg-subtle p-4\">\n      <h3 className=\"text-sm font-medium\">{title}</h3>\n      <p className=\"hover:text-text-muted\">{children}</p>\n    </div>\n  );\n}\n"}, "pass": {"card.tsx": "export function Card({ title, children }) {\n  return (\n    <div className=\"rounded-lg border border-border bg-muted p-4\">\n      <h3 className=\"text-sm text-foreground font-medium\">{title}</h3>\n      <p className=\"text-muted-foreground hover:text-fg-muted border-edge\">{children}</p>\n    </div>\n  );\n}\n"}},
   {"rule": "trap/button-div", "expect": {"trap/button-div": 8}, "fail": {"list.tsx": "export function List({ open, items }) {\n  return (\n    <ul>\n      <div\n        className=\"row\"\n        onClick={() => open()}\n      >\n        Row\n      </div>\n      <span onClick={open}>More</span>\n      <a onClick={open}>Details</a>\n      {items.map((i) => <li key={i} onClick={() => open(i)}>{i}</li>)}\n      <li onPointerDown={open}>Pressed row</li>\n      <span onMouseDown={open}>Mouse only</span>\n      <div\n        tabIndex={0}\n        onKeyDown={(e) => e.key === \"Enter\" && open()}\n      >\n        Keyboard row\n      </div>\n      <dialog open onClick={open}>No keyboard path</dialog>\n    </ul>\n  );\n}\n"}, "pass": {"list.tsx": "export function List({ open, track, onKey, close, dialogRef }) {\n  return (\n    <div onKeyDown={onKey}>\n      <Button type=\"button\" onClick={open}>Row</Button>\n      <a href=\"/projects\" onClick={track}>Projects</a>\n      <div role=\"tab\" tabIndex={0} aria-selected=\"true\" onClick={open}>Tab</div>\n      <li role=\"option\" aria-selected=\"false\" onMouseDown={open}>Option</li>\n      <div tabIndex={-1} onKeyDown={onKey}>Scroll region</div>\n      <Card onClick={open} />\n      <dialog\n        ref={dialogRef}\n        onClick={(e) => e.target === dialogRef.current && close()}\n        onCancel={close}\n      >\n        Backdrop click closes, Escape fires cancel\n      </dialog>\n    </div>\n  );\n}\n"}},
