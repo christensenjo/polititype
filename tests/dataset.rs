@@ -394,7 +394,7 @@ fn people_need_scores_on_half_the_axes_to_appear_on_the_map() {
             .join(" ")
     };
 
-    for layer in ["us-officeholder", "us-commentator", "intl-leader", "historical"] {
+    for layer in ["us-officeholder", "us-commentator", "us-historical", "international"] {
         for scored in [0, 1, half - 1, half, dims] {
             let mut files = Files::bundled();
             files.people[0]["layer"] = json!(layer);

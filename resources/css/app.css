@@ -145,7 +145,7 @@ b { font-weight: var(--weight-semibold); }
 .lbl-ideology { font-weight: var(--weight-semibold); }
 .lbl-descriptor { font-style: italic; fill: var(--muted); }
 .lbl-group { font-weight: var(--weight-semibold); }
-.lbl-us-officeholder, .lbl-us-commentator, .lbl-intl-leader, .lbl-historical, .lbl-policy { fill: var(--muted); }
+.lbl-us-officeholder, .lbl-us-commentator, .lbl-us-historical, .lbl-international, .lbl-policy { fill: var(--muted); }
 .lbl-hover { fill: var(--ink); }
 .link line { stroke: var(--ink); stroke-opacity: .45; }
 .link text { fill: var(--ink); font-family: var(--font-mono); font-size: var(--text-2xs); font-weight: var(--weight-medium); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }

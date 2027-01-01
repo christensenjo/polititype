@@ -354,7 +354,7 @@
   {
     "id": "reagan",
     "label": "Ronald Reagan",
-    "layer": "historical",
+    "layer": "us-historical",
     "family": "right",
     "role": "40th President (1981–89)",
     "v": "-2 -2 -2 -1 -2 | -1 -1 -1 -1 -1 | 1 1 2 2 1 | 1 0 -2 1 -1 | 1 0 1 -1 0 0 | -1",
@@ -707,7 +707,7 @@
   {
     "id": "fdr",
     "label": "Franklin D. Roosevelt",
-    "layer": "historical",
+    "layer": "us-historical",
     "family": "left",
     "role": "32nd President (1933–45)",
     "v": "2 2 1 2 2 | 0 1 . . -1 | 1 . 1 2 2 | 1 -1 2 1 . | 1 1 1 2 . 2 | 0",
@@ -718,7 +718,7 @@
   {
     "id": "goldwater",
     "label": "Barry Goldwater",
-    "layer": "historical",
+    "layer": "us-historical",
     "family": "libertarian",
     "role": "1964 nominee",
     "v": "-2 -2 -2 -2 -2 | -1 0 1 1 -2 | -1 1 1 2 1 | 1 1 -2 1 . | 0 1 1 -1 1 -1 | 0",
@@ -729,7 +729,7 @@
   {
     "id": "gaddafi",
     "label": "Muammar Gaddafi",
-    "layer": "historical",
+    "layer": "international",
     "family": "cross-cutting",
     "role": "Leader of Libya (1969–2011)",
     "v": "2 2 2 2 -2 | 1 . -2 . . | 1 . 2 2 -1 | 1 -2 2 2 . | 1 2* -2* 2 -2 -1 | .",
@@ -740,7 +740,7 @@
   {
     "id": "nasser",
     "label": "Gamal Abdel Nasser",
-    "layer": "historical",
+    "layer": "international",
     "family": "cross-cutting",
     "role": "President of Egypt (1956–70)",
     "v": "2 2 2 2 0 | 2 . . . . | -1 . 2 1 0 | 2* -2 2 1 . | 0 2 -2 2 -2 0 | 1",
@@ -751,7 +751,7 @@
   {
     "id": "mao",
     "label": "Mao Zedong",
-    "layer": "historical",
+    "layer": "international",
     "family": "far-left",
     "role": "Chairman of the CCP, PRC leader (1949–76)",
     "v": "2 2 2* 1 0 | 2 . -1 . . | -2 . 2 1 -1 | 1 -2 2 2* . | -2 2* -2* 2 -2 -2 | .",
@@ -762,7 +762,7 @@
   {
     "id": "deng",
     "label": "Deng Xiaoping",
-    "layer": "historical",
+    "layer": "international",
     "family": "cross-cutting",
     "role": "Paramount leader of China (1978–92)",
     "v": "0 0 0 0 -1 | -1 . -1 . . | -2 . 2 1 1 | 1 -2 1 -2 . | 0 -1 -2* -1 -2 2 | .",
@@ -773,7 +773,7 @@
   {
     "id": "castro",
     "label": "Fidel Castro",
-    "layer": "historical",
+    "layer": "international",
     "family": "far-left",
     "role": "Leader of Cuba (1959–2008)",
     "v": "2 2 2* 2 0 | 1 . -2 1 1 | -1 . 2 1 -1 | 2 -2 2 1 . | -1 2* -2* 2 -2 0 | -1",
@@ -784,7 +784,7 @@
   {
     "id": "guevara",
     "label": "Che Guevara",
-    "layer": "historical",
+    "layer": "international",
     "family": "far-left",
     "role": "Revolutionary, Cuban Revolution leader",
     "v": "2 2 2* 2 0 | 1 . . . . | -2 . 2 2* -2 | -1 -2 2 2 . | -1 2* -2* 2 -2 -1 | .",
@@ -795,7 +795,7 @@
   {
     "id": "raulcastro",
     "label": "Raúl Castro",
-    "layer": "intl-leader",
+    "layer": "international",
     "family": "far-left",
     "role": "Leader of Cuba (2006–18)",
     "v": "2 1 1 1 0 | 1 . 0 1 . | -1 . 2 0 0 | 2 -2 2 -1 . | 0 0 -2* 1 -2 0 | .",
@@ -806,7 +806,7 @@
   {
     "id": "diazcanel",
     "label": "Miguel Díaz-Canel",
-    "layer": "intl-leader",
+    "layer": "international",
     "family": "far-left",
     "role": "President of Cuba (2018–)",
     "v": "2 1 1 1 0 | 1 . 1 1 . | -1 . 2 0 0 | 2 -2 2 -1 . | -1 0 -2* 1 -2 0 | .",
@@ -817,7 +817,7 @@
   {
     "id": "milei",
     "label": "Javier Milei",
-    "layer": "intl-leader",
+    "layer": "international",
     "family": "libertarian",
     "role": "President of Argentina (2023–)",
     "v": "-2* -2* -2 -2 -1 | -2 1 -1 -2 . | . 2 2 . -1 | . -1 . 2 -2 | 1 2* 0 -2 . . | .",
@@ -828,7 +828,7 @@
   {
     "id": "merkel",
     "label": "Angela Merkel",
-    "layer": "intl-leader",
+    "layer": "international",
     "family": "center-right",
     "role": "Chancellor of Germany (2005–21)",
     "v": "0 0 . 1 . | -1 -1 0 . . | 1 . . 0 2* | -1 . . -2 1 | 0 -2 2 -1 . . | .",
@@ -839,7 +839,7 @@
   {
     "id": "blair",
     "label": "Tony Blair",
-    "layer": "intl-leader",
+    "layer": "international",
     "family": "center-left",
     "role": "Prime Minister of the UK (1997–2007)",
     "v": "0 -1 -1 1 0 | -1 -1 1 . . | . . 2 2* 1 | -1 -2 -1 -1 . | -1 -1 2 -1 . . | .",
@@ -850,7 +850,7 @@
   {
     "id": "batista",
     "label": "Fulgencio Batista",
-    "layer": "historical",
+    "layer": "international",
     "family": "right",
     "role": "Cuban dictator (1952–59)",
     "v": "-1 -1 -2 0 0 | -1 . . . . | 0 . 2 . 1 | 0 -2 2 -1 . | 1 -1 -2* -2 -2 . | .",
@@ -861,7 +861,7 @@
   {
     "id": "allende",
     "label": "Salvador Allende",
-    "layer": "historical",
+    "layer": "international",
     "family": "far-left",
     "role": "President of Chile (1970–73)",
     "v": "2 2 2* 2 2 | 1 . . . . | -1 . 0 -1 0 | 1 1 2 1 . | -1 2 1 2* 0 0 | .",
@@ -872,7 +872,7 @@
   {
     "id": "pinochet",
     "label": "Augusto Pinochet",
-    "layer": "historical",
+    "layer": "international",
     "family": "far-right",
     "role": "Chilean dictator (1973–90)",
     "v": "-2 -2* -2 -2 -2 | -2 . . -2 . | 1 . 2 1 0 | 2 -2* 2 -2 . | 2 1 -2* -2 -2 1 | .",
@@ -883,7 +883,7 @@
   {
     "id": "mosaddegh",
     "label": "Mohammad Mosaddegh",
-    "layer": "historical",
+    "layer": "international",
     "family": "center-left",
     "role": "Prime Minister of Iran (1951–53)",
     "v": "1 1 1 1 0 | 1 . . . . | -1 . 0 -1 1 | 2* 0 1 2 . | 0 0 1 1 . 0 | .",
@@ -894,7 +894,7 @@
   {
     "id": "arbenz",
     "label": "Jacobo Árbenz",
-    "layer": "historical",
+    "layer": "international",
     "family": "left",
     "role": "President of Guatemala (1951–54)",
     "v": "1 1 1 1 2 | 1 . . . . | . . 0 -1 1 | 1 1 1 1 . | 0 1 2 1 1 0 | .",
@@ -905,7 +905,7 @@
   {
     "id": "franco",
     "label": "Francisco Franco",
-    "layer": "historical",
+    "layer": "international",
     "family": "far-right",
     "role": "Dictator of Spain (1939–75)",
     "v": "0 1 0 0 -2 | 1 . -2 -2 . | 2* . 2 0 0 | 2 -2* 2 -1 . | 2 0 -2* -1 -2 . | 1",
@@ -916,7 +916,7 @@
   {
     "id": "suharto",
     "label": "Suharto",
-    "layer": "historical",
+    "layer": "international",
     "family": "right",
     "role": "President of Indonesia (1967–98)",
     "v": "-1 0 -1 0 -2 | 0 . . . . | 1 . 2* 2 1 | 1 -2* 2 -2 . | 1 -1 -2* -2 -2 2 | .",
@@ -927,7 +927,7 @@
   {
     "id": "pahlavi",
     "label": "Mohammad Reza Pahlavi",
-    "layer": "historical",
+    "layer": "international",
     "family": "right",
     "role": "Shah of Iran (1941–79)",
     "v": "0 1 0 1 -1 | 0 . . . . | -1 . 2 1 1 | 2 -2* 2 -2 . | -1 1 -2* -1 -2 1 | .",
@@ -938,7 +938,7 @@
   {
     "id": "lky",
     "label": "Lee Kuan Yew",
-    "layer": "historical",
+    "layer": "international",
     "family": "center-right",
     "role": "Prime Minister of Singapore (1959–90)",
     "v": "-1 0 0 -1 -1 | -2 . -1 1 . | 0 . 2* 0 1 | 1 -2 2 -2 . | 1 -1 -1 -1 -2 2* | -1",
@@ -949,7 +949,7 @@
   {
     "id": "adenauer",
     "label": "Konrad Adenauer",
-    "layer": "historical",
+    "layer": "international",
     "family": "center-right",
     "role": "Chancellor of West Germany (1949–63)",
     "v": "0 0 -1 1 0 | -1 . -1 . . | 1 . 1 1 2* | -1 0 0 -2 . | 1 -1 2 -1 0 1 | .",
@@ -960,7 +960,7 @@
   {
     "id": "degaulle",
     "label": "Charles de Gaulle",
-    "layer": "historical",
+    "layer": "international",
     "family": "right",
     "role": "President of France (1959–69)",
     "v": "0 1 1 1 0 | 1 . . . . | 0 . 1 1 -1 | 2* 0 2* 1 . | 1 0 1 0 0 1 | .",
@@ -971,7 +971,7 @@
   {
     "id": "thatcher",
     "label": "Margaret Thatcher",
-    "layer": "historical",
+    "layer": "international",
     "family": "right",
     "role": "Prime Minister of the UK (1979–90)",
     "v": "-2 -2 -2* -1 -2* | -1 1 -1 . -1 | 0 . 2 2 1 | 1 -1 1 0 0 | 1 1 2 -2 0 0 | .",
@@ -982,7 +982,7 @@
   {
     "id": "nehru",
     "label": "Jawaharlal Nehru",
-    "layer": "historical",
+    "layer": "international",
     "family": "center-left",
     "role": "Prime Minister of India (1947–64)",
     "v": "1 2 1 0 1 | 2 . . . . | -1 . 0 -1 1 | 1 1 2 0 . | -1 0 2* 1 0 2 | -2*",
@@ -993,7 +993,7 @@
   {
     "id": "mandela",
     "label": "Nelson Mandela",
-    "layer": "historical",
+    "layer": "international",
     "family": "left",
     "role": "President of South Africa (1994–99)",
     "v": "1 1 0 1 1 | . . 1 1 2* | 0 . 0 -1 1 | 0 1 1 0 . | 0 0 2* 0 1 0 | -2*",
@@ -1004,7 +1004,7 @@
   {
     "id": "marx",
     "label": "Karl Marx",
-    "layer": "historical",
+    "layer": "international",
     "family": "far-left",
     "role": "Philosopher, co-author of The Communist Manifesto",
     "v": "2 2 2* 2 2* | -1 . . . . | -2 1 . . . | -2 0 1 2 . | -2 2* -1 2* 1 . | .",
@@ -1015,7 +1015,7 @@
   {
     "id": "lenin",
     "label": "Vladimir Lenin",
-    "layer": "historical",
+    "layer": "international",
     "family": "far-left",
     "role": "Bolshevik leader, head of Soviet Russia (1917–24)",
     "v": "2 2 2* 2 1 | 2 . . 2 . | -2 . 2 0 . | -2 -2* 2* 2 . | -1 2* -2* 2 -2 . | .",
@@ -1026,7 +1026,7 @@
   {
     "id": "luxemburg",
     "label": "Rosa Luxemburg",
-    "layer": "historical",
+    "layer": "international",
     "family": "far-left",
     "role": "Marxist theorist, Spartacus League co-founder",
     "v": "2 2 2* 2 2* | . . . . . | -1 . . -2* . | -2 2* -1 2 . | -1 2* 1 2 2* . | .",
@@ -1037,7 +1037,7 @@
   {
     "id": "debs",
     "label": "Eugene Debs",
-    "layer": "historical",
+    "layer": "us-historical",
     "family": "far-left",
     "role": "Socialist Party presidential nominee (5 times)",
     "v": "2 2 2* 2 2* | . -2 . . -1 | . . -2 -2* . | -1 2 . 2 . | . 2 2 2* 2 . | .",
@@ -1048,7 +1048,7 @@
   {
     "id": "goldman",
     "label": "Emma Goldman",
-    "layer": "historical",
+    "layer": "us-historical",
     "family": "far-left",
     "role": "Anarchist writer and organizer",
     "v": "2 . 1 . 2 | . . 2 . . | -2 . -2* -2 . | -2 2* -2* 2 . | -2 2* 0 2 2 . | .",
@@ -1059,7 +1059,7 @@
   {
     "id": "rothbard",
     "label": "Murray Rothbard",
-    "layer": "historical",
+    "layer": "us-historical",
     "family": "libertarian",
     "role": "Economist, anarcho-capitalist theorist",
     "v": "-2* -2* -2* -2* -1 | -2 1 . 1 -2 | . . 1 -2* -2 | . 2 -2* 2 . | 1 2 0 -1 2 -1 | .",
@@ -1070,7 +1070,7 @@
   {
     "id": "buckley",
     "label": "William F. Buckley Jr.",
-    "layer": "historical",
+    "layer": "us-historical",
     "family": "right",
     "role": "Founder of National Review, host of Firing Line",
     "v": "-2 -2 -1 -1 . | . . -1 -1 -1 | 2 . 0 2 -1 | 1 -1 -2 0 . | 2* -1 1 -1 . . | .",
@@ -1081,7 +1081,7 @@
   {
     "id": "buchanan",
     "label": "Pat Buchanan",
-    "layer": "historical",
+    "layer": "us-historical",
     "family": "right",
     "role": "Commentator; 1992/96 GOP candidate, 2000 Reform nominee (retired)",
     "v": ". . . . . | 2* 2* -2 -2 -2 | 2 . 2 -2* -2 | 2* . . 2 -1 | 2* 1 . 1 . . | 1",
@@ -1092,7 +1092,7 @@
   {
     "id": "bryan",
     "label": "William Jennings Bryan",
-    "layer": "historical",
+    "layer": "us-historical",
     "family": "cross-cutting",
     "role": "Democratic nominee (1896, 1900, 1908), Sec. of State",
     "v": "2 2 1 . 1 | . . . . . | 2 . . -2* 1 | . . 0 2* . | 2 1 1 2* . -1 | .",
@@ -1103,7 +1103,7 @@
   {
     "id": "dubois",
     "label": "W. E. B. Du Bois",
-    "layer": "historical",
+    "layer": "us-historical",
     "family": "far-left",
     "role": "Sociologist, NAACP co-founder, Pan-Africanist",
     "v": "2 . 2 . . | . . . . 2* | . . . -1 1 | . 1 . 2 . | . 1 0 2 . 1 | .",

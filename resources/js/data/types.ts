@@ -14,8 +14,8 @@ export type Layer =
   | 'descriptor'
   | 'us-officeholder'
   | 'us-commentator'
-  | 'intl-leader'
-  | 'historical'
+  | 'us-historical'
+  | 'international'
   | 'policy'
   | 'group';
 
