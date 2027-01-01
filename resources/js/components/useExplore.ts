@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { startTransition, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import demosJson from '../../../data/explore-demos.json';
 import {
   applyDemoUpdates, chatTurn, ExploreError, placeStances,
@@ -37,11 +37,13 @@ export function useExplore(operatorKey: boolean, onFinish: RefObject<(stances: S
   const [stances, setStances] = useState<Stances>({});
   const [shareName, setShareName] = useState('');
   const [resultLoaded, setResultLoaded] = useState(false);
-  useEffect(() => {
+  // In a transition, like the first render: these updates re-render the whole app, which would otherwise hold the
+  // main thread in one piece right after the page first paints.
+  useEffect(() => startTransition(() => {
     const saved = loadResult();
     if (saved) { setStances(saved.stances); setShareName(saved.name); }
     setResultLoaded(true);
-  }, []);
+  }), []);
   useEffect(() => {
     if (!resultLoaded) return;
     if (!Object.keys(stances).length) setShareName('');
