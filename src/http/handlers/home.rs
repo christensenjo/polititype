@@ -1,4 +1,5 @@
 use std::collections::BTreeMap;
+use std::sync::LazyLock;
 
 use laravel::axum::http::header::{CACHE_CONTROL, CONTENT_TYPE};
 use laravel::head::{self, Head, ImageType, OgImage, OgType, TwitterCard};
@@ -6,6 +7,7 @@ use laravel::inertia;
 use laravel::prelude::*;
 use laravel::routing::Params;
 use serde::Serialize;
+use tokio::sync::Semaphore;
 
 use crate::ai::keys::operator_key_configured;
 use crate::domain::dataset::{Payload, dataset};
@@ -184,11 +186,17 @@ pub async fn shared_image(Params(code): Params<String>, Query(query): Query<Shar
         return Ok(laravel::abort(404).into_response());
     };
     let name = query.name.as_deref().and_then(share::clean_name);
-    // Rendering is tens of milliseconds of pure computation, so it runs off the async threads.
+    // Rendering is tens of milliseconds of pure computation, so it runs off the async threads, at most one per
+    // CPU at a time: a flood from many addresses waits in line instead of starving every other request.
+    static RENDERS: LazyLock<Semaphore> =
+        LazyLock::new(|| Semaphore::new(std::thread::available_parallelism().map_or(2, |n| n.get())));
+    let _permit = RENDERS.acquire().await?;
     let png =
         tokio::task::spawn_blocking(move || share_image::render(name.as_deref(), &explore::place(dataset(), &stances)))
             .await?;
-    let headers = [(CONTENT_TYPE, "image/png"), (CACHE_CONTROL, "public, max-age=3600")];
+    // A code and name always draw the same picture until the dataset changes with a deploy, so shared caches and
+    // crawlers may keep it for a day.
+    let headers = [(CONTENT_TYPE, "image/png"), (CACHE_CONTROL, "public, max-age=86400")];
     Ok((headers, png).into_response())
 }
 

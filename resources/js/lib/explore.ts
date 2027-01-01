@@ -135,7 +135,7 @@ export const chatTurn = (
     ...(quotable !== null ? { quotable } : {}),
   }, key);
 
-/** Asks Anthropic, through this site, whether the key works. Costs nothing. */
+/** Asks Anthropic, through this site, whether the key works. One Messages request of one token: a fraction of a cent on the visitor's account. */
 export const verifyKey = (key: string) => post<{ ok: true }>('/api/explore/verify-key', {}, key);
 
 /** Demo turns are applied in the browser with the server's rule: a visitor's own edits win. */
