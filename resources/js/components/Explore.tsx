@@ -161,7 +161,7 @@ export function CompareNote({ title, complete, onCompare, onDismiss }: { title: 
  */
 function Conversation({ session: s, onShowOnMap, onManual }: { session: ExploreSession; onShowOnMap: () => void; onManual?: () => void }) {
   if (s.mode === 'demo') return <><DemoControls session={s} /><Thread session={s} /></>;
-  if (!s.liveReady) return s.keyLoaded ? <><div className="explore-gap" aria-hidden="true" /><KeySetup session={s} onManual={onManual} /></> : null;
+  if (!s.liveReady) return s.keyLoaded ? <KeySetup session={s} onManual={onManual} /> : null;
   return (
     <>
       {s.messages.length || s.pending || s.error ? <Thread session={s} /> : <div className="explore-empty"><ChatStart session={s} /></div>}
@@ -272,33 +272,37 @@ function KeySetup({ session: s, onManual }: { session: ExploreSession; onManual?
 
   return (
     <div className="explore-setup">
-      <h3>Use your own Anthropic API key{onManual && <>, or <Button variant="link" onClick={onManual}>place yourself by hand</Button></>}</h3>
-      <p>
-        Guided conversations run on Claude, an AI model by Anthropic. To use it here, you need an <b>API key</b>: a
-        private code that lets this page use your own Anthropic account. Anthropic bills the usage to your account,
-        typically a few cents per conversation.
-      </p>
-      <ol className="explore-setup-steps">
-        <li>Create an account, or sign in, at the <OutLink href={CONSOLE_URL}>Claude Console</OutLink>.</li>
-        <li>On the <OutLink href={BILLING_URL}>Billing page</OutLink>, add a payment method and buy a small amount of credit.</li>
-        <li>On the <OutLink href={KEYS_URL}>API keys page</OutLink>, choose <b>Create Key</b> and give it any name. If asked where your code runs, choose <b>Somewhere else</b> (use an API key). Copy the key right away; Anthropic shows it only once.</li>
-        <li>Paste it here. When you check it, we’ll make one tiny test request (a fraction of a cent) to make sure the key works and your account has credit.</li>
-      </ol>
-      <KeyInput label="Anthropic API key" value={draft} placeholder="sk-ant-…" disabled={checking}
-        onChange={(v) => { setDraft(v); setProblem(null); }} onSubmit={submit}
-        invalid={!!message} describedBy={message ? 'explore-key-problem' : undefined} />
-      <div className="explore-remember">
-        <Checkbox size="sm" checked={remember} onChange={setRemember}>Remember on this device</Checkbox>
-        <Meta>{remember
-          ? 'Anyone who uses this browser could use your key. Leave this off on a shared or public computer.'
-          : 'Your key is kept in this tab only, and closing the tab forgets it.'}</Meta>
+      <div className="explore-setup-instructions">
+        <h3>Use your own Anthropic API key{onManual && <>, or <Button variant="link" onClick={onManual}>place yourself by hand</Button></>}</h3>
+        <p>
+          Guided conversations run on Claude, an AI model by Anthropic. To use it here, you need an <b>API key</b>: a
+          private code that lets this page use your own Anthropic account. Anthropic bills the usage to your account,
+          typically a few cents per conversation.
+        </p>
+        <ol className="explore-setup-steps">
+          <li>Create an account, or sign in, at the <OutLink href={CONSOLE_URL}>Claude Console</OutLink>.</li>
+          <li>On the <OutLink href={BILLING_URL}>Billing page</OutLink>, add a payment method and buy a small amount of credit.</li>
+          <li>On the <OutLink href={KEYS_URL}>API keys page</OutLink>, choose <b>Create Key</b> and give it any name. If asked where your code runs, choose <b>Somewhere else</b> (use an API key). Copy the key right away; Anthropic shows it only once.</li>
+          <li>Paste it here. When you check it, we’ll make one tiny test request (a fraction of a cent) to make sure the key works and your account has credit.</li>
+        </ol>
       </div>
-      {message && <p className="explore-error" id="explore-key-problem" role="alert">{message}</p>}
-      <div className="row">
-        <Button variant="primary" onClick={submit} disabled={checking}>Check and save key</Button>
-        <Button variant="ghost" onClick={() => s.setMode('demo')}>Try a sample conversation first</Button>
+      <div className="explore-setup-controls">
+        <KeyInput label="Anthropic API key" value={draft} placeholder="sk-ant-…" disabled={checking}
+          onChange={(v) => { setDraft(v); setProblem(null); }} onSubmit={submit}
+          invalid={!!message} describedBy={message ? 'explore-key-problem' : undefined} />
+        <div className="explore-remember">
+          <Checkbox size="sm" checked={remember} onChange={setRemember}>Remember on this device</Checkbox>
+          <Meta>{remember
+            ? 'Anyone who uses this browser could use your key. Leave this off on a shared or public computer.'
+            : 'Your key is kept in this tab only, and closing the tab forgets it.'}</Meta>
+        </div>
+        {message && <p className="explore-error" id="explore-key-problem" role="alert">{message}</p>}
+        <div className="row">
+          <Button variant="primary" onClick={submit} disabled={checking}>Check and save key</Button>
+          <Button variant="ghost" onClick={() => s.setMode('demo')}>Try a sample conversation first</Button>
+        </div>
+        <p className="explore-privacy"><b>Your key stays in this browser. We never save it on our servers. Inspect our <OutLink href={REPO_URL}>GitHub repo</OutLink> for confidence.</b></p>
       </div>
-      <p className="explore-privacy"><b>Your key stays in this browser. We never save it on our servers. Inspect our <OutLink href={REPO_URL}>GitHub repo</OutLink> for confidence.</b></p>
     </div>
   );
 }
