@@ -347,6 +347,7 @@ async fn without_trusted_proxies_forwarded_addresses_are_ignored(app: Applicatio
         .header("x-forwarded-for", "203.0.113.200")
         .await
         .assert_status(429);
+}
 
 #[laravel::test]
 async fn a_compare_link_with_results_loads_and_names_them(app: Application) {
