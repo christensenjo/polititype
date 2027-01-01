@@ -208,6 +208,17 @@ export function MapView({ points, dims, colorBy, selectedId, highlight, labelOve
   const [labelEpoch, setLabelEpoch] = useState(0);
   // `key` marks a readout opened by keyboard focus rather than the pointer.
   const [hover, setHover] = useState<{ id: string; x: number; y: number; key?: boolean } | null>(null);
+  const hasHover = hover !== null;
+  useEffect(() => {
+    if (!hasHover) return;
+    // Touch leaves the map's fixed readout open; clear it when the visitor moves on to read the details.
+    const dismiss = (ev: TouchEvent) => {
+      const detail = wrap.current?.closest('.map-layout')?.querySelector('.detail');
+      if (ev.target instanceof Node && detail?.contains(ev.target)) setHover(null);
+    };
+    document.addEventListener('touchstart', dismiss, { passive: true });
+    return () => document.removeEventListener('touchstart', dismiss);
+  }, [hasHover]);
   const [focusId, setFocusId] = useState<string | null>(null);
   // Label widths are measured in Mona Sans; re-measure once the web font has loaded.
   const [fontEpoch, setFontEpoch] = useState(0);
