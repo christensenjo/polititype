@@ -99,6 +99,7 @@ export function CompareView({ a, b, unreadable, stances, setA, setB, onSwap, onS
   };
   return (
     <div className="compare">
+      <h2 className="visually-hidden">Comparing {a.label} and {b.label}</h2>
       <div className="cmp-head">
         <Picker label="A" value={a.id} onChange={setA} results={results(a, b)} />
         <Button variant="ghost" icon="swap" label="Swap A and B" onClick={onSwap} />
@@ -184,9 +185,9 @@ export function Electorate({ onShow }: { onShow: (id: string) => void }) {
       <h2>Who is actually where</h2>
       <p className="lede">Self-labels hide most of the picture. Pew’s cluster analysis of 30 attitude questions (10,357 adults, Nov 2025, published June 2026) finds <b>nine</b> distinct groups. Five of them, a majority of Americans, hold <i>mixed</i> views that don’t fit neatly on either side.</p>
       <div className="stack">
-        {slices.map(({ g, left, width }) => {
+        {slices.map(({ g, width }) => {
           return (
-            <Button variant="mark" key={g.id} color={FAMILY_COLOR[g.family]} className={`seg ${hov === g.id ? 'on' : ''}`} style={{ left: `${left}%`, width: `${width}%` }}
+            <Button variant="mark" key={g.id} color={FAMILY_COLOR[g.family]} className={`seg ${hov === g.id ? 'on' : ''}`} style={{ flexBasis: `${width}%` }}
               onMouseEnter={() => setHov(g.id)} onMouseLeave={() => setHov(null)} onFocus={() => setHov(g.id)} onBlur={() => setHov(null)}
               onClick={() => onShow(g.id)} title={`${g.label}: ${g.share}%`} label={`${g.label}, ${g.share}%. Show on map`}>
               <Num>{g.share}%</Num>
@@ -254,7 +255,7 @@ function GallupBars({ gallup }: { gallup: ElectorateData['gallup'] }) {
         <div key={row.year} className="g-row">
           <Num className="g-year">{row.year}</Num>
           <div className="g-bar">
-            {cats.map((c) => <div key={c.k} style={{ width: `${row[c.k]}%`, background: c.c }} title={`${c.label} ${row[c.k]}%`}>{c.label} {row[c.k]}%</div>)}
+            {cats.map((c) => <div key={c.k} style={{ width: `${row[c.k]}%`, borderColor: c.c }}>{c.label} <Num>{row[c.k]}%</Num></div>)}
           </div>
         </div>
       ))}
@@ -294,6 +295,7 @@ export function Method() {
       <h2>How this map is built</h2>
       <p>Every ideology, descriptor, person, policy, and electorate group is a point in a <b>{dimensions.length}-dimensional stance space</b>. Each axis runs from −2 to +2. A score can be marked <b>“no stance”</b>: “hawk” says nothing about taxes, and the math respects that. A score can also be marked a <b>defining tenet</b> (weighted {CORE_WEIGHT}×). For example, public ownership is what makes socialism socialism.</p>
       <h3>1. The axes</h3>
+      <div className="dims-scroll" role="region" aria-label="Stance axes" tabIndex={0}>
       <table className="dims">
         <thead><tr><th scope="col">Axis</th><th scope="col">−2 pole</th><th scope="col">+2 pole</th></tr></thead>
         {groups.map(({ group, dims }) => (
@@ -303,6 +305,7 @@ export function Method() {
           </tbody>
         ))}
       </table>
+      </div>
       <h3>2. Distance</h3>
       <p>How far apart two entries sit is a <b>masked, weighted RMS difference</b>. In plain terms: go axis by axis, take the gap between the two scores and square it, take a <Ext href={WIKI.weighted}>weighted average</Ext> of those squares, then the square root. That is a <Ext href={WIKI.rms}>root mean square</Ext> (RMS). Squaring makes one wide disagreement count for more than several small ones. The weights decide how much each axis counts:</p>
       <ul>

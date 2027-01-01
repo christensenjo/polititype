@@ -107,6 +107,10 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
   const [detailOpen, setDetailOpen] = useState(true);
   const detailFloats = useSyncExternalStore(subscribeDetail, () => window.matchMedia(FLOATING_DETAIL).matches, () => true);
   const detailShown = detailOpen || !detailFloats;
+  const toggleDetails = (open: boolean) => {
+    setDetailOpen(open);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>(`[aria-controls="details"][aria-expanded="${open}"]`)?.focus());
+  };
   const [method, setMethod] = useState<Method>('umap');
   const [dims, setDims] = useState<2 | 3>(2);
   const [seed, setSeed] = useState(() => (initialPage() === 'map' ? urlSeed() : DEFAULT_SEED));
@@ -370,8 +374,8 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
   useLayoutEffect(() => {
     const app = appRef.current;
     if ((page !== 'map' && page !== 'explore') || !app) return;
-    // A panel floats when it, or the row it sits in (the page header's), is positioned over the map.
-    const floats = (el: HTMLElement) => [el, el.parentElement].some((e) => e && getComputedStyle(e).position === 'absolute');
+    // Only the header is positioned by its containing row.
+    const floats = (el: HTMLElement) => getComputedStyle(el.dataset.float === 'top' ? el.parentElement! : el).position === 'absolute';
     const panels = () => [...app.querySelectorAll<HTMLElement>('[data-float]')].filter((el) =>
       floats(el) && el.dataset.state !== 'closed' && el.dataset.state !== 'collapsed');
     const offset = (el: HTMLElement) => {
@@ -461,7 +465,9 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
   const sharedSelected = selected === SHARED_ID && you?.id === SHARED_ID;
   const pickLabel = picking ? BY_ID.get(picking)?.label : undefined;
   // The one control that collapses the sidebar sits inside it; the sheet on phones has its own close button instead.
-  const trigger = !sidebar.sheet && <SidebarTrigger controls="sidebar" state={sidebar} />;
+  const trigger = sidebar.sheet
+    ? <Button variant="ghost" icon="close" label="Close sidebar" onClick={() => sidebar.setOpen(false)} />
+    : <SidebarTrigger controls="sidebar" state={sidebar} />;
 
   const search = (
     <SearchInput label="Find a term or person" placeholder="Find a term or person…" value={query} onChange={(e) => setQuery(e.target.value)}
@@ -477,6 +483,18 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
     <VocabContext value={vocabNav}>
     <div className="app" ref={appRef} data-page={page} data-headings={HEADINGS} data-picking={picking ? '' : undefined}
       data-sidebar={page !== 'map' ? 'none' : sidebar.sheet ? 'sheet' : sidebar.open ? 'expanded' : 'collapsed'}>
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <div className="app-main">
+        <div className="app-top">
+          <header className="page-header" data-float="top">
+            <h1 className="visually-hidden">{title}</h1>
+            <Logo /><span className="page-header-sep" aria-hidden />
+            <PageNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
+            <span className="page-header-sep" aria-hidden />
+            <Button variant="ghost" icon={theme === 'dark' ? 'sun' : 'moon'} label={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'}
+              title={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
+          </header>
+        </div>
       {page === 'map' && (
         <Sidebar id="sidebar" label="Sidebar" state={sidebar} float="left" header={<div className="sidebar-tools">{search}{trigger}</div>}>
             <SidebarSection title="Layers" {...section('layers')}>
@@ -566,26 +584,16 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
             </SidebarSection>
         </Sidebar>
       )}
-      {page === 'map' && !sidebar.open && <div className="panel-reopen panel-reopen--left"><SidebarTrigger controls="sidebar" state={sidebar} /></div>}
+      {page === 'map' && (sidebar.sheet || !sidebar.open) && <div className="panel-reopen panel-reopen--left"><SidebarTrigger controls="sidebar" state={sidebar} /></div>}
       {page === 'map' && !detailShown && (
         <div className="panel-reopen panel-reopen--right">
-          <Button variant="ghost" icon="panel-right" label="Show details" title="Show details" aria-controls="details" aria-expanded={false} onClick={() => setDetailOpen(true)} />
+          <Button variant="ghost" icon="panel-right" label="Show details" title="Show details" aria-controls="details" aria-expanded={false} onClick={() => toggleDetails(true)} />
         </div>
       )}
 
-      <div className="app-main">
-        <div className="app-top">
-          <header className="page-header" data-float="top">
-            <Logo /><span className="page-header-sep" aria-hidden />
-            <PageNav label="Pages" items={PAGES} current={page} onNavigate={navigate} />
-            <span className="page-header-sep" aria-hidden />
-            <Button variant="ghost" icon={theme === 'dark' ? 'sun' : 'moon'} label={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'}
-              title={theme === 'dark' ? 'Use the light theme' : 'Use the dark theme'} onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
-            <h1 className="visually-hidden">{title}</h1>
-          </header>
-        </div>
         {page === 'map' && (
-          <main className="map-layout">
+          <main id="main-content" tabIndex={-1} className="map-layout">
+            <span className="visually-hidden" role="status">{sel || youSelected || sharedSelected ? `Selected ${sel?.label ?? you?.label}` : 'No map selection'}</span>
             <section className="canvas" aria-label="Map">
               {mapView(you, query)}
               {picking && (
@@ -610,7 +618,7 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
                     </div>
                   )}
                   {detailFloats && (
-                    <Button variant="ghost" icon="panel-right" label="Hide details" title="Hide details" aria-controls="details" aria-expanded onClick={() => setDetailOpen(false)} />
+                    <Button variant="ghost" icon="panel-right" label="Hide details" title="Hide details" aria-controls="details" aria-expanded onClick={() => toggleDetails(false)} />
                   )}
                 </div>
               )}
@@ -656,7 +664,7 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
           </main>
         )}
         {page === 'explore' && (
-          <main className="explore-page">
+          <main id="main-content" tabIndex={-1} className="explore-page">
             <ExploreView session={explore} map={mapView(exploreYou, '')} note={comparing && (
               <CompareNote title={comparing.name ? sharedTitle(comparing.name) : 'a shared result'} complete={exploreComplete}
                 onCompare={yourCode ? () => compareYours(yourCode, comparing) : null} onDismiss={() => setComparing(null)} />
@@ -664,7 +672,7 @@ export default function App({ operatorKey, shared: linked, sharedError }: { oper
           </main>
         )}
         {page !== 'map' && page !== 'explore' && (
-          <main className={`page page--${page}`} key={page}>
+          <main id="main-content" tabIndex={-1} className={`page page--${page}`} key={page}>
             <div className="page-body">
               {page === 'compare' && (
                 <CompareView a={entryA} b={entryB} unreadable={cmpUnreadable} stances={explore.stances}

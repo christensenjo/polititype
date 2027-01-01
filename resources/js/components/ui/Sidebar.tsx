@@ -5,7 +5,7 @@ import { Button } from './Button';
 import { Icon } from './Icon';
 
 /** At this width and below the sidebar is a sheet over the page. Keep in step with the matching @media rules in ui.css and app.css. */
-const SHEET_QUERY = '(max-width: 768px)';
+const SHEET_QUERY = '(max-width: 1100px)';
 const subscribe = (cb: () => void) => {
   const mq = window.matchMedia(SHEET_QUERY);
   mq.addEventListener('change', cb);
@@ -58,11 +58,10 @@ export function Sidebar({ id, label, state, header, float, children }: {
     <>
       {(header || state.sheet) && (
         <div className="ds-sidebar-header">
-          {state.sheet && <span className="ds-sidebar-close"><Button variant="ghost" icon="close" label="Close sidebar" title="Close sidebar" onClick={() => state.setOpen(false)} /></span>}
           {header}
         </div>
       )}
-      <div className="ds-sidebar-content">{children}</div>
+      <div className="ds-sidebar-content" onFocus={(ev) => ev.target.scrollIntoView({ block: 'nearest' })}>{children}</div>
     </>
   );
   if (state.sheet) {
@@ -84,7 +83,10 @@ export function Sidebar({ id, label, state, header, float, children }: {
 export function SidebarTrigger({ controls, state }: { controls: string; state: SidebarState }) {
   return (
     <Button variant="ghost" icon="sidebar" label={state.open ? 'Hide sidebar' : 'Show sidebar'} title={state.open ? 'Hide sidebar' : 'Show sidebar'}
-      aria-expanded={state.open} aria-controls={state.sheet && !state.open ? undefined : controls} onClick={state.toggle} />
+      aria-expanded={state.open} aria-controls={state.sheet && !state.open ? undefined : controls} onClick={() => {
+        state.toggle();
+        if (!state.sheet) requestAnimationFrame(() => document.querySelector<HTMLElement>(`[aria-controls="${controls}"]:not([inert] *)`)?.focus());
+      }} />
   );
 }
 

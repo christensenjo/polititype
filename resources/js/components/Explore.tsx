@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { AlertDialog, AlertDialogBackdrop, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from '@ui-sdk/react/alert-dialog';
 import { lowConfidenceNote, useDataset } from '../data';
 import { FAMILY_COLOR } from '../lib/colors';
 import { confidence, CONVERSATION_LIMIT_MESSAGE, formatScore, MAX_MESSAGE_CHARS, MAX_VISITOR_MESSAGES, verifyKey, type Match } from '../lib/explore';
@@ -207,18 +208,22 @@ function Confidence({ session: s }: { session: ExploreSession }) {
 /** Every axis with its slider: the visitor places themselves by hand, with no conversation and no key. */
 function ManualAxes({ session: s }: { session: ExploreSession }) {
   const { dimensions } = useDataset();
+  const list = useRef<HTMLUListElement>(null);
+  const focusAxis = (index: number) => requestAnimationFrame(() => {
+    list.current?.children[index]?.querySelector<HTMLElement>('input[type="range"], button')?.focus();
+  });
   return (
     <>
       <SectionLabel as="h3">Your axes</SectionLabel>
       <Meta>Each axis starts unset. Set one to place it on the map, then move the slider. Your scores carry over to the guided conversation.</Meta>
-      <ul className="explore-axes">
-        {dimensions.map((d) => (s.stances[d.key]
-          ? <AxisItem key={d.key} session={s} axis={d.key} />
+      <ul ref={list} className="explore-axes">
+        {dimensions.map((d, index) => (s.stances[d.key]
+          ? <AxisItem key={d.key} session={s} axis={d.key} onClear={() => focusAxis(index)} />
           : (
             <li key={d.key} className="explore-axis explore-axis--unset">
               <div className="explore-axis-head">
                 <b>{d.label}</b>
-                <Button size="sm" onClick={() => s.editStance(d.key, { score: 0 })}>Set</Button>
+                <Button size="sm" label={`Set ${d.label}`} onClick={() => { s.editStance(d.key, { score: 0 }); focusAxis(index); }}>Set</Button>
               </div>
               <div className="explore-poles"><Meta as="span">{d.neg}</Meta><Meta as="span">{d.pos}</Meta></div>
             </li>
@@ -377,15 +382,17 @@ const RESET_SCORES = 'This clears your scores and write-up and takes you off the
 /** A reset waiting for the visitor's yes or no. Escape cancels. */
 function ConfirmReset({ title, children, actions, onCancel }: { title: string; children: ReactNode; actions: ReactNode; onCancel: () => void }) {
   return (
-    <Card className="explore-confirm" role="alertdialog" aria-label={title}
-      onKeyDown={(e) => { if (e.key === 'Escape') onCancel(); }}>
-      <h3>{title}</h3>
-      <p>{children}</p>
-      <div className="row">
-        {actions}
-        <Button variant="ghost" onClick={onCancel}>Cancel</Button>
-      </div>
-    </Card>
+    <AlertDialog open onOpenChange={(open) => { if (!open) onCancel(); }}>
+      <AlertDialogBackdrop className="ds-dialog-backdrop" />
+      <AlertDialogContent className="ds-dialog ds-dialog--compact explore-confirm" initialFocus=".reset-cancel">
+        <AlertDialogTitle>{title}</AlertDialogTitle>
+        <AlertDialogDescription>{children}</AlertDialogDescription>
+        <div className="row">
+          {actions}
+          <Button className="reset-cancel" variant="ghost" onClick={onCancel}>Cancel</Button>
+        </div>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }
 
@@ -397,20 +404,32 @@ function StartOver({ session: s }: { session: ExploreSession }) {
   const open = s.askReset, setOpen = s.setAskReset;
   const chat = s.mode === 'live' && s.messages.length > 0;
   if (!canReset(s)) return null;
-  const done = (scope: 'all' | 'scores') => { setOpen(false); s.applyReset({ scope }); };
-  return open ? (
-    <ConfirmReset title={chat ? 'Start over?' : 'Reset your scores?'} onCancel={() => setOpen(false)}
-      actions={chat ? (
-        <>
-          <Button autoFocus onClick={() => done('scores')}>Reset scores only</Button>
-          <Button variant="primary" onClick={() => done('all')}>Reset everything</Button>
-        </>
-      ) : <Button autoFocus variant="primary" onClick={() => done('all')}>Yes, reset</Button>}>
-      {chat
-        ? 'Reset scores only clears your scores and write-up and keeps the conversation going. Reset everything also clears the conversation. Your API key stays where it is.'
-        : RESET_SCORES}
-    </ConfirmReset>
-  ) : <Button size="sm" variant="ghost" className="explore-start-over" onClick={() => setOpen(true)}>Start over</Button>;
+  const done = (scope: 'all' | 'scores') => {
+    setOpen(false);
+    s.applyReset({ scope });
+    // A full reset removes the trigger. Return to the active placement mode instead.
+    requestAnimationFrame(() => {
+      const target = document.querySelector<HTMLElement>('.explore-start-over')
+        ?? document.querySelector<HTMLElement>('.explore-main-head .ds-seg-item[data-checked]');
+      target?.focus();
+    });
+  };
+  return <>
+    <Button size="sm" variant="ghost" className="explore-start-over" onClick={() => setOpen(true)}>Start over</Button>
+    {open && (
+      <ConfirmReset title={chat ? 'Start over?' : 'Reset your scores?'} onCancel={() => setOpen(false)}
+        actions={chat ? (
+          <>
+            <Button onClick={() => done('scores')}>Reset scores only</Button>
+            <Button variant="primary" onClick={() => done('all')}>Reset everything</Button>
+          </>
+        ) : <Button variant="primary" onClick={() => done('all')}>Yes, reset</Button>}>
+        {chat
+          ? 'Reset scores only clears your scores and write-up and keeps the conversation going. Reset everything also clears the conversation. Your API key stays where it is.'
+          : RESET_SCORES}
+      </ConfirmReset>
+    )}
+  </>;
 }
 
 /** The guide proposed a reset because the visitor asked; nothing is cleared until they say yes. */
@@ -427,7 +446,7 @@ function ProposedReset({ session: s }: { session: ExploreSession }) {
       : 'Only this score goes; the rest of your profile and the conversation stay.';
   return (
     <ConfirmReset title={title} onCancel={s.dismissProposal}
-      actions={<Button autoFocus variant="primary" onClick={() => s.applyReset(p)}>Yes</Button>}>
+      actions={<Button variant="primary" onClick={() => s.applyReset(p)}>Yes</Button>}>
       {body}
     </ConfirmReset>
   );
@@ -437,7 +456,7 @@ function ProposedReset({ session: s }: { session: ExploreSession }) {
 function Finished({ session: s, onShowOnMap }: { session: ExploreSession; onShowOnMap: () => void }) {
   return (
     <Card className="explore-finished" role="status">
-      <h3>This conversation is complete.</h3>
+      <h2>This conversation is complete.</h2>
       <p>Every axis has a score. Review your scores, change any that feel off, or see your rough area on the map.</p>
       <div className="row">
         <Button variant="primary" onClick={s.keepRefining}>Keep talking to refine my results</Button>
@@ -478,10 +497,17 @@ function Composer({ session: s }: { session: ExploreSession }) {
 /** How much of the visitor is placed, with the way to the map. `compact` leaves out the heading, for the conversation. */
 function Placement({ session: s, onShowOnMap, compact }: { session: ExploreSession; onShowOnMap?: () => void; compact?: boolean }) {
   const p = s.placement;
+  const [announcement, setAnnouncement] = useState('');
+  const count = p ? `Scored ${p.scored_axes} of ${p.total_axes} axes.` : '';
+  useEffect(() => {
+    const timer = window.setTimeout(() => setAnnouncement(count), 400);
+    return () => window.clearTimeout(timer);
+  }, [count]);
   return (
     <>
       {!compact && <SectionLabel as="h3">Your rough placement</SectionLabel>}
-      <div className="explore-place" role="status">
+      <span className="visually-hidden" role="status">{announcement}</span>
+      <div className="explore-place">
         <span className="layer-key"><YouMarker /></span>
         {p
           ? <Meta as="span">Scored <Num>{p.scored_axes}</Num> of <Num>{p.total_axes}</Num> axes. The map shows your rough area (radius <Num>{p.uncertainty_radius.toFixed(2)}</Num> map units) and its closest matches.</Meta>
@@ -566,7 +592,7 @@ export function YouDetails({ session: s, onShow, onOpenExplore }: { session: Exp
 }
 
 /** One scored axis: its score, slider, poles, the visitor's quote and the guide's reason, with core and clear. */
-function AxisItem({ session: s, axis }: { session: ExploreSession; axis: string }) {
+function AxisItem({ session: s, axis, onClear }: { session: ExploreSession; axis: string; onClear?: () => void }) {
   const { dimensions } = useDataset();
   const d = dimensions.find((x) => x.key === axis)!;
   const st = s.stances[axis];
@@ -577,13 +603,14 @@ function AxisItem({ session: s, axis }: { session: ExploreSession; axis: string 
         <Num>{formatScore(st.score)}</Num>
         {st.edited && <Badge>Edited by you</Badge>}
       </div>
-      <ScoreSlider label={`${d.label} score`} value={st.score} onChange={(v) => s.editStance(d.key, { score: v })} />
+      <ScoreSlider label={`${d.label} score`} value={st.score} onChange={(v) => s.editStance(d.key, { score: v })}
+        format={(v) => `${formatScore(v)}, ${v === 0 ? 'neutral' : v > 0 ? d.pos : d.neg}`} />
       <div className="explore-poles"><Meta as="span">{d.neg}</Meta><Meta as="span">{d.pos}</Meta></div>
       {st.quote && <blockquote className="explore-quote">“{st.quote}”</blockquote>}
       {st.rationale && <Meta>{st.rationale}</Meta>}
       <div className="row">
         <Checkbox size="sm" checked={st.core} onChange={(on) => s.editStance(d.key, { core: on })}>Core priority</Checkbox>
-        <Button size="sm" variant="ghost" icon="close" onClick={() => s.clearStance(d.key)}>Clear</Button>
+        <Button size="sm" variant="ghost" icon="close" onClick={() => { s.clearStance(d.key); onClear?.(); }}>Clear</Button>
       </div>
     </li>
   );
